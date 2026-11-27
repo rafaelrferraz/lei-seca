@@ -673,5 +673,140 @@
     "afirmativa": "[Art. 13, caput] No prazo estabelecido para a programação financeira e o cronograma de execução mensal de desembolso, o Poder Executivo deverá desdobrar as receitas previstas em metas bimestrais de arrecadação, especificando separadamente, quando cabível, as medidas de combate à evasão e à sonegação, os dados relativos às ações de cobrança da dívida ativa e a evolução dos créditos tributários passíveis de cobrança administrativa.",
     "gabarito": true,
     "explicacao": "O dispositivo estabelece metas bimestrais de arrecadação e exige, quando cabível, a especificação separada das medidas e informações indicadas. O prazo é aquele previsto no art. 8º.\n\nRedação legal: \"No prazo previsto no art. 8º, as receitas previstas serão desdobradas, pelo Poder Executivo, em metas bimestrais de arrecadação, com a especificação, em separado, quando cabível, das medidas de combate à evasão e à sonegação, da quantidade e valores de ações ajuizadas para cobrança da dívida ativa, bem como da evolução do montante dos créditos tributários passíveis de cobrança administrativa.\""
+  },
+  {
+    "id": 76,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Renúncia de Receita",
+    "dispositivo": "[Art. 14, caput]",
+    "afirmativa": "[Art. 14, caput] Segundo a redação dada pela LC nº 224/2025, a concessão, ampliação ou prorrogação de incentivo ou benefício tributário que implique renúncia de receita deverá ser acompanhada de estimativa do impacto orçamentário-financeiro para o exercício de início de sua vigência e os dois subsequentes, atender à LDO e satisfazer pelo menos uma das condições previstas nos incisos do art. 14.",
+    "gabarito": true,
+    "explicacao": "A nova redação inclui expressamente a prorrogação de incentivos ou benefícios tributários. A estimativa de impacto e a observância da LDO são requisitos cumulativos, enquanto as condições dos incisos I e II são alternativas. O PDF indica produção de efeitos e faz referência à ADI 6357, sem apresentar seu conteúdo. A questão restringe-se à literalidade da redação indicada.\n\nRedação legal: \"A concessão, ampliação ou prorrogação de incentivo ou benefício de natureza tributária da qual decorra renúncia de receita deverá estar acompanhada de estimativa do impacto orçamentário-financeiro no exercício em que deva iniciar sua vigência e nos 2 (dois) exercícios subsequentes e atender ao disposto na lei de diretrizes orçamentárias e a pelo menos 1 (uma) das seguintes condições:\""
+  },
+  {
+    "id": 77,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Renúncia de Receita",
+    "dispositivo": "[Art. 14, Inciso I]",
+    "afirmativa": "[Art. 14, Inciso I] Para satisfazer a condição prevista no inciso I do art. 14 da LRF, é suficiente que o proponente demonstre que a renúncia de receita foi considerada na estimativa de receita da lei orçamentária, sendo dispensável a demonstração de seus efeitos sobre as metas de resultados fiscais.",
+    "gabarito": false,
+    "explicacao": "O inciso I exige cumulativamente a demonstração de que a renúncia foi considerada na estimativa de receita da LOA e de que não afetará as metas de resultados fiscais previstas no anexo próprio da LDO.\n\nRedação legal: \"demonstração pelo proponente de que a renúncia foi considerada na estimativa de receita da lei orçamentária, na forma do art. 12, e de que não afetará as metas de resultados fiscais previstas no anexo próprio da lei de diretrizes orçamentárias;\""
+  },
+  {
+    "id": 78,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Renúncia de Receita",
+    "dispositivo": "[Art. 14, Inciso II]",
+    "afirmativa": "[Art. 14, Inciso II] A redução de despesas públicas em montante equivalente à renúncia de receita constitui medida de compensação expressamente admitida pelo inciso II do art. 14 da LRF.",
+    "gabarito": false,
+    "explicacao": "O inciso II prevê compensação por meio do aumento de receita proveniente da elevação de alíquotas, ampliação da base de cálculo, majoração ou criação de tributo ou contribuição. A redução de despesas não está prevista nesse inciso como medida de compensação.\n\nRedação legal: \"estar acompanhada de medidas de compensação, no período mencionado no caput, por meio do aumento de receita, proveniente da elevação de alíquotas, ampliação da base de cálculo, majoração ou criação de tributo ou contribuição.\""
+  },
+  {
+    "id": 79,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Renúncia de Receita",
+    "dispositivo": "[Art. 14, § 1º]",
+    "afirmativa": "[Art. 14, § 1º] O conceito de renúncia de receita para fins da LRF abrange, entre outras hipóteses, a anistia, a remissão, o subsídio, o crédito presumido e a concessão de isenção em caráter não geral, além de alterações de alíquotas ou bases de cálculo que impliquem redução discriminada de tributos ou contribuições.",
+    "gabarito": true,
+    "explicacao": "Todas as hipóteses mencionadas integram expressamente o conceito legal de renúncia, que também alcança outros benefícios correspondentes a tratamento diferenciado.\n\nRedação legal: \"A renúncia compreende anistia, remissão, subsídio, crédito presumido, concessão de isenção em caráter não geral, alteração de alíquota ou modificação de base de cálculo que implique redução discriminada de tributos ou contribuições, e outros benefícios que correspondam a tratamento diferenciado.\""
+  },
+  {
+    "id": 80,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Renúncia de Receita",
+    "dispositivo": "[Art. 14, § 2º]",
+    "afirmativa": "[Art. 14, § 2º] Quando a concessão ou ampliação de benefício tributário estiver fundamentada na condição prevista no inciso II do art. 14, o benefício poderá entrar em vigor antes da implementação das medidas compensatórias, desde que estas estejam previstas para o mesmo exercício financeiro.",
+    "gabarito": false,
+    "explicacao": "A entrada em vigor do benefício está condicionada à efetiva implementação das medidas compensatórias. Sua mera previsão para o mesmo exercício não satisfaz essa exigência.\n\nRedação legal: \"Se o ato de concessão ou ampliação do incentivo ou benefício de que trata o caput deste artigo decorrer da condição contida no inciso II, o benefício só entrará em vigor quando implementadas as medidas referidas no mencionado inciso.\""
+  },
+  {
+    "id": 81,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Renúncia de Receita",
+    "dispositivo": "[Art. 14, § 3º, Inciso I]",
+    "afirmativa": "[Art. 14, § 3º, Inciso I] As alterações das alíquotas dos impostos previstos nos incisos I, II, IV e V do art. 153 da Constituição, realizadas na forma do § 1º daquele artigo, não estão sujeitas às disposições do art. 14 da LRF.",
+    "gabarito": true,
+    "explicacao": "O dispositivo estabelece expressamente essa hipótese de exclusão da aplicação das regras do art. 14.\n\nRedação legal: \"O disposto neste artigo não se aplica: I - às alterações das alíquotas dos impostos previstos nos incisos I, II, IV e V do art. 153 da Constituição, na forma do seu § 1º;\""
+  },
+  {
+    "id": 82,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Renúncia de Receita",
+    "dispositivo": "[Art. 14, § 3º, Inciso II]",
+    "afirmativa": "[Art. 14, § 3º, Inciso II] O cancelamento de débito cujo montante seja inferior aos respectivos custos de cobrança constitui hipótese expressamente excluída da aplicação das disposições do art. 14 da LRF.",
+    "gabarito": true,
+    "explicacao": "A legislação excepciona o cancelamento de débito quando seu montante for inferior aos respectivos custos de cobrança.\n\nRedação legal: \"O disposto neste artigo não se aplica: [...] II - ao cancelamento de débito cujo montante seja inferior ao dos respectivos custos de cobrança.\""
+  },
+  {
+    "id": 83,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, caput]",
+    "afirmativa": "[Art. 14-A, caput] Segundo a redação incluída pela LC nº 224/2025, as exigências específicas do caput do art. 14-A relativas às proposições legislativas que concedam, ampliem ou prorroguem benefícios tributários com renúncia de receita aplicam-se indistintamente aos benefícios destinados a pessoas físicas e jurídicas.",
+    "gabarito": false,
+    "explicacao": "O caput do art. 14-A delimita expressamente seu âmbito de aplicação aos benefícios cujo beneficiário seja pessoa jurídica. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"A proposição legislativa que trate de concessão, ampliação ou prorrogação de qualquer incentivo ou benefício de natureza tributária que implique renúncia de receita e cujo beneficiário seja pessoa jurídica deverá estar acompanhada de:\""
+  },
+  {
+    "id": 84,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, Inciso I]",
+    "afirmativa": "[Art. 14-A, Inciso I] A proposição legislativa abrangida pelo art. 14-A da LRF deverá ser acompanhada de estimativa do quantitativo de beneficiários do incentivo ou benefício tributário.",
+    "gabarito": true,
+    "explicacao": "A estimativa do número de beneficiários constitui requisito expressamente previsto no inciso I do art. 14-A. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"estimativa de quantitativo de beneficiários;\""
+  },
+  {
+    "id": 85,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, Inciso II]",
+    "afirmativa": "[Art. 14-A, Inciso II] Como regra geral, o prazo de vigência do benefício tributário abrangido pelo art. 14-A da LRF não poderá ser superior a cinco anos, ressalvada a hipótese específica prevista no § 1º do mesmo artigo.",
+    "gabarito": true,
+    "explicacao": "O inciso II estabelece o limite geral de cinco anos. O § 1º admite prazo superior para benefícios associados a investimentos de longo prazo, observadas as condições nele previstas. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"prazo de vigência, que não poderá ser superior a 5 (cinco) anos;\""
+  },
+  {
+    "id": 86,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, Inciso III]",
+    "afirmativa": "[Art. 14-A, Inciso III] As metas de desempenho exigidas para a concessão, ampliação ou prorrogação dos benefícios tributários abrangidos pelo art. 14-A deverão ser objetivas e quantificáveis nas dimensões econômica e social, sendo facultativa a inclusão da dimensão ambiental.",
+    "gabarito": false,
+    "explicacao": "O dispositivo inclui expressamente as dimensões econômicas, sociais e ambientais. Não estabelece caráter facultativo para a dimensão ambiental. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"metas de desempenho, que deverão ser objetivas e quantificáveis, em dimensões econômicas, sociais e ambientais;\""
+  },
+  {
+    "id": 87,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, Inciso IV]",
+    "afirmativa": "[Art. 14-A, Inciso IV] A demonstração do impacto previsto na redução das desigualdades regionais constitui requisito incondicional de toda proposição legislativa abrangida pelo art. 14-A da LRF.",
+    "gabarito": false,
+    "explicacao": "A exigência está condicionada à pertinência dessa avaliação, conforme a expressão legal 'se for o caso'. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"impacto previsto na redução das desigualdades regionais, se for o caso; e\""
+  },
+  {
+    "id": 88,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, Inciso V]",
+    "afirmativa": "[Art. 14-A, Inciso V] A proposição legislativa abrangida pelo art. 14-A deverá prever mecanismos de transparência, monitoramento e avaliação de resultados em relação às metas de desempenho estabelecidas.",
+    "gabarito": true,
+    "explicacao": "O dispositivo exige mecanismos de transparência e de monitoramento e avaliação de resultados, vinculando-os às metas de desempenho previstas no inciso III. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"mecanismos de transparência e de monitoramento e avaliação de resultados em relação às metas de que trata o inciso III deste caput.\""
+  },
+  {
+    "id": 89,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, § 1º]",
+    "afirmativa": "[Art. 14-A, § 1º] Os benefícios tributários associados a investimentos de longo prazo poderão possuir vigência superior a cinco anos, nos termos estabelecidos em regulamento, desde que a proposição legislativa esteja acompanhada de estimativa dos investimentos durante o período de vigência do benefício, sem prejuízo das demais metas de desempenho.",
+    "gabarito": true,
+    "explicacao": "A exceção ao limite geral de cinco anos depende da associação a investimentos de longo prazo, da observância do regulamento e da apresentação da estimativa dos investimentos durante a vigência do benefício. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"O prazo de que trata o inciso II do caput poderá ser superior a 5 (cinco) anos na hipótese de benefícios tributários associados a investimentos de longo prazo, nos termos estabelecidos em regulamento e desde que a proposição legislativa esteja acompanhada de estimativa dos investimentos durante o período em que vigorar o benefício, sem prejuízo de outras metas previstas na forma do inciso III do caput deste artigo.\""
+  },
+  {
+    "id": 90,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, § 2º]",
+    "afirmativa": "[Art. 14-A, § 2º] A prorrogação de benefício tributário cujas metas de resultados não tenham sido atingidas será admitida desde que tenha sido realizada a respectiva avaliação de resultados e que sejam estabelecidas novas metas para o período de prorrogação.",
+    "gabarito": false,
+    "explicacao": "O dispositivo estabelece duas hipóteses alternativas de vedação à prorrogação: o não atingimento das metas ou a ausência de avaliação dos resultados. A realização da avaliação não autoriza a prorrogação quando as metas não tiverem sido atingidas. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"É vedada a prorrogação de benefícios tributários cujas metas de resultados definidas na forma do inciso III do caput deste artigo não tenham sido atingidas ou cuja avaliação de resultados não tenha sido realizada.\""
   }
 ]
