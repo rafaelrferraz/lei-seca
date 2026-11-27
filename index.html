@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lei Seca | Estudos</title>
+<style>
+:root {
+    --bg: #f1f5f9;
+    --panel: #fff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dce3ec;
+    --blue: #2563eb;
+    --green: #15803d;
+    --red: #dc2626;
+}
+body.dark {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+    --blue: #60a5fa;
+    --green: #4ade80;
+    --red: #fb7185;
+    color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px system-ui, sans-serif;
+}
+header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+header strong { font-size: 23px; color: var(--blue); }
+main { max-width: 1050px; margin: auto; padding: 24px; }
+button, select {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 15px;
+    cursor: pointer;
+}
+button:hover { border-color: var(--blue); }
+button:disabled { opacity: .45; cursor: default; }
+.filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+label { color: var(--muted); font-size: 12px; }
+select { display: block; width: 100%; margin-top: 5px; }
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+.stat span { color: var(--muted); font-size: 12px; }
+.stat strong { display: block; font-size: 26px; margin-top: 5px; }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.muted { color: var(--muted); font-size: 13px; }
+.track {
+    height: 5px;
+    background: var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 16px 0 24px;
+}
+#bar { height: 100%; background: var(--blue); }
+#device { color: var(--blue); font-weight: 700; margin-top: 10px; }
+#statement {
+    font-size: 20px;
+    line-height: 1.8;
+    margin: 20px 0 30px;
+    min-height: 100px;
+    white-space: pre-wrap;
+}
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.answers button { padding: 18px; font-size: 18px; font-weight: 700; }
+#yes { color: var(--green); border-color: var(--green); }
+#no { color: var(--red); border-color: var(--red); }
+button.right {
+    background: var(--green);
+    color: white !important;
+    opacity: 1;
+}
+button.wrong {
+    background: var(--red);
+    color: white !important;
+    opacity: 1;
+}
+#feedback {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    line-height: 1.7;
+}
+#feedback.good { border-left: 5px solid var(--green); }
+#feedback.bad { border-left: 5px solid var(--red); }
+#result { margin: 0 0 8px; }
+#explanation { margin: 0; white-space: pre-wrap; }
+#favorite { font-size: 24px; padding: 3px 12px; }
+#favorite.marked { color: #eab308; }
+.navigation {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+#next { background: #2563eb; color: white; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.tools button { font-size: 13px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.table-wrap { overflow-x: auto; }
+@media(max-width: 600px) {
+    main { padding: 12px; }
+    .panel { padding: 16px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    #statement { font-size: 17px; }
+    .filters { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+    <strong>⚖ Lei Seca</strong>
+    <button id="theme">◐ Tema</button>
+</header>
+<main>
+    <section class="panel filters">
+        <label>Legislação<select id="law"></select></label>
+        <label>Bloco<select id="block"></select></label>
+        <label>Tema<select id="topic"></select></label>
+        <label>Dispositivo<select id="article"></select></label>
+        <label>Modo de estudo
+            <select id="mode">
+                <option value="all">Todas as questões</option>
+                <option value="errors">Caderno de erros</option>
+                <option value="pending">Não respondidas</option>
+                <option value="favorites">Favoritos</option>
+            </select>
+        </label>
+        <label>Ordem
+            <select id="order">
+                <option value="normal">Sequencial</option>
+                <option value="random">Aleatória</option>
+            </select>
+        </label>
+    </section>
+
+    <section class="stats">
+        <div class="stat"><span>Questões</span><strong id="total">0</strong></div>
+        <div class="stat"><span>Acertos</span><strong class="green" id="correct">0</strong></div>
+        <div class="stat"><span>Erros</span><strong class="red" id="errors">0</strong></div>
+        <div class="stat"><span>Aproveitamento</span><strong id="accuracy">—</strong></div>
+    </section>
+
+    <section class="panel">
+        <div class="row">
+            <span class="muted" id="position"></span>
+            <button id="favorite" title="Favoritar">☆</button>
+        </div>
+        <div class="track"><div id="bar"></div></div>
+        <div class="muted" id="questionTopic"></div>
+        <div id="device"></div>
+        <div id="statement">Carregando questões...</div>
+
+        <div class="answers">
+            <button id="yes">✓ Certo</button>
+            <button id="no">✕ Errado</button>
+        </div>
+
+        <div id="feedback" hidden>
+            <h3 id="result"></h3>
+            <p id="explanation"></p>
+        </div>
+
+        <p class="muted" id="history"></p>
+
+        <div class="row navigation">
+            <button id="prev">← Anterior</button>
+            <button id="next">Próxima →</button>
+        </div>
+    </section>
+
+    <p class="muted" style="text-align:center">
+        C: Certo · E: Errado · Enter: Próxima · ← →: Navegar
+    </p>
+
+    <section class="panel tools">
+        <button id="restart">Reiniciar sessão</button>
+        <button id="stats">Desempenho</button>
+        <button id="export">Exportar progresso</button>
+        <button id="restore">Importar progresso</button>
+        <input type="file" id="backup" accept=".json" hidden>
+    </section>
+
+    <section class="panel" id="dashboard" hidden>
+        <h3>Desempenho por dispositivo</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dispositivo</th>
+                        <th>Questões</th>
+                        <th>Acertos</th>
+                        <th>Erros</th>
+                        <th>%</th>
+                    </tr>
+                </thead>
+                <tbody id="statsBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE = "lei-seca-progress-v1";
+
+let progress = {};
+try {
+    progress = JSON.parse(localStorage.getItem(STORAGE)) || {};
+} catch {}
+
+let catalog = [];
+let questions = [];
+let queue = [];
+let pos = 0;
+let lawId = "";
+let session = new Map();
+let loadVersion = 0;
+
+function key(q) { return lawId + ":" + q.id; }
+
+function record(q) {
+    return progress[key(q)] || {attempts: [], favorite: false};
+}
+
+function save() {
+    localStorage.setItem(STORAGE, JSON.stringify(progress));
+}
+
+function fill(id, values, label) {
+    $(id).replaceChildren(new Option(label, ""));
+    for (const value of new Set(values.filter(Boolean))) {
+        $(id).add(new Option(value, value));
+    }
+}
+
+async function getJSON(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error("Falha ao carregar " + url);
+    return r.json();
+}
+
+async function init() {
+    document.body.classList.toggle(
+        "dark", localStorage.getItem("lei-seca-theme") === "dark"
+    );
+
+    try {
+        catalog = await getJSON("dados/leis.json");
+
+        for (const law of catalog) {
+            $("law").add(new Option(law.nome, law.id));
+        }
+
+        const last = localStorage.getItem("lei-seca-last-law");
+
+        if (catalog.some(l => l.id === last)) $("law").value = last;
+
+        await loadLaw();
+    } catch (e) {
+        $("statement").textContent = e.message;
+    }
+}
+
+async function loadLaw() {
+    const version = ++loadVersion;
+    const law = catalog.find(l => l.id === $("law").value);
+    if (!law) return;
+
+    questions = [];
+    queue = [];
+    pos = 0;
+    render();
+    $("statement").textContent = "Carregando...";
+
+    try {
+        const data = await getJSON(law.arquivo);
+        if (version !== loadVersion) return;
+
+        if (!Array.isArray(data)) throw new Error("JSON inválido.");
+
+        questions = data;
+        lawId = law.id;
+        localStorage.setItem("lei-seca-last-law", lawId);
+
+        fill("block", questions.map(q => q.bloco), "Todos os blocos");
+        updateTopics();
+    } catch (e) {
+        if (version === loadVersion) $("statement").textContent = e.message;
+    }
+}
+
+function updateTopics() {
+    const subset = questions.filter(q =>
+        !$("block").value || q.bloco === $("block").value
+    );
+    fill("topic", subset.map(q => q.tema), "Todos os temas");
+    updateArticles();
+}
+
+function updateArticles() {
+    const subset = questions.filter(q =>
+        (!$("block").value || q.bloco === $("block").value) &&
+        (!$("topic").value || q.tema === $("topic").value)
+    );
+    fill("article", subset.map(q => q.dispositivo), "Todos os dispositivos");
+    build();
+}
+
+function filtered() {
+    return questions.filter(q =>
+        (!$("block").value || q.bloco === $("block").value) &&
+        (!$("topic").value || q.tema === $("topic").value) &&
+        (!$("article").value || q.dispositivo === $("article").value)
+    );
+}
+
+function build() {
+    const mode = $("mode").value;
+
+    queue = filtered().filter(q => {
+        const r = record(q);
+        const last = r.attempts.at(-1);
+
+        if (mode === "errors") return last && !last.correct;
+        if (mode === "pending") return !last;
+        if (mode === "favorites") return r.favorite;
+
+        return true;
+    });
+
+    if ($("order").value === "random") {
+        for (let i = queue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [queue[i], queue[j]] = [queue[j], queue[i]];
+        }
+    }
+
+    pos = 0;
+    session = new Map();
+    render();
+}
+
+function updateStats() {
+    const subset = filtered();
+    const attempts = subset.flatMap(q => record(q).attempts);
+    const correct = attempts.filter(a => a.correct).length;
+
+    $("total").textContent = subset.length;
+    $("correct").textContent = correct;
+    $("errors").textContent = attempts.length - correct;
+    $("accuracy").textContent = attempts.length
+        ? Math.round(correct / attempts.length * 100) + "%"
+        : "—";
+}
+
+function render() {
+    updateStats();
+
+    const q = queue[pos];
+
+    $("feedback").hidden = true;
+    $("history").textContent = "";
+
+    for (const id of ["yes", "no"]) {
+        $(id).disabled = !q;
+        $(id).classList.remove("right", "wrong");
+    }
+
+    $("prev").disabled = pos === 0;
+    $("next").disabled = !q || pos >= queue.length - 1;
+    $("favorite").disabled = !q;
+
+    if (!q) {
+        $("position").textContent = "0 questões";
+        $("statement").textContent = "Nenhuma questão neste filtro.";
+        $("device").textContent = "";
+        $("questionTopic").textContent = "";
+        $("bar").style.width = "0%";
+        $("favorite").textContent = "☆";
+        $("favorite").classList.remove("marked");
+        renderStats();
+        return;
+    }
+
+    $("position").textContent =
+        `Questão ${pos + 1} de ${queue.length} · ID ${q.id}`;
+
+    $("bar").style.width = ((pos + 1) / queue.length * 100) + "%";
+
+    $("questionTopic").textContent =
+        [q.bloco, q.tema].filter(Boolean).join(" · ");
+
+    $("device").textContent = q.dispositivo || "";
+
+    let text = q.afirmativa;
+
+    if (q.dispositivo && text.startsWith(q.dispositivo)) {
+        text = text.slice(q.dispositivo.length).trim();
+    }
+
+    $("statement").textContent = text;
+
+    const r = record(q);
+    $("favorite").textContent = r.favorite ? "★" : "☆";
+    $("favorite").classList.toggle("marked", r.favorite);
+
+    const correct = r.attempts.filter(a => a.correct).length;
+
+    $("history").textContent = r.attempts.length
+        ? `Histórico: ${correct} acertos · ${r.attempts.length - correct} erros`
+        : "Questão ainda não respondida.";
+
+    if (session.has(key(q))) {
+        feedback(q, session.get(key(q)));
+    }
+
+    renderStats();
+}
+
+function answer(value) {
+    const q = queue[pos];
+    if (!q || session.has(key(q))) return;
+
+    const r = record(q);
+
+    r.attempts.push({
+        answer: value,
+        correct: value === q.gabarito,
+        date: new Date().toISOString()
+    });
+
+    progress[key(q)] = r;
+    session.set(key(q), value);
+    save();
+    render();
+}
+
+function feedback(q, value) {
+    const correct = value === q.gabarito;
+
+    $("yes").disabled = true;
+    $("no").disabled = true;
+
+    $(q.gabarito ? "yes" : "no").classList.add("right");
+
+    if (!correct) {
+        $(value ? "yes" : "no").classList.add("wrong");
+    }
+
+    $("feedback").hidden = false;
+    $("feedback").className = correct ? "good" : "bad";
+
+    $("result").textContent =
+        (correct ? "✓ Você acertou!" : "✕ Você errou!") +
+        " — Gabarito: " + (q.gabarito ? "Certo" : "Errado");
+
+    $("result").className = correct ? "green" : "red";
+    $("explanation").textContent = q.explicacao;
+}
+
+function move(delta) {
+    const target = pos + delta;
+    if (target >= 0 && target < queue.length) {
+        pos = target;
+        render();
+    }
+}
+
+function renderStats() {
+    if ($("dashboard").hidden) return;
+
+    const groups = new Map();
+
+    for (const q of filtered()) {
+        const name = q.dispositivo || "Sem dispositivo";
+
+        if (!groups.has(name)) groups.set(name, [0, 0, 0]);
+
+        const g = groups.get(name);
+        g[0]++;
+
+        for (const a of record(q).attempts) {
+            g[a.correct ? 1 : 2]++;
+        }
+    }
+
+    $("statsBody").replaceChildren();
+
+    for (const [name, g] of groups) {
+        const tr = document.createElement("tr");
+        const n = g[1] + g[2];
+
+        for (const value of [
+            name, ...g, n ? Math.round(g[1] / n * 100) + "%" : "—"
+        ]) {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.append(td);
+        }
+
+        $("statsBody").append(tr);
+    }
+}
+
+$("law").onchange = loadLaw;
+$("block").onchange = updateTopics;
+$("topic").onchange = updateArticles;
+$("article").onchange = build;
+$("mode").onchange = build;
+$("order").onchange = build;
+
+$("yes").onclick = () => answer(true);
+$("no").onclick = () => answer(false);
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("restart").onclick = build;
+
+$("favorite").onclick = () => {
+    const q = queue[pos];
+    if (!q) return;
+
+    const r = record(q);
+    r.favorite = !r.favorite;
+    progress[key(q)] = r;
+
+    save();
+    render();
+};
+
+$("theme").onclick = () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+        "lei-seca-theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+};
+
+$("stats").onclick = () => {
+    $("dashboard").hidden = !$("dashboard").hidden;
+    renderStats();
+};
+
+$("export").onclick = () => {
+    const blob = new Blob(
+        [JSON.stringify({version: 1, progress}, null, 2)],
+        {type: "application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "lei-seca-backup.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+$("restore").onclick = () => $("backup").click();
+
+$("backup").onchange = async e => {
+    try {
+        if (!e.target.files[0]) return;
+
+        const data = JSON.parse(await e.target.files[0].text());
+
+        if (data.version !== 1 || !data.progress ||
+            typeof data.progress !== "object" ||
+            Array.isArray(data.progress)) {
+            throw new Error("Backup inválido.");
+        }
+
+        for (const r of Object.values(data.progress)) {
+            if (!r || !Array.isArray(r.attempts) ||
+                typeof r.favorite !== "boolean" ||
+                r.attempts.some(a => !a ||
+                    typeof a.correct !== "boolean" ||
+                    typeof a.answer !== "boolean")) {
+                throw new Error("Histórico inválido.");
+            }
+        }
+
+        if (!confirm("Substituir o progresso atual pelo backup?")) return;
+
+        progress = data.progress;
+        save();
+        build();
+    } catch (err) {
+        alert(err.message);
+    } finally {
+        e.target.value = "";
+    }
+};
+
+document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.repeat ||
+        ["INPUT", "SELECT", "TEXTAREA"].includes(
+            document.activeElement?.tagName
+        )) return;
+
+    const k = e.key.toLowerCase();
+
+    if (["c", "e", "enter", "arrowleft", "arrowright"].includes(k)) {
+        e.preventDefault();
+    }
+
+    if (k === "c") answer(true);
+    if (k === "e") answer(false);
+    if (k === "enter" || k === "arrowright") move(1);
+    if (k === "arrowleft") move(-1);
+});
+
+init();
+</script>
+</body>
+</html>
