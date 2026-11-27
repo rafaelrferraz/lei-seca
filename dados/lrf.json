@@ -403,5 +403,140 @@
     "afirmativa": "[Art. 5º, Inciso II] O projeto de lei orçamentária anual deverá ser acompanhado do documento previsto no § 6º do art. 165 da Constituição Federal e das medidas de compensação tanto das renúncias de receita quanto do aumento de despesas obrigatórias de caráter continuado.",
     "gabarito": true,
     "explicacao": "Além do documento constitucionalmente previsto, a LRF exige a apresentação das medidas de compensação referentes às duas hipóteses mencionadas.\n\nRedação legal: \"será acompanhado do documento a que se refere o § 6º do art. 165 da Constituição, bem como das medidas de compensação a renúncias de receita e ao aumento de despesas obrigatórias de caráter continuado;\""
+  },
+  {
+    "id": 46,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, Inciso III]",
+    "afirmativa": "[Art. 5º, Inciso III] A reserva de contingência integrará a lei orçamentária anual, cabendo à lei de diretrizes orçamentárias estabelecer sua forma de utilização e seu montante, definido com base na receita corrente líquida.",
+    "gabarito": true,
+    "explicacao": "A reserva de contingência integra a LOA, mas sua forma de utilização e seu montante são estabelecidos na LDO, tendo como base a receita corrente líquida.\n\nRedação legal: \"conterá reserva de contingência, cuja forma de utilização e montante, definido com base na receita corrente líquida, serão estabelecidos na lei de diretrizes orçamentárias, destinada ao:\""
+  },
+  {
+    "id": 47,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, Inciso III, Alínea b]",
+    "afirmativa": "[Art. 5º, Inciso III, Alínea b] A reserva de contingência destina-se exclusivamente ao atendimento de passivos contingentes, devendo os demais riscos e eventos fiscais imprevistos ser atendidos mediante abertura de créditos extraordinários.",
+    "gabarito": false,
+    "explicacao": "A destinação da reserva de contingência abrange tanto os passivos contingentes quanto outros riscos e eventos fiscais imprevistos.\n\nRedação legal: \"atendimento de passivos contingentes e outros riscos e eventos fiscais imprevistos.\""
+  },
+  {
+    "id": 48,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, Inciso IV]",
+    "afirmativa": "[Art. 5º, Inciso IV] Segundo a redação incluída pela LC nº 224/2025, o projeto de lei orçamentária anual deverá conter estimativa global dos incentivos e benefícios de natureza tributária, financeira e creditícia, abrangendo pessoas físicas e jurídicas.",
+    "gabarito": true,
+    "explicacao": "A redação incluída pela LC nº 224/2025 contempla expressamente essas três naturezas de incentivos e benefícios e abrange pessoas físicas e jurídicas. O PDF contém indicação de produção de efeitos, sem explicitar sua data neste dispositivo.\n\nRedação legal: \"conterá a estimativa global de incentivos e benefícios de natureza tributária, financeira e creditícia e para pessoas físicas e jurídicas; e\""
+  },
+  {
+    "id": 49,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, Inciso V]",
+    "afirmativa": "[Art. 5º, Inciso V] Segundo a redação incluída pela LC nº 224/2025, o projeto de lei orçamentária anual deverá conter, em anexo, estimativas das despesas financeiras e das despesas primárias obrigatórias e discricionárias para o exercício de sua elaboração e para os três exercícios subsequentes.",
+    "gabarito": false,
+    "explicacao": "A estimativa abrange o exercício de elaboração e os dois exercícios subsequentes, totalizando três exercícios. O PDF contém indicação de produção de efeitos, sem explicitar sua data neste dispositivo.\n\nRedação legal: \"conterá, em anexo, a estimativa das despesas financeiras e das despesas primárias obrigatórias e discricionárias, no exercício de sua elaboração e para os 2 (dois) exercícios subsequentes.\""
+  },
+  {
+    "id": 50,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, § 1º]",
+    "afirmativa": "[Art. 5º, § 1º] A obrigatoriedade de inclusão das despesas relativas à dívida pública na lei orçamentária anual restringe-se à dívida mobiliária, sendo facultativa a inclusão das despesas relativas à dívida contratual.",
+    "gabarito": false,
+    "explicacao": "A obrigatoriedade abrange todas as despesas relativas à dívida pública, mobiliária ou contratual, bem como as receitas destinadas ao seu atendimento.\n\nRedação legal: \"Todas as despesas relativas à dívida pública, mobiliária ou contratual, e as receitas que as atenderão, constarão da lei orçamentária anual.\""
+  },
+  {
+    "id": 51,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, § 2º]",
+    "afirmativa": "[Art. 5º, § 2º] O refinanciamento da dívida pública deverá constar separadamente não apenas na lei orçamentária anual, mas também nas leis de crédito adicional.",
+    "gabarito": true,
+    "explicacao": "A exigência de evidenciação separada do refinanciamento da dívida pública aplica-se tanto à lei orçamentária quanto às leis de crédito adicional.\n\nRedação legal: \"O refinanciamento da dívida pública constará separadamente na lei orçamentária e nas de crédito adicional.\""
+  },
+  {
+    "id": 52,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, § 3º]",
+    "afirmativa": "[Art. 5º, § 3º] A atualização monetária do principal da dívida mobiliária refinanciada está limitada à variação do índice de preços previsto na lei de diretrizes orçamentárias ou em legislação específica.",
+    "gabarito": true,
+    "explicacao": "A atualização monetária não poderá superar a variação do índice de preços previsto em qualquer dos dois instrumentos normativos mencionados.\n\nRedação legal: \"A atualização monetária do principal da dívida mobiliária refinanciada não poderá superar a variação do índice de preços previsto na lei de diretrizes orçamentárias, ou em legislação específica.\""
+  },
+  {
+    "id": 53,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, § 4º]",
+    "afirmativa": "[Art. 5º, § 4º] A lei orçamentária poderá consignar crédito com finalidade imprecisa, desde que o valor da respectiva dotação seja previamente delimitado.",
+    "gabarito": false,
+    "explicacao": "A vedação alcança tanto os créditos com finalidade imprecisa quanto aqueles com dotação ilimitada. A existência de limite financeiro não afasta a exigência de finalidade precisa.\n\nRedação legal: \"É vedado consignar na lei orçamentária crédito com finalidade imprecisa ou com dotação ilimitada.\""
+  },
+  {
+    "id": 54,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, § 5º]",
+    "afirmativa": "[Art. 5º, § 5º] A ausência de previsão de determinado investimento no plano plurianual impede, em qualquer hipótese, a consignação de dotação na lei orçamentária para sua realização, quando sua duração superar um exercício financeiro.",
+    "gabarito": false,
+    "explicacao": "A existência de lei que autorize a inclusão do investimento constitui alternativa à sua previsão no plano plurianual. Portanto, a ausência de previsão no PPA não representa impedimento absoluto.\n\nRedação legal: \"A lei orçamentária não consignará dotação para investimento com duração superior a um exercício financeiro que não esteja previsto no plano plurianual ou em lei que autorize a sua inclusão, conforme disposto no § 1º do art. 167 da Constituição.\""
+  },
+  {
+    "id": 55,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, § 6º]",
+    "afirmativa": "[Art. 5º, § 6º] As despesas do Banco Central do Brasil relativas a pessoal e encargos sociais, custeio administrativo e investimentos integrarão as despesas da União e serão incluídas na lei orçamentária, abrangendo inclusive o custeio destinado a benefícios e assistência aos servidores.",
+    "gabarito": true,
+    "explicacao": "Todas as categorias de despesas mencionadas estão expressamente incluídas nas despesas da União e deverão integrar a lei orçamentária.\n\nRedação legal: \"Integrarão as despesas da União, e serão incluídas na lei orçamentária, as do Banco Central do Brasil relativas a pessoal e encargos sociais, custeio administrativo, inclusive os destinados a benefícios e assistência aos servidores, e a investimentos.\""
+  },
+  {
+    "id": 56,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei Orçamentária Anual",
+    "dispositivo": "[Art. 5º, § 8º]",
+    "afirmativa": "[Art. 5º, § 8º] Segundo a redação incluída pela LC nº 224/2025, as estimativas de incentivos e benefícios previstas no inciso IV do art. 5º deverão ser organizadas em anexos específicos, contendo estimativas das renúncias no exercício de referência e nos dois exercícios subsequentes.",
+    "gabarito": true,
+    "explicacao": "O dispositivo estabelece a organização em anexos específicos e um horizonte de três exercícios, incluindo o de referência. O PDF contém indicação de produção de efeitos, sem explicitar sua data neste dispositivo.\n\nRedação legal: \"As estimativas de que trata o inciso IV do caput deste artigo serão organizadas em anexos específicos com estimativa das renúncias no exercício de referência e nos 2 (dois) exercícios subsequentes.\""
+  },
+  {
+    "id": 57,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Banco Central do Brasil",
+    "dispositivo": "[Art. 7º, caput]",
+    "afirmativa": "[Art. 7º, caput] O resultado do Banco Central do Brasil, apurado após a constituição ou reversão de reservas, constitui receita do Tesouro Nacional e deverá ser transferido até o décimo dia útil subsequente ao encerramento do respectivo semestre.",
+    "gabarito": false,
+    "explicacao": "O marco inicial para a contagem do prazo é a aprovação dos balanços semestrais, e não o encerramento do semestre.\n\nRedação legal: \"O resultado do Banco Central do Brasil, apurado após a constituição ou reversão de reservas, constitui receita do Tesouro Nacional, e será transferido até o décimo dia útil subseqüente à aprovação dos balanços semestrais.\""
+  },
+  {
+    "id": 58,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Banco Central do Brasil",
+    "dispositivo": "[Art. 7º, § 1º]",
+    "afirmativa": "[Art. 7º, § 1º] O resultado negativo do Banco Central do Brasil constituirá obrigação do Tesouro Nacional para com aquela instituição, devendo ser consignado em dotação específica no orçamento.",
+    "gabarito": true,
+    "explicacao": "O resultado negativo gera obrigação do Tesouro para com o Banco Central e exige dotação orçamentária específica.\n\nRedação legal: \"O resultado negativo constituirá obrigação do Tesouro para com o Banco Central do Brasil e será consignado em dotação específica no orçamento.\""
+  },
+  {
+    "id": 59,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Banco Central do Brasil",
+    "dispositivo": "[Art. 7º, § 2º]",
+    "afirmativa": "[Art. 7º, § 2º] O impacto e o custo fiscal das operações realizadas pelo Banco Central do Brasil serão demonstrados semestralmente, em consonância com a periodicidade dos balanços utilizados para apuração do resultado transferido ao Tesouro Nacional.",
+    "gabarito": false,
+    "explicacao": "A demonstração do impacto e do custo fiscal das operações do Banco Central possui periodicidade trimestral, independentemente da referência aos balanços semestrais no caput.\n\nRedação legal: \"O impacto e o custo fiscal das operações realizadas pelo Banco Central do Brasil serão demonstrados trimestralmente, nos termos em que dispuser a lei de diretrizes orçamentárias da União.\""
+  },
+  {
+    "id": 60,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Banco Central do Brasil",
+    "dispositivo": "[Art. 7º, § 3º]",
+    "afirmativa": "[Art. 7º, § 3º] Os balanços trimestrais do Banco Central do Brasil deverão conter notas explicativas sobre os custos da remuneração das disponibilidades do Tesouro Nacional, os custos da manutenção das reservas cambiais e a rentabilidade de sua carteira de títulos, com destaque para os títulos emitidos pela União.",
+    "gabarito": true,
+    "explicacao": "As três informações estão expressamente previstas no dispositivo, que determina ainda o destaque dos títulos de emissão da União.\n\nRedação legal: \"Os balanços trimestrais do Banco Central do Brasil conterão notas explicativas sobre os custos da remuneração das disponibilidades do Tesouro Nacional e da manutenção das reservas cambiais e a rentabilidade de sua carteira de títulos, destacando os de emissão da União.\""
   }
 ]
