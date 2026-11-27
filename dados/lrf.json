@@ -808,5 +808,140 @@
     "afirmativa": "[Art. 14-A, § 2º] A prorrogação de benefício tributário cujas metas de resultados não tenham sido atingidas será admitida desde que tenha sido realizada a respectiva avaliação de resultados e que sejam estabelecidas novas metas para o período de prorrogação.",
     "gabarito": false,
     "explicacao": "O dispositivo estabelece duas hipóteses alternativas de vedação à prorrogação: o não atingimento das metas ou a ausência de avaliação dos resultados. A realização da avaliação não autoriza a prorrogação quando as metas não tiverem sido atingidas. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"É vedada a prorrogação de benefícios tributários cujas metas de resultados definidas na forma do inciso III do caput deste artigo não tenham sido atingidas ou cuja avaliação de resultados não tenha sido realizada.\""
+  },
+  {
+    "id": 91,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, § 3º]",
+    "afirmativa": "[Art. 14-A, § 3º] Na hipótese de benefício tributário associado a investimento de longo prazo, cuja vigência seja superior a cinco anos, a manutenção do benefício fica condicionada à realização periódica de avaliação e ao atingimento das metas de resultados a cada cinco anos.",
+    "gabarito": true,
+    "explicacao": "A continuidade do benefício depende cumulativamente da realização periódica de avaliação e do atingimento das metas de resultados, observada a periodicidade quinquenal. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"Na hipótese de que trata o § 1º deste artigo, a vigência do benefício tributário fica condicionada à realização periódica de avaliação e ao atingimento de metas de resultados definidas na forma do inciso III do caput deste artigo, a cada 5 (cinco) anos.\""
+  },
+  {
+    "id": 92,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, § 4º]",
+    "afirmativa": "[Art. 14-A, § 4º] A avaliação dos resultados dos benefícios tributários em relação às metas de desempenho deverá ser realizada por órgão multidisciplinar do Poder Legislativo, especializado no monitoramento e avaliação de políticas públicas.",
+    "gabarito": false,
+    "explicacao": "A competência para realizar a avaliação de resultados foi atribuída a órgão multidisciplinar e especializado do Poder Executivo, nos termos de regulamento. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"A avaliação de resultados em relação às metas de que trata o inciso III do caput deste artigo será realizada por órgão do Poder Executivo multidisciplinar e especializado no monitoramento e avaliação de políticas públicas, nos termos de regulamento.\""
+  },
+  {
+    "id": 93,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, § 5º, Inciso I]",
+    "afirmativa": "[Art. 14-A, § 5º, Inciso I] As exigências do art. 14-A da LRF aplicam-se também, como regra, às proposições legislativas que concedam diferimento de tributos, ressalvadas as hipóteses específicas de postergação do pagamento previstas nas alíneas do inciso I do § 5º.",
+    "gabarito": true,
+    "explicacao": "A legislação inclui expressamente as proposições legislativas que concedam diferimento de tributos, estabelecendo exceções específicas nas alíneas a e b. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"aplica-se também a proposição legislativa que conceda diferimento de tributos, ressalvado o diferimento que implique postergação do pagamento do tributo:\""
+  },
+  {
+    "id": 94,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, § 5º, Inciso I, Alínea a]",
+    "afirmativa": "[Art. 14-A, § 5º, Inciso I, Alínea a] O diferimento tributário que implique postergação do pagamento por prazo igual ou inferior a sessenta meses, para pagamento de forma parcelada, constitui hipótese excepcionada das exigências do art. 14-A, sendo o prazo contado da publicação da lei concessiva do diferimento.",
+    "gabarito": false,
+    "explicacao": "O prazo de sessenta meses é contado daquele em que seria devido o tributo, e não da publicação da lei concessiva do diferimento. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"por prazo igual ou inferior a 60 (sessenta) meses, para pagamento de forma parcelada, contado daquele em que seria devido o tributo; ou\""
+  },
+  {
+    "id": 95,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, § 5º, Inciso I, Alínea b]",
+    "afirmativa": "[Art. 14-A, § 5º, Inciso I, Alínea b] O diferimento tributário por prazo superior a sessenta meses poderá ser excepcionado das exigências do art. 14-A quando abranger a totalidade dos contribuintes de determinada região e for destinado ao combate aos efeitos de situação de emergência ou estado de calamidade pública reconhecidos na forma da legislação.",
+    "gabarito": true,
+    "explicacao": "A exceção admite prazo superior a sessenta meses, desde que sejam atendidos os requisitos relativos à abrangência regional e à finalidade de enfrentamento dos efeitos da emergência ou calamidade pública. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"que, mesmo que concedido por prazo superior ao previsto na alínea “a” deste inciso, abranja a totalidade dos contribuintes de determinada região e seja destinado ao combate aos efeitos de situação de emergência ou estado de calamidade pública reconhecidos na forma da legislação; e\""
+  },
+  {
+    "id": 96,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Benefícios Tributários e Avaliação de Resultados",
+    "dispositivo": "[Art. 14-A, § 5º, Inciso II]",
+    "afirmativa": "[Art. 14-A, § 5º, Inciso II] As alterações das alíquotas dos impostos previstos nos incisos I, II, III, IV e V do caput do art. 153 da Constituição Federal, realizadas na forma do § 1º daquele artigo, estão excluídas da aplicação das disposições do art. 14-A da LRF.",
+    "gabarito": false,
+    "explicacao": "A exceção contempla apenas os impostos previstos nos incisos I, II, IV e V do art. 153 da Constituição. O inciso III não está incluído na enumeração legal. Dispositivo incluído pela LC nº 224/2025. O PDF indica produção de efeitos, sem explicitar a respectiva data neste trecho.\n\nRedação legal: \"não se aplica às alterações das alíquotas dos impostos previstos nos incisos I, II, IV e V do caput do art. 153 da Constituição Federal, na forma do § 1º do referido artigo.\""
+  },
+  {
+    "id": 97,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 15, caput]",
+    "afirmativa": "[Art. 15, caput] A geração de despesa ou a assunção de obrigação que não atenda às disposições aplicáveis dos arts. 16 e 17 da LRF será considerada não autorizada, irregular e lesiva ao patrimônio público.",
+    "gabarito": true,
+    "explicacao": "O dispositivo atribui expressamente essas três qualificações à geração de despesa ou assunção de obrigação que desatenda às exigências legais.\n\nRedação legal: \"Serão consideradas não autorizadas, irregulares e lesivas ao patrimônio público a geração de despesa ou assunção de obrigação que não atendam o disposto nos arts. 16 e 17.\""
+  },
+  {
+    "id": 98,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, caput]",
+    "afirmativa": "[Art. 16, caput] As exigências estabelecidas no caput do art. 16 da LRF alcançam a criação, a expansão e o aperfeiçoamento de ação governamental, ainda que tais medidas não acarretem aumento da despesa.",
+    "gabarito": false,
+    "explicacao": "O caput condiciona expressamente a incidência de suas exigências à ocorrência de aumento da despesa. A questão trata da literalidade do dispositivo. O PDF contém referência à ADI 6357, sem apresentar o conteúdo da decisão.\n\nRedação legal: \"A criação, expansão ou aperfeiçoamento de ação governamental que acarrete aumento da despesa será acompanhado de:\""
+  },
+  {
+    "id": 99,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, Inciso I]",
+    "afirmativa": "[Art. 16, Inciso I] A criação, expansão ou aperfeiçoamento de ação governamental que acarrete aumento da despesa deverá ser acompanhada de estimativa do impacto orçamentário-financeiro para o exercício em que deva entrar em vigor e para os dois exercícios subsequentes.",
+    "gabarito": true,
+    "explicacao": "O horizonte temporal da estimativa compreende três exercícios: aquele em que a medida deva entrar em vigor e os dois subsequentes.\n\nRedação legal: \"estimativa do impacto orçamentário-financeiro no exercício em que deva entrar em vigor e nos dois subseqüentes;\""
+  },
+  {
+    "id": 100,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, Inciso II]",
+    "afirmativa": "[Art. 16, Inciso II] A declaração do ordenador da despesa deverá atestar a compatibilidade do aumento da despesa com a lei orçamentária anual e sua adequação orçamentária e financeira com o plano plurianual e com a lei de diretrizes orçamentárias.",
+    "gabarito": false,
+    "explicacao": "A afirmativa inverte os conceitos legais. A adequação orçamentária e financeira refere-se à LOA, enquanto a compatibilidade refere-se ao PPA e à LDO.\n\nRedação legal: \"declaração do ordenador da despesa de que o aumento tem adequação orçamentária e financeira com a lei orçamentária anual e compatibilidade com o plano plurianual e com a lei de diretrizes orçamentárias.\""
+  },
+  {
+    "id": 101,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, § 1º, Inciso I]",
+    "afirmativa": "[Art. 16, § 1º, Inciso I] Uma despesa abrangida por crédito genérico poderá ser considerada adequada à lei orçamentária anual, desde que, somadas todas as despesas da mesma espécie, realizadas e a realizar, previstas no programa de trabalho, não sejam ultrapassados os limites estabelecidos para o exercício.",
+    "gabarito": true,
+    "explicacao": "A existência de dotação específica e suficiente não é a única hipótese de adequação à LOA. A legislação admite também a despesa abrangida por crédito genérico, observados os limites estabelecidos para o exercício.\n\nRedação legal: \"adequada com a lei orçamentária anual, a despesa objeto de dotação específica e suficiente, ou que esteja abrangida por crédito genérico, de forma que somadas todas as despesas da mesma espécie, realizadas e a realizar, previstas no programa de trabalho, não sejam ultrapassados os limites estabelecidos para o exercício;\""
+  },
+  {
+    "id": 102,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, § 1º, Inciso II]",
+    "afirmativa": "[Art. 16, § 1º, Inciso II] Considera-se compatível com o plano plurianual e com a lei de diretrizes orçamentárias a despesa que se conforme com as diretrizes, objetivos, prioridades e metas previstos nesses instrumentos e que não infrinja qualquer de suas disposições.",
+    "gabarito": true,
+    "explicacao": "A compatibilidade exige tanto a conformidade com as diretrizes, objetivos, prioridades e metas quanto a ausência de infração às disposições do PPA e da LDO.\n\nRedação legal: \"compatível com o plano plurianual e a lei de diretrizes orçamentárias, a despesa que se conforme com as diretrizes, objetivos, prioridades e metas previstos nesses instrumentos e não infrinja qualquer de suas disposições.\""
+  },
+  {
+    "id": 103,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, § 2º]",
+    "afirmativa": "[Art. 16, § 2º] A estimativa do impacto orçamentário-financeiro deverá ser acompanhada da metodologia de cálculo utilizada, sendo dispensável a apresentação das premissas quando os valores estimados forem extraídos de dados oficiais.",
+    "gabarito": false,
+    "explicacao": "O dispositivo exige cumulativamente a apresentação das premissas e da metodologia de cálculo utilizadas, sem estabelecer a exceção mencionada na afirmativa.\n\nRedação legal: \"A estimativa de que trata o inciso I do caput será acompanhada das premissas e metodologia de cálculo utilizadas.\""
+  },
+  {
+    "id": 104,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, § 3º]",
+    "afirmativa": "[Art. 16, § 3º] A despesa considerada irrelevante poderá ser ressalvada das exigências estabelecidas no art. 16 da LRF, observados os critérios de irrelevância definidos pela lei orçamentária anual.",
+    "gabarito": false,
+    "explicacao": "A definição da despesa considerada irrelevante compete à lei de diretrizes orçamentárias, e não à lei orçamentária anual.\n\nRedação legal: \"Ressalva-se do disposto neste artigo a despesa considerada irrelevante, nos termos em que dispuser a lei de diretrizes orçamentárias.\""
+  },
+  {
+    "id": 105,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, § 4º, Inciso I]",
+    "afirmativa": "[Art. 16, § 4º, Inciso I] A observância das exigências previstas no caput do art. 16 da LRF constitui condição prévia tanto para o empenho quanto para a licitação de serviços, fornecimento de bens ou execução de obras.",
+    "gabarito": true,
+    "explicacao": "O dispositivo estabelece a observância prévia das normas do caput para o empenho e para a licitação nas hipóteses enumeradas.\n\nRedação legal: \"As normas do caput constituem condição prévia para: I - empenho e licitação de serviços, fornecimento de bens ou execução de obras;\""
   }
 ]
