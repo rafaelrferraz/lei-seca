@@ -1,9 +1,9 @@
 [
   {
-    "id": "lom-curitiba",
-    "nome": "Lei Orgânica de Curitiba",
-    "sigla": "LOM Curitiba",
-    "categoria": "Legislação Municipal",
-    "arquivo": "dados/lom-curitiba.json"
+    "id": "lrf",
+    "nome": "Lei de Responsabilidade Fiscal (LC nº 101/2000)",
+    "sigla": "LRF",
+    "categoria": "Direito Financeiro",
+    "arquivo": "dados/lrf.json"
   }
 ]
