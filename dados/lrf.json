@@ -1618,5 +1618,140 @@
     "afirmativa": "[Art. 23, § 5º, Inciso I] A diminuição das transferências recebidas do Fundo de Participação dos Municípios decorrente da concessão de isenções tributárias pela União constitui uma das causas expressamente previstas pela LRF para a aplicação da exceção municipal às restrições do § 3º do art. 23, observadas as demais condições legais.",
     "gabarito": true,
     "explicacao": "A diminuição das transferências do FPM decorrente de isenções tributárias concedidas pela União está expressamente enumerada no inciso I do § 5º.\n\nRedação legal: \"I – diminuição das transferências recebidas do Fundo de Participação dos Municípios decorrente de concessão de isenções tributárias pela União; e\""
+  },
+  {
+    "id": 181,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Exceções às Restrições de Pessoal",
+    "dispositivo": "[Art. 23, § 5º, Inciso II]",
+    "afirmativa": "[Art. 23, § 5º, Inciso II] A diminuição das receitas recebidas de royalties e participações especiais constitui uma das causas legalmente previstas para a aplicação da exceção municipal às restrições decorrentes da não eliminação do excesso de despesa com pessoal, observadas as demais condições legais.",
+    "gabarito": true,
+    "explicacao": "A diminuição dessas receitas está expressamente prevista no inciso II do § 5º do art. 23.\n\nRedação legal: \"II – diminuição das receitas recebidas de royalties e participações especiais.\""
+  },
+  {
+    "id": 182,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Exceções às Restrições de Pessoal",
+    "dispositivo": "[Art. 23, § 6º]",
+    "afirmativa": "[Art. 23, § 6º] Para a aplicação da exceção municipal às restrições do § 3º do art. 23, a verificação do limite percentual de despesa com pessoal deverá considerar a receita corrente líquida do quadrimestre imediatamente anterior, atualizada monetariamente.",
+    "gabarito": false,
+    "explicacao": "A base de cálculo excepcional é a receita corrente líquida do quadrimestre correspondente do ano anterior, atualizada monetariamente, e não a do quadrimestre imediatamente anterior.\n\nRedação legal: \"O disposto no § 5º deste artigo só se aplica caso a despesa total com pessoal do quadrimestre vigente não ultrapasse o limite percentual previsto no art. 19 desta Lei Complementar, considerada, para este cálculo, a receita corrente líquida do quadrimestre correspondente do ano anterior atualizada monetariamente.\""
+  },
+  {
+    "id": 183,
+    "bloco": "Art. 24",
+    "tema": "Despesas com a Seguridade Social",
+    "dispositivo": "[Art. 24, caput]",
+    "afirmativa": "[Art. 24, caput] Segundo a redação do art. 24 da LRF, a indicação da fonte de custeio total é exigida tanto para a criação quanto para a majoração ou extensão de benefício ou serviço relativo à seguridade social, observadas ainda as exigências do art. 17.",
+    "gabarito": true,
+    "explicacao": "O dispositivo exige a indicação da fonte de custeio total nas três hipóteses e determina a observância das exigências do art. 17. A questão limita-se à redação legal reproduzida no PDF, que faz referência à ADI 6357 sem reproduzir seu julgamento.\n\nRedação legal: \"Nenhum benefício ou serviço relativo à seguridade social poderá ser criado, majorado ou estendido sem a indicação da fonte de custeio total, nos termos do § 5º do art. 195 da Constituição, atendidas ainda as exigências do art. 17.\""
+  },
+  {
+    "id": 184,
+    "bloco": "Art. 24",
+    "tema": "Despesas com a Seguridade Social",
+    "dispositivo": "[Art. 24, § 1º, Inciso I]",
+    "afirmativa": "[Art. 24, § 1º, Inciso I] A concessão de benefício da seguridade social a pessoa que satisfaça as condições legais de habilitação dispensa a compensação referida no art. 17 da LRF, mas não constitui, por si só, dispensa geral das demais exigências legais.",
+    "gabarito": true,
+    "explicacao": "O § 1º estabelece uma dispensa específica da compensação referida no art. 17. Não estabelece dispensa indistinta de todas as exigências legais.\n\nRedação legal: \"É dispensada da compensação referida no art. 17 o aumento de despesa decorrente de:\n\nI - concessão de benefício a quem satisfaça as condições de habilitação prevista na legislação pertinente;\""
+  },
+  {
+    "id": 185,
+    "bloco": "Art. 24",
+    "tema": "Despesas com a Seguridade Social",
+    "dispositivo": "[Art. 24, § 1º, Inciso II]",
+    "afirmativa": "[Art. 24, § 1º, Inciso II] A expansão quantitativa do atendimento e dos serviços relativos à seguridade social exige a compensação prevista no art. 17 da LRF, ainda que não haja criação de nova espécie de benefício.",
+    "gabarito": false,
+    "explicacao": "A expansão quantitativa do atendimento e dos serviços prestados está expressamente dispensada da compensação referida no art. 17.\n\nRedação legal: \"É dispensada da compensação referida no art. 17 o aumento de despesa decorrente de:\n\nII - expansão quantitativa do atendimento e dos serviços prestados;\""
+  },
+  {
+    "id": 186,
+    "bloco": "Art. 24",
+    "tema": "Despesas com a Seguridade Social",
+    "dispositivo": "[Art. 24, § 1º, Inciso III]",
+    "afirmativa": "[Art. 24, § 1º, Inciso III] A dispensa de compensação prevista no art. 24 da LRF abrange qualquer reajustamento do valor de benefício ou serviço da seguridade social, inclusive aquele destinado a proporcionar aumento real.",
+    "gabarito": false,
+    "explicacao": "A hipótese de dispensa prevista no inciso III está vinculada à preservação do valor real do benefício ou serviço, não abrangendo indistintamente reajustes destinados a proporcionar aumento real.\n\nRedação legal: \"É dispensada da compensação referida no art. 17 o aumento de despesa decorrente de:\n\nIII - reajustamento de valor do benefício ou serviço, a fim de preservar o seu valor real.\""
+  },
+  {
+    "id": 187,
+    "bloco": "Art. 24",
+    "tema": "Despesas com a Seguridade Social",
+    "dispositivo": "[Art. 24, § 2º]",
+    "afirmativa": "[Art. 24, § 2º] As disposições do art. 24 da LRF alcançam benefícios e serviços de saúde, previdência e assistência social, inclusive aqueles destinados aos servidores públicos e militares, ativos e inativos, e aos pensionistas.",
+    "gabarito": true,
+    "explicacao": "O § 2º estabelece expressamente essa abrangência, incluindo servidores públicos, militares e pensionistas.\n\nRedação legal: \"O disposto neste artigo aplica-se a benefício ou serviço de saúde, previdência e assistência social, inclusive os destinados aos servidores públicos e militares, ativos e inativos, e aos pensionistas.\""
+  },
+  {
+    "id": 188,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Transferências Voluntárias",
+    "dispositivo": "[Art. 25, caput]",
+    "afirmativa": "[Art. 25, caput] Para os efeitos da LRF, a entrega de recursos correntes ou de capital a outro ente da Federação, a título de cooperação, auxílio ou assistência financeira, poderá ser classificada como transferência voluntária mesmo quando os recursos forem destinados ao Sistema Único de Saúde, desde que não decorram de determinação constitucional ou legal.",
+    "gabarito": false,
+    "explicacao": "Os recursos destinados ao Sistema Único de Saúde estão expressamente excluídos do conceito de transferência voluntária, assim como aqueles decorrentes de determinação constitucional ou legal.\n\nRedação legal: \"Para efeito desta Lei Complementar, entende-se por transferência voluntária a entrega de recursos correntes ou de capital a outro ente da Federação, a título de cooperação, auxílio ou assistência financeira, que não decorra de determinação constitucional, legal ou os destinados ao Sistema Único de Saúde.\""
+  },
+  {
+    "id": 189,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Requisitos das Transferências Voluntárias",
+    "dispositivo": "[Art. 25, § 1º, Inciso I]",
+    "afirmativa": "[Art. 25, § 1º, Inciso I] A existência de dotação específica constitui exigência para a realização de transferência voluntária, cumulativamente com as demais exigências legais e aquelas estabelecidas na lei de diretrizes orçamentárias.",
+    "gabarito": true,
+    "explicacao": "A existência de dotação específica é requisito expressamente estabelecido pela LRF, adicional às exigências da LDO.\n\nRedação legal: \"São exigências para a realização de transferência voluntária, além das estabelecidas na lei de diretrizes orçamentárias:\n\nI - existência de dotação específica;\""
+  },
+  {
+    "id": 190,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Requisitos das Transferências Voluntárias",
+    "dispositivo": "[Art. 25, § 1º, Inciso III]",
+    "afirmativa": "[Art. 25, § 1º, Inciso III] Entre as exigências expressamente estabelecidas pela LRF para a realização de transferências voluntárias encontra-se a observância do disposto no inciso X do art. 167 da Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "O inciso III do § 1º do art. 25 remete expressamente a esse dispositivo constitucional.\n\nRedação legal: \"III - observância do disposto no inciso X do art. 167 da Constituição;\""
+  },
+  {
+    "id": 191,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Requisitos das Transferências Voluntárias",
+    "dispositivo": "[Art. 25, § 1º, Inciso IV, Alínea a]",
+    "afirmativa": "[Art. 25, § 1º, Inciso IV, Alínea a] Para receber transferência voluntária, o beneficiário deverá comprovar sua regularidade quanto ao pagamento de tributos, empréstimos e financiamentos devidos ao ente transferidor, sendo dispensável a comprovação de regularidade na prestação de contas de recursos anteriormente recebidos desse ente.",
+    "gabarito": false,
+    "explicacao": "Além da regularidade quanto ao pagamento de tributos, empréstimos e financiamentos, exige-se a regularidade na prestação de contas dos recursos anteriormente recebidos do ente transferidor.\n\nRedação legal: \"IV - comprovação, por parte do beneficiário, de:\n\na) que se acha em dia quanto ao pagamento de tributos, empréstimos e financiamentos devidos ao ente transferidor, bem como quanto à prestação de contas de recursos anteriormente dele recebidos;\""
+  },
+  {
+    "id": 192,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Requisitos das Transferências Voluntárias",
+    "dispositivo": "[Art. 25, § 1º, Inciso IV, Alínea b]",
+    "afirmativa": "[Art. 25, § 1º, Inciso IV, Alínea b] A comprovação do cumprimento dos limites constitucionais relativos à educação e à saúde constitui requisito para o recebimento de transferências voluntárias.",
+    "gabarito": true,
+    "explicacao": "A alínea b exige expressamente a comprovação do cumprimento dos limites constitucionais relativos às duas áreas.\n\nRedação legal: \"IV - comprovação, por parte do beneficiário, de:\n\nb) cumprimento dos limites constitucionais relativos à educação e à saúde;\""
+  },
+  {
+    "id": 193,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Requisitos das Transferências Voluntárias",
+    "dispositivo": "[Art. 25, § 1º, Inciso IV, Alínea c]",
+    "afirmativa": "[Art. 25, § 1º, Inciso IV, Alínea c] Para o recebimento de transferências voluntárias, exige-se do beneficiário a observância dos limites das dívidas consolidada e mobiliária, das operações de crédito, inclusive por antecipação de receita, e da despesa total com pessoal, não sendo exigida a observância dos limites de inscrição em Restos a Pagar.",
+    "gabarito": false,
+    "explicacao": "A observância dos limites de inscrição em Restos a Pagar também integra expressamente os requisitos estabelecidos pela alínea c.\n\nRedação legal: \"IV - comprovação, por parte do beneficiário, de:\n\nc) observância dos limites das dívidas consolidada e mobiliária, de operações de crédito, inclusive por antecipação de receita, de inscrição em Restos a Pagar e de despesa total com pessoal;\""
+  },
+  {
+    "id": 194,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Requisitos das Transferências Voluntárias",
+    "dispositivo": "[Art. 25, § 1º, Inciso IV, Alínea d]",
+    "afirmativa": "[Art. 25, § 1º, Inciso IV, Alínea d] A comprovação de previsão orçamentária de contrapartida constitui exigência expressamente estabelecida pela LRF para a realização de transferência voluntária.",
+    "gabarito": true,
+    "explicacao": "A previsão orçamentária de contrapartida está expressamente prevista entre os requisitos cuja comprovação compete ao beneficiário.\n\nRedação legal: \"IV - comprovação, por parte do beneficiário, de:\n\nd) previsão orçamentária de contrapartida.\""
+  },
+  {
+    "id": 195,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Transferências Voluntárias",
+    "dispositivo": "[Art. 25, § 2º]",
+    "afirmativa": "[Art. 25, § 2º] A utilização de recursos recebidos mediante transferência voluntária em finalidade diversa da pactuada é admitida pela LRF quando a nova destinação também atender ao interesse público.",
+    "gabarito": false,
+    "explicacao": "O § 2º veda a utilização dos recursos transferidos em finalidade diversa da pactuada, não estabelecendo a exceção apresentada na afirmativa.\n\nRedação legal: \"É vedada a utilização de recursos transferidos em finalidade diversa da pactuada.\""
   }
 ]
