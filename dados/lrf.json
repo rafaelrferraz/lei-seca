@@ -1213,5 +1213,140 @@
     "afirmativa": "[Art. 20, Inciso I, Alínea b] Na esfera federal, o limite de despesa com pessoal atribuído ao Poder Judiciário corresponde a 5% da receita corrente líquida da União.",
     "gabarito": false,
     "explicacao": "O percentual atribuído ao Poder Judiciário federal é de 6% da receita corrente líquida, e não 5%.\n\nRedação legal: \"b) 6% (seis por cento) para o Judiciário;\""
+  },
+  {
+    "id": 136,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso I, Alínea c]",
+    "afirmativa": "[Art. 20, Inciso I, Alínea c] O limite de despesa com pessoal do Poder Executivo federal corresponde a 40,9% da receita corrente líquida, estando compreendido nesse percentual o destaque de 3% destinado às despesas decorrentes das disposições constitucionais especificadas pela LRF.",
+    "gabarito": true,
+    "explicacao": "O percentual de 3% está compreendido no limite de 40,9%, não constituindo acréscimo a esse limite.\n\nRedação legal: \"40,9% (quarenta inteiros e nove décimos por cento) para o Executivo, destacando-se 3% (três por cento) para as despesas com pessoal decorrentes do que dispõem os incisos XIII e XIV do art. 21 da Constituição e o art. 31 da Emenda Constitucional nº 19, repartidos de forma proporcional à média das despesas relativas a cada um destes dispositivos, em percentual da receita corrente líquida, verificadas nos três exercícios financeiros imediatamente anteriores ao da publicação desta Lei Complementar;\""
+  },
+  {
+    "id": 137,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso I, Alínea d]",
+    "afirmativa": "[Art. 20, Inciso I, Alínea d] O limite individual de despesa com pessoal do Ministério Público da União corresponde a 0,6% da receita corrente líquida, percentual inferior ao atribuído ao Ministério Público dos Estados.",
+    "gabarito": true,
+    "explicacao": "O Ministério Público da União possui limite de 0,6%, enquanto o Ministério Público dos Estados possui limite de 2%, conforme o inciso II.\n\nRedação legal: \"0,6% (seis décimos por cento) para o Ministério Público da União;\""
+  },
+  {
+    "id": 138,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso II, Alínea a]",
+    "afirmativa": "[Art. 20, Inciso II, Alínea a] Como regra geral, o limite de despesa com pessoal do Poder Legislativo estadual corresponde a 3% da receita corrente líquida, devendo as despesas do Tribunal de Contas do Estado ser computadas separadamente desse percentual.",
+    "gabarito": false,
+    "explicacao": "O percentual geral de 3% inclui expressamente o Tribunal de Contas do Estado. Questão restrita à literalidade da LRF. O PDF faz referência à ADI 6533, sem reproduzir o conteúdo da decisão.\n\nRedação legal: \"3% (três por cento) para o Legislativo, incluído o Tribunal de Contas do Estado;\""
+  },
+  {
+    "id": 139,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso II, Alínea b]",
+    "afirmativa": "[Art. 20, Inciso II, Alínea b] A LRF estabelece para o Poder Judiciário estadual o mesmo percentual de limite de despesa com pessoal atribuído ao Poder Judiciário federal, correspondente a 6% da respectiva receita corrente líquida.",
+    "gabarito": true,
+    "explicacao": "Nas esferas federal e estadual, o limite atribuído ao Poder Judiciário corresponde a 6% da respectiva receita corrente líquida. Questão restrita à literalidade da LRF. O PDF faz referência à ADI 6533, sem reproduzir o conteúdo da decisão.\n\nRedação legal: \"6% (seis por cento) para o Judiciário;\""
+  },
+  {
+    "id": 140,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso II, Alínea c]",
+    "afirmativa": "[Art. 20, Inciso II, Alínea c] O limite geral de despesa com pessoal do Poder Executivo estadual corresponde a 48% da receita corrente líquida, ressalvadas as situações específicas previstas na própria LRF.",
+    "gabarito": false,
+    "explicacao": "O limite geral do Executivo estadual corresponde a 49% da receita corrente líquida. Questão restrita à literalidade da LRF. O PDF faz referência à ADI 6533, sem reproduzir o conteúdo da decisão.\n\nRedação legal: \"49% (quarenta e nove por cento) para o Executivo;\""
+  },
+  {
+    "id": 141,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso II, Alínea d]",
+    "afirmativa": "[Art. 20, Inciso II, Alínea d] O Ministério Público dos Estados possui limite próprio de despesa com pessoal correspondente a 2% da receita corrente líquida, distinto do limite atribuído ao Poder Judiciário estadual.",
+    "gabarito": true,
+    "explicacao": "A LRF estabelece limite próprio de 2% para o Ministério Público dos Estados e de 6% para o Judiciário estadual. Questão restrita à literalidade da LRF. O PDF faz referência à ADI 6533, sem reproduzir o conteúdo da decisão.\n\nRedação legal: \"2% (dois por cento) para o Ministério Público dos Estados;\""
+  },
+  {
+    "id": 142,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso III, Alínea a]",
+    "afirmativa": "[Art. 20, Inciso III, Alínea a] Nos Municípios em que houver Tribunal de Contas do Município, as despesas com pessoal desse órgão serão computadas dentro do limite de 6% da receita corrente líquida atribuído ao Poder Legislativo municipal.",
+    "gabarito": true,
+    "explicacao": "O limite de 6% do Legislativo municipal inclui expressamente o Tribunal de Contas do Município, quando houver.\n\nRedação legal: \"6% (seis por cento) para o Legislativo, incluído o Tribunal de Contas do Município, quando houver;\""
+  },
+  {
+    "id": 143,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso III, Alínea b]",
+    "afirmativa": "[Art. 20, Inciso III, Alínea b] O Poder Executivo municipal poderá utilizar integralmente o limite global de 60% da receita corrente líquida para despesas com pessoal, desde que o Poder Legislativo não tenha atingido seu limite individual.",
+    "gabarito": false,
+    "explicacao": "O Executivo municipal está sujeito ao limite individual de 54% da receita corrente líquida. A existência de margem no limite do Legislativo não autoriza, por si só, a superação desse percentual.\n\nRedação legal: \"54% (cinqüenta e quatro por cento) para o Executivo.\""
+  },
+  {
+    "id": 144,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, § 1º]",
+    "afirmativa": "[Art. 20, § 1º] Nos Poderes Legislativo e Judiciário de cada esfera, a repartição dos limites entre seus órgãos será proporcional à média das despesas com pessoal, em percentual da receita corrente líquida, verificadas nos três exercícios financeiros imediatamente anteriores ao exercício em que ocorrer a apuração.",
+    "gabarito": false,
+    "explicacao": "O período de referência é fixado pela data de publicação da própria LRF. Não se trata de uma média móvel dos três exercícios anteriores à apuração. Questão restrita à literalidade da LRF. O PDF faz referência à ADI 6533, sem reproduzir o conteúdo da decisão.\n\nRedação legal: \"Nos Poderes Legislativo e Judiciário de cada esfera, os limites serão repartidos entre seus órgãos de forma proporcional à média das despesas com pessoal, em percentual da receita corrente líquida, verificadas nos três exercícios financeiros imediatamente anteriores ao da publicação desta Lei Complementar.\""
+  },
+  {
+    "id": 145,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Órgãos para Fins dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, § 2º, Inciso I]",
+    "afirmativa": "[Art. 20, § 2º, Inciso I] O Ministério Público é considerado órgão para fins da aplicação das disposições do art. 20 da LRF relativas à repartição dos limites de despesa com pessoal.",
+    "gabarito": true,
+    "explicacao": "O Ministério Público está expressamente incluído na definição de órgão para os efeitos do art. 20.\n\nRedação legal: \"Para efeito deste artigo entende-se como órgão: I - o Ministério Público;\""
+  },
+  {
+    "id": 146,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Órgãos para Fins dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, § 2º, Inciso II, Alínea a]",
+    "afirmativa": "[Art. 20, § 2º, Inciso II, Alínea a] Para fins de repartição dos limites de despesa com pessoal, o Congresso Nacional será considerado um único órgão do Poder Legislativo federal, juntamente com o Tribunal de Contas da União.",
+    "gabarito": false,
+    "explicacao": "A definição legal considera as respectivas Casas legislativas e o Tribunal de Contas da União como órgãos para os efeitos do art. 20.\n\nRedação legal: \"Federal, as respectivas Casas e o Tribunal de Contas da União;\""
+  },
+  {
+    "id": 147,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Órgãos para Fins dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, § 2º, Inciso II, Alínea b]",
+    "afirmativa": "[Art. 20, § 2º, Inciso II, Alínea b] Para fins de aplicação dos limites de despesa com pessoal do Poder Legislativo estadual, são considerados órgãos a Assembleia Legislativa e os Tribunais de Contas.",
+    "gabarito": true,
+    "explicacao": "A definição legal contempla expressamente a Assembleia Legislativa e os Tribunais de Contas.\n\nRedação legal: \"Estadual, a Assembléia Legislativa e os Tribunais de Contas;\""
+  },
+  {
+    "id": 148,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Órgãos para Fins dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, § 2º, Inciso II, Alínea c]",
+    "afirmativa": "[Art. 20, § 2º, Inciso II, Alínea c] Para fins de aplicação do art. 20 da LRF, o Poder Legislativo do Distrito Federal compreende a Câmara Legislativa e o Tribunal de Contas da União, em razão das competências constitucionais atribuídas à União relativamente ao Distrito Federal.",
+    "gabarito": false,
+    "explicacao": "A definição legal refere-se à Câmara Legislativa e ao Tribunal de Contas do Distrito Federal, e não ao Tribunal de Contas da União.\n\nRedação legal: \"do Distrito Federal, a Câmara Legislativa e o Tribunal de Contas do Distrito Federal;\""
+  },
+  {
+    "id": 149,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Órgãos para Fins dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, § 2º, Inciso II, Alínea d]",
+    "afirmativa": "[Art. 20, § 2º, Inciso II, Alínea d] A Câmara de Vereadores e o Tribunal de Contas do Município, quando houver, são considerados órgãos do Poder Legislativo municipal para os efeitos do art. 20 da LRF.",
+    "gabarito": true,
+    "explicacao": "A definição legal inclui ambos os órgãos, observada a eventual existência de Tribunal de Contas do Município.\n\nRedação legal: \"Municipal, a Câmara de Vereadores e o Tribunal de Contas do Município, quando houver;\""
+  },
+  {
+    "id": 150,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Órgãos para Fins dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, § 2º, Inciso III, Alínea a]",
+    "afirmativa": "[Art. 20, § 2º, Inciso III, Alínea a] Para fins de aplicação dos limites de despesa com pessoal, somente os tribunais superiores são considerados órgãos do Poder Judiciário federal pela LRF.",
+    "gabarito": false,
+    "explicacao": "A definição legal abrange os tribunais referidos no art. 92 da Constituição, não estabelecendo restrição aos tribunais superiores.\n\nRedação legal: \"Federal, os tribunais referidos no art. 92 da Constituição;\""
   }
 ]
