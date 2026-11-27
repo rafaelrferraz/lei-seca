@@ -538,5 +538,140 @@
     "afirmativa": "[Art. 7º, § 3º] Os balanços trimestrais do Banco Central do Brasil deverão conter notas explicativas sobre os custos da remuneração das disponibilidades do Tesouro Nacional, os custos da manutenção das reservas cambiais e a rentabilidade de sua carteira de títulos, com destaque para os títulos emitidos pela União.",
     "gabarito": true,
     "explicacao": "As três informações estão expressamente previstas no dispositivo, que determina ainda o destaque dos títulos de emissão da União.\n\nRedação legal: \"Os balanços trimestrais do Banco Central do Brasil conterão notas explicativas sobre os custos da remuneração das disponibilidades do Tesouro Nacional e da manutenção das reservas cambiais e a rentabilidade de sua carteira de títulos, destacando os de emissão da União.\""
+  },
+  {
+    "id": 61,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Execução Orçamentária",
+    "dispositivo": "[Art. 8º, caput]",
+    "afirmativa": "[Art. 8º, caput] O Poder Executivo deverá estabelecer a programação financeira e o cronograma de execução mensal de desembolso no prazo de trinta dias após a aprovação dos orçamentos, observadas as disposições da lei de diretrizes orçamentárias.",
+    "gabarito": false,
+    "explicacao": "O prazo de trinta dias é contado da publicação dos orçamentos, e não de sua aprovação.\n\nRedação legal: \"Até trinta dias após a publicação dos orçamentos, nos termos em que dispuser a lei de diretrizes orçamentárias e observado o disposto na alínea c do inciso I do art. 4º, o Poder Executivo estabelecerá a programação financeira e o cronograma de execução mensal de desembolso.\""
+  },
+  {
+    "id": 62,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Execução Orçamentária",
+    "dispositivo": "[Art. 8º, Parágrafo único]",
+    "afirmativa": "[Art. 8º, Parágrafo único] A vinculação legal de recursos a determinada finalidade subsiste mesmo após o encerramento do exercício financeiro em que ocorreu seu ingresso, devendo esses recursos ser utilizados exclusivamente para atender ao objeto da vinculação.",
+    "gabarito": true,
+    "explicacao": "A mudança de exercício financeiro não extingue a vinculação legal dos recursos à finalidade específica.\n\nRedação legal: \"Os recursos legalmente vinculados a finalidade específica serão utilizados exclusivamente para atender ao objeto de sua vinculação, ainda que em exercício diverso daquele em que ocorrer o ingresso.\""
+  },
+  {
+    "id": 63,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Limitação de Empenho",
+    "dispositivo": "[Art. 9º, caput]",
+    "afirmativa": "[Art. 9º, caput] Caso seja constatada, ao final de um bimestre, a possibilidade de insuficiência da realização da receita para o cumprimento das metas de resultado primário ou nominal, os Poderes e o Ministério Público deverão promover, por ato próprio, limitação de empenho e movimentação financeira nos trinta dias subsequentes, segundo os critérios fixados pela LDO.",
+    "gabarito": true,
+    "explicacao": "A limitação é promovida por ato próprio dos Poderes e do Ministério Público, nos montantes necessários, observando os critérios da LDO e o prazo de trinta dias subsequentes à verificação bimestral.\n\nRedação legal: \"Se verificado, ao final de um bimestre, que a realização da receita poderá não comportar o cumprimento das metas de resultado primário ou nominal estabelecidas no Anexo de Metas Fiscais, os Poderes e o Ministério Público promoverão, por ato próprio e nos montantes necessários, nos trinta dias subseqüentes, limitação de empenho e movimentação financeira, segundo os critérios fixados pela lei de diretrizes orçamentárias.\""
+  },
+  {
+    "id": 64,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Limitação de Empenho",
+    "dispositivo": "[Art. 9º, § 1º]",
+    "afirmativa": "[Art. 9º, § 1º] A recomposição das dotações cujos empenhos tenham sido limitados somente poderá ocorrer após o restabelecimento integral da receita inicialmente prevista, devendo observar a proporcionalidade das reduções efetivadas.",
+    "gabarito": false,
+    "explicacao": "O restabelecimento parcial da receita já permite a recomposição proporcional das dotações. Não se exige o restabelecimento integral.\n\nRedação legal: \"No caso de restabelecimento da receita prevista, ainda que parcial, a recomposição das dotações cujos empenhos foram limitados dar-se-á de forma proporcional às reduções efetivadas.\""
+  },
+  {
+    "id": 65,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Limitação de Empenho",
+    "dispositivo": "[Art. 9º, § 2º]",
+    "afirmativa": "[Art. 9º, § 2º] As despesas relativas à inovação e ao desenvolvimento científico e tecnológico não serão objeto de limitação de empenho, independentemente da origem dos recursos utilizados para seu custeio.",
+    "gabarito": false,
+    "explicacao": "A proteção específica conferida a essas despesas exige que sejam custeadas por fundo criado para tal finalidade, sem prejuízo das demais hipóteses de proteção previstas no dispositivo.\n\nRedação legal: \"Não serão objeto de limitação as despesas que constituam obrigações constitucionais e legais do ente, inclusive aquelas destinadas ao pagamento do serviço da dívida, as relativas à inovação e ao desenvolvimento científico e tecnológico custeadas por fundo criado para tal finalidade e as ressalvadas pela lei de diretrizes orçamentárias.\""
+  },
+  {
+    "id": 66,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Cumprimento das Metas Fiscais",
+    "dispositivo": "[Art. 9º, § 4º]",
+    "afirmativa": "[Art. 9º, § 4º] Até o final dos meses de maio, setembro e fevereiro, o Ministro ou Secretário de Estado da Fazenda deverá demonstrar e avaliar, em audiência pública, tanto o cumprimento das metas fiscais de cada quadrimestre quanto a trajetória da dívida.",
+    "gabarito": true,
+    "explicacao": "A redação dada pela LC nº 200/2023 estabelece expressamente esses três meses e inclui a avaliação da trajetória da dívida, além do cumprimento das metas fiscais.\n\nRedação legal: \"Até o final dos meses de maio, setembro e fevereiro, o Ministro ou Secretário de Estado da Fazenda demonstrará e avaliará o cumprimento das metas fiscais de cada quadrimestre e a trajetória da dívida, em audiência pública na comissão referida no § 1º do art. 166 da Constituição Federal ou conjunta com as comissões temáticas do Congresso Nacional ou equivalente nas Casas Legislativas estaduais e municipais.\""
+  },
+  {
+    "id": 67,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Cumprimento das Metas Fiscais",
+    "dispositivo": "[Art. 9º, § 5º]",
+    "afirmativa": "[Art. 9º, § 5º] O Banco Central do Brasil deverá apresentar, no prazo de noventa dias após o encerramento de cada quadrimestre, avaliação do cumprimento dos objetivos e metas das políticas monetária, creditícia e cambial, em reunião conjunta das comissões temáticas pertinentes do Congresso Nacional.",
+    "gabarito": false,
+    "explicacao": "O prazo de noventa dias está correto, mas é contado do encerramento de cada semestre, e não de cada quadrimestre.\n\nRedação legal: \"No prazo de noventa dias após o encerramento de cada semestre, o Banco Central do Brasil apresentará, em reunião conjunta das comissões temáticas pertinentes do Congresso Nacional, avaliação do cumprimento dos objetivos e metas das políticas monetária, creditícia e cambial, evidenciando o impacto e o custo fiscal de suas operações e os resultados demonstrados nos balanços.\""
+  },
+  {
+    "id": 68,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Execução Orçamentária",
+    "dispositivo": "[Art. 10, caput]",
+    "afirmativa": "[Art. 10, caput] A identificação dos beneficiários de pagamento de sentenças judiciais, mediante sistema de contabilidade e administração financeira, constitui exigência da execução orçamentária e financeira destinada à observância da ordem cronológica determinada constitucionalmente.",
+    "gabarito": true,
+    "explicacao": "A identificação dos beneficiários tem como finalidade expressa assegurar a observância da ordem cronológica determinada pelo art. 100 da Constituição.\n\nRedação legal: \"A execução orçamentária e financeira identificará os beneficiários de pagamento de sentenças judiciais, por meio de sistema de contabilidade e administração financeira, para fins de observância da ordem cronológica determinada no art. 100 da Constituição.\""
+  },
+  {
+    "id": 69,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Limitação de Empenho",
+    "dispositivo": "[Art. 9º, caput]",
+    "afirmativa": "[Art. 9º, caput] A limitação de empenho e movimentação financeira somente será exigível quando estiver comprovado o descumprimento das metas fiscais, não sendo suficiente a mera possibilidade de insuficiência da realização da receita.",
+    "gabarito": false,
+    "explicacao": "A medida possui caráter preventivo. A possibilidade de a realização da receita não comportar o cumprimento das metas já constitui hipótese de incidência do dispositivo, quando verificada ao final de um bimestre.\n\nRedação legal: \"Se verificado, ao final de um bimestre, que a realização da receita poderá não comportar o cumprimento das metas de resultado primário ou nominal estabelecidas no Anexo de Metas Fiscais, os Poderes e o Ministério Público promoverão, por ato próprio e nos montantes necessários, nos trinta dias subseqüentes, limitação de empenho e movimentação financeira, segundo os critérios fixados pela lei de diretrizes orçamentárias.\""
+  },
+  {
+    "id": 70,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Previsão e Arrecadação da Receita",
+    "dispositivo": "[Art. 11, caput]",
+    "afirmativa": "[Art. 11, caput] A responsabilidade na gestão fiscal pressupõe, como requisitos essenciais, não apenas a instituição e a previsão dos tributos da competência constitucional do ente da Federação, mas também sua efetiva arrecadação.",
+    "gabarito": true,
+    "explicacao": "Os três requisitos são cumulativos e abrangem todos os tributos da competência constitucional do ente.\n\nRedação legal: \"Constituem requisitos essenciais da responsabilidade na gestão fiscal a instituição, previsão e efetiva arrecadação de todos os tributos da competência constitucional do ente da Federação.\""
+  },
+  {
+    "id": 71,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Previsão e Arrecadação da Receita",
+    "dispositivo": "[Art. 11, Parágrafo único]",
+    "afirmativa": "[Art. 11, Parágrafo único] A vedação à realização de transferências voluntárias alcança o ente federativo que deixe de instituir, prever ou arrecadar efetivamente qualquer tributo de sua competência constitucional, inclusive taxas e contribuições de melhoria.",
+    "gabarito": false,
+    "explicacao": "Embora o caput abranja todos os tributos, a vedação às transferências voluntárias prevista no parágrafo único refere-se especificamente aos impostos.\n\nRedação legal: \"É vedada a realização de transferências voluntárias para o ente que não observe o disposto no caput, no que se refere aos impostos.\""
+  },
+  {
+    "id": 72,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Previsão e Arrecadação da Receita",
+    "dispositivo": "[Art. 12, caput]",
+    "afirmativa": "[Art. 12, caput] As previsões de receita deverão considerar os efeitos das alterações legislativas, da variação do índice de preços, do crescimento econômico e de outros fatores relevantes, sendo acompanhadas de demonstrativo de evolução nos últimos três anos, projeção para os dois anos seguintes ao de referência e indicação da metodologia de cálculo e das premissas utilizadas.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente os fatores relevantes, os períodos retrospectivo e prospectivo e a exigência de apresentação da metodologia e das premissas.\n\nRedação legal: \"As previsões de receita observarão as normas técnicas e legais, considerarão os efeitos das alterações na legislação, da variação do índice de preços, do crescimento econômico ou de qualquer outro fator relevante e serão acompanhadas de demonstrativo de sua evolução nos últimos três anos, da projeção para os dois seguintes àquele a que se referirem, e da metodologia de cálculo e premissas utilizadas.\""
+  },
+  {
+    "id": 73,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Previsão e Arrecadação da Receita",
+    "dispositivo": "[Art. 12, § 1º]",
+    "afirmativa": "[Art. 12, § 1º] O Poder Legislativo poderá promover a reestimativa da receita sempre que considerar excessivamente conservadoras as premissas econômicas utilizadas pelo Poder Executivo, ainda que não esteja comprovado erro ou omissão de ordem técnica ou legal.",
+    "gabarito": false,
+    "explicacao": "A reestimativa pelo Poder Legislativo somente será admitida quando comprovado erro ou omissão de ordem técnica ou legal. A mera divergência quanto às premissas utilizadas não é suficiente.\n\nRedação legal: \"Reestimativa de receita por parte do Poder Legislativo só será admitida se comprovado erro ou omissão de ordem técnica ou legal.\""
+  },
+  {
+    "id": 74,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Previsão e Arrecadação da Receita",
+    "dispositivo": "[Art. 12, § 3º]",
+    "afirmativa": "[Art. 12, § 3º] O Poder Executivo de cada ente deverá disponibilizar aos demais Poderes e ao Ministério Público os estudos e estimativas das receitas para o exercício subsequente, inclusive da receita corrente líquida, acompanhados das respectivas memórias de cálculo, com antecedência mínima de trinta dias em relação ao prazo final de encaminhamento das propostas orçamentárias.",
+    "gabarito": true,
+    "explicacao": "A antecedência mínima é de trinta dias, contados em relação ao prazo final de encaminhamento das propostas orçamentárias dos demais Poderes e do Ministério Público.\n\nRedação legal: \"O Poder Executivo de cada ente colocará à disposição dos demais Poderes e do Ministério Público, no mínimo trinta dias antes do prazo final para encaminhamento de suas propostas orçamentárias, os estudos e as estimativas das receitas para o exercício subseqüente, inclusive da corrente líquida, e as respectivas memórias de cálculo.\""
+  },
+  {
+    "id": 75,
+    "bloco": "Arts. 11 a 14",
+    "tema": "Previsão e Arrecadação da Receita",
+    "dispositivo": "[Art. 13, caput]",
+    "afirmativa": "[Art. 13, caput] No prazo estabelecido para a programação financeira e o cronograma de execução mensal de desembolso, o Poder Executivo deverá desdobrar as receitas previstas em metas bimestrais de arrecadação, especificando separadamente, quando cabível, as medidas de combate à evasão e à sonegação, os dados relativos às ações de cobrança da dívida ativa e a evolução dos créditos tributários passíveis de cobrança administrativa.",
+    "gabarito": true,
+    "explicacao": "O dispositivo estabelece metas bimestrais de arrecadação e exige, quando cabível, a especificação separada das medidas e informações indicadas. O prazo é aquele previsto no art. 8º.\n\nRedação legal: \"No prazo previsto no art. 8º, as receitas previstas serão desdobradas, pelo Poder Executivo, em metas bimestrais de arrecadação, com a especificação, em separado, quando cabível, das medidas de combate à evasão e à sonegação, da quantidade e valores de ações ajuizadas para cobrança da dívida ativa, bem como da evolução do montante dos créditos tributários passíveis de cobrança administrativa.\""
   }
 ]
