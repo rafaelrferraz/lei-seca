@@ -1,1 +1,272 @@
-[]
+[
+  {
+    "id": 1,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 1º, caput]",
+    "afirmativa": "[Art. 1º, caput] A Lei de Responsabilidade Fiscal estabelece normas de finanças públicas voltadas para a responsabilidade na gestão fiscal, com fundamento no Capítulo II do Título VI da Constituição.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente o objeto e o fundamento constitucional da LRF.\n\nRedação legal: \"Esta Lei Complementar estabelece normas de finanças públicas voltadas para a responsabilidade na gestão fiscal, com amparo no Capítulo II do Título VI da Constituição.\""
+  },
+  {
+    "id": 2,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 1º, § 1º]",
+    "afirmativa": "[Art. 1º, § 1º] A responsabilidade na gestão fiscal pressupõe a ação planejada e transparente, mediante a prevenção de riscos, a correção de desvios e o cumprimento de metas de resultados entre receitas e despesas, sendo as operações de crédito por antecipação de receita dispensadas da observância dos limites e condições estabelecidos pela LRF.",
+    "gabarito": false,
+    "explicacao": "As operações de crédito por antecipação de receita estão expressamente abrangidas pela exigência de obediência a limites e condições.\n\nRedação legal: \"A responsabilidade na gestão fiscal pressupõe a ação planejada e transparente, em que se previnem riscos e corrigem desvios capazes de afetar o equilíbrio das contas públicas, mediante o cumprimento de metas de resultados entre receitas e despesas e a obediência a limites e condições no que tange a renúncia de receita, geração de despesas com pessoal, da seguridade social e outras, dívidas consolidada e mobiliária, operações de crédito, inclusive por antecipação de receita, concessão de garantia e inscrição em Restos a Pagar.\""
+  },
+  {
+    "id": 3,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 1º, § 2º]",
+    "afirmativa": "[Art. 1º, § 2º] As disposições da Lei de Responsabilidade Fiscal obrigam todos os entes da Federação, inclusive o Distrito Federal e os Municípios, independentemente de adesão expressa à legislação.",
+    "gabarito": true,
+    "explicacao": "A obrigatoriedade alcança todos os entes da Federação, sem exigência de adesão.\n\nRedação legal: \"As disposições desta Lei Complementar obrigam a União, os Estados, o Distrito Federal e os Municípios.\""
+  },
+  {
+    "id": 4,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Abrangência da LRF",
+    "dispositivo": "[Art. 1º, § 3º, Inciso I, Alínea a]",
+    "afirmativa": "[Art. 1º, § 3º, Inciso I, Alínea a] Para fins de aplicação da LRF, as referências aos entes da Federação compreendem os Poderes Executivo, Legislativo e Judiciário e o Ministério Público, estando os Tribunais de Contas abrangidos pelo Poder Legislativo.",
+    "gabarito": true,
+    "explicacao": "Para os efeitos da LRF, os Tribunais de Contas estão expressamente abrangidos nas referências ao Poder Legislativo.\n\nRedação legal: \"o Poder Executivo, o Poder Legislativo, neste abrangidos os Tribunais de Contas, o Poder Judiciário e o Ministério Público;\""
+  },
+  {
+    "id": 5,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Abrangência da LRF",
+    "dispositivo": "[Art. 1º, § 3º, Inciso I, Alínea b]",
+    "afirmativa": "[Art. 1º, § 3º, Inciso I, Alínea b] Nas referências aos entes da Federação, a LRF compreende suas respectivas administrações diretas, fundos, autarquias, fundações e empresas estatais controladas, independentemente de sua condição de dependência financeira.",
+    "gabarito": false,
+    "explicacao": "A lei menciona as empresas estatais dependentes, e não indistintamente todas as empresas controladas.\n\nRedação legal: \"as respectivas administrações diretas, fundos, autarquias, fundações e empresas estatais dependentes;\""
+  },
+  {
+    "id": 6,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Abrangência da LRF",
+    "dispositivo": "[Art. 1º, § 3º, Inciso II]",
+    "afirmativa": "[Art. 1º, § 3º, Inciso II] Para os efeitos da LRF, o Distrito Federal somente será abrangido pelas disposições referentes aos Estados quando houver previsão expressa nesse sentido no respectivo dispositivo legal.",
+    "gabarito": false,
+    "explicacao": "A LRF estabelece uma regra geral de inclusão do Distrito Federal nas referências aos Estados.\n\nRedação legal: \"a Estados entende-se considerado o Distrito Federal;\""
+  },
+  {
+    "id": 7,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Abrangência da LRF",
+    "dispositivo": "[Art. 1º, § 3º, Inciso III]",
+    "afirmativa": "[Art. 1º, § 3º, Inciso III] As referências aos Tribunais de Contas na LRF abrangem o Tribunal de Contas da União, os Tribunais de Contas dos Estados e, quando existentes, tanto os Tribunais de Contas dos Municípios quanto os Tribunais de Contas do Município.",
+    "gabarito": true,
+    "explicacao": "Ambas as modalidades de Tribunais de Contas relacionadas à esfera municipal estão expressamente incluídas.\n\nRedação legal: \"a Tribunais de Contas estão incluídos: Tribunal de Contas da União, Tribunal de Contas do Estado e, quando houver, Tribunal de Contas dos Municípios e Tribunal de Contas do Município.\""
+  },
+  {
+    "id": 8,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Definições Legais",
+    "dispositivo": "[Art. 2º, Inciso I]",
+    "afirmativa": "[Art. 2º, Inciso I] Para os efeitos da LRF, a expressão ente da Federação compreende a União, cada Estado, o Distrito Federal e cada Município.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde à definição legal de ente da Federação.\n\nRedação legal: \"ente da Federação: a União, cada Estado, o Distrito Federal e cada Município;\""
+  },
+  {
+    "id": 9,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Definições Legais",
+    "dispositivo": "[Art. 2º, Inciso II]",
+    "afirmativa": "[Art. 2º, Inciso II] Considera-se empresa controlada a sociedade cuja maioria do capital social, independentemente do direito a voto, pertença direta ou indiretamente a ente da Federação.",
+    "gabarito": false,
+    "explicacao": "O critério legal é a maioria do capital social com direito a voto, e não a maioria do capital social total.\n\nRedação legal: \"empresa controlada: sociedade cuja maioria do capital social com direito a voto pertença, direta ou indiretamente, a ente da Federação;\""
+  },
+  {
+    "id": 10,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Definições Legais",
+    "dispositivo": "[Art. 2º, Inciso III]",
+    "afirmativa": "[Art. 2º, Inciso III] Uma empresa controlada que receba do ente controlador recursos financeiros exclusivamente para despesas de capital provenientes de aumento de participação acionária não será caracterizada como empresa estatal dependente em razão desses recursos.",
+    "gabarito": true,
+    "explicacao": "Quanto às despesas de capital, são excluídos os recursos provenientes de aumento de participação acionária.\n\nRedação legal: \"empresa estatal dependente: empresa controlada que receba do ente controlador recursos financeiros para pagamento de despesas com pessoal ou de custeio em geral ou de capital, excluídos, no último caso, aqueles provenientes de aumento de participação acionária;\""
+  },
+  {
+    "id": 11,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Receita Corrente Líquida",
+    "dispositivo": "[Art. 2º, Inciso IV]",
+    "afirmativa": "[Art. 2º, Inciso IV] A receita corrente líquida corresponde ao somatório das receitas tributárias, de contribuições, patrimoniais, industriais, agropecuárias, de serviços, transferências correntes e transferências de capital, observadas as deduções legalmente previstas.",
+    "gabarito": false,
+    "explicacao": "O erro está na inclusão das transferências de capital. A definição abrange transferências correntes e outras receitas também correntes.\n\nRedação legal: \"receita corrente líquida: somatório das receitas tributárias, de contribuições, patrimoniais, industriais, agropecuárias, de serviços, transferências correntes e outras receitas também correntes, deduzidos:\""
+  },
+  {
+    "id": 12,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Receita Corrente Líquida",
+    "dispositivo": "[Art. 2º, Inciso IV, Alínea a]",
+    "afirmativa": "[Art. 2º, Inciso IV, Alínea a] Os valores transferidos pela União aos Estados e Municípios por determinação legal, ainda que não decorram diretamente de determinação constitucional, integram as deduções para apuração da receita corrente líquida da União.",
+    "gabarito": true,
+    "explicacao": "A dedução abrange transferências decorrentes de determinação constitucional ou legal. Essa regra é comum às duas redações apresentadas na fonte. A transcrição abaixo corresponde à redação dada pela LC nº 214/2025, cuja data de produção de efeitos não está explicitada no trecho do PDF.\n\nRedação legal: \"na União, os valores transferidos aos Estados, Distrito Federal e Municípios por determinação constitucional ou legal, inclusive os valores entregues aos Estados e ao Distrito Federal por meio do Fundo instituído pelo art. 159-A da Constituição, e as contribuições mencionadas na alínea “a” do inciso I e no inciso II do art. 195, e no art. 239 da Constituição;\""
+  },
+  {
+    "id": 13,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Receita Corrente Líquida",
+    "dispositivo": "[Art. 2º, Inciso IV, Alínea b]",
+    "afirmativa": "[Art. 2º, Inciso IV, Alínea b] Na apuração da receita corrente líquida dos Estados, deverão ser deduzidas as parcelas entregues aos Municípios por determinação constitucional ou legal.",
+    "gabarito": false,
+    "explicacao": "A alínea referente aos Estados prevê expressamente as parcelas entregues por determinação constitucional, sem incluir genericamente aquelas decorrentes de determinação legal.\n\nRedação legal: \"nos Estados, as parcelas entregues aos Municípios por determinação constitucional;\""
+  },
+  {
+    "id": 14,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Receita Corrente Líquida",
+    "dispositivo": "[Art. 2º, Inciso IV, Alínea c]",
+    "afirmativa": "[Art. 2º, Inciso IV, Alínea c] Na apuração da receita corrente líquida da União, dos Estados e dos Municípios, serão deduzidas as contribuições dos servidores destinadas ao custeio de seu sistema de previdência e assistência social, bem como as receitas provenientes da compensação financeira mencionada no § 9º do art. 201 da Constituição.",
+    "gabarito": true,
+    "explicacao": "As duas espécies de receitas estão expressamente previstas entre as deduções da receita corrente líquida.\n\nRedação legal: \"na União, nos Estados e nos Municípios, a contribuição dos servidores para o custeio do seu sistema de previdência e assistência social e as receitas provenientes da compensação financeira citada no § 9º do art. 201 da Constituição.\""
+  },
+  {
+    "id": 15,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Receita Corrente Líquida",
+    "dispositivo": "[Art. 2º, § 1º]",
+    "afirmativa": "[Art. 2º, § 1º] Para fins de cálculo da receita corrente líquida, serão computados apenas os valores recebidos em decorrência da Lei Complementar nº 87/1996 e do fundo previsto pelo art. 60 do Ato das Disposições Constitucionais Transitórias, excluindo-se os valores pagos.",
+    "gabarito": false,
+    "explicacao": "A legislação determina expressamente o cômputo dos valores pagos e recebidos.\n\nRedação legal: \"Serão computados no cálculo da receita corrente líquida os valores pagos e recebidos em decorrência da Lei Complementar nº 87, de 13 de setembro de 1996, e do fundo previsto pelo art. 60 do Ato das Disposições Constitucionais Transitórias.\""
+  },
+  {
+    "id": 16,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Receita Corrente Líquida",
+    "dispositivo": "[Art. 2º, § 2º]",
+    "afirmativa": "[Art. 2º, § 2º] Os recursos recebidos da União pelo Distrito Federal e pelos Estados do Amapá e de Roraima para atendimento das despesas previstas no inciso V do § 1º do art. 19 não serão considerados na apuração das respectivas receitas correntes líquidas.",
+    "gabarito": true,
+    "explicacao": "A LRF estabelece expressamente essa exclusão para os três entes mencionados.\n\nRedação legal: \"Não serão considerados na receita corrente líquida do Distrito Federal e dos Estados do Amapá e de Roraima os recursos recebidos da União para atendimento das despesas de que trata o inciso V do § 1º do art. 19.\""
+  },
+  {
+    "id": 17,
+    "bloco": "Arts. 1º a 2º",
+    "tema": "Receita Corrente Líquida",
+    "dispositivo": "[Art. 2º, § 3º]",
+    "afirmativa": "[Art. 2º, § 3º] A receita corrente líquida será apurada mediante a soma das receitas arrecadadas no mês de referência e nos onze meses anteriores, excluídas as duplicidades, devendo o período de apuração estar integralmente compreendido no mesmo exercício financeiro.",
+    "gabarito": false,
+    "explicacao": "A apuração considera o mês de referência e os onze anteriores, independentemente da mudança de exercício financeiro.\n\nRedação legal: \"A receita corrente líquida será apurada somando-se as receitas arrecadadas no mês em referência e nos onze anteriores, excluídas as duplicidades.\""
+  },
+  {
+    "id": 18,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei de Diretrizes Orçamentárias",
+    "dispositivo": "[Art. 4º, caput]",
+    "afirmativa": "[Art. 4º, caput] As exigências estabelecidas pela LRF para a lei de diretrizes orçamentárias substituem aquelas previstas no § 2º do art. 165 da Constituição.",
+    "gabarito": false,
+    "explicacao": "As exigências da LRF são adicionais às disposições constitucionais, e não substitutivas.\n\nRedação legal: \"A lei de diretrizes orçamentárias atenderá o disposto no § 2º do art. 165 da Constituição e:\""
+  },
+  {
+    "id": 19,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei de Diretrizes Orçamentárias",
+    "dispositivo": "[Art. 4º, Inciso I, Alínea a]",
+    "afirmativa": "[Art. 4º, Inciso I, Alínea a] O equilíbrio entre receitas e despesas constitui matéria sobre a qual a lei de diretrizes orçamentárias deverá dispor, por expressa determinação da LRF.",
+    "gabarito": true,
+    "explicacao": "O equilíbrio entre receitas e despesas está expressamente incluído entre as matérias da LDO.\n\nRedação legal: \"equilíbrio entre receitas e despesas;\""
+  },
+  {
+    "id": 20,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei de Diretrizes Orçamentárias",
+    "dispositivo": "[Art. 4º, Inciso I, Alínea b]",
+    "afirmativa": "[Art. 4º, Inciso I, Alínea b] A lei de diretrizes orçamentárias deverá estabelecer os critérios de limitação de empenho, cabendo exclusivamente à lei orçamentária anual estabelecer a forma pela qual essa limitação será efetivada.",
+    "gabarito": false,
+    "explicacao": "Compete à LDO estabelecer tanto os critérios quanto a forma de limitação de empenho.\n\nRedação legal: \"critérios e forma de limitação de empenho, a ser efetivada nas hipóteses previstas na alínea b do inciso II deste artigo, no art. 9º e no inciso II do § 1º do art. 31;\""
+  },
+  {
+    "id": 21,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei de Diretrizes Orçamentárias",
+    "dispositivo": "[Art. 4º, Inciso I, Alínea e]",
+    "afirmativa": "[Art. 4º, Inciso I, Alínea e] A lei de diretrizes orçamentárias deverá dispor sobre normas relativas ao controle de custos e à avaliação dos resultados dos programas financiados com recursos dos orçamentos.",
+    "gabarito": true,
+    "explicacao": "A LRF atribui expressamente à LDO a disciplina de ambas as matérias.\n\nRedação legal: \"normas relativas ao controle de custos e à avaliação dos resultados dos programas financiados com recursos dos orçamentos;\""
+  },
+  {
+    "id": 22,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Lei de Diretrizes Orçamentárias",
+    "dispositivo": "[Art. 4º, Inciso I, Alínea f]",
+    "afirmativa": "[Art. 4º, Inciso I, Alínea f] As demais condições e exigências para transferências de recursos deverão ser disciplinadas pela lei de diretrizes orçamentárias, exclusivamente quando as destinatárias forem entidades privadas.",
+    "gabarito": false,
+    "explicacao": "A LDO deverá dispor sobre transferências de recursos tanto a entidades públicas quanto a entidades privadas.\n\nRedação legal: \"demais condições e exigências para transferências de recursos a entidades públicas e privadas;\""
+  },
+  {
+    "id": 23,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Anexo de Metas Fiscais",
+    "dispositivo": "[Art. 4º, § 1º]",
+    "afirmativa": "[Art. 4º, § 1º] O Anexo de Metas Fiscais integrará o projeto de lei de diretrizes orçamentárias e estabelecerá metas anuais, exclusivamente em valores constantes, relativas a receitas, despesas, resultados nominal e primário e montante da dívida pública.",
+    "gabarito": false,
+    "explicacao": "As metas deverão ser estabelecidas em valores correntes e constantes. A regra geral abrange o exercício de referência e os dois seguintes.\n\nRedação legal: \"Integrará o projeto de lei de diretrizes orçamentárias Anexo de Metas Fiscais, em que serão estabelecidas metas anuais, em valores correntes e constantes, relativas a receitas, despesas, resultados nominal e primário e montante da dívida pública, para o exercício a que se referirem e para os dois seguintes.\""
+  },
+  {
+    "id": 24,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Anexo de Metas Fiscais",
+    "dispositivo": "[Art. 4º, § 2º, Inciso I]",
+    "afirmativa": "[Art. 4º, § 2º, Inciso I] O Anexo de Metas Fiscais não se limita ao estabelecimento de metas futuras, devendo conter também a avaliação do cumprimento das metas relativas ao ano anterior.",
+    "gabarito": true,
+    "explicacao": "O Anexo deverá apresentar também a avaliação retrospectiva das metas relativas ao ano anterior.\n\nRedação legal: \"avaliação do cumprimento das metas relativas ao ano anterior;\""
+  },
+  {
+    "id": 25,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Anexo de Metas Fiscais",
+    "dispositivo": "[Art. 4º, § 2º, Inciso II]",
+    "afirmativa": "[Art. 4º, § 2º, Inciso II] O demonstrativo das metas anuais constante do Anexo de Metas Fiscais deverá ser instruído com memória e metodologia de cálculo, comparando as metas pretendidas com aquelas fixadas nos dois exercícios anteriores.",
+    "gabarito": false,
+    "explicacao": "A legislação exige a comparação com as metas fixadas nos três exercícios anteriores, e não dois.\n\nRedação legal: \"demonstrativo das metas anuais, instruído com memória e metodologia de cálculo que justifiquem os resultados pretendidos, comparando-as com as fixadas nos três exercícios anteriores, e evidenciando a consistência delas com as premissas e os objetivos da política econômica nacional;\""
+  },
+  {
+    "id": 26,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Anexo de Metas Fiscais",
+    "dispositivo": "[Art. 4º, § 2º, Inciso III]",
+    "afirmativa": "[Art. 4º, § 2º, Inciso III] O Anexo de Metas Fiscais deverá demonstrar a evolução do patrimônio líquido nos últimos três exercícios, destacando tanto a origem quanto a aplicação dos recursos obtidos com a alienação de ativos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente o período de análise e a exigência de destaque da origem e aplicação dos recursos.\n\nRedação legal: \"evolução do patrimônio líquido, também nos últimos três exercícios, destacando a origem e a aplicação dos recursos obtidos com a alienação de ativos;\""
+  },
+  {
+    "id": 27,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Anexo de Metas Fiscais",
+    "dispositivo": "[Art. 4º, § 2º, Inciso IV]",
+    "afirmativa": "[Art. 4º, § 2º, Inciso IV] A avaliação da situação atuarial constitui conteúdo obrigatório do Anexo de Metas Fiscais, sendo facultativa a inclusão da avaliação da situação financeira.",
+    "gabarito": false,
+    "explicacao": "O dispositivo exige cumulativamente a avaliação da situação financeira e atuarial.\n\nRedação legal: \"avaliação da situação financeira e atuarial:\""
+  },
+  {
+    "id": 28,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Anexo de Metas Fiscais",
+    "dispositivo": "[Art. 4º, § 2º, Inciso IV, Alínea a]",
+    "afirmativa": "[Art. 4º, § 2º, Inciso IV, Alínea a] A avaliação da situação financeira e atuarial constante do Anexo de Metas Fiscais abrange os regimes geral de previdência social e próprio dos servidores públicos, bem como o Fundo de Amparo ao Trabalhador.",
+    "gabarito": true,
+    "explicacao": "Os dois regimes previdenciários mencionados e o Fundo de Amparo ao Trabalhador estão expressamente incluídos.\n\nRedação legal: \"dos regimes geral de previdência social e próprio dos servidores públicos e do Fundo de Amparo ao Trabalhador;\""
+  },
+  {
+    "id": 29,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Anexo de Metas Fiscais",
+    "dispositivo": "[Art. 4º, § 2º, Inciso IV, Alínea b]",
+    "afirmativa": "[Art. 4º, § 2º, Inciso IV, Alínea b] A avaliação da situação financeira e atuarial exigida no Anexo de Metas Fiscais abrange também os demais fundos públicos e programas estatais de natureza atuarial, não se restringindo aos regimes previdenciários e ao Fundo de Amparo ao Trabalhador.",
+    "gabarito": true,
+    "explicacao": "A avaliação inclui também os demais fundos públicos e programas estatais de natureza atuarial.\n\nRedação legal: \"dos demais fundos públicos e programas estatais de natureza atuarial;\""
+  },
+  {
+    "id": 30,
+    "bloco": "Arts. 3º a 10",
+    "tema": "Anexo de Metas Fiscais",
+    "dispositivo": "[Art. 4º, § 2º, Inciso V]",
+    "afirmativa": "[Art. 4º, § 2º, Inciso V] O Anexo de Metas Fiscais deverá conter demonstrativo da estimativa e compensação da renúncia de receita, bem como da margem de expansão das despesas obrigatórias de caráter continuado.",
+    "gabarito": true,
+    "explicacao": "O dispositivo exige que o Anexo contemple ambas as matérias.\n\nRedação legal: \"demonstrativo da estimativa e compensação da renúncia de receita e da margem de expansão das despesas obrigatórias de caráter continuado.\""
+  }
+]
