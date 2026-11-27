@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "bloco": "Arts. 1º a 5º",
+    "tema": "Princípios, Autonomia e Objetivos Fundamentais",
+    "dispositivo": "[Art. 1º]",
+    "afirmativa": "[Art. 1º] O Município de Curitiba, entidade integrante da Federação Brasileira, Capital do Estado do Paraná, é pessoa jurídica de direito público interno, dotada de autonomia política, administrativa e financeira.",
+    "gabarito": true,
+    "explicacao": "Dispositivo literal do Art. 1º. O Município tem autonomia (não soberania) e é pessoa jurídica de direito público interno."
+  },
+  {
+    "id": 2,
+    "bloco": "Arts. 1º a 5º",
+    "tema": "Princípios, Autonomia e Objetivos Fundamentais",
+    "dispositivo": "[Art. 2º]",
+    "afirmativa": "[Art. 2º] O Município promoverá a integração da organização, do planejamento e da execução das funções públicas de interesse comum da Região Metropolitana de Curitiba, nos termos da lei.",
+    "gabarito": true,
+    "explicacao": "Literalidade do Art. 2º sobre a integração metropolitana."
+  },
+  {
+    "id": 3,
+    "bloco": "Arts. 1º a 5º",
+    "tema": "Princípios, Autonomia e Objetivos Fundamentais",
+    "dispositivo": "[Art. 3º]",
+    "afirmativa": "[Art. 3º] O Município de Curitiba poderá firmar convênios ou consórcios exclusivamente com a União e o Estado do Paraná, sendo-lhe vedada a cooperação com outros Municípios.",
+    "gabarito": false,
+    "explicacao": "Pegadinha: O Art. 3º permite a celebração de convênios e consórcios também com outros Municípios e entidades públicas ou privadas."
+  },
+  {
+    "id": 4,
+    "bloco": "Arts. 1º a 5º",
+    "tema": "Princípios, Autonomia e Objetivos Fundamentais",
+    "dispositivo": "[Art. 4º]",
+    "afirmativa": "[Art. 4º] Constituem objetivos fundamentais e diretrizes do Município de Curitiba, entre outros, a construção de uma sociedade livre, justa e solidária.",
+    "gabarito": true,
+    "explicacao": "O Art. 4º estabelece os objetivos e diretrizes fundamentais da atuação municipal."
+  },
+  {
+    "id": 5,
+    "bloco": "Arts. 1º a 5º",
+    "tema": "Princípios, Autonomia e Objetivos Fundamentais",
+    "dispositivo": "[Art. 4º, Inciso I]",
+    "afirmativa": "[Art. 4º, Inciso I] É objetivo fundamental do Município de Curitiba a defesa do regime democrático.",
+    "gabarito": true,
+    "explicacao": "Texto expresso do Art. 4º, I."
+  },
+  {
+    "id": 6,
+    "bloco": "Arts. 1º a 5º",
+    "tema": "Princípios, Autonomia e Objetivos Fundamentais",
+    "dispositivo": "[Art. 4º, Inciso II]",
+    "afirmativa": "[Art. 4º, Inciso II] É objetivo fundamental do Município de Curitiba a preservação da autonomia municipal e a independência e harmonia dos poderes locais.",
+    "gabarito": true,
+    "explicacao": "Texto do Art. 4º, II."
+  },
+  {
+    "id": 7,
+    "bloco": "Arts. 1º a 5º",
+    "tema": "Princípios, Autonomia e Objetivos Fundamentais",
+    "dispositivo": "[Art. 4º, Inciso III]",
+    "afirmativa": "[Art. 4º, Inciso III] A garantia da participação popular nas decisões governamentais é diretriz fundamental do Município de Curitiba.",
+    "gabarito": true,
+    "explicacao": "Literal do Art. 4º, III."
+  },
+  {
+    "id": 8,
+    "bloco": "Arts. 1º a 5º",
+    "tema": "Princípios, Autonomia e Objetivos Fundamentais",
+    "dispositivo": "[Art. 4º, Inciso IV]",
+    "afirmativa": "[Art. 4º, Inciso IV] A atuação do Município deve observar a moralidade, a transparência, a publicidade, a impessoalidade, a eficiência e o controle popular nas ações de governo.",
+    "gabarito": true,
+    "explicacao": "Texto literal do Art. 4º, IV."
+  }
+]

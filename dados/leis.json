@@ -1,0 +1,9 @@
+[
+  {
+    "id": "lom-curitiba",
+    "nome": "Lei Orgânica de Curitiba",
+    "sigla": "LOM Curitiba",
+    "categoria": "Legislação Municipal",
+    "arquivo": "dados/lom-curitiba.json"
+  }
+]
