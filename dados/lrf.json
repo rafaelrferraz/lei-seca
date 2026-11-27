@@ -1483,5 +1483,140 @@
     "afirmativa": "[Art. 21, § 2º] Para fins de aplicação do art. 21 da LRF, a definição de atos de nomeação ou de provimento de cargo público não se limita àqueles referidos no § 1º do art. 169 da Constituição Federal, abrangendo também aqueles que, de qualquer modo, acarretem a criação ou o aumento de despesa obrigatória.",
     "gabarito": true,
     "explicacao": "O dispositivo adota definição abrangente, incluindo tanto os atos constitucionalmente referidos quanto aqueles que acarretem a criação ou o aumento de despesa obrigatória.\n\nRedação legal: \"Para fins do disposto neste artigo, serão considerados atos de nomeação ou de provimento de cargo público aqueles referidos no § 1º do art. 169 da Constituição Federal ou aqueles que, de qualquer modo, acarretem a criação ou o aumento de despesa obrigatória.\""
+  },
+  {
+    "id": 166,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Limite Prudencial e Vedações",
+    "dispositivo": "[Art. 22, caput]",
+    "afirmativa": "[Art. 22, caput] A verificação do cumprimento dos limites globais e individuais da despesa com pessoal estabelecidos nos arts. 19 e 20 da LRF deverá ser realizada ao final de cada semestre.",
+    "gabarito": false,
+    "explicacao": "A periodicidade estabelecida pelo art. 22 é quadrimestral, e não semestral.\n\nRedação legal: \"A verificação do cumprimento dos limites estabelecidos nos arts. 19 e 20 será realizada ao final de cada quadrimestre.\""
+  },
+  {
+    "id": 167,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Limite Prudencial e Vedações",
+    "dispositivo": "[Art. 22, Parágrafo único]",
+    "afirmativa": "[Art. 22, Parágrafo único] As vedações estabelecidas no parágrafo único do art. 22 da LRF incidem quando a despesa total com pessoal exceder 95% do respectivo limite, alcançando o Poder ou órgão que houver incorrido no excesso.",
+    "gabarito": true,
+    "explicacao": "O limite prudencial corresponde a 95% do limite aplicável. As vedações são direcionadas ao Poder ou órgão que houver incorrido no excesso.\n\nRedação legal: \"Se a despesa total com pessoal exceder a 95% (noventa e cinco por cento) do limite, são vedados ao Poder ou órgão referido no art. 20 que houver incorrido no excesso:\""
+  },
+  {
+    "id": 168,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Limite Prudencial e Vedações",
+    "dispositivo": "[Art. 22, Parágrafo único, Inciso I]",
+    "afirmativa": "[Art. 22, Parágrafo único, Inciso I] Ultrapassado o limite prudencial da despesa com pessoal, fica vedada a concessão de aumento ou reajuste remuneratório, inclusive quando decorrente de determinação contratual, ressalvadas as hipóteses de sentença judicial e determinação legal.",
+    "gabarito": false,
+    "explicacao": "A determinação contratual também constitui exceção expressamente prevista. Além disso, o dispositivo ressalva a revisão prevista no inciso X do art. 37 da Constituição.\n\nRedação legal: \"I - concessão de vantagem, aumento, reajuste ou adequação de remuneração a qualquer título, salvo os derivados de sentença judicial ou de determinação legal ou contratual, ressalvada a revisão prevista no inciso X do art. 37 da Constituição;\""
+  },
+  {
+    "id": 169,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Limite Prudencial e Vedações",
+    "dispositivo": "[Art. 22, Parágrafo único, Inciso II]",
+    "afirmativa": "[Art. 22, Parágrafo único, Inciso II] A superação do limite prudencial da despesa com pessoal impede a criação de cargos, empregos e funções pelo Poder ou órgão que houver incorrido no excesso.",
+    "gabarito": true,
+    "explicacao": "A criação de cargo, emprego ou função está expressamente incluída entre as vedações decorrentes da superação do limite prudencial.\n\nRedação legal: \"II - criação de cargo, emprego ou função;\""
+  },
+  {
+    "id": 170,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Limite Prudencial e Vedações",
+    "dispositivo": "[Art. 22, Parágrafo único, Inciso III]",
+    "afirmativa": "[Art. 22, Parágrafo único, Inciso III] A superação do limite prudencial impede qualquer alteração na estrutura das carreiras do Poder ou órgão que houver incorrido no excesso, ainda que a alteração não implique aumento de despesa.",
+    "gabarito": false,
+    "explicacao": "A vedação específica do inciso III alcança a alteração de estrutura de carreira que implique aumento de despesa. Não abrange indistintamente todas as alterações.\n\nRedação legal: \"III - alteração de estrutura de carreira que implique aumento de despesa;\""
+  },
+  {
+    "id": 171,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Limite Prudencial e Vedações",
+    "dispositivo": "[Art. 22, Parágrafo único, Inciso IV]",
+    "afirmativa": "[Art. 22, Parágrafo único, Inciso IV] Mesmo após a superação do limite prudencial da despesa com pessoal, admite-se a reposição decorrente de aposentadoria ou falecimento de servidores das áreas de educação, saúde e segurança.",
+    "gabarito": true,
+    "explicacao": "A reposição decorrente de aposentadoria ou falecimento de servidores dessas três áreas constitui exceção expressa à vedação de provimento, admissão ou contratação de pessoal.\n\nRedação legal: \"IV - provimento de cargo público, admissão ou contratação de pessoal a qualquer título, ressalvada a reposição decorrente de aposentadoria ou falecimento de servidores das áreas de educação, saúde e segurança;\""
+  },
+  {
+    "id": 172,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Limite Prudencial e Vedações",
+    "dispositivo": "[Art. 22, Parágrafo único, Inciso V]",
+    "afirmativa": "[Art. 22, Parágrafo único, Inciso V] Ultrapassado o limite prudencial, a contratação de horas extras somente será admitida nas hipóteses constitucionalmente referidas pela LRF, não podendo a lei de diretrizes orçamentárias estabelecer outras situações excepcionais.",
+    "gabarito": false,
+    "explicacao": "O dispositivo admite expressamente tanto a hipótese constitucional indicada quanto as situações previstas na lei de diretrizes orçamentárias.\n\nRedação legal: \"V - contratação de hora extra, salvo no caso do disposto no inciso II do § 6º do art. 57 da Constituição e as situações previstas na lei de diretrizes orçamentárias.\""
+  },
+  {
+    "id": 173,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Recondução aos Limites de Pessoal",
+    "dispositivo": "[Art. 23, caput]",
+    "afirmativa": "[Art. 23, caput] Ultrapassado o limite de despesa total com pessoal definido no art. 20 da LRF, o percentual excedente deverá ser eliminado nos dois quadrimestres seguintes, sendo obrigatória a eliminação de pelo menos um terço do excesso no primeiro quadrimestre.",
+    "gabarito": true,
+    "explicacao": "O prazo ordinário para eliminação do excesso é de dois quadrimestres, devendo pelo menos um terço do percentual excedente ser eliminado no primeiro, sem prejuízo das medidas previstas no art. 22.\n\nRedação legal: \"Se a despesa total com pessoal, do Poder ou órgão referido no art. 20, ultrapassar os limites definidos no mesmo artigo, sem prejuízo das medidas previstas no art. 22, o percentual excedente terá de ser eliminado nos dois quadrimestres seguintes, sendo pelo menos um terço no primeiro, adotando-se, entre outras, as providências previstas nos §§ 3º e 4º do art. 169 da Constituição.\""
+  },
+  {
+    "id": 174,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Restrições pelo Descumprimento dos Limites",
+    "dispositivo": "[Art. 23, § 3º]",
+    "afirmativa": "[Art. 23, § 3º] Segundo a redação dada pela LC nº 178/2021, não alcançada a redução da despesa com pessoal no prazo estabelecido, as restrições do § 3º do art. 23 são direcionadas ao Poder ou órgão referido no art. 20, enquanto perdurar o excesso.",
+    "gabarito": true,
+    "explicacao": "A redação dada pela LC nº 178/2021 substituiu a referência genérica ao ente pela referência expressa ao Poder ou órgão referido no art. 20.\n\nRedação legal: \"Não alcançada a redução no prazo estabelecido e enquanto perdurar o excesso, o Poder ou órgão referido no art. 20 não poderá:\""
+  },
+  {
+    "id": 175,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Restrições pelo Descumprimento dos Limites",
+    "dispositivo": "[Art. 23, § 3º, Inciso I]",
+    "afirmativa": "[Art. 23, § 3º, Inciso I] Não alcançada a redução da despesa com pessoal no prazo legal, a restrição prevista no inciso I do § 3º do art. 23 abrange indistintamente as transferências voluntárias e as transferências decorrentes de determinação constitucional.",
+    "gabarito": false,
+    "explicacao": "O inciso I refere-se especificamente às transferências voluntárias. Não estabelece a suspensão indistinta das transferências constitucionalmente obrigatórias.\n\nRedação legal: \"I - receber transferências voluntárias;\""
+  },
+  {
+    "id": 176,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Restrições pelo Descumprimento dos Limites",
+    "dispositivo": "[Art. 23, § 3º, Inciso II]",
+    "afirmativa": "[Art. 23, § 3º, Inciso II] Enquanto perdurar o excesso de despesa com pessoal não eliminado no prazo legal, a vedação relativa à obtenção de garantia de outro ente abrange tanto as garantias diretas quanto as indiretas.",
+    "gabarito": true,
+    "explicacao": "A legislação veda expressamente a obtenção de garantia direta ou indireta de outro ente.\n\nRedação legal: \"II - obter garantia, direta ou indireta, de outro ente;\""
+  },
+  {
+    "id": 177,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Restrições pelo Descumprimento dos Limites",
+    "dispositivo": "[Art. 23, § 3º, Inciso III]",
+    "afirmativa": "[Art. 23, § 3º, Inciso III] Segundo a redação dada pela LC nº 178/2021, a vedação à contratação de operações de crédito decorrente da não eliminação do excesso de despesa com pessoal ressalva exclusivamente as operações destinadas ao refinanciamento da dívida mobiliária e aquelas destinadas à redução das despesas com pessoal.",
+    "gabarito": false,
+    "explicacao": "A redação atual utiliza a expressão pagamento da dívida mobiliária, e não refinanciamento da dívida mobiliária. A expressão refinanciamento constava da redação anterior.\n\nRedação legal: \"III - contratar operações de crédito, ressalvadas as destinadas ao pagamento da dívida mobiliária e as que visem à redução das despesas com pessoal.\""
+  },
+  {
+    "id": 178,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Restrições pelo Descumprimento dos Limites",
+    "dispositivo": "[Art. 23, § 4º]",
+    "afirmativa": "[Art. 23, § 4º] As restrições previstas no § 3º do art. 23 da LRF aplicam-se imediatamente quando a despesa total com pessoal exceder o limite no primeiro quadrimestre do último ano do mandato dos titulares de Poder ou órgão referidos no art. 20.",
+    "gabarito": true,
+    "explicacao": "Nessa hipótese específica, a aplicação das restrições é imediata, não sendo necessário aguardar o transcurso do prazo ordinário de recondução para que incidam.\n\nRedação legal: \"As restrições do § 3º aplicam-se imediatamente se a despesa total com pessoal exceder o limite no primeiro quadrimestre do último ano do mandato dos titulares de Poder ou órgão referidos no art. 20.\""
+  },
+  {
+    "id": 179,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Exceções às Restrições de Pessoal",
+    "dispositivo": "[Art. 23, § 5º]",
+    "afirmativa": "[Art. 23, § 5º] Observadas as demais condições legais, a exceção municipal às restrições previstas no § 3º do art. 23 exige queda de receita real igual ou superior a 10%, em comparação com o correspondente quadrimestre do exercício financeiro anterior.",
+    "gabarito": false,
+    "explicacao": "A legislação exige queda de receita real superior a 10%, não abrangendo a redução de exatamente 10%. Devem ser observadas também as causas especificadas nos incisos e a condição prevista no § 6º.\n\nRedação legal: \"As restrições previstas no § 3º deste artigo não se aplicam ao Município em caso de queda de receita real superior a 10% (dez por cento), em comparação ao correspondente quadrimestre do exercício financeiro anterior, devido a:\""
+  },
+  {
+    "id": 180,
+    "bloco": "Arts. 21 a 23",
+    "tema": "Exceções às Restrições de Pessoal",
+    "dispositivo": "[Art. 23, § 5º, Inciso I]",
+    "afirmativa": "[Art. 23, § 5º, Inciso I] A diminuição das transferências recebidas do Fundo de Participação dos Municípios decorrente da concessão de isenções tributárias pela União constitui uma das causas expressamente previstas pela LRF para a aplicação da exceção municipal às restrições do § 3º do art. 23, observadas as demais condições legais.",
+    "gabarito": true,
+    "explicacao": "A diminuição das transferências do FPM decorrente de isenções tributárias concedidas pela União está expressamente enumerada no inciso I do § 5º.\n\nRedação legal: \"I – diminuição das transferências recebidas do Fundo de Participação dos Municípios decorrente de concessão de isenções tributárias pela União; e\""
   }
 ]
