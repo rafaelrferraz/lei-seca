@@ -1753,5 +1753,140 @@
     "afirmativa": "[Art. 25, § 2º] A utilização de recursos recebidos mediante transferência voluntária em finalidade diversa da pactuada é admitida pela LRF quando a nova destinação também atender ao interesse público.",
     "gabarito": false,
     "explicacao": "O § 2º veda a utilização dos recursos transferidos em finalidade diversa da pactuada, não estabelecendo a exceção apresentada na afirmativa.\n\nRedação legal: \"É vedada a utilização de recursos transferidos em finalidade diversa da pactuada.\""
+  },
+  {
+    "id": 196,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Transferências Voluntárias",
+    "dispositivo": "[Art. 25, § 3º]",
+    "afirmativa": "[Art. 25, § 3º] Para fins de aplicação das sanções de suspensão de transferências voluntárias previstas na LRF, são excepcionadas as transferências relativas a ações de educação, saúde e segurança pública.",
+    "gabarito": false,
+    "explicacao": "As áreas excepcionadas são educação, saúde e assistência social. A segurança pública não integra o rol previsto nesse dispositivo.\n\nRedação legal: \"Para fins da aplicação das sanções de suspensão de transferências voluntárias constantes desta Lei Complementar, excetuam-se aquelas relativas a ações de educação, saúde e assistência social.\""
+  },
+  {
+    "id": 197,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Destinação de Recursos Públicos ao Setor Privado",
+    "dispositivo": "[Art. 26, caput]",
+    "afirmativa": "[Art. 26, caput] A destinação de recursos públicos para cobrir, direta ou indiretamente, necessidades de pessoas físicas ou déficits de pessoas jurídicas exige autorização por lei específica, atendimento às condições estabelecidas na LDO e previsão no orçamento ou em seus créditos adicionais.",
+    "gabarito": true,
+    "explicacao": "Os três requisitos são cumulativos: autorização por lei específica, atendimento às condições da LDO e previsão orçamentária ou em créditos adicionais.\n\nRedação legal: \"A destinação de recursos para, direta ou indiretamente, cobrir necessidades de pessoas físicas ou déficits de pessoas jurídicas deverá ser autorizada por lei específica, atender às condições estabelecidas na lei de diretrizes orçamentárias e estar prevista no orçamento ou em seus créditos adicionais.\""
+  },
+  {
+    "id": 198,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Destinação de Recursos Públicos ao Setor Privado",
+    "dispositivo": "[Art. 26, § 1º]",
+    "afirmativa": "[Art. 26, § 1º] As instituições financeiras e o Banco Central do Brasil estão integralmente excluídos das exigências previstas no caput do art. 26 da LRF, independentemente da natureza das atribuições exercidas.",
+    "gabarito": false,
+    "explicacao": "A exceção relativa às instituições financeiras e ao Banco Central do Brasil restringe-se ao exercício de suas atribuições precípuas. Não se trata de exclusão irrestrita.\n\nRedação legal: \"O disposto no caput aplica-se a toda a administração indireta, inclusive fundações públicas e empresas estatais, exceto, no exercício de suas atribuições precípuas, as instituições financeiras e o Banco Central do Brasil.\""
+  },
+  {
+    "id": 199,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Destinação de Recursos Públicos ao Setor Privado",
+    "dispositivo": "[Art. 26, § 2º]",
+    "afirmativa": "[Art. 26, § 2º] As exigências relativas à destinação de recursos públicos ao setor privado abrangem, entre outras hipóteses, a composição de dívidas, a concessão de subvenções e a participação em constituição ou aumento de capital.",
+    "gabarito": true,
+    "explicacao": "Todas essas operações estão expressamente incluídas no § 2º do art. 26, juntamente com empréstimos, financiamentos, refinanciamentos e respectivas prorrogações.\n\nRedação legal: \"Compreende-se incluída a concessão de empréstimos, financiamentos e refinanciamentos, inclusive as respectivas prorrogações e a composição de dívidas, a concessão de subvenções e a participação em constituição ou aumento de capital.\""
+  },
+  {
+    "id": 200,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Concessão de Crédito ao Setor Privado",
+    "dispositivo": "[Art. 27, caput]",
+    "afirmativa": "[Art. 27, caput] Na concessão de crédito por ente da Federação a pessoa jurídica que não esteja sob seu controle direto ou indireto, os encargos financeiros, comissões e despesas congêneres deverão observar, como regra, o limite mínimo correspondente aos valores definidos em lei ou ao custo de captação.",
+    "gabarito": true,
+    "explicacao": "O caput estabelece que os encargos financeiros, comissões e despesas congêneres não serão inferiores aos definidos em lei ou ao custo de captação.\n\nRedação legal: \"Na concessão de crédito por ente da Federação a pessoa física, ou jurídica que não esteja sob seu controle direto ou indireto, os encargos financeiros, comissões e despesas congêneres não serão inferiores aos definidos em lei ou ao custo de captação.\""
+  },
+  {
+    "id": 201,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Concessão de Crédito ao Setor Privado",
+    "dispositivo": "[Art. 27, Parágrafo único]",
+    "afirmativa": "[Art. 27, Parágrafo único] A concessão de empréstimos ou financiamentos em desacordo com as condições estabelecidas no caput do art. 27 poderá ser autorizada mediante simples previsão do subsídio correspondente na lei orçamentária, dispensada autorização em lei específica.",
+    "gabarito": false,
+    "explicacao": "A previsão do subsídio na lei orçamentária não substitui a autorização em lei específica. Ambas são exigidas pelo dispositivo.\n\nRedação legal: \"Dependem de autorização em lei específica as prorrogações e composições de dívidas decorrentes de operações de crédito, bem como a concessão de empréstimos ou financiamentos em desacordo com o caput, sendo o subsídio correspondente consignado na lei orçamentária.\""
+  },
+  {
+    "id": 202,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Socorro a Instituições Financeiras",
+    "dispositivo": "[Art. 28, caput]",
+    "afirmativa": "[Art. 28, caput] A utilização de recursos públicos para socorrer instituições do Sistema Financeiro Nacional depende de lei específica, inclusive quando o socorro ocorrer mediante empréstimos de recuperação ou financiamentos destinados à mudança de controle acionário.",
+    "gabarito": true,
+    "explicacao": "A exigência de lei específica alcança expressamente essas modalidades de socorro financeiro, inclusive quando utilizados recursos provenientes de operações de crédito.\n\nRedação legal: \"Salvo mediante lei específica, não poderão ser utilizados recursos públicos, inclusive de operações de crédito, para socorrer instituições do Sistema Financeiro Nacional, ainda que mediante a concessão de empréstimos de recuperação ou financiamentos para mudança de controle acionário.\""
+  },
+  {
+    "id": 203,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Socorro a Instituições Financeiras",
+    "dispositivo": "[Art. 28, § 1º]",
+    "afirmativa": "[Art. 28, § 1º] A prevenção de insolvência e de outros riscos das instituições do Sistema Financeiro Nacional ficará obrigatoriamente a cargo de fundos constituídos e mantidos diretamente pela União.",
+    "gabarito": false,
+    "explicacao": "A responsabilidade pela constituição dos fundos e de outros mecanismos de prevenção é atribuída às próprias instituições do Sistema Financeiro Nacional, na forma da lei.\n\nRedação legal: \"A prevenção de insolvência e outros riscos ficará a cargo de fundos, e outros mecanismos, constituídos pelas instituições do Sistema Financeiro Nacional, na forma da lei.\""
+  },
+  {
+    "id": 204,
+    "bloco": "Arts. 25 a 28",
+    "tema": "Socorro a Instituições Financeiras",
+    "dispositivo": "[Art. 28, § 2º]",
+    "afirmativa": "[Art. 28, § 2º] A vedação prevista no caput do art. 28 não impede o Banco Central do Brasil de conceder às instituições financeiras operações de redesconto e de empréstimos de prazo inferior a 360 dias.",
+    "gabarito": true,
+    "explicacao": "O § 2º estabelece expressamente essa ressalva em relação às operações realizadas pelo Banco Central do Brasil.\n\nRedação legal: \"O disposto no caput não proíbe o Banco Central do Brasil de conceder às instituições financeiras operações de redesconto e de empréstimos de prazo inferior a trezentos e sessenta dias.\""
+  },
+  {
+    "id": 205,
+    "bloco": "Arts. 29 a 31",
+    "tema": "Definições de Dívida e Endividamento",
+    "dispositivo": "[Art. 29, Inciso I]",
+    "afirmativa": "[Art. 29, Inciso I] A definição de dívida pública consolidada ou fundada constante do inciso I do art. 29 compreende o montante total das obrigações financeiras do ente da Federação, apurado sem duplicidade, assumidas nas hipóteses legalmente previstas, para amortização em prazo igual ou superior a doze meses.",
+    "gabarito": false,
+    "explicacao": "O inciso I utiliza a expressão prazo superior a doze meses, e não igual ou superior. A inclusão de determinadas operações de prazo inferior a doze meses é tratada separadamente pelo § 3º.\n\nRedação legal: \"I - dívida pública consolidada ou fundada: montante total, apurado sem duplicidade, das obrigações financeiras do ente da Federação, assumidas em virtude de leis, contratos, convênios ou tratados e da realização de operações de crédito, para amortização em prazo superior a doze meses;\""
+  },
+  {
+    "id": 206,
+    "bloco": "Arts. 29 a 31",
+    "tema": "Definições de Dívida e Endividamento",
+    "dispositivo": "[Art. 29, Inciso II]",
+    "afirmativa": "[Art. 29, Inciso II] A dívida pública mobiliária, para os efeitos da LRF, corresponde à dívida pública representada por títulos emitidos pela União, inclusive os do Banco Central do Brasil, pelos Estados e pelos Municípios.",
+    "gabarito": true,
+    "explicacao": "A definição legal de dívida pública mobiliária abrange expressamente os títulos emitidos pelos entes indicados, inclusive os títulos do Banco Central do Brasil.\n\nRedação legal: \"II - dívida pública mobiliária: dívida pública representada por títulos emitidos pela União, inclusive os do Banco Central do Brasil, Estados e Municípios;\""
+  },
+  {
+    "id": 207,
+    "bloco": "Arts. 29 a 31",
+    "tema": "Definições de Dívida e Endividamento",
+    "dispositivo": "[Art. 29, Inciso III]",
+    "afirmativa": "[Art. 29, Inciso III] O conceito de operação de crédito estabelecido pela LRF abrange o arrendamento mercantil e a aquisição financiada de bens, mas exclui as operações assemelhadas que utilizem derivativos financeiros.",
+    "gabarito": false,
+    "explicacao": "A definição legal inclui expressamente as operações assemelhadas, inclusive aquelas realizadas com o uso de derivativos financeiros.\n\nRedação legal: \"III - operação de crédito: compromisso financeiro assumido em razão de mútuo, abertura de crédito, emissão e aceite de título, aquisição financiada de bens, recebimento antecipado de valores provenientes da venda a termo de bens e serviços, arrendamento mercantil e outras operações assemelhadas, inclusive com o uso de derivativos financeiros;\""
+  },
+  {
+    "id": 208,
+    "bloco": "Arts. 29 a 31",
+    "tema": "Definições de Dívida e Endividamento",
+    "dispositivo": "[Art. 29, Inciso IV]",
+    "afirmativa": "[Art. 29, Inciso IV] A concessão de garantia consiste no compromisso de adimplência de obrigação financeira ou contratual assumida por ente da Federação ou entidade a ele vinculada.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz a definição de concessão de garantia estabelecida pelo inciso IV do art. 29 da LRF.\n\nRedação legal: \"IV - concessão de garantia: compromisso de adimplência de obrigação financeira ou contratual assumida por ente da Federação ou entidade a ele vinculada;\""
+  },
+  {
+    "id": 209,
+    "bloco": "Arts. 29 a 31",
+    "tema": "Definições de Dívida e Endividamento",
+    "dispositivo": "[Art. 29, Inciso V]",
+    "afirmativa": "[Art. 29, Inciso V] Para os efeitos da LRF, o refinanciamento da dívida mobiliária corresponde à emissão de títulos para pagamento do principal, acrescido da atualização monetária e dos juros remuneratórios incidentes sobre a dívida.",
+    "gabarito": false,
+    "explicacao": "A definição legal menciona o pagamento do principal acrescido da atualização monetária. Os juros remuneratórios não integram expressamente essa definição.\n\nRedação legal: \"V - refinanciamento da dívida mobiliária: emissão de títulos para pagamento do principal acrescido da atualização monetária.\""
+  },
+  {
+    "id": 210,
+    "bloco": "Arts. 29 a 31",
+    "tema": "Definições de Dívida e Endividamento",
+    "dispositivo": "[Art. 29, § 1º]",
+    "afirmativa": "[Art. 29, § 1º] A assunção, o reconhecimento ou a confissão de dívidas pelo ente da Federação equiparam-se a operações de crédito, sem prejuízo do cumprimento das exigências relativas à geração de despesa previstas nos arts. 15 e 16 da LRF.",
+    "gabarito": true,
+    "explicacao": "O § 1º equipara expressamente essas três hipóteses a operações de crédito e preserva a exigência de cumprimento dos arts. 15 e 16.\n\nRedação legal: \"Equipara-se a operação de crédito a assunção, o reconhecimento ou a confissão de dívidas pelo ente da Federação, sem prejuízo do cumprimento das exigências dos arts. 15 e 16.\""
   }
 ]
