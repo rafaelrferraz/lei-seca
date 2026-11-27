@@ -1078,5 +1078,140 @@
     "afirmativa": "[Art. 19, Inciso I] O limite global da despesa total com pessoal da União corresponde a sessenta por cento de sua receita corrente líquida, adotando-se o mesmo percentual estabelecido para os Estados e Municípios.",
     "gabarito": false,
     "explicacao": "O limite global da União é de 50% da receita corrente líquida. O percentual de 60% aplica-se aos Estados e Municípios, conforme os incisos II e III.\n\nRedação legal: \"União: 50% (cinqüenta por cento);\""
+  },
+  {
+    "id": 121,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Limites da Despesa com Pessoal",
+    "dispositivo": "[Art. 19, Inciso II]",
+    "afirmativa": "[Art. 19, Inciso II] O limite global da despesa total com pessoal dos Estados corresponde a sessenta por cento da respectiva receita corrente líquida.",
+    "gabarito": true,
+    "explicacao": "O limite global estadual é de 60% da receita corrente líquida, não devendo ser confundido com o limite individual atribuído ao Poder Executivo estadual.\n\nRedação legal: \"II - Estados: 60% (sessenta por cento);\""
+  },
+  {
+    "id": 122,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Limites da Despesa com Pessoal",
+    "dispositivo": "[Art. 19, Inciso III]",
+    "afirmativa": "[Art. 19, Inciso III] O limite global da despesa total com pessoal dos Municípios corresponde a cinquenta e quatro por cento da receita corrente líquida, incluídas as despesas dos Poderes Executivo e Legislativo.",
+    "gabarito": false,
+    "explicacao": "O limite global municipal é de 60% da receita corrente líquida. O percentual de 54% corresponde ao limite individual do Poder Executivo municipal, previsto no art. 20.\n\nRedação legal: \"III - Municípios: 60% (sessenta por cento).\""
+  },
+  {
+    "id": 123,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso I]",
+    "afirmativa": "[Art. 19, § 1º, Inciso I] As despesas de indenização por demissão de servidores ou empregados não serão computadas na verificação do atendimento dos limites globais da despesa total com pessoal.",
+    "gabarito": true,
+    "explicacao": "As indenizações por demissão de servidores ou empregados constituem hipótese expressa de exclusão para verificação dos limites do art. 19.\n\nRedação legal: \"I - de indenização por demissão de servidores ou empregados;\""
+  },
+  {
+    "id": 124,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso II]",
+    "afirmativa": "[Art. 19, § 1º, Inciso II] As despesas relativas a programas de incentivo à demissão voluntária deverão ser computadas para verificação dos limites globais da despesa com pessoal, uma vez que decorrem de vínculos funcionais mantidos pelo ente federativo.",
+    "gabarito": false,
+    "explicacao": "Independentemente de sua relação com os vínculos funcionais, as despesas relativas a incentivos à demissão voluntária estão expressamente excluídas da verificação dos limites.\n\nRedação legal: \"II - relativas a incentivos à demissão voluntária;\""
+  },
+  {
+    "id": 125,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso III]",
+    "afirmativa": "[Art. 19, § 1º, Inciso III] As despesas derivadas da aplicação do disposto no inciso II do § 6º do art. 57 da Constituição Federal não serão computadas na verificação do atendimento dos limites definidos no art. 19 da LRF.",
+    "gabarito": true,
+    "explicacao": "A exclusão está expressamente prevista no inciso III do § 1º. A questão restringe-se à remissão constitucional constante da LRF, sem presumir o conteúdo atualizado do dispositivo constitucional referido.\n\nRedação legal: \"III - derivadas da aplicação do disposto no inciso II do § 6º do art. 57 da Constituição;\""
+  },
+  {
+    "id": 126,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso IV]",
+    "afirmativa": "[Art. 19, § 1º, Inciso IV] As despesas com pessoal decorrentes de decisão judicial serão excluídas da verificação dos limites globais da LRF, independentemente do período de competência a que se refiram.",
+    "gabarito": false,
+    "explicacao": "A exclusão exige cumulativamente que a despesa decorra de decisão judicial e seja da competência de período anterior ao período de apuração previsto no § 2º do art. 18.\n\nRedação legal: \"IV - decorrentes de decisão judicial e da competência de período anterior ao da apuração a que se refere o § 2º do art. 18;\""
+  },
+  {
+    "id": 127,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso V]",
+    "afirmativa": "[Art. 19, § 1º, Inciso V] As despesas com pessoal do Distrito Federal e dos Estados do Amapá e de Roraima, custeadas com recursos transferidos pela União na forma das disposições constitucionais expressamente referidas pela LRF, não serão computadas na verificação dos limites do art. 19.",
+    "gabarito": true,
+    "explicacao": "A exclusão abrange os três entes mencionados, desde que as despesas sejam custeadas com os recursos transferidos pela União nas hipóteses legalmente especificadas.\n\nRedação legal: \"V - com pessoal, do Distrito Federal e dos Estados do Amapá e Roraima, custeadas com recursos transferidos pela União na forma dos incisos XIII e XIV do art. 21 da Constituição e do art. 31 da Emenda Constitucional nº 19;\""
+  },
+  {
+    "id": 128,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso VI]",
+    "afirmativa": "[Art. 19, § 1º, Inciso VI] Segundo a redação dada pela LC nº 178/2021, a exclusão das despesas previdenciárias prevista no inciso VI do § 1º do art. 19 alcança apenas as despesas com servidores inativos, não abrangendo aquelas relativas aos pensionistas.",
+    "gabarito": false,
+    "explicacao": "A redação dada pela LC nº 178/2021 inclui expressamente os pensionistas. A exclusão restringe-se à parcela custeada pelas fontes de recursos enumeradas nas alíneas do inciso.\n\nRedação legal: \"VI - com inativos e pensionistas, ainda que pagas por intermédio de unidade gestora única ou fundo previsto no art. 249 da Constituição Federal, quanto à parcela custeada por recursos provenientes:\""
+  },
+  {
+    "id": 129,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso VI, Alínea a]",
+    "afirmativa": "[Art. 19, § 1º, Inciso VI, Alínea a] A parcela das despesas com inativos e pensionistas custeada com recursos provenientes da arrecadação de contribuições dos segurados não será computada na verificação do atendimento dos limites globais da despesa com pessoal.",
+    "gabarito": true,
+    "explicacao": "A arrecadação de contribuições dos segurados constitui uma das fontes de custeio expressamente admitidas para exclusão da parcela correspondente das despesas previdenciárias.\n\nRedação legal: \"a) da arrecadação de contribuições dos segurados;\""
+  },
+  {
+    "id": 130,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso VI, Alínea b]",
+    "afirmativa": "[Art. 19, § 1º, Inciso VI, Alínea b] Os recursos provenientes da compensação financeira prevista no § 9º do art. 201 da Constituição Federal não autorizam a exclusão da parcela correspondente das despesas com inativos e pensionistas para fins de verificação dos limites de pessoal.",
+    "gabarito": false,
+    "explicacao": "A compensação financeira mencionada constitui fonte de recursos expressamente prevista para exclusão da parcela correspondente das despesas com inativos e pensionistas.\n\nRedação legal: \"b) da compensação financeira de que trata o § 9º do art. 201 da Constituição;\""
+  },
+  {
+    "id": 131,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 1º, Inciso VI, Alínea c]",
+    "afirmativa": "[Art. 19, § 1º, Inciso VI, Alínea c] Segundo a redação dada pela LC nº 178/2021, poderá ser excluída da verificação dos limites de pessoal a parcela das despesas com inativos e pensionistas custeada por transferências destinadas a promover o equilíbrio atuarial do regime de previdência, observada a forma definida pelo órgão federal competente.",
+    "gabarito": true,
+    "explicacao": "A redação atualizada prevê especificamente as transferências destinadas ao equilíbrio atuarial do regime de previdência. Não se deve confundir essa hipótese com os aportes destinados à cobertura do déficit financeiro, cuja dedução é vedada pelo § 3º.\n\nRedação legal: \"c) de transferências destinadas a promover o equilíbrio atuarial do regime de previdência, na forma definida pelo órgão do Poder Executivo federal responsável pela orientação, pela supervisão e pelo acompanhamento dos regimes próprios de previdência social dos servidores públicos.\""
+  },
+  {
+    "id": 132,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 2º]",
+    "afirmativa": "[Art. 19, § 2º] Ressalvadas as despesas decorrentes de decisão judicial e da competência de período anterior ao da apuração, as despesas com pessoal decorrentes de sentenças judiciais serão incluídas no limite do respectivo Poder ou órgão referido no art. 20 da LRF.",
+    "gabarito": true,
+    "explicacao": "A regra é a inclusão das despesas decorrentes de sentenças judiciais no limite individual do respectivo Poder ou órgão, observada a exceção do inciso IV do § 1º.\n\nRedação legal: \"Observado o disposto no inciso IV do § 1º, as despesas com pessoal decorrentes de sentenças judiciais serão incluídas no limite do respectivo Poder ou órgão referido no art. 20.\""
+  },
+  {
+    "id": 133,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Exclusões dos Limites de Pessoal",
+    "dispositivo": "[Art. 19, § 3º]",
+    "afirmativa": "[Art. 19, § 3º] A parcela das despesas previdenciárias custeada com recursos aportados pelo ente federativo para cobertura do déficit financeiro dos regimes de previdência poderá ser deduzida para verificação dos limites de pessoal, desde que os aportes sejam realizados por intermédio de fundo específico.",
+    "gabarito": false,
+    "explicacao": "O § 3º veda expressamente a dedução da parcela custeada com aportes destinados à cobertura do déficit financeiro dos regimes de previdência. Não há a exceção relativa à utilização de fundo específico.\n\nRedação legal: \"Na verificação do atendimento dos limites definidos neste artigo, é vedada a dedução da parcela custeada com recursos aportados para a cobertura do déficit financeiro dos regimes de previdência.\""
+  },
+  {
+    "id": 134,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso I, Alínea a]",
+    "afirmativa": "[Art. 20, Inciso I, Alínea a] Na esfera federal, o limite de despesa com pessoal atribuído ao Poder Legislativo corresponde a 2,5% da receita corrente líquida, devendo as despesas do Tribunal de Contas da União ser computadas dentro desse percentual.",
+    "gabarito": true,
+    "explicacao": "O limite federal do Legislativo é de 2,5% da receita corrente líquida e inclui expressamente o Tribunal de Contas da União.\n\nRedação legal: \"a) 2,5% (dois inteiros e cinco décimos por cento) para o Legislativo, incluído o Tribunal de Contas da União;\""
+  },
+  {
+    "id": 135,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Repartição dos Limites de Pessoal",
+    "dispositivo": "[Art. 20, Inciso I, Alínea b]",
+    "afirmativa": "[Art. 20, Inciso I, Alínea b] Na esfera federal, o limite de despesa com pessoal atribuído ao Poder Judiciário corresponde a 5% da receita corrente líquida da União.",
+    "gabarito": false,
+    "explicacao": "O percentual atribuído ao Poder Judiciário federal é de 6% da receita corrente líquida, e não 5%.\n\nRedação legal: \"b) 6% (seis por cento) para o Judiciário;\""
   }
 ]
