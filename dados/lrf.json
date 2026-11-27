@@ -943,5 +943,140 @@
     "afirmativa": "[Art. 16, § 4º, Inciso I] A observância das exigências previstas no caput do art. 16 da LRF constitui condição prévia tanto para o empenho quanto para a licitação de serviços, fornecimento de bens ou execução de obras.",
     "gabarito": true,
     "explicacao": "O dispositivo estabelece a observância prévia das normas do caput para o empenho e para a licitação nas hipóteses enumeradas.\n\nRedação legal: \"As normas do caput constituem condição prévia para: I - empenho e licitação de serviços, fornecimento de bens ou execução de obras;\""
+  },
+  {
+    "id": 106,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Geração da Despesa",
+    "dispositivo": "[Art. 16, § 4º, Inciso II]",
+    "afirmativa": "[Art. 16, § 4º, Inciso II] As exigências previstas no caput do art. 16 da LRF constituem condição prévia para a desapropriação de imóveis urbanos a que se refere o § 3º do art. 182 da Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "Além das hipóteses de empenho e licitação, a legislação estabelece expressamente a observância prévia dessas exigências para a modalidade de desapropriação indicada.\n\nRedação legal: \"As normas do caput constituem condição prévia para: [...] II - desapropriação de imóveis urbanos a que se refere o § 3º do art. 182 da Constituição.\""
+  },
+  {
+    "id": 107,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Despesa Obrigatória de Caráter Continuado",
+    "dispositivo": "[Art. 17, caput]",
+    "afirmativa": "[Art. 17, caput] Considera-se obrigatória de caráter continuado a despesa corrente ou de capital derivada de lei, medida provisória ou ato administrativo normativo que estabeleça obrigação legal de execução por período superior a dois exercícios.",
+    "gabarito": false,
+    "explicacao": "O conceito legal restringe-se às despesas correntes. A questão aborda exclusivamente a literalidade do dispositivo. O PDF contém referências à ADI 6357 e à LC nº 239/2026, sem apresentar seus respectivos conteúdos.\n\nRedação legal: \"Considera-se obrigatória de caráter continuado a despesa corrente derivada de lei, medida provisória ou ato administrativo normativo que fixem para o ente a obrigação legal de sua execução por um período superior a dois exercícios.\""
+  },
+  {
+    "id": 108,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Despesa Obrigatória de Caráter Continuado",
+    "dispositivo": "[Art. 17, § 1º]",
+    "afirmativa": "[Art. 17, § 1º] Os atos que criarem ou aumentarem despesa obrigatória de caráter continuado deverão ser instruídos com estimativa do impacto orçamentário-financeiro, nos termos do inciso I do art. 16, e demonstrar a origem dos recursos destinados ao seu custeio.",
+    "gabarito": true,
+    "explicacao": "A legislação exige cumulativamente a estimativa do impacto orçamentário-financeiro e a demonstração da origem dos recursos para custeio da despesa.\n\nRedação legal: \"Os atos que criarem ou aumentarem despesa de que trata o caput deverão ser instruídos com a estimativa prevista no inciso I do art. 16 e demonstrar a origem dos recursos para seu custeio.\""
+  },
+  {
+    "id": 109,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Despesa Obrigatória de Caráter Continuado",
+    "dispositivo": "[Art. 17, § 2º]",
+    "afirmativa": "[Art. 17, § 2º] Os efeitos financeiros decorrentes da criação ou do aumento de despesa obrigatória de caráter continuado poderão ser compensados, nos períodos seguintes, mediante aumento permanente de receita ou redução temporária de despesa, desde que preservadas as metas de resultados fiscais.",
+    "gabarito": false,
+    "explicacao": "Tanto o aumento de receita quanto a redução de despesa utilizados para compensação devem possuir caráter permanente. A redução temporária não atende à exigência legal.\n\nRedação legal: \"Para efeito do atendimento do § 1º, o ato será acompanhado de comprovação de que a despesa criada ou aumentada não afetará as metas de resultados fiscais previstas no anexo referido no § 1º do art. 4º, devendo seus efeitos financeiros, nos períodos seguintes, ser compensados pelo aumento permanente de receita ou pela redução permanente de despesa.\""
+  },
+  {
+    "id": 110,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Despesa Obrigatória de Caráter Continuado",
+    "dispositivo": "[Art. 17, § 3º]",
+    "afirmativa": "[Art. 17, § 3º] Para fins de compensação dos efeitos financeiros da criação ou do aumento de despesa obrigatória de caráter continuado, considera-se aumento permanente de receita aquele proveniente da elevação de alíquotas, ampliação da base de cálculo, majoração ou criação de tributo ou contribuição.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz as hipóteses expressamente enumeradas pela LRF para caracterização do aumento permanente de receita.\n\nRedação legal: \"Para efeito do § 2º, considera-se aumento permanente de receita o proveniente da elevação de alíquotas, ampliação da base de cálculo, majoração ou criação de tributo ou contribuição.\""
+  },
+  {
+    "id": 111,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Despesa Obrigatória de Caráter Continuado",
+    "dispositivo": "[Art. 17, § 4º]",
+    "afirmativa": "[Art. 17, § 4º] A comprovação de que a despesa obrigatória de caráter continuado não afetará as metas de resultados fiscais, quando acompanhada das premissas e da metodologia de cálculo utilizadas, dispensa o exame de compatibilidade da despesa com as demais normas do PPA e da LDO.",
+    "gabarito": false,
+    "explicacao": "A apresentação das premissas e da metodologia de cálculo não prejudica nem substitui o exame de compatibilidade com as demais normas do PPA e da LDO.\n\nRedação legal: \"A comprovação referida no § 2º, apresentada pelo proponente, conterá as premissas e metodologia de cálculo utilizadas, sem prejuízo do exame de compatibilidade da despesa com as demais normas do plano plurianual e da lei de diretrizes orçamentárias.\""
+  },
+  {
+    "id": 112,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Despesa Obrigatória de Caráter Continuado",
+    "dispositivo": "[Art. 17, § 5º]",
+    "afirmativa": "[Art. 17, § 5º] As medidas destinadas à compensação dos efeitos financeiros da despesa obrigatória de caráter continuado deverão integrar o instrumento que a criar ou aumentar, sendo vedada a execução da despesa antes da implementação dessas medidas.",
+    "gabarito": true,
+    "explicacao": "A LRF exige que as medidas compensatórias integrem o instrumento de criação ou aumento da despesa e sejam implementadas antes de sua execução.\n\nRedação legal: \"A despesa de que trata este artigo não será executada antes da implementação das medidas referidas no § 2º, as quais integrarão o instrumento que a criar ou aumentar.\""
+  },
+  {
+    "id": 113,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Despesa Obrigatória de Caráter Continuado",
+    "dispositivo": "[Art. 17, § 6º]",
+    "afirmativa": "[Art. 17, § 6º] As exigências estabelecidas no § 1º do art. 17 da LRF não se aplicam às despesas destinadas ao serviço da dívida nem ao reajustamento de remuneração de pessoal previsto no inciso X do art. 37 da Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "O dispositivo excepciona expressamente essas duas hipóteses das exigências previstas no § 1º. A exceção não deve ser automaticamente estendida a qualquer aumento de remuneração ou a todas as disposições da LRF.\n\nRedação legal: \"O disposto no § 1º não se aplica às despesas destinadas ao serviço da dívida nem ao reajustamento de remuneração de pessoal de que trata o inciso X do art. 37 da Constituição.\""
+  },
+  {
+    "id": 114,
+    "bloco": "Arts. 15 a 17",
+    "tema": "Despesa Obrigatória de Caráter Continuado",
+    "dispositivo": "[Art. 17, § 7º]",
+    "afirmativa": "[Art. 17, § 7º] A prorrogação de despesa criada por prazo determinado não caracteriza aumento de despesa para fins da LRF, desde que seja mantido o valor originalmente estabelecido.",
+    "gabarito": false,
+    "explicacao": "A legislação considera aumento de despesa a própria prorrogação daquela criada por prazo determinado, sem exigir alteração de seu valor.\n\nRedação legal: \"Considera-se aumento de despesa a prorrogação daquela criada por prazo determinado.\""
+  },
+  {
+    "id": 115,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Despesa Total com Pessoal",
+    "dispositivo": "[Art. 18, caput]",
+    "afirmativa": "[Art. 18, caput] O conceito de despesa total com pessoal abrange os gastos com ativos, inativos e pensionistas, incluindo as diversas espécies remuneratórias, os encargos sociais e as contribuições recolhidas pelo ente às entidades de previdência.",
+    "gabarito": true,
+    "explicacao": "A definição legal é abrangente e inclui despesas remuneratórias, previdenciárias e encargos sociais, relativas aos diferentes vínculos e categorias mencionados no dispositivo.\n\nRedação legal: \"Para os efeitos desta Lei Complementar, entende-se como despesa total com pessoal: o somatório dos gastos do ente da Federação com os ativos, os inativos e os pensionistas, relativos a mandatos eletivos, cargos, funções ou empregos, civis, militares e de membros de Poder, com quaisquer espécies remuneratórias, tais como vencimentos e vantagens, fixas e variáveis, subsídios, proventos da aposentadoria, reformas e pensões, inclusive adicionais, gratificações, horas extras e vantagens pessoais de qualquer natureza, bem como encargos sociais e contribuições recolhidas pelo ente às entidades de previdência.\""
+  },
+  {
+    "id": 116,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Despesa Total com Pessoal",
+    "dispositivo": "[Art. 18, § 1º]",
+    "afirmativa": "[Art. 18, § 1º] Os valores dos contratos de terceirização de mão de obra deverão ser contabilizados como Outras Despesas de Pessoal, independentemente de se referirem ou não à substituição de servidores e empregados públicos.",
+    "gabarito": false,
+    "explicacao": "O dispositivo estabelece essa classificação especificamente para os contratos de terceirização de mão de obra que se refiram à substituição de servidores e empregados públicos.\n\nRedação legal: \"Os valores dos contratos de terceirização de mão-de-obra que se referem à substituição de servidores e empregados públicos serão contabilizados como \"Outras Despesas de Pessoal\".\""
+  },
+  {
+    "id": 117,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Despesa Total com Pessoal",
+    "dispositivo": "[Art. 18, § 2º]",
+    "afirmativa": "[Art. 18, § 2º] A despesa total com pessoal será apurada considerando-se a despesa realizada no mês de referência e nos onze meses imediatamente anteriores, pelo regime de competência, independentemente da realização do empenho.",
+    "gabarito": true,
+    "explicacao": "A apuração compreende um período móvel de doze meses. A redação dada pela LC nº 178/2021 estabelece expressamente a adoção do regime de competência, independentemente de empenho.\n\nRedação legal: \"A despesa total com pessoal será apurada somando-se a realizada no mês em referência com as dos 11 (onze) imediatamente anteriores, adotando-se o regime de competência, independentemente de empenho.\""
+  },
+  {
+    "id": 118,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Despesa Total com Pessoal",
+    "dispositivo": "[Art. 18, § 3º]",
+    "afirmativa": "[Art. 18, § 3º] Para apuração da despesa total com pessoal, deverá ser considerada a remuneração bruta do servidor, admitindo-se a dedução das contribuições previdenciárias obrigatórias e dos valores retidos para atendimento ao teto constitucional.",
+    "gabarito": false,
+    "explicacao": "A regra é a utilização da remuneração bruta, sem qualquer dedução ou retenção. A ressalva expressamente prevista refere-se à redução para atendimento ao teto constitucional, não abrangendo genericamente as contribuições previdenciárias.\n\nRedação legal: \"Para a apuração da despesa total com pessoal, será observada a remuneração bruta do servidor, sem qualquer dedução ou retenção, ressalvada a redução para atendimento ao disposto no art. 37, inciso XI, da Constituição Federal.\""
+  },
+  {
+    "id": 119,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Limites da Despesa com Pessoal",
+    "dispositivo": "[Art. 19, caput]",
+    "afirmativa": "[Art. 19, caput] Os limites globais da despesa total com pessoal estabelecidos pelo art. 19 da LRF são expressos em percentuais da receita corrente líquida e devem ser observados em cada período de apuração e em cada ente da Federação.",
+    "gabarito": true,
+    "explicacao": "A receita corrente líquida constitui a base de cálculo dos limites globais de despesa total com pessoal, cuja observância é exigida em cada período de apuração e para cada ente federativo.\n\nRedação legal: \"Para os fins do disposto no caput do art. 169 da Constituição, a despesa total com pessoal, em cada período de apuração e em cada ente da Federação, não poderá exceder os percentuais da receita corrente líquida, a seguir discriminados:\""
+  },
+  {
+    "id": 120,
+    "bloco": "Arts. 18 a 20",
+    "tema": "Limites da Despesa com Pessoal",
+    "dispositivo": "[Art. 19, Inciso I]",
+    "afirmativa": "[Art. 19, Inciso I] O limite global da despesa total com pessoal da União corresponde a sessenta por cento de sua receita corrente líquida, adotando-se o mesmo percentual estabelecido para os Estados e Municípios.",
+    "gabarito": false,
+    "explicacao": "O limite global da União é de 50% da receita corrente líquida. O percentual de 60% aplica-se aos Estados e Municípios, conforme os incisos II e III.\n\nRedação legal: \"União: 50% (cinqüenta por cento);\""
   }
 ]
