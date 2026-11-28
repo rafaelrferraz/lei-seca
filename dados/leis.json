@@ -12,5 +12,12 @@
     "sigla": "LOM Curitiba",
     "categoria": "Direito Constitucional Municipal",
     "arquivo": "dados/lom-curitiba.json"
+  },
+  {
+    "id": "lc-101-2017-curitiba",
+    "nome": "Lei Complementar Municipal nº 101/2017 - Curitiba",
+    "sigla": "LC 101/2017",
+    "categoria": "Direito Financeiro",
+    "arquivo": "dados/lc-101-2017-curitiba.json"
   }
 ]

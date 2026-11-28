@@ -1,0 +1,1550 @@
+[
+  {
+    "id": 1,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Objeto e fundamento da Lei Complementar Municipal nº 101/2017",
+    "dispositivo": "[Art. 1º, caput]",
+    "afirmativa": "[Art. 1º, caput] A Lei Complementar Municipal nº 101/2017 estabelece normas de finanças públicas para o Município de Curitiba voltadas à responsabilidade na gestão fiscal e previdenciária, com mecanismos de controle e preservação do equilíbrio das contas públicas, fundamentando-se no art. 30, incisos I e II, da Constituição Federal e na Lei Complementar Federal nº 101/2000.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois reproduz com precisão o objeto e os fundamentos normativos previstos no Art. 1º, caput: \"Art. 1º Esta Lei Complementar estabelece normas de finanças públicas no âmbito do Município de Curitiba, voltadas para a responsabilidade na gestão fiscal e previdenciária com a adoção de mecanismos de controle e preservação do equilíbrio das contas públicas, com amparo no art. 30, incisos I e II, da Constituição Federal e na Lei Complementar Federal nº 101, de 4 de maio de 2000.\"."
+  },
+  {
+    "id": 2,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Pressupostos da responsabilidade na gestão fiscal e previdenciária",
+    "dispositivo": "[Art. 1º, § 1º]",
+    "afirmativa": "[Art. 1º, § 1º] A responsabilidade na gestão fiscal e previdenciária pressupõe ação planejada e transparente restrita ao Poder Executivo municipal, abrangendo o cumprimento de metas de resultados e a obediência a limites para renúncia de receita, despesas com pessoal, dívidas consolidada e mobiliária, operações de crédito, concessão de garantia e inscrição em Restos a Pagar.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta ao restringir a ação planejada e transparente ao Poder Executivo municipal. O Art. 1º, § 1º, abrange todos os Poderes, órgãos e entidades do Município: \"§ 1º A responsabilidade na gestão fiscal e previdenciária pressupõe a ação planejada e transparente de todos os Poderes, órgãos e entidades do Município, pela qual se previnam riscos e se corrijam desvios capazes de afetar o equilíbrio das contas públicas (...)\"."
+  },
+  {
+    "id": 3,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Abrangência dos Poderes municipais",
+    "dispositivo": "[Art. 1º, § 2º, inciso I]",
+    "afirmativa": "[Art. 1º, § 2º, inciso I] As referências feitas ao Município de Curitiba na Lei Complementar Municipal nº 101/2017 compreendem tanto o Poder Executivo quanto o Poder Legislativo municipais.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme dispõe expressamente o Art. 1º, § 2º, inciso I: \"§ 2º Nas referências ao Município de Curitiba feitas nesta Lei Complementar estão compreendidos: I - o Poder Executivo e o Poder Legislativo municipais;\"."
+  },
+  {
+    "id": 4,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Abrangência da Administração direta, indireta e serviços sociais autônomos",
+    "dispositivo": "[Art. 1º, § 2º, inciso II]",
+    "afirmativa": "[Art. 1º, § 2º, inciso II] Nas referências ao Município de Curitiba feitas pela Lei Complementar Municipal nº 101/2017, incluem-se a Administração direta, os fundos, as autarquias, as fundações e todas as empresas estatais municipais, excluindo-se, porém, os serviços sociais autônomos.",
+    "gabarito": false,
+    "explicacao": "A afirmativa contém dois erros em relação ao Art. 1º, § 2º, inciso II: o dispositivo alcança apenas as empresas estatais dependentes (e não todas as empresas estatais) e inclui expressamente os serviços sociais autônomos: \"II - a Administração direta, bem como fundos, autarquias, fundações, empresas estatais dependentes e serviços sociais autônomos.\"."
+  },
+  {
+    "id": 5,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Definição de empresa estatal dependente",
+    "dispositivo": "[Art. 2º, inciso I]",
+    "afirmativa": "[Art. 2º, inciso I] Para os efeitos da Lei Complementar Municipal nº 101/2017, caracteriza-se como empresa estatal dependente a empresa controlada que receba do ente controlador recursos financeiros para despesas com pessoal, de custeio em geral ou de capital, inclusive quando tais recursos de capital decorrerem de aumento de participação acionária.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque inclui os recursos provenientes de aumento de participação acionária, que são expressamente excluídos pelo Art. 2º, inciso I: \"I - empresa estatal dependente: empresa controlada que receba do ente controlador recursos financeiros para pagamento de despesas com pessoal ou de custeio em geral ou de capital, excluídos, no último caso, aqueles provenientes de aumento de participação acionária;\"."
+  },
+  {
+    "id": 6,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Definição de receita corrente líquida",
+    "dispositivo": "[Art. 2º, inciso II]",
+    "afirmativa": "[Art. 2º, inciso II] A receita corrente líquida corresponde ao somatório das receitas tributárias, de contribuições, patrimoniais, industriais, agropecuárias, de serviços, transferências correntes e outras receitas correntes, deduzindo-se a contribuição dos servidores para o custeio de seu sistema de previdência e assistência social e as receitas provenientes da compensação financeira prevista no art. 201, § 9º, da Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, refletindo exatamente a composição e as deduções da receita corrente líquida previstas no Art. 2º, inciso II: \"II - receita corrente líquida: somatório das receitas tributárias, de contribuições, patrimoniais, industriais, agropecuárias, de serviços, transferências correntes e outras receitas também correntes, deduzida a contribuição dos servidores para o custeio do seu sistema de previdência e assistência social e as receitas provenientes da compensação financeira citada no § 9º do art. 201 da Constituição Federal.\"."
+  },
+  {
+    "id": 7,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Definição de serviço social autônomo",
+    "dispositivo": "[Art. 2º, inciso III]",
+    "afirmativa": "[Art. 2º, inciso III] Para os fins da Lei Complementar Municipal nº 101/2017, serviço social autônomo é a entidade sem fins lucrativos, dotada de personalidade jurídica de direito público, criada por lei e vinculada ao Município por cooperação mediante contrato de gestão.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto à natureza jurídica da entidade. Segundo o Art. 2º, inciso III, o serviço social autônomo possui personalidade jurídica de direito privado, e não de direito público: \"III - serviço social autônomo: entidade sem fins lucrativos com personalidade jurídica de direito privado, criada por lei e vinculada ao Município por cooperação mediante contrato de gestão.\"."
+  },
+  {
+    "id": 8,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Programação financeira e cronograma de execução mensal de desembolso",
+    "dispositivo": "[Art. 3º, caput]",
+    "afirmativa": "[Art. 3º, caput] Compete ao Poder Executivo, no prazo de até 30 dias contados da aprovação dos orçamentos pela Câmara Municipal, estabelecer a programação financeira e o cronograma de execução mensal de desembolso, nos termos da Lei de Diretrizes Orçamentárias.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao termo inicial do prazo. O Art. 3º, caput, fixa o prazo de até 30 dias após a publicação dos orçamentos, e não após a sua aprovação: \"Art. 3º Até 30 (trinta) dias após a publicação dos orçamentos, nos termos em que dispuser a Lei de Diretrizes Orçamentárias, o Poder Executivo estabelecerá a programação financeira e o cronograma de execução mensal de desembolso.\"."
+  },
+  {
+    "id": 9,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Destinação de recursos legalmente vinculados",
+    "dispositivo": "[Art. 3º, § 1º]",
+    "afirmativa": "[Art. 3º, § 1º] Os recursos legalmente vinculados a finalidade específica devem ser empregados exclusivamente no atendimento ao objeto de sua vinculação, regra que permanece aplicável mesmo quando a utilização ocorrer em exercício financeiro distinto daquele em que se deu o ingresso.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente a regra da vinculação intertemporal prevista no Art. 3º, § 1º: \"§ 1º Os recursos legalmente vinculados a finalidade específica serão utilizados exclusivamente para atender ao objeto de sua vinculação, ainda que em exercício diverso daquele em que ocorrer o ingresso.\"."
+  },
+  {
+    "id": 10,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Contingenciamento preventivo de despesas",
+    "dispositivo": "[Art. 3º, § 2º]",
+    "afirmativa": "[Art. 3º, § 2º] É facultado ao Poder Executivo instituir contingenciamento preventivo das despesas com o objetivo de cobrir riscos e desequilíbrios fiscais decorrentes de despesas extraordinárias ou de frustração na arrecadação de receitas.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois reflete a faculdade atribuída ao Poder Executivo pelo Art. 3º, § 2º: \"§ 2º O Poder Executivo poderá estabelecer o contingenciamento preventivo das despesas, visando à cobertura de riscos e desequilíbrios fiscais, originários de despesas extraordinárias ou da frustração na arrecadação de receitas.\"."
+  },
+  {
+    "id": 11,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Limitação de empenho e movimentação financeira",
+    "dispositivo": "[Art. 4º, caput]",
+    "afirmativa": "[Art. 4º, caput] Constatado, ao término de um quadrimestre, que a realização da receita poderá não comportar o cumprimento das metas de resultado primário ou nominal previstas no Anexo de Metas Fiscais, os Poderes deverão promover, por ato próprio e nos 30 dias subsequentes, limitação de empenho e movimentação financeira.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto à periodicidade da verificação. O Art. 4º, caput, estabelece a apuração ao final de um bimestre, e não de um quadrimestre: \"Art. 4º Se verificado, ao final de um bimestre, que a realização da receita poderá não comportar o cumprimento das metas de resultado primário ou nominal estabelecidas no Anexo de Metas Fiscais, nos termos da Lei Complementar Federal nº 101, de 4 de maio de 2000, os Poderes promoverão, por ato próprio e nos montantes necessários, nos 30 (trinta) dias subsequentes, limitação de empenho e movimentação financeira, segundo os critérios fixados pela Lei de Diretrizes Orçamentárias e por esta Lei Complementar.\"."
+  },
+  {
+    "id": 12,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Iniciativa e proporcionalidade da limitação de empenho",
+    "dispositivo": "[Art. 5º, caput]",
+    "afirmativa": "[Art. 5º, caput] A limitação de empenho e movimentação financeira prevista no art. 4º depende de iniciativa de cada Poder e deve observar proporcionalidade em relação à respectiva participação orçamentária, conforme dispuser a Lei de Diretrizes Orçamentárias.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o critério estabelecido no Art. 5º, caput: \"Art. 5º A limitação de empenho e movimentação financeira de que trata o art. 4º será feita por iniciativa de cada Poder, de forma proporcional à respectiva participação orçamentária, nos termos da Lei de Diretrizes Orçamentárias.\"."
+  },
+  {
+    "id": 13,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Recomposição das dotações limitadas",
+    "dispositivo": "[Art. 5º, § 1º]",
+    "afirmativa": "[Art. 5º, § 1º] A recomposição das dotações cujos empenhos foram limitados exige o restabelecimento integral da receita prevista, ocorrendo de forma proporcional às reduções efetivadas.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois o Art. 5º, § 1º, admite a recomposição proporcional ainda que o restabelecimento da receita prevista seja apenas parcial: \"§ 1º No caso de restabelecimento da receita prevista, ainda que parcial, a recomposição das dotações cujos empenhos foram limitados dar-se-á de forma proporcional às reduções efetivadas.\"."
+  },
+  {
+    "id": 14,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Despesas imunes à limitação de empenho",
+    "dispositivo": "[Art. 5º, § 2º]",
+    "afirmativa": "[Art. 5º, § 2º] Ficam excluídas da limitação de empenho tanto as despesas destinadas ao pagamento do serviço da dívida quanto aquelas cuja redução acarrete inobservância de índices constitucionais ou legais.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde exatamente às ressalvas do Art. 5º, § 2º: \"§ 2º Não serão objeto de limitação as despesas que impliquem a inobservância dos índices constitucionais e legais e aquelas destinadas ao pagamento do serviço da dívida.\"."
+  },
+  {
+    "id": 15,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vedação de aumento de despesa com pessoal durante limitação de empenho",
+    "dispositivo": "[Art. 5º, § 3º]",
+    "afirmativa": "[Art. 5º, § 3º] Durante o período em que subsistir a necessidade de limitação de empenho, é vedado ao Chefe do Poder Executivo praticar ato que implique aumento das despesas com pessoal, ressalvada autorização específica do Poder Legislativo.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta ao inserir uma ressalva inexistente no texto legal. O Art. 5º, § 3º, estabelece a vedação sem exceção: \"§ 3º Enquanto houver necessidade da limitação de empenho prevista no caput, será vedado ao Chefe do Poder Executivo a prática de ato que implique aumento das despesas com pessoal.\"."
+  },
+  {
+    "id": 16,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Natureza jurídica de saldos financeiros oriundos de impostos",
+    "dispositivo": "[Art. 6º, caput]",
+    "afirmativa": "[Art. 6º, caput] Para os fins do art. 167, inciso IV, da Constituição Federal, conservam a natureza de receita de impostos os saldos financeiros de Poder, órgão ou fundo originados de transferências de recursos provenientes da arrecadação de impostos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente a regra do Art. 6º, caput: \"Art. 6º Para os fins do disposto no art. 167, inciso IV, da Constituição Federal, possuem natureza de receita de impostos os saldos financeiros de Poder, órgão ou fundo originados de transferências de recursos provenientes da arrecadação de impostos.\"."
+  },
+  {
+    "id": 17,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vedação de assunção de obrigação de despesa em final de mandato",
+    "dispositivo": "[Art. 7º, caput]",
+    "afirmativa": "[Art. 7º, caput] Nos últimos dois quadrimestres de seu mandato, é vedado ao titular de Poder ou órgão referido no art. 1º, § 2º, contrair obrigação de despesa que não possa ser cumprida integralmente dentro do mandato, ou que possua parcelas a serem pagas no exercício seguinte sem suficiente disponibilidade de caixa para esse fim.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e sintetiza exatamente a vedação prevista no Art. 7º, caput: \"Art. 7º É vedado ao titular de Poder ou órgão referido no § 2º do art. 1º, nos últimos dois quadrimestres do seu mandato, contrair obrigação de despesa que não possa ser cumprida integralmente dentro dele, ou que tenha parcelas a serem pagas no exercício seguinte sem que haja suficiente disponibilidade de caixa para este efeito.\"."
+  },
+  {
+    "id": 18,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exceção relativa a serviços contínuos em final de mandato",
+    "dispositivo": "[Art. 7º, § 1º, inciso I]",
+    "afirmativa": "[Art. 7º, § 1º, inciso I] Não configura contração de obrigação de despesa vedada nos últimos dois quadrimestres do mandato a celebração de contrato ou ajuste do qual decorram despesas relativas a serviço contínuo, ainda que novo, desde que essencial à manutenção da Administração em condições de eficiência.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque o Art. 7º, § 1º, inciso I, exige que o serviço contínuo seja preexistente, além de essencial à manutenção da Administração em condições de eficiência: \"§ 1º Não se considera contração de obrigação de despesa, para os fins da proibição de que trata o caput, a celebração de contrato, de outros ajustes ou a prática de ato do qual decorram: I - despesas relativas a serviço contínuo, desde que preexistente e essencial à manutenção da Administração em condições de eficiência;\"."
+  },
+  {
+    "id": 19,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exceção relativa à calamidade pública em final de mandato",
+    "dispositivo": "[Art. 7º, § 1º, inciso II]",
+    "afirmativa": "[Art. 7º, § 1º, inciso II] Para fins da proibição de contrair despesas nos últimos dois quadrimestres do mandato, não se considera contração de obrigação de despesa o ato do qual decorram despesas assumidas para o enfrentamento de situação de calamidade pública, bastando o seu reconhecimento por decreto do Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao órgão competente para o reconhecimento da calamidade pública. O Art. 7º, § 1º, inciso II, exige que a situação de calamidade pública seja reconhecida pelo Poder Legislativo: \"II - despesas assumidas para o enfrentamento de situação de calamidade pública, reconhecida pelo Poder Legislativo.\"."
+  },
+  {
+    "id": 20,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Disponibilidade de caixa nas hipóteses excepcionais de final de mandato",
+    "dispositivo": "[Art. 7º, § 2º, inciso I]",
+    "afirmativa": "[Art. 7º, § 2º, inciso I] Nas hipóteses excepcionais de serviços contínuos preexistentes e de calamidade pública previstas no art. 7º, § 1º, o dever do titular de Poder ou órgão restringe-se a assegurar disponibilidade de caixa para o pagamento de todas as despesas liquidadas e empenhadas até o término do mandato.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o disposto no Art. 7º, § 2º, inciso I: \"§ 2º Nas hipóteses do § 1º: I - a obrigação do titular de Poder ou órgão referido no § 2º do art. 1º limitar-se-á a providenciar disponibilidade de caixa para o pagamento de todas as despesas liquidadas e empenhadas até o final do mandato;\"."
+  },
+  {
+    "id": 21,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Execução de despesas vincendas no exercício seguinte",
+    "dispositivo": "[Art. 7º, § 2º, inciso II]",
+    "afirmativa": "[Art. 7º, § 2º, inciso II] Nas hipóteses excepcionais do art. 7º, § 1º, as despesas vincendas no ano seguinte deverão ser executadas com recursos orçamentários correspondentes ao respectivo exercício.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 7º, § 2º, inciso II: \"§ 2º Nas hipóteses do § 1º: (...) II - as despesas vincendas no ano seguinte serão executadas com recursos orçamentários relativos ao respectivo exercício.\"."
+  },
+  {
+    "id": 22,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Irregularidade e lesividade na geração de despesa",
+    "dispositivo": "[Art. 8º, caput]",
+    "afirmativa": "[Art. 8º, caput] Reputa-se não autorizada, irregular e lesiva ao patrimônio público a geração de despesa ou a assunção de obrigação que descumpra o disposto nos arts. 10, 11, 12 e 13 da Lei Complementar Municipal nº 101/2017.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois reproduz exatamente as consequências e a remissão normativa do Art. 8º, caput: \"Art. 8º Será considerada não autorizada, irregular e lesiva ao patrimônio público a geração de despesa ou assunção de obrigação que não atenda o disposto nos arts. 10, 11, 12 e 13 desta Lei Complementar.\"."
+  },
+  {
+    "id": 23,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Estimativa de impacto orçamentário-financeiro",
+    "dispositivo": "[Art. 9º, inciso I]",
+    "afirmativa": "[Art. 9º, inciso I] A criação, expansão ou aperfeiçoamento da atuação estatal por meio de novos programas, projetos ou ações que acarretem aumento de despesa deve ser acompanhada de estimativa do impacto orçamentário-financeiro abrangendo o exercício em que deva entrar em vigor e os três exercícios subsequentes.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao horizonte temporal da estimativa. Nos termos do Art. 9º, inciso I, da Lei Complementar Municipal nº 101/2017, exige-se a estimativa para o exercício de entrada em vigor e os dois subsequentes, e não três: \"I - estimativa do impacto orçamentário-financeiro no exercício em que deva entrar em vigor e nos dois subsequentes;\"."
+  },
+  {
+    "id": 24,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Declaração do ordenador da despesa",
+    "dispositivo": "[Art. 9º, inciso II]",
+    "afirmativa": "[Art. 9º, inciso II] O aumento de despesa decorrente de novos programas, projetos ou ações estatais exige declaração do ordenador da despesa atestando, cumulativamente, a adequação orçamentária e financeira com a Lei Orçamentária Anual e a compatibilidade com o Plano Plurianual e com a Lei de Diretrizes Orçamentárias.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois reproduz fielmente a exigência cumulativa prevista no Art. 9º, inciso II: \"II - declaração do ordenador da despesa de que o aumento tem adequação orçamentária e financeira com a Lei Orçamentária Anual e compatibilidade com o Plano Plurianual e com a Lei de Diretrizes Orçamentárias;\"."
+  },
+  {
+    "id": 25,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Comprovação dos limites de despesas com pessoal",
+    "dispositivo": "[Art. 9º, inciso III]",
+    "afirmativa": "[Art. 9º, inciso III] Para a geração de nova despesa decorrente de expansão da atuação estatal, exige-se comprovação de que o Poder ou órgão não excedeu, no exercício financeiro anterior, os limites de despesas com pessoal fixados no art. 15 da Lei Complementar Municipal nº 101/2017 e nos arts. 20 e 22, parágrafo único, da Lei Complementar Federal nº 101/2000.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao marco temporal de verificação dos limites de pessoal. O Art. 9º, inciso III, refere-se ao quadrimestre anterior, e não ao exercício financeiro anterior: \"III - comprovação de que o Poder ou órgão não excedeu, até o quadrimestre anterior, os limites de despesas com pessoal estabelecidos no art. 15 desta Lei Complementar, bem como no art. 20 e no parágrafo único do art. 22, ambos da Lei Complementar Federal nº 101, de 4 de maio de 2000;\"."
+  },
+  {
+    "id": 26,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Estimativa de despesas de custeio essenciais e relatório de empenhos",
+    "dispositivo": "[Art. 9º, inciso IV]",
+    "afirmativa": "[Art. 9º, inciso IV] A expansão da atuação estatal que implique aumento de despesa deve ser instruída com estimativa, nos limites da disponibilidade orçamentária, de todas as despesas de custeio essenciais ao funcionamento do órgão proponente, acompanhada de relatório sintético de todos os empenhos de despesas já contraídas com serviços contínuos necessários à manutenção da Administração cuja execução esteja prevista para o período de competência.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde integralmente ao disposto no Art. 9º, inciso IV: \"IV - estimativa, nos limites da disponibilidade orçamentária, de todas as despesas de custeio essenciais ao funcionamento do órgão proponente, acompanhada de relatório com a síntese de todos os empenhos relativos às despesas já contraídas com serviços contínuos e necessários à manutenção da Administração e com execução prevista para o período de competência.\"."
+  },
+  {
+    "id": 27,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Conceito de despesa adequada com a Lei Orçamentária Anual",
+    "dispositivo": "[Art. 9º, § 1º, inciso I]",
+    "afirmativa": "[Art. 9º, § 1º, inciso I] Considera-se adequada com a Lei Orçamentária Anual a despesa que, além de compatível com a programação financeira em vigor, seja objeto de dotação específica e suficiente ou esteja abrangida por crédito genérico, desde que, somadas todas as despesas da mesma espécie realizadas e a realizar previstas no programa de trabalho, não sejam ultrapassados os limites fixados para o exercício.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois reúne os requisitos exigidos pelo Art. 9º, § 1º, inciso I: \"I - adequada com a Lei Orçamentária Anual a despesa objeto de dotação específica e suficiente, ou que esteja abrangida por crédito genérico, de forma que somadas todas as despesas da mesma espécie, realizadas e a realizar, previstas no programa de trabalho, não sejam ultrapassados os limites estabelecidos para o exercício e que seja compatível com a programação financeira em vigor;\"."
+  },
+  {
+    "id": 28,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Conceito de despesa compatível com o PPA e a LDO",
+    "dispositivo": "[Art. 9º, § 1º, inciso II]",
+    "afirmativa": "[Art. 9º, § 1º, inciso II] Para os fins da Lei Complementar Municipal nº 101/2017, reputa-se compatível com o Plano Plurianual e com a Lei de Diretrizes Orçamentárias a despesa que se conforme às metas e prioridades previstas nesses instrumentos, ainda que pontualmente divirja de alguma de suas disposições acessórias.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 9º, § 1º, inciso II, exige conformidade com diretrizes, objetivos, prioridades e metas, vedando a infração a qualquer disposição desses instrumentos: \"II - compatível com o Plano Plurianual e a Lei de Diretrizes Orçamentárias a despesa que se conforme às diretrizes, objetivos, prioridades e metas previstos nesses instrumentos e não infrinja qualquer de suas disposições;\"."
+  },
+  {
+    "id": 29,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Conceito de despesa ajustada às normas de responsabilidade fiscal",
+    "dispositivo": "[Art. 9º, § 1º, inciso III]",
+    "afirmativa": "[Art. 9º, § 1º, inciso III] Enquadra-se como ajustada às normas de responsabilidade fiscal a despesa cujo pagamento não comprometa as disponibilidades orçamentárias indispensáveis tanto ao atendimento de despesas previamente contratadas quanto ao custeio de serviços contínuos necessários à manutenção da Administração.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, refletindo exatamente a definição do Art. 9º, § 1º, inciso III: \"III - ajustada às normas de responsabilidade fiscal a despesa cujo pagamento não prejudique as disponibilidades orçamentárias necessárias ao atendimento de despesas anteriormente contratadas e das despesas com serviços contínuos e necessários à manutenção da Administração.\"."
+  },
+  {
+    "id": 30,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Premissas e metodologia de cálculo da estimativa de impacto",
+    "dispositivo": "[Art. 9º, § 2º]",
+    "afirmativa": "[Art. 9º, § 2º] A apresentação das premissas e da metodologia de cálculo utilizadas é exigência legal vinculada exclusivamente à estimativa das despesas de custeio essenciais do órgão proponente prevista no inciso IV do caput do art. 9º.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 9º, § 2º, vincula a apresentação das premissas e metodologia de cálculo à estimativa do impacto orçamentário-financeiro prevista no inciso I do caput, e não ao inciso IV: \"§ 2º A estimativa de que trata o inciso I do caput deste artigo será acompanhada das premissas e metodologia de cálculo utilizadas.\"."
+  },
+  {
+    "id": 31,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Ressalva aplicável às despesas irrelevantes",
+    "dispositivo": "[Art. 9º, § 3º]",
+    "afirmativa": "[Art. 9º, § 3º] Ficam ressalvadas das exigências do art. 9º as despesas consideradas irrelevantes, assim entendidas as dispensáveis de processo licitatório nos termos do art. 24, inciso II, da Lei nº 8.666/1993, bem como aquelas que vierem a ser assim definidas na Lei de Diretrizes Orçamentárias.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois reproduz com precisão as duas hipóteses de despesa irrelevante previstas no Art. 9º, § 3º: \"§ 3º Ressalva-se do disposto neste artigo a despesa considerada irrelevante, entendida como aquela dispensável de processo licitatório, nos termos do art. 24, inciso II, da Lei nº 8.666, de 21 de junho de 1993, e aquelas que vierem a ser assim definidas na Lei de Diretrizes Orçamentárias.\"."
+  },
+  {
+    "id": 32,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Condição prévia para empenho e licitação",
+    "dispositivo": "[Art. 9º, § 4º, inciso I]",
+    "afirmativa": "[Art. 9º, § 4º, inciso I] As normas do caput e dos incisos do art. 9º constituem condição prévia para o empenho e a licitação de serviços e de fornecimento de bens, não alcançando, contudo, a execução de obras.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois a execução de obras está expressamente abrangida pela condição prévia estabelecida no Art. 9º, § 4º, inciso I: \"§ 4º As normas do caput e incisos deste artigo constituem condição prévia para: I - empenho e licitação de serviços, fornecimento de bens e execução de obras;\"."
+  },
+  {
+    "id": 33,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Condição prévia para desapropriação de imóveis urbanos",
+    "dispositivo": "[Art. 9º, § 4º, inciso II]",
+    "afirmativa": "[Art. 9º, § 4º, inciso II] O cumprimento das normas do caput e dos incisos do art. 9º é condição prévia tanto para a celebração de desapropriação amigável quanto para a propositura de ação de desapropriação de imóveis urbanos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde literalmente ao previsto no Art. 9º, § 4º, inciso II: \"§ 4º As normas do caput e incisos deste artigo constituem condição prévia para: (...) II - celebração de desapropriação amigável ou propositura de ação de desapropriação de imóveis urbanos.\"."
+  },
+  {
+    "id": 34,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Requisitos prévios para implementação de equipamentos públicos",
+    "dispositivo": "[Art. 10, caput]",
+    "afirmativa": "[Art. 10, caput] Antes da instauração de procedimentos licitatórios e da celebração de convênios ou empréstimos, projetos de implementação de equipamentos públicos destinados à prestação de serviços aptos a gerar despesas de pessoal ou de custeio devem conter dados descritivos e analíticos sobre suas características operacionais, cujo rol legal de elementos obrigatórios, quando aplicáveis, possui natureza exemplificativa.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta. O Art. 10, caput, estabelece o momento prévio, o alcance aos projetos que possam gerar despesas de pessoal ou de custeio e o caráter não exaustivo do rol: \"Art. 10 Anteriormente à instauração de procedimentos licitatórios e à celebração de convênios ou empréstimos, projetos que versem sobre a implementação de equipamentos públicos destinados à prestação de serviços que possam gerar despesas de pessoal ou de custeio devem estar acompanhados de dados descritivos e analíticos acerca das características operacionais do equipamento a ser implementado, entre as quais, caso aplicáveis, e de forma não exaustiva, figurarão necessariamente as seguintes:\"."
+  },
+  {
+    "id": 35,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Objetivos do projeto e compatibilidade orçamentária",
+    "dispositivo": "[Art. 10, inciso I]",
+    "afirmativa": "[Art. 10, inciso I] Os dados descritivos e analíticos que acompanham projetos de implementação de equipamentos públicos devem indicar os objetivos do projeto e sua compatibilidade com a Lei de Diretrizes Orçamentárias.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao instrumento orçamentário indicado. O Art. 10, inciso I, exige a compatibilidade com o Plano Plurianual, e não com a Lei de Diretrizes Orçamentárias: \"I - objetivos do projeto e compatibilidade com o Plano Plurianual;\"."
+  },
+  {
+    "id": 36,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Cronograma no quadro de desembolso",
+    "dispositivo": "[Art. 10, inciso II, alínea a]",
+    "afirmativa": "[Art. 10, inciso II, alínea a] O quadro de desembolso para utilização dos recursos em projetos de implementação de equipamentos públicos deve contemplar, quando aplicável, o cronograma do projeto.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme dispõe o Art. 10, inciso II, alínea a: \"II - quadro de desembolso para utilização dos recursos, incluindo: a) cronograma do projeto;\"."
+  },
+  {
+    "id": 37,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Custos no quadro de desembolso",
+    "dispositivo": "[Art. 10, inciso II, alínea b]",
+    "afirmativa": "[Art. 10, inciso II, alínea b] No quadro de desembolso para utilização dos recursos de projetos de equipamentos públicos, exige-se a discriminação dos custos de implantação, ficando os custos de operação excluídos desse quadro específico.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois o Art. 10, inciso II, alínea b, inclui expressamente tanto os custos de implantação quanto os de operação: \"II - quadro de desembolso para utilização dos recursos, incluindo: (...) b) custos de implantação e operação;\"."
+  },
+  {
+    "id": 38,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Fontes de financiamento no quadro de desembolso",
+    "dispositivo": "[Art. 10, inciso II, alínea c]",
+    "afirmativa": "[Art. 10, inciso II, alínea c] As fontes de financiamento do empreendimento devem figurar, caso aplicáveis, no quadro de desembolso para utilização dos recursos que instrui projetos de implementação de equipamentos públicos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, nos termos do Art. 10, inciso II, alínea c: \"II - quadro de desembolso para utilização dos recursos, incluindo: (...) c) fontes de financiamento;\"."
+  },
+  {
+    "id": 39,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Garantias de cumprimento das obrigações",
+    "dispositivo": "[Art. 10, inciso II, alínea d]",
+    "afirmativa": "[Art. 10, inciso II, alínea d] A indicação das garantias de cumprimento das obrigações a serem assumidas é elemento dispensado do quadro de desembolso para utilização dos recursos em projetos de implementação de equipamentos públicos.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. As garantias de cumprimento das obrigações a serem assumidas constam expressamente como item do quadro de desembolso no Art. 10, inciso II, alínea d: \"II - quadro de desembolso para utilização dos recursos, incluindo: (...) d) garantias de cumprimento das obrigações a serem assumidas.\"."
+  },
+  {
+    "id": 40,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Demanda e estimativa de atendimento dos usuários",
+    "dispositivo": "[Art. 10, inciso III]",
+    "afirmativa": "[Art. 10, inciso III] Os projetos de implementação de equipamentos públicos abrangidos pelo art. 10 devem contemplar, quando aplicável, a demanda a ser suprida e a estimativa de atendimento dos usuários.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 10, inciso III: \"III - demanda a ser suprida e estimativa de atendimento dos usuários;\"."
+  },
+  {
+    "id": 41,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Projeção de despesas com pessoal",
+    "dispositivo": "[Art. 10, inciso IV]",
+    "afirmativa": "[Art. 10, inciso IV] Embora o art. 10 alcance projetos capazes de gerar despesas de pessoal, a projeção dessas despesas não integra os dados descritivos e analíticos exigidos previamente à instauração da licitação.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 10, inciso IV, inclui expressamente a projeção de despesas com pessoal entre os dados exigidos: \"IV - projeção de despesas com pessoal;\"."
+  },
+  {
+    "id": 42,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Investimentos pré-operacionais",
+    "dispositivo": "[Art. 10, inciso V]",
+    "afirmativa": "[Art. 10, inciso V] Os investimentos pré-operacionais integram, quando aplicáveis, os dados descritivos e analíticos que devem acompanhar projetos de implementação de equipamentos públicos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, nos exatos termos do Art. 10, inciso V: \"V - investimentos pré-operacionais;\"."
+  },
+  {
+    "id": 43,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Projeção de custos fixos operacionais mensais",
+    "dispositivo": "[Art. 10, inciso VI]",
+    "afirmativa": "[Art. 10, inciso VI] Entre os dados analíticos exigidos para projetos de implementação de equipamentos públicos, a lei determina a apresentação da projeção de custos variáveis operacionais anuais.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 10, inciso VI, exige a projeção de custos fixos operacionais mensais, e não custos variáveis operacionais anuais: \"VI - projeção de custos fixos operacionais mensais;\"."
+  },
+  {
+    "id": 44,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Projeção de custos com conservação e manutenção",
+    "dispositivo": "[Art. 10, inciso VII]",
+    "afirmativa": "[Art. 10, inciso VII] Os projetos de implementação de equipamentos públicos sujeitos ao art. 10 devem estar acompanhados, quando aplicável, da projeção de custos com conservação e manutenção.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, refletindo o disposto no Art. 10, inciso VII: \"VII - projeção de custos com conservação e manutenção;\"."
+  },
+  {
+    "id": 45,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Projeção de cumprimento dos limites de despesas com pessoal da LRF",
+    "dispositivo": "[Art. 10, inciso VIII]",
+    "afirmativa": "[Art. 10, inciso VIII] Os projetos de implementação de equipamentos públicos devem conter projeção do cumprimento dos limites de endividamento consolidado previstos na Lei Complementar Federal nº 101/2000.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 10, inciso VIII, exige projeção do cumprimento dos limites de despesas com pessoal da Lei Complementar Federal nº 101/2000, e não dos limites de endividamento consolidado: \"VIII - projeção do cumprimento dos limites de despesas com pessoal da Lei Complementar Federal nº 101, de 4 de maio de 2000;\"."
+  },
+  {
+    "id": 46,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Análises comparativas com outros Municípios",
+    "dispositivo": "[Art. 10, inciso IX]",
+    "afirmativa": "[Art. 10, inciso IX] Entre os dados analíticos previstos para projetos de implementação de equipamentos públicos, incluem-se, caso aplicáveis, análises comparativas com experiências de outros Municípios na implementação de equipamentos similares ao pretendido.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme prevê o Art. 10, inciso IX: \"IX - análises comparativas com experiências de outros Municípios na implementação de equipamentos similares ao pretendido;\"."
+  },
+  {
+    "id": 47,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Série histórica de recursos destinados ao órgão",
+    "dispositivo": "[Art. 10, inciso X]",
+    "afirmativa": "[Art. 10, inciso X] Os dados descritivos e analíticos de projetos de implementação de equipamentos públicos devem trazer apenas o montante de recursos destinados ao órgão no orçamento do exercício imediatamente anterior.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 10, inciso X, exige série histórica de recursos destinados ao órgão nos orçamentos de exercícios anteriores, e não apenas do exercício imediatamente anterior: \"X - série histórica de recursos destinados ao órgão nos orçamentos de exercícios anteriores.\"."
+  },
+  {
+    "id": 48,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Conceito de despesa obrigatória de caráter continuado",
+    "dispositivo": "[Art. 11, caput]",
+    "afirmativa": "[Art. 11, caput] Considera-se obrigatória de caráter continuado a despesa corrente ou de capital derivada de lei ou ato administrativo normativo que fixe para o Município a obrigação legal de sua execução por período superior a dois exercícios.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque inclui despesa de capital. O Art. 11, caput, restringe o conceito à despesa corrente: \"Art. 11. Considera-se obrigatória de caráter continuado a despesa corrente derivada de lei ou ato administrativo normativo que fixe para o Município a obrigação legal de sua execução por um período superior a dois exercícios.\"."
+  },
+  {
+    "id": 49,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Instrução dos atos que criarem ou aumentarem despesa continuada",
+    "dispositivo": "[Art. 11, § 1º]",
+    "afirmativa": "[Art. 11, § 1º] Os atos que criarem ou aumentarem despesa obrigatória de caráter continuado devem ser instruídos com a estimativa e a comprovação previstas nos incisos I e III do art. 10, bem como com a demonstração da origem dos recursos para o seu custeio.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente as exigências do Art. 11, § 1º: \"§ 1º Os atos que criarem ou aumentarem despesa de que trata o caput deverão ser instruídos com a estimativa e a comprovação referidas nos incisos I e III do art. 10 e com a demonstração da origem dos recursos para seu custeio.\"."
+  },
+  {
+    "id": 50,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Comprovação de não afetação de metas e compensação financeira",
+    "dispositivo": "[Art. 11, § 2º]",
+    "afirmativa": "[Art. 11, § 2º] O ato de criação ou aumento de despesa obrigatória de caráter continuado deve ser acompanhado de comprovação de que não afetará as metas de resultados fiscais previstas no anexo referido no art. 4º, §§ 1º e 2º, da Lei Complementar Federal nº 101/2000, compensando-se seus efeitos financeiros nos períodos seguintes por aumento permanente de receita ou redução permanente de despesa.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde integralmente ao Art. 11, § 2º: \"§ 2º Para efeito do atendimento do disposto no § 1º, o ato será acompanhado de comprovação de que a despesa criada ou aumentada não afetará as metas de resultados fiscais previstas no anexo referido no art. 4º, §§ 1º e 2º, da Lei Complementar Federal nº 101, de 4 de maio de 2000, devendo seus efeitos financeiros, nos períodos seguintes, ser compensados pelo aumento permanente de receita ou pela redução permanente de despesa.\"."
+  },
+  {
+    "id": 51,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Conceito de aumento permanente de receita",
+    "dispositivo": "[Art. 11, § 3º]",
+    "afirmativa": "[Art. 11, § 3º] Para fins de compensação de despesa obrigatória de caráter continuado, entende-se por aumento permanente de receita o decorrente da elevação de alíquotas, ampliação da base de cálculo, majoração ou criação de tributo ou contribuição, ou redução de incentivos fiscais.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois enumera exatamente as hipóteses previstas no Art. 11, § 3º: \"§ 3º Para efeito do disposto no § 2º, considera-se aumento permanente de receita o proveniente da elevação de alíquotas, ampliação da base de cálculo, majoração ou criação de tributo ou contribuição, ou redução de incentivos fiscais.\"."
+  },
+  {
+    "id": 52,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Premissas, metodologia e compatibilidade com PPA e LDO",
+    "dispositivo": "[Art. 11, § 4º]",
+    "afirmativa": "[Art. 11, § 4º] A apresentação, pelo proponente, das premissas e da metodologia de cálculo na comprovação de não afetação das metas fiscais dispensa o exame de compatibilidade da despesa com as demais normas do Plano Plurianual e da Lei de Diretrizes Orçamentárias.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 11, § 4º, estabelece que a apresentação das premissas e metodologia de cálculo ocorre sem prejuízo do exame de compatibilidade com o PPA e a LDO: \"§ 4º A comprovação referida no § 2º, apresentada pelo proponente, conterá as premissas e metodologia de cálculo utilizadas, sem prejuízo do exame de compatibilidade da despesa com as demais normas do Plano Plurianual e da Lei de Diretrizes Orçamentárias.\"."
+  },
+  {
+    "id": 53,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Condição prévia para execução de despesa obrigatória de caráter continuado",
+    "dispositivo": "[Art. 11, § 5º]",
+    "afirmativa": "[Art. 11, § 5º] A despesa obrigatória de caráter continuado pode ser executada antes da implementação das medidas de compensação financeira, desde que tais medidas sejam incorporadas ao instrumento criador no exercício subsequente.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois o Art. 11, § 5º, veda a execução antes da implementação das medidas de compensação e exige que elas integrem o instrumento que criar ou aumentar a despesa: \"§ 5º A despesa de que trata este artigo não será executada antes da implementação das medidas referidas no § 2º, as quais integrarão o instrumento que a criar ou aumentar.\"."
+  },
+  {
+    "id": 54,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exceções às exigências do § 1º do art. 11",
+    "dispositivo": "[Art. 11, § 6º]",
+    "afirmativa": "[Art. 11, § 6º] As exigências de instrução previstas no art. 11, § 1º, não incidem sobre as despesas destinadas ao serviço da dívida nem sobre o reajustamento de remuneração de pessoal previsto no art. 37, inciso X, da Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente as duas exceções do Art. 11, § 6º: \"§ 6º O disposto no § 1º deste artigo não se aplica às despesas destinadas ao serviço da dívida nem ao reajustamento de remuneração de pessoal de que trata o inciso X do art. 37 da Constituição Federal.\"."
+  },
+  {
+    "id": 55,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Prorrogação de despesa por prazo determinado",
+    "dispositivo": "[Art. 11, § 7º]",
+    "afirmativa": "[Art. 11, § 7º] A prorrogação de despesa originalmente criada por prazo determinado não configura aumento de despesa para os fins do art. 11, desde que mantido o mesmo valor nominal.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 11, § 7º, equipara expressamente a prorrogação a aumento de despesa: \"§ 7º Considera-se aumento de despesa a prorrogação daquela criada por prazo determinado.\"."
+  },
+  {
+    "id": 56,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Suspensão dos efeitos futuros por frustração da estimativa de recursos",
+    "dispositivo": "[Art. 11, § 8º]",
+    "afirmativa": "[Art. 11, § 8º] Frustrada a estimativa de recursos do § 1º do art. 11 sem que o ato de criação da despesa de caráter continuado tenha se exaurido, o titular de Poder ou órgão referido no art. 1º, § 2º, poderá suspender seus efeitos futuros até a demonstração do restabelecimento, ainda que parcial, da receita prevista ou a indicação de medidas de compensação.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e sintetiza exatamente a regra do Art. 11, § 8º: \"§ 8º Caso a estimativa de recursos a que se refere o § 1º seja frustrada e o ato de criação da despesa de caráter continuado ainda não tenha se exaurido, seus efeitos futuros poderão ser suspensos pelo titular de Poder ou órgão referido no § 2º do art. 1º, até que se demonstre o restabelecimento da receita prevista, ainda que parcial, ou se indiquem medidas de compensação.\"."
+  },
+  {
+    "id": 57,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Solicitação inicial à Secretaria Municipal de Finanças",
+    "dispositivo": "[Art. 12, inciso I]",
+    "afirmativa": "[Art. 12, inciso I] Nos projetos de lei e atos administrativos relativos a despesas com pessoal do Poder Executivo, a solicitação inicial do órgão interessado à Secretaria Municipal de Finanças deve conter estimativas dos impactos sobre folha de pagamento, encargos sociais e benefícios, acompanhada de declaração do Titular do Órgão quanto à compatibilidade com a dotação da LOA e ao atendimento da Lei Complementar Federal nº 101/2000, em especial seus arts. 16 e 17.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente os requisitos do Art. 12, inciso I: \"I - solicitação inicial do órgão interessado à Secretaria Municipal de Finanças, contendo estimativas dos impactos sobre a folha de pagamento, encargos sociais e benefícios, bem como declaração do Titular do Órgão de que o aumento de despesa decorrente da solicitação formulada é compatível com a dotação prevista para o órgão na Lei Orçamentária Anual e atende aos demais requisitos da Lei Complementar Federal nº 101, de 4 de maio de 2000, especialmente os arts. 16 e 17;\"."
+  },
+  {
+    "id": 58,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Parecer jurídico sobre legalidade da despesa com pessoal",
+    "dispositivo": "[Art. 12, inciso II]",
+    "afirmativa": "[Art. 12, inciso II] Os atos administrativos referentes a despesas com pessoal do Poder Executivo exigem análise e parecer da Procuradoria-Geral do Município, dispensada a manifestação da Assessoria Jurídica do órgão ou entidade solicitante.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao órgão competente para o parecer. O Art. 12, inciso II, exige análise e parecer da Assessoria Jurídica do órgão ou entidade solicitante: \"II - análise e parecer da Assessoria Jurídica do órgão ou entidade solicitante, evidenciando os aspectos da legalidade da despesa;\"."
+  },
+  {
+    "id": 59,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Conferência do impacto orçamentário pelo NAF",
+    "dispositivo": "[Art. 12, inciso III]",
+    "afirmativa": "[Art. 12, inciso III] Os projetos de lei e atos administrativos referentes a despesas com pessoal do Poder Executivo devem contar com conferência e avaliação do impacto orçamentário elaboradas pelo respectivo Núcleo Administrativo e Financeiro (NAF).",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde exatamente ao disposto no Art. 12, inciso III: \"III - conferência e avaliação do impacto orçamentário, elaborado pelo respectivo Núcleo Administrativo e Financeiro - NAF;\"."
+  },
+  {
+    "id": 60,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Parecer de mérito da Secretaria Municipal de Recursos Humanos",
+    "dispositivo": "[Art. 12, inciso IV]",
+    "afirmativa": "[Art. 12, inciso IV] Nos processos referentes a despesas com pessoal do Poder Executivo, incumbe à Secretaria Municipal de Finanças apresentar parecer fundamentado quanto ao mérito da solicitação.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto à competência. Segundo o Art. 12, inciso IV, o parecer fundamentado quanto ao mérito compete à Secretaria Municipal de Recursos Humanos: \"IV - apresentação de parecer fundamentado quanto ao mérito da solicitação pela Secretaria Municipal de Recursos Humanos;\"."
+  },
+  {
+    "id": 61,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Relação de servidores substituídos em admissão para reposição",
+    "dispositivo": "[Art. 12, inciso V]",
+    "afirmativa": "[Art. 12, inciso V] Na hipótese de admissão de pessoal para reposição de quadros de servidores no Poder Executivo, o órgão proponente deve apresentar a relação discriminada dos servidores a serem substituídos do último exercício.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, refletindo exatamente o comando do Art. 12, inciso V: \"V - em caso de admissão de pessoal para reposição de quadros de servidores, deverá o órgão proponente apresentar a relação discriminada dos servidores a serem substituídos do último exercício;\"."
+  },
+  {
+    "id": 62,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Conferência do demonstrativo de adequação orçamentária",
+    "dispositivo": "[Art. 12, inciso VI]",
+    "afirmativa": "[Art. 12, inciso VI] Cabe à Diretoria de Orçamento conferir o demonstrativo de adequação orçamentária elaborado pelo órgão ou entidade interessada nos processos de despesa com pessoal do Poder Executivo.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme previsto no Art. 12, inciso VI: \"VI - conferência, pela Diretoria de Orçamento, do demonstrativo de adequação orçamentária elaborado pelo órgão ou entidade interessada;\"."
+  },
+  {
+    "id": 63,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Avaliação dos impactos sobre a folha pela Diretoria de Orçamento",
+    "dispositivo": "[Art. 12, inciso VII]",
+    "afirmativa": "[Art. 12, inciso VII] Compete à Secretaria Municipal de Recursos Humanos emitir avaliação e parecer sobre o demonstrativo das estimativas dos impactos sobre a folha de pagamento, encargos sociais e benefícios, visando ao controle da despesa de pessoal nos termos dos arts. 18 a 20 da Lei Complementar Federal nº 101/2000.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao órgão competente. O Art. 12, inciso VII, atribui essa avaliação e parecer à Diretoria de Orçamento, e não à Secretaria Municipal de Recursos Humanos: \"VII - avaliação e parecer sobre o demonstrativo das estimativas dos impactos sobre a folha de pagamento, encargos sociais e benefícios, pela Diretoria de Orçamento, com vistas ao controle da despesa de pessoal, conforme estabelecido nos arts. 18 a 20 da Lei Complementar Federal nº 101, de 4 de maio de 2000;\"."
+  },
+  {
+    "id": 64,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Faculdade de solicitação de parecer ao IPMC",
+    "dispositivo": "[Art. 12, § 1º]",
+    "afirmativa": "[Art. 12, § 1º] É facultado ao Secretário Municipal de Finanças solicitar parecer do Instituto de Previdência dos Servidores do Município de Curitiba (IPMC) para evidenciar o impacto das despesas sobre o Equilíbrio Financeiro e Atuarial do Regime Próprio de Previdência Social.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente a faculdade prevista no Art. 12, § 1º: \"§ 1º O Secretário Municipal de Finanças poderá solicitar o parecer do Instituto de Previdência dos Servidores do Município de Curitiba - IPMC, evidenciando o impacto das despesas sobre o Equilíbrio Financeiro e Atuarial do Regime Próprio de Previdência Social - RPPS.\"."
+  },
+  {
+    "id": 65,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Devolução do processo em caso de alteração da proposta original",
+    "dispositivo": "[Art. 12, § 2º]",
+    "afirmativa": "[Art. 12, § 2º] Havendo alterações na proposta original que modifiquem o impacto previsto, o processo poderá prosseguir diretamente para deliberação final, sem necessidade de retorno ao órgão ou entidade interessada.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 12, § 2º, determina a devolução do processo ao órgão ou entidade interessada para novo pronunciamento: \"§ 2º Nos casos em que houver alterações na proposta original que impliquem modificação no impacto previsto, o processo deverá ser devolvido ao órgão ou entidade interessada para que se pronuncie novamente quanto à adequação orçamentária e financeira.\"."
+  },
+  {
+    "id": 66,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Comprovação da adequação orçamentária com a LOA",
+    "dispositivo": "[Art. 12, § 3º]",
+    "afirmativa": "[Art. 12, § 3º] Para comprovar a adequação orçamentária com a Lei Orçamentária Anual, o órgão ou entidade interessada deve demonstrar que a dotação a ser onerada comporta o acréscimo proposto para o exercício, calculado com base no valor atualizado e projetado até o final do exercício das despesas realizadas e a realizar.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde exatamente ao disposto no Art. 12, § 3º: \"§ 3º Para fins de comprovação da adequação orçamentária com a Lei Orçamentária Anual, o órgão ou entidade interessada deverá demonstrar que a dotação orçamentária a ser onerada comporta o acréscimo de despesa proposto para o exercício, devendo o respectivo cálculo ter por base o valor atualizado e projetado até o final do exercício das despesas realizadas e a realizar.\"."
+  },
+  {
+    "id": 67,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Abrangência temporal das estimativas de impacto orçamentário",
+    "dispositivo": "[Art. 12, § 4º]",
+    "afirmativa": "[Art. 12, § 4º] As estimativas de impacto orçamentário previstas no art. 12, inciso I, devem abranger os acréscimos de despesas para o exercício em que entrarem em vigor e para o exercício imediatamente subsequente, dispensado formulário próprio.",
+    "gabarito": false,
+    "explicacao": "A afirmativa contém dois erros em relação ao Art. 12, § 4º: o período abrange os dois exercícios subsequentes (e não apenas um) e exige a apresentação em formulário próprio: \"§ 4º As estimativas de impacto orçamentário de que trata o inciso I do caput deste artigo deverão conter os acréscimos de despesas para o exercício em que entrarem em vigor e para os 2 (dois) subsequentes, bem como as demais informações necessárias à demonstração da exatidão dos cálculos apresentados em formulário próprio.\"."
+  },
+  {
+    "id": 68,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Conceito de despesa total com pessoal",
+    "dispositivo": "[Art. 13, caput]",
+    "afirmativa": "[Art. 13, caput] A despesa total com pessoal compreende o somatório dos gastos com servidores ativos, inativos e pensionistas, relativos a mandatos eletivos, cargos, funções ou empregos civis e de membros de Poder, abrangendo quaisquer espécies remuneratórias, inclusive horas extras e vantagens pessoais, além dos encargos sociais e contribuições recolhidas pelo ente às entidades de previdência.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo com fidelidade a abrangência definida no Art. 13, caput: \"Art. 13 Para os efeitos desta Lei Complementar, entende-se como despesa total com pessoal: o somatório dos gastos com servidores ativos, inativos e pensionistas, relativos a mandatos eletivos, cargos, funções ou empregos, civis e de membros de Poder, com quaisquer espécies remuneratórias, tais como vencimentos e vantagens, fixas e variáveis, subsídios, proventos da aposentadoria, reformas e pensões, inclusive adicionais, gratificações, horas extras e vantagens pessoais de qualquer natureza, bem como encargos sociais e contribuições recolhidas pelo ente às entidades de previdência.\"."
+  },
+  {
+    "id": 69,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Contabilização de contratos de terceirização de mão-de-obra",
+    "dispositivo": "[Art. 13, § 1º]",
+    "afirmativa": "[Art. 13, § 1º] Todos os valores despendidos em contratos de terceirização de mão-de-obra, independentemente de substituírem ou não servidores e empregados públicos, devem ser contabilizados como \"Outras Despesas de Pessoal\".",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque generaliza a regra. O Art. 13, § 1º, restringe a contabilização como \"Outras Despesas de Pessoal\" aos contratos de terceirização que se referem à substituição de servidores e empregados públicos: \"§ 1º Os valores dos contratos de terceirização de mão-de-obra que se referem à substituição de servidores e empregados públicos serão contabilizados como \"Outras Despesas de Pessoal\".\"."
+  },
+  {
+    "id": 70,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Período e regime de apuração da despesa total com pessoal",
+    "dispositivo": "[Art. 13, § 2º]",
+    "afirmativa": "[Art. 13, § 2º] A despesa total com pessoal é apurada somando-se a despesa realizada no mês de referência com as dos onze meses imediatamente anteriores, segundo o regime de caixa.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao regime contábil adotado. O Art. 13, § 2º, determina a adoção do regime de competência, e não do regime de caixa: \"§ 2º A despesa total com pessoal será apurada somando-se a realizada no mês em referência com as dos onze imediatamente anteriores, adotando-se o regime de competência.\"."
+  },
+  {
+    "id": 71,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Limite global da despesa total com pessoal",
+    "dispositivo": "[Art. 14, caput]",
+    "afirmativa": "[Art. 14, caput] Para os fins do art. 169, caput, da Constituição Federal, a despesa total com pessoal do Município de Curitiba, em cada período de apuração, não pode ultrapassar 60% da receita corrente líquida municipal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o limite global fixado no Art. 14, caput: \"Art. 14 Para os fins do disposto no caput do art. 169 da Constituição Federal, a despesa total com pessoal, em cada período de apuração, não poderá exceder 60% (sessenta por cento) da receita corrente líquida do Município.\"."
+  },
+  {
+    "id": 72,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exclusão de indenização por exoneração ou demissão",
+    "dispositivo": "[Art. 14, § 1º, inciso I]",
+    "afirmativa": "[Art. 14, § 1º, inciso I] Na verificação do atendimento dos limites de despesa com pessoal, computam-se as despesas de indenização por exoneração ou demissão de servidores ou empregados.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 14, § 1º, inciso I, exclui expressamente essas despesas do cômputo do limite: \"§ 1º Na verificação do atendimento dos limites definidos neste artigo, não serão computadas as despesas: I - de indenização por exoneração ou demissão de servidores ou empregados;\"."
+  },
+  {
+    "id": 73,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exclusão de incentivos à exoneração ou demissão voluntária",
+    "dispositivo": "[Art. 14, § 1º, inciso II]",
+    "afirmativa": "[Art. 14, § 1º, inciso II] As despesas relativas a incentivos à exoneração ou demissão voluntária não são computadas na verificação do atendimento dos limites de despesa com pessoal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 14, § 1º, inciso II: \"§ 1º Na verificação do atendimento dos limites definidos neste artigo, não serão computadas as despesas: (...) II - relativas a incentivos à exoneração ou demissão voluntária;\"."
+  },
+  {
+    "id": 74,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exclusão de despesas decorrentes de decisão judicial anterior",
+    "dispositivo": "[Art. 14, § 1º, inciso III]",
+    "afirmativa": "[Art. 14, § 1º, inciso III] Não se computam nos limites de despesa com pessoal as despesas decorrentes de decisão judicial eficaz antes de o Poder exceder os limites estabelecidos nos arts. 19 e 20 da Lei Complementar Federal nº 101/2000.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz exatamente o Art. 14, § 1º, inciso III: \"III - decorrentes de decisão judicial eficaz antes de o Poder exceder os limites estabelecidos nos arts. 19 e 20 da Lei Complementar Federal nº 101, de 4 de maio de 2000.\"."
+  },
+  {
+    "id": 75,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exclusão de despesas com inativos custeadas por contribuições dos segurados",
+    "dispositivo": "[Art. 14, § 1º, inciso IV, alínea a]",
+    "afirmativa": "[Art. 14, § 1º, inciso IV, alínea a] As despesas com inativos custeadas por recursos provenientes da arrecadação de contribuições dos segurados são computadas nos limites de despesa com pessoal quando pagas por intermédio de fundo específico.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 14, § 1º, inciso IV, alínea a, exclui tais despesas do cômputo, ainda que custeadas por intermédio de fundo específico: \"IV - com inativos, ainda que por intermédio de fundo específico, custeadas por recursos provenientes: a) da arrecadação de contribuições dos segurados;\"."
+  },
+  {
+    "id": 76,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exclusão de despesas com inativos custeadas por compensação financeira",
+    "dispositivo": "[Art. 14, § 1º, inciso IV, alínea b]",
+    "afirmativa": "[Art. 14, § 1º, inciso IV, alínea b] Ficam excluídas da verificação dos limites de despesa com pessoal as despesas com inativos, ainda que por meio de fundo específico, custeadas por recursos da compensação financeira prevista no art. 201, § 9º, da Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme dispõe o Art. 14, § 1º, inciso IV, alínea b: \"IV - com inativos, ainda que por intermédio de fundo específico, custeadas por recursos provenientes: (...) b) da compensação financeira de que trata o § 9º do art. 201 da Constituição Federal;\"."
+  },
+  {
+    "id": 77,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exclusão de despesas com inativos custeadas por demais receitas de fundo vinculado",
+    "dispositivo": "[Art. 14, § 1º, inciso IV, alínea c]",
+    "afirmativa": "[Art. 14, § 1º, inciso IV, alínea c] Não são computadas nos limites de despesa com pessoal as despesas com inativos custeadas pelas demais receitas diretamente arrecadadas por fundo vinculado a tal finalidade, excluindo-se dessa dispensa o produto da alienação de bens, direitos e ativos e o superávit financeiro do fundo.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque o Art. 14, § 1º, inciso IV, alínea c, inclui expressamente o produto da alienação de bens, direitos e ativos e o superávit financeiro entre as fontes cujas despesas com inativos não são computadas: \"c) das demais receitas diretamente arrecadadas por fundo vinculado a tal finalidade, inclusive o produto da alienação de bens, direitos e ativos, bem como seu superávit financeiro.\"."
+  },
+  {
+    "id": 78,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Inclusão de sentenças judiciais no limite do respectivo Poder ou órgão",
+    "dispositivo": "[Art. 14, § 2º]",
+    "afirmativa": "[Art. 14, § 2º] Ressalvada a hipótese do inciso III do § 1º do art. 14, as despesas com pessoal decorrentes de sentenças judiciais devem ser incluídas no limite do respectivo Poder ou órgão referido no art. 16.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 14, § 2º: \"§ 2º Observado o disposto no inciso III do § 1º, as despesas com pessoal decorrentes de sentenças judiciais serão incluídas no limite do respectivo Poder ou órgão referido no art. 16.\"."
+  },
+  {
+    "id": 79,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exclusão de valores do FUC da base de cálculo da receita corrente líquida",
+    "dispositivo": "[Art. 14, § 3º]",
+    "afirmativa": "[Art. 14, § 3º] Para a apuração do limite da despesa com pessoal, devem ser computados na base de cálculo da receita corrente líquida os valores pertencentes ao Fundo de Urbanização de Curitiba (FUC) destinados ao pagamento dos contratos de concessão do serviço público de transporte.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 14, § 3º, determina expressamente a exclusão desses valores da base de cálculo da RCL: \"§ 3º Para fins da apuração do limite da despesa com pessoal, não serão computados na base de cálculo da receita corrente líquida os valores pertencentes ao Fundo de Urbanização de Curitiba - FUC e que sejam destinados ao pagamento dos contratos de concessão do serviço público de transporte.\"."
+  },
+  {
+    "id": 80,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Limite de despesa com pessoal do Poder Legislativo",
+    "dispositivo": "[Art. 15, inciso I]",
+    "afirmativa": "[Art. 15, inciso I] Na repartição do limite global de despesa total com pessoal do Município, o Poder Legislativo não poderá exceder o percentual de 6% da receita corrente líquida.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 15, inciso I: \"Art. 15 A repartição do limite global do art. 14 não poderá exceder os seguintes percentuais: I - 6% (seis por cento) para o Legislativo;\"."
+  },
+  {
+    "id": 81,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Limite de despesa com pessoal do Poder Executivo",
+    "dispositivo": "[Art. 15, inciso II]",
+    "afirmativa": "[Art. 15, inciso II] Na repartição do limite global de despesa total com pessoal previsto no art. 14, o Poder Executivo submete-se ao teto de 52% da receita corrente líquida.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao percentual. O Art. 15, inciso II, fixa o limite de 54% para o Poder Executivo: \"II - 54% (cinquenta e quatro por cento) para o Executivo.\"."
+  },
+  {
+    "id": 82,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vinculação da Lei Orçamentária Anual aos limites de pessoal",
+    "dispositivo": "[Art. 15, parágrafo único]",
+    "afirmativa": "[Art. 15, parágrafo único] A Lei Orçamentária Anual deverá ser elaborada com observância dos percentuais de repartição do limite de despesa com pessoal definidos no art. 15.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz o comando do Art. 15, parágrafo único: \"Parágrafo único. A Lei Orçamentária Anual será elaborada com base nos percentuais definidos neste artigo.\"."
+  },
+  {
+    "id": 83,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Inclusão de inativos e pensionistas financiados pelo Tesouro Municipal nos limites de pessoal",
+    "dispositivo": "[Art. 16, caput]",
+    "afirmativa": "[Art. 16, caput] Para cumprimento do art. 20, inciso II, da Lei Complementar Federal nº 101/2000 e do art. 15 da Lei Complementar Municipal nº 101/2017, incluem-se no limite dos Poderes ou órgãos referidos no art. 1º, § 2º, as despesas com inativos e pensionistas relativas a proventos de aposentadoria, reformas e pensões, bem como encargos sociais e contribuições recolhidas pelo Município a entidade de previdência, quando financiadas com recursos do Tesouro Municipal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 16, caput: \"Art. 16 Para fins de cumprimento do disposto no art. 20, inciso II, da Lei Complementar Federal nº 101, de 4 de maio de 2000, e no art. 15 desta Lei, serão consideradas no limite dos Poderes ou órgãos referidos no § 2º do art. 1º desta Lei as despesas de pessoal pagas a inativos e pensionistas relativos a proventos de aposentadoria, reformas e pensões bem como encargos sociais e contribuições recolhidas pelo Município a entidade de previdência, financiadas com recursos do Tesouro Municipal.\"."
+  },
+  {
+    "id": 84,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Limite de variação nominal da despesa com pessoal ativo",
+    "dispositivo": "[Art. 17, caput]",
+    "afirmativa": "[Art. 17, caput] A variação nominal da despesa total com pessoal ativo dos entes referidos no art. 1º, § 2º, a cada exercício, não poderá exceder 80% da variação nominal da receita corrente líquida apurada no exercício anterior.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o limite de crescimento da despesa com pessoal ativo previsto no Art. 17, caput: \"Art. 17 A variação nominal da despesa total com pessoal ativo dos entes referidos no § 2º do art. 1º desta Lei, a cada exercício, não poderá superar 80% (oitenta por cento) da variação nominal da receita corrente líquida apurada no exercício anterior.\"."
+  },
+  {
+    "id": 85,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Parâmetro da variação da RCL na elaboração da LOA",
+    "dispositivo": "[Art. 17, § 1º]",
+    "afirmativa": "[Art. 17, § 1º] Para fins da restrição de variação nominal da despesa com pessoal ativo, a elaboração da Lei Orçamentária Anual deverá observar os índices definitivos da variação da receita corrente líquida do exercício anterior.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque confunde a regra da elaboração da LOA com a da execução orçamentária. Segundo o Art. 17, § 1º, a elaboração da LOA deve observar a projeção da variação da RCL para o exercício corrente: \"§ 1º Para os fins do disposto no caput, a elaboração da Lei Orçamentária Anual deverá observar a projeção da variação da receita corrente líquida para o exercício corrente.\"."
+  },
+  {
+    "id": 86,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Parâmetro da variação da RCL na execução orçamentária",
+    "dispositivo": "[Art. 17, § 2º]",
+    "afirmativa": "[Art. 17, § 2º] Na fase de execução orçamentária, o cumprimento do limite de variação nominal da despesa com pessoal ativo observará os índices definitivos da variação da receita corrente líquida do exercício anterior.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 17, § 2º: \"§ 2º Observar-se-ão na execução orçamentária os índices definitivos da variação da receita corrente líquida do exercício anterior.\"."
+  },
+  {
+    "id": 87,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Alcance da restrição e ressalva de reposição em áreas essenciais",
+    "dispositivo": "[Art. 17, § 3º]",
+    "afirmativa": "[Art. 17, § 3º] A restrição de variação nominal da despesa com pessoal ativo alcança inclusive a revisão geral anual e os avanços na carreira, ressalvada, na hipótese de ultrapassagem do limite, a reposição decorrente de exoneração, demissão, aposentadoria ou falecimento de servidores das áreas de educação, saúde e assistência social.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto às áreas ressalvadas. O Art. 17, § 3º, contempla as áreas de educação, saúde e segurança, e não assistência social: \"§ 3º Essa restrição se aplica inclusive à revisão geral anual, reajustes salariais, avanços e crescimentos na carreira, enquadramentos salariais, transições na carreira e demais vantagens eventuais e pessoais, ressalvada, no caso de ultrapassagem do limite, a reposição decorrente de exoneração, demissão, aposentadoria ou falecimento de servidores das áreas de educação, saúde e segurança.\"."
+  },
+  {
+    "id": 88,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Nulidade de ato que aumente despesa com pessoal em desacordo com os limites",
+    "dispositivo": "[Art. 18, caput]",
+    "afirmativa": "[Art. 18, caput] É nulo de pleno direito o ato que provoque aumento da despesa com pessoal em desconformidade com os limites dos arts. 14 e 15 da Lei Complementar Municipal nº 101/2017 e com as regras da Lei Complementar Federal nº 101/2000, computando-se para esses efeitos os gastos com aposentados e pensionistas.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz exatamente o disposto no Art. 18, caput: \"Art. 18 É nulo de pleno direito o ato que provoque aumento da despesa com pessoal e não obedeça aos limites estabelecidos nos arts. 14 e 15 desta Lei Complementar e as regras da Lei Complementar Federal nº 101, de 4 de maio de 2000, incluindo-se para esses efeitos os gastos com aposentados e pensionistas.\"."
+  },
+  {
+    "id": 89,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vedação de reajustes remuneratórios nos dois últimos quadrimestres do mandato",
+    "dispositivo": "[Art. 18, parágrafo único]",
+    "afirmativa": "[Art. 18, parágrafo único] É admitida a concessão de reajustes sobre vencimentos, gratificações, adicionais e subsídios de servidores públicos, cargos não efetivos e servidores celetistas a partir dos dois últimos quadrimestres do mandato do titular do Poder, desde que sua implementação seja escalonada para exercícios subsequentes.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 18, parágrafo único, veda a concessão desses reajustes mesmo que estabelecidos de forma escalonada ou programada para exercícios subsequentes: \"Parágrafo único. É também vedada a concessão de reajustes sobre vencimentos, gratificações, adicionais e subsídios de servidores públicos, cargos não efetivos e servidores celetistas, que seja total ou parcialmente implementada a partir dos 2 (dois) últimos quadrimestres do mandato do titular do Poder, mesmo que seja estabelecida de forma escalonada ou programada para exercícios subsequentes.\"."
+  },
+  {
+    "id": 90,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Periodicidade da verificação dos limites de gastos com pessoal",
+    "dispositivo": "[Art. 19, caput]",
+    "afirmativa": "[Art. 19, caput] A verificação do cumprimento dos limites com gastos de pessoal no Município de Curitiba será realizada ao final de cada semestre.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto à periodicidade. Nos termos do Art. 19, caput, a verificação ocorre ao final de cada quadrimestre, e não semestre: \"Art. 19 A verificação do cumprimento dos limites com gastos de pessoal será realizada ao final de cada quadrimestre.\"."
+  },
+  {
+    "id": 91,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Gatilho de 92,6% dos limites de despesa com pessoal",
+    "dispositivo": "[Art. 19, § 1º]",
+    "afirmativa": "[Art. 19, § 1º] Sem prejuízo das vedações previstas no art. 22, parágrafo único, da Lei Complementar Federal nº 101/2000, a ultrapassagem do patamar de 92,6% dos limites estabelecidos na Lei Complementar Municipal nº 101/2017 pela despesa total com pessoal de cada um dos Poderes impõe a adoção de reduções específicas de despesas.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois reproduz a regra do Art. 19, § 1º: \"§ 1º Sem prejuízo do disposto no art. 22, parágrafo único, da Lei Complementar Federal nº 101, de 4 de maio de 2000, se a despesa total com pessoal de cada um dos Poderes exceder a 92,6% (noventa e dois vírgulas seis por cento) dos limites estabelecidos nesta Lei Complementar, deverão, no ser reduzido as despesas com:\"."
+  },
+  {
+    "id": 92,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Redução de despesas com cargos em comissão e funções gratificadas",
+    "dispositivo": "[Art. 19, § 1º, inciso I]",
+    "afirmativa": "[Art. 19, § 1º, inciso I] Ultrapassado o percentual de 92,6% dos limites de despesa com pessoal estabelecidos na Lei Complementar Municipal nº 101/2017, as despesas com cargos em comissão e funções gratificadas estão sujeitas à redução obrigatória.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme dispõe o Art. 19, § 1º, inciso I: \"I - cargos em comissão e funções gratificadas;\"."
+  },
+  {
+    "id": 93,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Redução de horas extraordinárias e descanso semanal remunerado",
+    "dispositivo": "[Art. 19, § 1º, inciso II]",
+    "afirmativa": "[Art. 19, § 1º, inciso II] Caso a despesa total com pessoal de um dos Poderes exceda 92,6% dos limites fixados na Lei Complementar Municipal nº 101/2017, deverão ser reduzidas as concessões de horas extraordinárias, ficando ressalvado da medida o descanso semanal remunerado (DSR).",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois o descanso semanal remunerado (DSR) também está incluído na determinação de redução prevista no Art. 19, § 1º, inciso II: \"II - concessões de horas extraordinárias e descanso semanal remunerado (DSR);\"."
+  },
+  {
+    "id": 94,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Redução de contratos de Regime Integral de Trabalho",
+    "dispositivo": "[Art. 19, § 1º, inciso III]",
+    "afirmativa": "[Art. 19, § 1º, inciso III] Entre as despesas que devem ser reduzidas quando a despesa total com pessoal de cada Poder exceder 92,6% dos limites legais, incluem-se os contratos de Regime Integral de Trabalho (RIT).",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, nos termos do Art. 19, § 1º, inciso III: \"III - contratos de Regime Integral de Trabalho (RIT);\"."
+  },
+  {
+    "id": 95,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Redução da contratação de serviços terceirizados",
+    "dispositivo": "[Art. 19, § 1º, inciso IV]",
+    "afirmativa": "[Art. 19, § 1º, inciso IV] As medidas de contenção acionadas quando a despesa com pessoal ultrapassa 92,6% dos limites da Lei Complementar Municipal nº 101/2017 restringem-se a verbas de servidores, não abrangendo a contratação de serviços terceirizados.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. A contratação de serviços terceirizados consta expressamente entre as despesas a serem reduzidas no Art. 19, § 1º, inciso IV: \"IV - contratação de serviços terceirizados.\"."
+  },
+  {
+    "id": 96,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Suficiência comprovada das medidas saneadoras",
+    "dispositivo": "[Art. 19, § 2º]",
+    "afirmativa": "[Art. 19, § 2º] As medidas saneadoras adotadas após a superação do patamar de 92,6% devem ser comprovadamente suficientes para impedir que o Poder exceda o percentual estabelecido no art. 22, parágrafo único, da Lei Complementar Federal nº 101/2000.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde fielmente ao disposto no Art. 19, § 2º: \"§ 2º As medidas saneadoras dispostas no parágrafo anterior devem ser comprovadamente suficientes para que o Poder não exceda o percentual estabelecido no art. 22, parágrafo único, da Lei Complementar Federal nº 101, de 4 de maio de 2000.\"."
+  },
+  {
+    "id": 97,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Aprovação obrigatória de revisões e reajustes pelo Conselho de Gestão e Responsabilidade Fiscal",
+    "dispositivo": "[Art. 20, caput]",
+    "afirmativa": "[Art. 20, caput] A revisão ou concessão de reajustes sobre vencimentos e subsídios de servidores públicos, cargos não efetivos e servidores celetistas do Poder Executivo deve observar a sistemática do art. 13 e ser obrigatoriamente aprovada pelo Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o comando do Art. 20, caput: \"Art. 20 A revisão ou a concessão de reajustes sobre vencimentos e subsídios de servidores públicos, cargos não efetivos e servidores celetistas do Poder Executivo deverá respeitara sistemática prevista no art. 13 e ser obrigatoriamente aprovada pelo Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba, previsto no art. 32 e seguintes desta Lei Complementar.\"."
+  },
+  {
+    "id": 98,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Competência normativa sobre revisões e reajustes remuneratórios",
+    "dispositivo": "[Art. 20, parágrafo único]",
+    "afirmativa": "[Art. 20, parágrafo único] As regras relativas à revisão ou concessão de reajustes sobre vencimentos e subsídios previstas no caput do art. 20 serão normatizadas mediante decreto do Chefe do Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao órgão competente para a normatização. Segundo o Art. 20, parágrafo único, a competência é do Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba: \"Parágrafo único. As regras dispostas no caput deste artigo serão normatizadas pelo Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba, previsto no art. 32 e seguintes desta Lei Complementar.\"."
+  },
+  {
+    "id": 99,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Requisitos essenciais da responsabilidade na gestão fiscal quanto às receitas",
+    "dispositivo": "[Art. 21, caput]",
+    "afirmativa": "[Art. 21, caput] Constituem requisitos essenciais da responsabilidade na gestão fiscal a instituição, a previsão e a efetiva arrecadação de todos os tributos da competência constitucional do Município, além da eficiência dos programas de benefícios e incentivos fiscais.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, refletindo integralmente o disposto no Art. 21, caput: \"Art. 21 Constituem requisitos essenciais da responsabilidade na gestão fiscal a instituição, previsão e efetiva arrecadação de todos os tributos da competência constitucional do Município e a eficiência dos programas de benefícios e incentivos fiscais.\"."
+  },
+  {
+    "id": 100,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Desdobramento das receitas previstas em metas bimestrais de arrecadação",
+    "dispositivo": "[Art. 22, caput]",
+    "afirmativa": "[Art. 22, caput] Até sessenta dias após a publicação dos orçamentos, o Poder Executivo desdobrará as receitas previstas em metas bimestrais de arrecadação, especificando em separado as medidas de combate à evasão e à sonegação, a quantidade e os valores de ações ajuizadas para cobrança da dívida ativa e a evolução dos créditos tributários passíveis de cobrança administrativa.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao prazo. O Art. 22, caput, estabelece o prazo de até trinta dias após a publicação dos orçamentos, e não sessenta dias: \"Art. 22 Até trinta dias após a publicação dos orçamentos, as receitas previstas serão desdobradas, pelo Poder Executivo, em metas bimestrais de arrecadação, com a especificação em separado das medidas de combate à evasão e à sonegação, da quantidade e valores de ações ajuizadas para cobrança da dívida ativa, bem como da evolução do montante dos créditos tributários passíveis de cobrança administrativa.\"."
+  },
+  {
+    "id": 101,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Relatório próprio sobre efeitos de benefícios e incentivos fiscais",
+    "dispositivo": "[Art. 22, parágrafo único]",
+    "afirmativa": "[Art. 22, parágrafo único] Os efeitos dos benefícios e incentivos fiscais sobre as metas de resultado primário e resultado nominal, nos termos da Lei Complementar Federal nº 101/2000, devem constar em relatório próprio.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme determina o Art. 22, parágrafo único: \"Parágrafo único. Os efeitos dos benefícios e incentivos fiscais sobre as metas de resultado primário e resultado nominal, nos termos da Lei Complementar Federal nº 101, de 4 de maio de 2000, constarão em relatório próprio.\"."
+  },
+  {
+    "id": 102,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Estimativa de impacto na concessão ou ampliação de incentivo ou benefício tributário",
+    "dispositivo": "[Art. 23, caput]",
+    "afirmativa": "[Art. 23, caput] A exigência de estimativa do impacto orçamentário-financeiro no exercício de início de vigência e nos dois seguintes, bem como de atendimento à Lei de Diretrizes Orçamentárias, aplica-se à concessão ou ampliação de incentivo ou benefício tributário independentemente de dele decorrer ou não renúncia de receita.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, pois destaca a regra expressa do Art. 23, caput, que alcança incentivos ou benefícios dos quais decorra ou não renúncia de receita: \"Art. 23 A concessão ou ampliação de incentivo ou benefício de natureza tributária da qual decorra ou não renúncia de receita deverá estar acompanhada de estimativa do impacto orçamentário-financeiro no exercício em que deva iniciar sua vigência e nos dois seguintes, e atender ao disposto na Lei de Diretrizes Orçamentárias e às seguintes condições:\"."
+  },
+  {
+    "id": 103,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Demonstração de compatibilidade da renúncia de receita com a LOA e metas fiscais",
+    "dispositivo": "[Art. 23, inciso I]",
+    "afirmativa": "[Art. 23, inciso I] Na concessão ou ampliação de benefício tributário, cabe ao proponente demonstrar que a renúncia, se houver, foi considerada na estimativa de receita da lei orçamentária e não afetará as metas de resultado primário e resultado nominal previstas no anexo próprio da Lei de Diretrizes Orçamentárias.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz fielmente o disposto no Art. 23, inciso I: \"I - demonstração pelo proponente de que a renúncia, se houver, foi considerada na estimativa de receita da lei orçamentária e de que não afetará as metas de resultado primário e resultado nominal, previstas no anexo próprio da Lei de Diretrizes Orçamentárias;\"."
+  },
+  {
+    "id": 104,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Medidas de compensação para renúncia de receita",
+    "dispositivo": "[Art. 23, inciso II]",
+    "afirmativa": "[Art. 23, inciso II] A renúncia de receita decorrente de incentivo ou benefício tributário deve ser acompanhada de medidas de compensação mediante aumento de receita, admitindo-se, como alternativa, a redução permanente de despesas correntes em valor equivalente, no mínimo, ao benefício concedido.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque o Art. 23, inciso II, não prevê a redução de despesas correntes como medida de compensação, mas apenas o aumento de receita (por elevação de alíquotas, ampliação da base de cálculo, majoração ou criação de tributo ou contribuição ou redução de outros incentivos fiscais): \"II - a renúncia deverá estar acompanhada de medidas de compensação, no período mencionado no caput, por meio do aumento de receita, proveniente da elevação de alíquotas, ampliação da base de cálculo, majoração ou criação de tributo ou contribuição ou redução de outros incentivos fiscais, em valor equivalente, no mínimo, ao benefício a ser concedido.\"."
+  },
+  {
+    "id": 105,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Prazo e regulamentação dos incentivos fiscais",
+    "dispositivo": "[Art. 24, inciso I]",
+    "afirmativa": "[Art. 24, inciso I] No Município de Curitiba, os incentivos fiscais poderão ser concedidos por tempo determinado ou indeterminado, desde que regulamentados por decreto do Chefe do Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois o Art. 24, inciso I, restringe a concessão de incentivos fiscais a prazo determinado: \"I - os incentivos fiscais só poderão ser concedidos por tempo determinado e mediante regulamentação por decreto do Chefe do Poder Executivo;\"."
+  },
+  {
+    "id": 106,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Estudos prévios de viabilidade econômica e financeira",
+    "dispositivo": "[Art. 24, inciso II]",
+    "afirmativa": "[Art. 24, inciso II] A concessão de incentivos e benefícios fiscais depende da realização prévia de estudos de viabilidade econômica e financeira relativos à criação e concessão de benefícios tributários, considerados segundo as peculiaridades de cada empreendimento.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz o comando do Art. 24, inciso II: \"II - realização prévia de estudos de viabilidade econômica e financeira relativos à criação e concessão de benefícios tributários, de acordo com as peculiaridades de cada empreendimento;\"."
+  },
+  {
+    "id": 107,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Aprovação de proposta técnica pelo Conselho de Gestão e Responsabilidade Fiscal",
+    "dispositivo": "[Art. 24, inciso III]",
+    "afirmativa": "[Art. 24, inciso III] A concessão de benefícios tributários condiciona-se à aprovação, pelo Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba, de proposta técnica que contenha metas de investimento, condicionantes e obrigações a serem assumidas pelas empresas beneficiadas e auditadas pelo Município.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme dispõe o Art. 24, inciso III: \"III - aprovação pelo Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba de que tratam os arts. 32 e seguintes desta Lei Complementar, de proposta técnica de solicitação de benefícios tributários, contendo metas de investimento, condicionantes e obrigações que deverão ser assumidas pelas empresas beneficiadas e auditadas pelo Município;\"."
+  },
+  {
+    "id": 108,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Sistemática de acompanhamento, indicadores e metas do benefício fiscal",
+    "dispositivo": "[Art. 24, inciso IV]",
+    "afirmativa": "[Art. 24, inciso IV] A sistemática de acompanhamento, controle e avaliação do benefício fiscal exige a aferição de indicadores de caráter econômico, tecnológico, ambiental e espacial, além da responsabilização pelo cumprimento de metas relativas ao volume de arrecadação de IPTU, ao número de empregos gerados no mercado local, aos benefícios sociais e à quantidade de empresas complementares implantadas.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao tributo mencionado nas metas de arrecadação. O Art. 24, inciso IV, refere-se ao volume de arrecadação de ISS, e não de IPTU: \"IV - submissão à sistemática de acompanhamento, controle e avaliação do benefício fiscal pelo prazo determinado no inciso I do caput deste artigo, obedecendo a aferição de indicadores de caráter econômico, tecnológico, ambiental e espacial, além de responsabilização pelo cumprimento de metas estabelecidas nos projetos em termos de volume de arrecadação de ISS, número de empregos gerados no mercado local, número de benefícios sociais aos empregados e à comunidade e quantidade de empresas complementares implantadas.\"."
+  },
+  {
+    "id": 109,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Inexistência de passivos ambientais",
+    "dispositivo": "[Art. 24, § 1º, inciso I]",
+    "afirmativa": "[Art. 24, § 1º, inciso I] A concessão de incentivos fiscais restringe-se às pessoas jurídicas que comprovem não possuir passivos ambientais.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, nos termos do Art. 24, § 1º, inciso I: \"§ 1º Somente poderão ser concedidos incentivos fiscais a pessoas jurídicas que comprovem: I - não possuir passivos ambientais;\"."
+  },
+  {
+    "id": 110,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Ausência no Cadastro de Empregadores por exploração do trabalho escravo",
+    "dispositivo": "[Art. 24, § 1º, inciso II]",
+    "afirmativa": "[Art. 24, § 1º, inciso II] É admissível a concessão de incentivo fiscal a pessoa jurídica incluída no Cadastro de Empregadores do Ministério do Trabalho e Emprego por exploração do trabalho escravo, desde que firme compromisso formal de regularização trabalhista.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 24, § 1º, inciso II, exige a comprovação de não inclusão nesse cadastro como requisito para a concessão, sem prever exceção mediante compromisso: \"§ 1º Somente poderão ser concedidos incentivos fiscais a pessoas jurídicas que comprovem: (...) II - não estar incluída no Cadastro de Empregadores do Ministério do Trabalho e Emprego por exploração do trabalho escravo.\"."
+  },
+  {
+    "id": 111,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vedação por irregularidade no Cadastro de Contribuintes",
+    "dispositivo": "[Art. 24, § 2º, inciso I]",
+    "afirmativa": "[Art. 24, § 2º, inciso I] É vedada a concessão de incentivos fiscais ao contribuinte que se encontre em situação irregular perante o Cadastro de Contribuintes do Município de Curitiba.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 24, § 2º, inciso I: \"§ 2º Os incentivos fiscais não poderão ser concedidos a contribuinte que: I - esteja irregular junto ao Cadastro de Contribuintes do Município de Curitiba;\"."
+  },
+  {
+    "id": 112,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vedação por inscrição na Dívida Ativa municipal",
+    "dispositivo": "[Art. 24, § 2º, inciso II]",
+    "afirmativa": "[Art. 24, § 2º, inciso II] A vedação à concessão de incentivos fiscais ao contribuinte inscrito na Dívida Ativa do Município de Curitiba aplica-se apenas quando o crédito já tiver sido objeto de execução fiscal ajuizada.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois o Art. 24, § 2º, inciso II, não condiciona a vedação ao ajuizamento de execução fiscal, bastando a inscrição na Dívida Ativa: \"§ 2º Os incentivos fiscais não poderão ser concedidos a contribuinte que: (...) II - esteja inscrito na Dívida Ativa do Município de Curitiba;\"."
+  },
+  {
+    "id": 113,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vedação relativa a sócio de pessoa jurídica irregular ou inscrita na Dívida Ativa",
+    "dispositivo": "[Art. 24, § 2º, inciso III]",
+    "afirmativa": "[Art. 24, § 2º, inciso III] Não podem ser concedidos incentivos fiscais ao contribuinte que seja sócio de pessoa jurídica empresarial inscrita na Dívida Ativa do Município de Curitiba ou cuja inscrição cadastral esteja cancelada ou suspensa.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 24, § 2º, inciso III: \"§ 2º Os incentivos fiscais não poderão ser concedidos a contribuinte que: (...) III - seja sócio de pessoa jurídica empresarial inscrita na Dívida Ativa do Município de Curitiba ou que tenha a inscrição cadastral cancelada ou suspensa;\"."
+  },
+  {
+    "id": 114,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vedação por irregularidade ou inadimplência em parcelamento",
+    "dispositivo": "[Art. 24, § 2º, inciso IV]",
+    "afirmativa": "[Art. 24, § 2º, inciso IV] O contribuinte que tenha aderido a parcelamento de débitos fiscais está apto a receber incentivos fiscais, ainda que se encontre irregular ou inadimplente em relação ao parcelamento.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 24, § 2º, inciso IV, veda expressamente a concessão ao contribuinte irregular ou inadimplente com parcelamento: \"§ 2º Os incentivos fiscais não poderão ser concedidos a contribuinte que: (...) IV - esteja irregular ou inadimplente com parcelamento de débitos fiscais.\"."
+  },
+  {
+    "id": 115,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Prazo de regularização para titulares de benefícios tributários",
+    "dispositivo": "[Art. 24, § 3º]",
+    "afirmativa": "[Art. 24, § 3º] Os titulares de benefícios tributários enquadrados em alguma das vedações do § 2º do art. 24 serão comunicados pela Secretaria de Finanças para regularizarem sua situação no prazo máximo de 90 dias após a publicação da Lei Complementar Municipal nº 101/2017, sob pena de revogação do benefício.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao prazo máximo de regularização. O Art. 24, § 3º, fixa o prazo de 180 dias, e não 90 dias: \"§ 3º A Secretaria de Finanças comunicará aos titulares de benefícios tributários que estejam enquadrados em alguma das situações descritas no § 2º para regularizarem sua situação no prazo máximo de 180 (cento e oitenta) dias, após a publicação desta Lei Complementar, sob pena de revogação do benefício.\"."
+  },
+  {
+    "id": 116,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Perda do benefício tributário por operação empresarial ou mudança societária",
+    "dispositivo": "[Art. 24, § 4º]",
+    "afirmativa": "[Art. 24, § 4º] Perde o direito ao benefício tributário, com restauração da sistemática normal de apuração do imposto e imediata devolução aos cofres públicos municipais de todos os valores não recolhidos acrescidos de juros e correção monetária, o contribuinte que realize operação empresarial ou mudança societária que o caracterize como sucessor ou acarrete redução do volume de operações ou desativação de outra empresa integrante do grupo econômico dedicada ao mesmo tipo de produto objeto do benefício.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e contempla todos os elementos do Art. 24, § 4º: \"§ 4º Perderá o direito ao benefício tributário previsto nesta Lei, com a consequente restauração da sistemática normal de apuração do imposto e a imediata devolução aos cofres públicos municipais de todos os valores não recolhidos, decorrentes do benefício concedido, acrescidos de juros e correção monetária, o contribuinte que realizar qualquer tipo de operação empresarial ou mudança societária que o caracterize como sucessor ou represente redução no volume de operações ou desativação de outra empresa, integrante do grupo econômico que realize negócios com o mesmo tipo de produto objeto do referido benefício.\"."
+  },
+  {
+    "id": 117,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Sanções pela aplicação indevida de valores de incentivo fiscal",
+    "dispositivo": "[Art. 25, caput]",
+    "afirmativa": "[Art. 25, caput] O contribuinte que, com dolo ou má-fé, deixar de aplicar ou aplicar indevidamente valores recebidos a título de incentivo decorrente da Lei Complementar Municipal nº 101/2017 deverá restituir os valores deduzidos indevidamente do imposto, atualizados monetariamente e acrescidos de juros moratórios de 1% ao mês e multa de 50%, sem prejuízo de outras cominações legais.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao percentual da multa. O Art. 25, caput, fixa multa de 40%, e não de 50%: \"Art. 25 O contribuinte que, agindo com dolo ou má fé, não aplicar ou aplicar indevidamente os valores recebidos a título de incentivo decorrente desta lei, deverá devolver os valores deduzidos indevidamente do respectivo imposto atualizados monetariamente e acrescidos de juros moratórios de 1% (um por cento) ao mês e de multa de 40% (quarenta por cento), além de outras cominações legais.\"."
+  },
+  {
+    "id": 118,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Submissão da transparência fiscal municipal à LRF",
+    "dispositivo": "[Art. 26, caput]",
+    "afirmativa": "[Art. 26, caput] A transparência da gestão fiscal no Município de Curitiba sujeita-se às regras estabelecidas na Lei Complementar Federal nº 101/2000.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece expressamente o Art. 26, caput: \"Art. 26 A transparência da gestão fiscal no Município de Curitiba obedecerá às regras estabelecidas na Lei Complementar Federal nº 101, de 4 de maio de 2000, e será promovida mediante:\"."
+  },
+  {
+    "id": 119,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Participação popular e controle social na gestão pública",
+    "dispositivo": "[Art. 26, inciso I]",
+    "afirmativa": "[Art. 26, inciso I] Entre os mecanismos de promoção da transparência da gestão fiscal em Curitiba, inclui-se o incentivo à participação popular e ao controle social da gestão pública.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo o disposto no Art. 26, inciso I: \"I - incentivo à participação popular e ao controle social da gestão pública;\"."
+  },
+  {
+    "id": 120,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Disponibilização de informações fiscais em sítios eletrônicos",
+    "dispositivo": "[Art. 26, inciso II]",
+    "afirmativa": "[Art. 26, inciso II] A disponibilização nos sítios eletrônicos do Governo Municipal exigida pela Lei Complementar Municipal nº 101/2017 abrange execução orçamentária e financeira, contratos e despesas com pessoal e seus encargos, não alcançando informações sobre a situação do endividamento público.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque a situação do endividamento público integra expressamente o rol de informações de disponibilização obrigatória do Art. 26, inciso II: \"II - disponibilização nos sítios eletrônicos do Governo Municipal de informações sobre a execução orçamentária e financeira, contratos, despesas com pessoal e seus encargos e situação do endividamento público;\"."
+  },
+  {
+    "id": 121,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Transparência dos resultados de programas de incentivos fiscais",
+    "dispositivo": "[Art. 26, inciso III]",
+    "afirmativa": "[Art. 26, inciso III] A transparência da gestão fiscal municipal será promovida também mediante a divulgação de informações sobre os resultados dos programas de incentivos fiscais oferecidos pelo Município.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme previsto no Art. 26, inciso III: \"III - informações sobre os resultados dos programas de incentivos fiscais oferecidos pelo Município;\"."
+  },
+  {
+    "id": 122,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Disponibilização de informações sobre fundos municipais",
+    "dispositivo": "[Art. 26, inciso IV]",
+    "afirmativa": "[Art. 26, inciso IV] A transparência da gestão fiscal em Curitiba compreende a disponibilização de informações sobre os fundos instituídos pelo Governo Municipal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 26, inciso IV: \"IV - disponibilização de informações sobre os fundos instituídos pelo Governo Municipal.\"."
+  },
+  {
+    "id": 123,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Limite de despesas com publicidade e propaganda",
+    "dispositivo": "[Art. 27, caput]",
+    "afirmativa": "[Art. 27, caput] Na elaboração e execução do Orçamento-Geral do Município, em cada exercício, os Poderes devem observar o teto de 0,6% da receita corrente líquida para serviços de publicidade e propaganda contratados ou realizados na Administração direta, autárquica e fundacional ou à conta de fundos especiais.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz exatamente o limite e a abrangência previstos no Art. 27, caput: \"Art. 27 Na elaboração e execução do Orçamento-Geral do Município, em cada exercício, os Poderes deverão observar o limite de 0,6% (zero vírgula seis por cento) da receita corrente líquida para aplicação em serviços de publicidade e propaganda a serem contratados ou realizados no âmbito da Administração direta, autárquica e fundacional ou à conta de fundos especiais.\"."
+  },
+  {
+    "id": 124,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exceções ao limite de gastos com publicidade e propaganda",
+    "dispositivo": "[Art. 27, § 1º]",
+    "afirmativa": "[Art. 27, § 1º] Os serviços de publicidade e propaganda que envolvam matéria de divulgação obrigatória, urgente ou de ordem legal podem ser excepcionados do limite legal, na forma definida exclusivamente por lei específica da Câmara Municipal.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao instrumento normativo exigido. O Art. 27, § 1º, prevê que a exceção se dará na forma definida em decreto do chefe do respectivo Poder: \"§ 1º Os serviços de publicidade e propaganda que envolvam matéria de divulgação obrigatória, urgente ou de ordem legal poderão ser excepcionados, na forma definida em decreto do chefe do respectivo Poder.\"."
+  },
+  {
+    "id": 125,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Parâmetro de repartição do limite de publicidade entre os Poderes",
+    "dispositivo": "[Art. 27, § 2º]",
+    "afirmativa": "[Art. 27, § 2º] A repartição entre os Poderes do percentual de gastos com publicidade e propaganda toma como parâmetro os valores efetivamente empenhados nos dois exercícios anteriores à publicação da Lei Complementar Municipal nº 101/2017.",
+    "gabarito": false,
+    "explicacao": "A afirmativa contém dois erros em relação ao Art. 27, § 2º: o parâmetro considera os valores efetivamente liquidados (e não empenhados) nos três exercícios anteriores (e não dois): \"§ 2º A repartição do percentual de gastos com publicidade e propaganda entre os Poderes será realizada utilizando-se como parâmetro os valores efetivamente liquidados nos três exercícios anteriores à publicação desta Lei Complementar.\"."
+  },
+  {
+    "id": 126,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Competência da Secretaria Municipal de Finanças quanto à previsão da RCL e repartição de publicidade",
+    "dispositivo": "[Art. 28, caput]",
+    "afirmativa": "[Art. 28, caput] Compete ao Município, por intermédio da Secretaria Municipal de Finanças, elaborar a previsão da receita corrente líquida para o exercício financeiro e definir a metodologia de repartição do percentual de gastos com publicidade previsto no art. 27.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente a competência atribuída pelo Art. 28, caput: \"Art. 28 O Município, por meio da Secretaria Municipal de Finanças, será competente para a elaboração da previsão da receita corrente líquida para o exercício financeiro e pela metodologia de repartição do percentual definido no art. 27 desta Lei Complementar.\"."
+  },
+  {
+    "id": 127,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Garantia das obrigações previdenciárias do IPMC pelos Poderes municipais",
+    "dispositivo": "[Art. 29, caput]",
+    "afirmativa": "[Art. 29, caput] Os Poderes Executivo e Legislativo Municipais atuam como garantidores das obrigações do IPMC decorrentes do dever de custeio de proventos de aposentadoria, reforma, pensões e outros benefícios, abrangendo tanto os já concedidos quanto os a conceder.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e sintetiza exatamente o disposto no Art. 29, caput: \"Art. 29 Os Poderes Executivo e Legislativo Municipais são garantidores das obrigações do Instituto de Previdência dos Servidores do Município de Curitiba - IPMC derivadas do dever de custeio dos valores devidos por proventos pela aposentadoria, reforma, pensões e outros benefícios, concedidos e a conceder.\"."
+  },
+  {
+    "id": 128,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Abrangência da garantia previdenciária e cobertura de déficit do RPPS",
+    "dispositivo": "[Art. 29, parágrafo único]",
+    "afirmativa": "[Art. 29, parágrafo único] A garantia prestada pelos Poderes Executivo e Legislativo ao IPMC abrange a integralidade da contribuição patronal prevista no art. 74 da Lei nº 9.626/1999, mas a cobertura de eventual déficit do RPPS recai integralmente sobre o Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto à cobertura de eventual déficit do RPPS. Segundo o Art. 29, parágrafo único, a cobertura do déficit ocorre proporcionalmente ao valor financeiro dos benefícios pagos referentes a cada Poder: \"Parágrafo único. O disposto no caput deste artigo compreende a integralidade da contribuição patronal prevista no art. 74 da Lei nº 9.626, de 8 de julho de 1999, e a cobertura de eventual déficit do Regime Próprio de Previdência Social, proporcionalmente ao valor financeiro dos benefícios pagos referentes a cada Poder.\"."
+  },
+  {
+    "id": 129,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Acesso do IPMC a dados de aposentadorias e benefícios de inativos",
+    "dispositivo": "[Art. 30, caput]",
+    "afirmativa": "[Art. 30, caput] O IPMC dispõe de autorização legal para acessar todos os dados relativos às aposentadorias e demais benefícios pagos aos inativos apenas do Poder Executivo municipal, excluídos os demais órgãos referidos no art. 1º, § 2º.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque restringe o acesso aos dados do Poder Executivo. O Art. 30, caput, assegura ao IPMC acesso aos dados de todos os Poderes e órgãos referidos no art. 1º, § 2º: \"Art. 30 O Instituto de Previdência dos Servidores do Município de Curitiba - IPMC poderá acessar todos os dados relativos às aposentadorias e demais benefícios pagos aos inativos de todos os Poderes e órgãos referidos no § 2º do art. 1º desta Lei.\"."
+  },
+  {
+    "id": 130,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Instituição e natureza do Conselho de Gestão e Responsabilidade Fiscal",
+    "dispositivo": "[Art. 31, caput]",
+    "afirmativa": "[Art. 31, caput] O Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba possui natureza exclusivamente consultiva, sem atribuição deliberativa.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 31, caput, institui o Conselho com caráter consultivo e deliberativo: \"Art. 31 Institui-se o Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba, de caráter consultivo e deliberativo, incumbido de deliberar:\"."
+  },
+  {
+    "id": 131,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Deliberação prévia sobre despesas de capital do Poder Executivo",
+    "dispositivo": "[Art. 31, § 1º, inciso I]",
+    "afirmativa": "[Art. 31, § 1º, inciso I] No âmbito do Poder Executivo, compete ao Conselho de Gestão e Responsabilidade Fiscal deliberar, previamente à execução orçamentária, sobre despesas de capital relativas a obras públicas, participação em constituição ou aumento de capital de empresas estatais e aquisição de imóveis.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 31, § 1º, inciso I: \"§ 1º No que se refere ao Poder Executivo: I - previamente à execução orçamentária sobre a realização das despesas de capital relativas a obras públicas, participação em constituição ou aumento de capital de empresas estatais e aquisição de imóveis;\"."
+  },
+  {
+    "id": 132,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Deliberação sobre convênios e contratos de gestão do Poder Executivo",
+    "dispositivo": "[Art. 31, § 1º, inciso II]",
+    "afirmativa": "[Art. 31, § 1º, inciso II] Incumbe ao Conselho de Gestão e Responsabilidade Fiscal deliberar, no que se refere ao Poder Executivo, sobre a celebração de convênios, contratos de gestão e instrumentos congêneres.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 31, § 1º, inciso II: \"II - sobre a celebração de convênios, contratos de gestão e instrumentos congêneres;\"."
+  },
+  {
+    "id": 133,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Deliberação sobre benefícios e incentivos fiscais do Poder Executivo",
+    "dispositivo": "[Art. 31, § 1º, inciso III]",
+    "afirmativa": "[Art. 31, § 1º, inciso III] A deliberação sobre benefícios e incentivos fiscais no âmbito do Poder Executivo está excluída da competência do Conselho de Gestão e Responsabilidade Fiscal.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois o Art. 31, § 1º, inciso III, inclui expressamente essa matéria na competência deliberativa do Conselho: \"III - sobre benefícios e incentivos fiscais;\"."
+  },
+  {
+    "id": 134,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Deliberação sobre contratações e política salarial da Administração Direta",
+    "dispositivo": "[Art. 31, § 1º, inciso IV]",
+    "afirmativa": "[Art. 31, § 1º, inciso IV] No que tange ao Poder Executivo, cabe ao Conselho de Gestão e Responsabilidade Fiscal deliberar sobre contratações, planos de carreira e política salarial da Administração Direta.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde exatamente ao Art. 31, § 1º, inciso IV: \"IV - sobre contratações, planos de carreira e política salarial da Administração Direta;\"."
+  },
+  {
+    "id": 135,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Deliberação sobre operações de crédito e garantias do Executivo Municipal",
+    "dispositivo": "[Art. 31, § 1º, inciso V]",
+    "afirmativa": "[Art. 31, § 1º, inciso V] No âmbito do Poder Executivo, o Conselho de Gestão e Responsabilidade Fiscal delibera sobre contratação de operações de crédito e financiamento, mas não sobre a concessão de garantias do Executivo Municipal.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque a concessão de garantias do Executivo Municipal também integra a competência deliberativa prevista no Art. 31, § 1º, inciso V: \"V - sobre contratação de operações de crédito, financiamento e concessão de garantias do Executivo Municipal;\"."
+  },
+  {
+    "id": 136,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Deliberação sobre custeio e gestão de entes do art. 1º, § 2º, inciso II",
+    "dispositivo": "[Art. 31, § 2º, inciso I]",
+    "afirmativa": "[Art. 31, § 2º, inciso I] Em relação aos entes referidos no art. 1º, § 2º, inciso II, compete ao Conselho de Gestão e Responsabilidade Fiscal deliberar sobre o custeio e a gestão financeira, contábil e patrimonial.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo o disposto no Art. 31, § 2º, inciso I: \"§ 2º No que se refere aos entes referidos no inciso II do § 2º do art. 1º desta Lei Complementar: I - sobre o custeio, a gestão financeira, contábil e patrimonial;\"."
+  },
+  {
+    "id": 137,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Deliberação sobre política salarial de entes do art. 1º, § 2º, inciso II",
+    "dispositivo": "[Art. 31, § 2º, inciso II]",
+    "afirmativa": "[Art. 31, § 2º, inciso II] Quanto aos entes mencionados no art. 1º, § 2º, inciso II, o Conselho de Gestão e Responsabilidade Fiscal possui competência para deliberar sobre contratações, planos de carreira e política salarial.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 31, § 2º, inciso II: \"II - sobre as contratações, planos de carreira e política salarial;\"."
+  },
+  {
+    "id": 138,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Deliberação sobre ajustes que impliquem ônus para o Município",
+    "dispositivo": "[Art. 31, § 2º, inciso III]",
+    "afirmativa": "[Art. 31, § 2º, inciso III] No que se refere aos entes do art. 1º, § 2º, inciso II, cabe ao Conselho de Gestão e Responsabilidade Fiscal deliberar sobre a execução de quaisquer contratos, convênios, acordos e ajustes, ainda que não impliquem ônus para o Município.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque o Art. 31, § 2º, inciso III, restringe a deliberação aos instrumentos que impliquem ônus para o Município: \"III - sobre a execução de contratos, convênios, acordos e ajustes que impliquem ônus para o Município.\"."
+  },
+  {
+    "id": 139,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Estudos e análises técnicas para otimização de despesas",
+    "dispositivo": "[Art. 31, § 3º]",
+    "afirmativa": "[Art. 31, § 3º] Além de deliberar sobre as matérias listadas nos parágrafos anteriores, incumbe ao Conselho de Gestão e Responsabilidade Fiscal desenvolver estudos e análises técnicas voltados a otimizar as despesas e qualificar os gastos públicos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde fielmente ao Art. 31, § 3º: \"§ 3º O Conselho desenvolverá estudos e análises técnicas para otimizar as despesas e qualificar os gastos públicos, em conformidade com os itens dispostos nos parágrafos anteriores deste artigo.\"."
+  },
+  {
+    "id": 140,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vinculação e estrutura do Conselho de Gestão e Responsabilidade Fiscal",
+    "dispositivo": "[Art. 32, caput]",
+    "afirmativa": "[Art. 32, caput] O Conselho de Gestão e Responsabilidade Fiscal integra a estrutura organizacional do Poder Executivo, vincula-se à Secretaria Municipal de Finanças e é constituído pela Secretaria Executiva e pelos conselheiros previstos em lei.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 32, caput: \"Art. 32 O Conselho integrará a estrutura organizacional do Poder Executivo e estará vinculado à Secretaria Municipal de Finanças, sendo constituído pela Secretaria Executiva e pelos seguintes conselheiros:\"."
+  },
+  {
+    "id": 141,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Presidência do Conselho",
+    "dispositivo": "[Art. 32, inciso I]",
+    "afirmativa": "[Art. 32, inciso I] Embora o Conselho de Gestão e Responsabilidade Fiscal esteja vinculado à Secretaria Municipal de Finanças, sua presidência cabe ao Secretário de Governo Municipal.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. Conforme o Art. 32, inciso I, o Conselho é presidido pelo Secretário Municipal de Finanças: \"I - o Secretário Municipal de Finanças, que o presidirá;\"."
+  },
+  {
+    "id": 142,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Participação do Secretário Municipal de Recursos Humanos",
+    "dispositivo": "[Art. 32, inciso II]",
+    "afirmativa": "[Art. 32, inciso II] O Secretário Municipal de Recursos Humanos figura entre os conselheiros que compõem o Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, nos termos do Art. 32, inciso II: \"II - o Secretário Municipal de Recursos Humanos;\"."
+  },
+  {
+    "id": 143,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Participação do Secretário de Governo Municipal",
+    "dispositivo": "[Art. 32, inciso III]",
+    "afirmativa": "[Art. 32, inciso III] O Secretário de Governo Municipal não compõe o rol ordinário de conselheiros do Conselho de Gestão e Responsabilidade Fiscal, atuando apenas em casos específicos previstos em lei.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Secretário de Governo Municipal integra expressamente o rol ordinário de conselheiros previsto no Art. 32, inciso III: \"III - o Secretário de Governo Municipal;\"."
+  },
+  {
+    "id": 144,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Participação do Procurador Geral do Município",
+    "dispositivo": "[Art. 32, inciso IV]",
+    "afirmativa": "[Art. 32, inciso IV] O Procurador Geral do Município integra a composição ordinária do Conselho de Gestão e Responsabilidade Fiscal na condição de conselheiro.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 32, inciso IV: \"IV - o Procurador Geral do Município;\"."
+  },
+  {
+    "id": 145,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Participação do Secretário de Comunicação Social",
+    "dispositivo": "[Art. 32, inciso V]",
+    "afirmativa": "[Art. 32, inciso V] O Secretário de Comunicação Social não integra a composição de conselheiros do Conselho de Gestão e Responsabilidade Fiscal do Município de Curitiba.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Secretário de Comunicação Social é expressamente designado como conselheiro no Art. 32, inciso V: \"V - o Secretário de Comunicação Social.\"."
+  },
+  {
+    "id": 146,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Assento e voto do Presidente do IPPUC e do Secretário Municipal de Obras Públicas",
+    "dispositivo": "[Art. 32, § 1º]",
+    "afirmativa": "[Art. 32, § 1º] Nos casos do inciso I do § 1º do art. 31 da Lei Complementar Municipal nº 101/2017, o Presidente do IPPUC e o Secretário Municipal de Obras Públicas terão direito a assento nas reuniões do Conselho, porém sem direito a voto.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois o Art. 32, § 1º, assegura a ambos tanto assento quanto voto: \"§ 1º Nos casos do inciso I do § 1º do art. 31 desta Lei Complementar, terão assento e voto o Presidente do IPPUC e o Secretário Municipal de Obras Públicas.\"."
+  },
+  {
+    "id": 147,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Natureza e regime de exercício da função de conselheiro",
+    "dispositivo": "[Art. 32, § 2º]",
+    "afirmativa": "[Art. 32, § 2º] A função de conselheiro não é remunerada, possui caráter relevante e tem exercício considerado prioritário, justificando e abonando ausências em qualquer outra função quando decorrentes do comparecimento a assembleias, reuniões ou outras participações de interesse do Conselho.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz integralmente o Art. 32, § 2º: \"§ 2º A função de conselheiro, não remunerada, tem caráter relevante e o seu exercício é considerado prioritário, justificando e abonando ausências em qualquer outra função, quando decorrentes do comparecimento às suas assembleias, reuniões ou outras participações de interesse do Conselho.\"."
+  },
+  {
+    "id": 148,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Competência da Secretaria Executiva nas reuniões",
+    "dispositivo": "[Art. 32, § 3º, inciso I]",
+    "afirmativa": "[Art. 32, § 3º, inciso I] Incumbe à Secretaria Executiva expedir as convocações para as reuniões do Conselho, secretariá-las, registrar os votos e elaborar as respectivas atas.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme dispõe o Art. 32, § 3º, inciso I: \"§ 3º Compete à Secretaria Executiva: I - expedir as convocações para as reuniões e secretariá-las, bem como registrar os votos e elaborar as atas;\"."
+  },
+  {
+    "id": 149,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Comunicação das resoluções deliberadas pelo Conselho",
+    "dispositivo": "[Art. 32, § 3º, inciso II]",
+    "afirmativa": "[Art. 32, § 3º, inciso II] A expedição de ofícios comunicando às autoridades competentes as resoluções deliberadas pelo Conselho é atribuição privativa do seu Presidente, não cabendo à Secretaria Executiva.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. Tal atribuição compete expressamente à Secretaria Executiva, nos termos do Art. 32, § 3º, inciso II: \"§ 3º Compete à Secretaria Executiva: (...) II - oficiar as resoluções deliberadas pelo Conselho as autoridades competentes;\"."
+  },
+  {
+    "id": 150,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Elaboração de estudos técnicos e documentos pela Secretaria Executiva",
+    "dispositivo": "[Art. 32, § 3º, inciso III]",
+    "afirmativa": "[Art. 32, § 3º, inciso III] Compete à Secretaria Executiva elaborar estudos técnicos, pareceres, relatórios, projetos e demais documentos necessários ao funcionamento do Conselho.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, refletindo o disposto no Art. 32, § 3º, inciso III: \"§ 3º Compete à Secretaria Executiva: (...) III - elaborar estudos técnicos, pareceres, relatórios, projetos e demais documentos necessários;\"."
+  },
+  {
+    "id": 151,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Requisição de subsídios e informações pela Secretaria Executiva",
+    "dispositivo": "[Art. 32, § 3º, inciso IV]",
+    "afirmativa": "[Art. 32, § 3º, inciso IV] A competência da Secretaria Executiva para requisitar subsídios e informações limita-se aos órgãos internos da Secretaria Municipal de Finanças.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 32, § 3º, inciso IV, confere à Secretaria Executiva competência para requisitar subsídios e informações a outros órgãos e entidades do Município: \"§ 3º Compete à Secretaria Executiva: (...) IV - requisitar subsídios e informações a outros órgãos e entidades do Município;\"."
+  },
+  {
+    "id": 152,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Quórum de instalação das reuniões do Conselho",
+    "dispositivo": "[Art. 32, § 4º]",
+    "afirmativa": "[Art. 32, § 4º] O quórum mínimo de instalação para as reuniões do Conselho é de 3 Conselheiros, computando-se para esse fim, no caso do inciso I do § 1º do art. 32, as presenças do Presidente do IPPUC e do Secretário Municipal de Obras Públicas.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o texto do Art. 32, § 4º: \"§ 4º O quórum de instalação para as reuniões do Conselho será de, no mínimo, 3 (três) Conselheiros e, no caso do inciso I do § 1º do art. 32, serão computadas, para esse fim, as presenças do Presidente do IPPUC e do Secretário Municipal de Obras Públicas.\"."
+  },
+  {
+    "id": 153,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Quórum de deliberação e voto de desempate",
+    "dispositivo": "[Art. 32, § 5º]",
+    "afirmativa": "[Art. 32, § 5º] As deliberações do Conselho serão tomadas pela maioria absoluta da totalidade de seus membros, cabendo ao Presidente decidir em caso de empate.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao quórum de deliberação. O Art. 32, § 5º, estabelece a maioria dos votos dos Conselheiros presentes, e não a maioria absoluta da totalidade dos membros: \"§ 5º As deliberações serão tomadas pela maioria dos votos dos Conselheiros presentes e, em caso de empate, caberá ao Presidente decidir.\"."
+  },
+  {
+    "id": 154,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Periodicidade e convocação das reuniões do Conselho",
+    "dispositivo": "[Art. 33, caput]",
+    "afirmativa": "[Art. 33, caput] O Conselho de Gestão e Responsabilidade Fiscal reúne-se ordinariamente a cada mês e, extraordinariamente, quando convocado por seu Presidente mediante manifestação escrita.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto à periodicidade das reuniões ordinárias. O Art. 33, caput, determina que o Conselho se reunirá quinzenalmente, e não mensalmente: \"Art. 33 O Conselho reunir-se-á quinzenalmente e, extraordinariamente, quando convocado pelo Presidente, mediante manifestação escrita.\"."
+  },
+  {
+    "id": 155,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Premiação e reconhecimento público por gestão fiscal meritória",
+    "dispositivo": "[Art. 34, caput]",
+    "afirmativa": "[Art. 34, caput] Cabe ao Conselho de Gestão e Responsabilidade Fiscal instituir formas de premiação e reconhecimento público aos titulares de Poder que obtiverem resultados meritórios em políticas de desenvolvimento social conjugados com gestão fiscal pautada pelas normas da Lei Complementar Municipal nº 101/2017.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 34, caput: \"Art. 34 O Conselho instituirá formas de premiação e reconhecimento público aos titulares de Poder que alcançarem resultados meritórios em suas políticas de desenvolvimento social, conjugados com a prática de uma gestão fiscal pautada pelas normas desta Lei Complementar.\"."
+  },
+  {
+    "id": 156,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Inclusão orçamentária obrigatória de verba para RPV e Precatórios",
+    "dispositivo": "[Art. 35, caput]",
+    "afirmativa": "[Art. 35, caput] É obrigatória a inclusão, no orçamento de cada Poder, de verba necessária ao pagamento de seus débitos oriundos de sentenças transitadas em julgado constantes de Requisições de Pequeno Valor ou Precatórios expedidos em processos judiciais relativos a ação ou omissão estatal que lhes tenha sido respectivamente atribuída.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde exatamente ao disposto no Art. 35, caput: \"Art. 35 É obrigatória a inclusão, no orçamento de cada um dos Poderes, de verba necessária ao pagamento de seus débitos, oriundos de sentenças transitadas em julgado, constantes de Requisições de Pequeno Valor ou Precatórios expedidos em processos judiciais que tenham por objeto ação ou omissão estatal que lhes tenha sido respectivamente atribuída.\"."
+  },
+  {
+    "id": 157,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Instituição e coordenação do Sistema da Conta Única",
+    "dispositivo": "[Art. 36, caput]",
+    "afirmativa": "[Art. 36, caput] A Lei Complementar Municipal nº 101/2017 autoriza a instituição do Sistema da Conta Única do Município de Curitiba, sob coordenação da Secretaria Municipal de Finanças, como instrumento de gerenciamento dos recursos financeiros do Tesouro Municipal em cumprimento ao princípio da unidade de tesouraria previsto no art. 56 da Lei Federal nº 4.320/1964.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 36, caput: \"Art. 36 Fica autorizada, no âmbito da Administração Pública Municipal, como instrumento de gerenciamento dos recursos financeiros do Tesouro Municipal, sob a coordenação da Secretaria Municipal de Finanças, a instituição de Sistema da Conta Única do Município de Curitiba, em cumprimento ao princípio da unidade de tesouraria, previsto no art. 56 da Lei Federal nº 4.320, de 17 de março de 1964.\"."
+  },
+  {
+    "id": 158,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Objetivo de manutenção da disponibilidade financeira do Tesouro",
+    "dispositivo": "[Art. 36, § 1º, inciso I]",
+    "afirmativa": "[Art. 36, § 1º, inciso I] O gerenciamento dos recursos financeiros por meio do Sistema da Conta Única tem por objetivo, entre outros, manter a disponibilidade financeira do Tesouro Municipal em nível capaz de atender à programação financeira de desembolso, nos parâmetros nela estabelecidos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme dispõe o Art. 36, § 1º, inciso I: \"§ 1º O gerenciamento dos recursos financeiros a que se refere o caput, tem como objetivo: I - manter a disponibilidade financeira do Tesouro Municipal em nível capaz de atender à programação financeira de desembolso, dentro dos parâmetros nela estabelecidos;\"."
+  },
+  {
+    "id": 159,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Objetivo de provimento de recursos às liberações financeiras",
+    "dispositivo": "[Art. 36, § 1º, inciso II]",
+    "afirmativa": "[Art. 36, § 1º, inciso II] Constitui objetivo do gerenciamento dos recursos financeiros na Conta Única prover o Tesouro Municipal dos recursos necessários às liberações financeiras.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo o Art. 36, § 1º, inciso II: \"II - prover o Tesouro Municipal dos recursos necessários às liberações financeiras;\"."
+  },
+  {
+    "id": 160,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Objetivo de otimização de taxas de juros e rendimentos",
+    "dispositivo": "[Art. 36, § 1º, inciso III]",
+    "afirmativa": "[Art. 36, § 1º, inciso III] O gerenciamento dos recursos financeiros do Sistema da Conta Única limita-se ao controle de fluxo de caixa, não abrangendo a busca de melhores taxas de juros ou rendimentos.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta, pois a busca de melhores taxas de juros ou rendimentos é objetivo expresso no Art. 36, § 1º, inciso III: \"III - otimizar a administração dos recursos financeiros mediante a busca de melhores taxas de juros ou rendimentos.\"."
+  },
+  {
+    "id": 161,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Constituição do Sistema da Conta Única em instituição financeira oficial",
+    "dispositivo": "[Art. 36, § 2º]",
+    "afirmativa": "[Art. 36, § 2º] O Sistema da Conta Única do Município de Curitiba será constituído por conta bancária única mantida em qualquer instituição financeira autorizada pelo Banco Central, privada ou oficial, e pelo respectivo arcabouço institucional de funcionamento.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque o Art. 36, § 2º, exige que a conta bancária única seja mantida em instituição financeira oficial: \"§ 2º O Sistema da Conta Única do Município de Curitiba será constituído por uma conta bancária única em instituição financeira oficial, bem como do respectivo arcabouço institucional de funcionamento.\"."
+  },
+  {
+    "id": 162,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Universalidade do acolhimento de recursos na Conta Única",
+    "dispositivo": "[Art. 36, § 3º]",
+    "afirmativa": "[Art. 36, § 3º] A Conta Única do Município de Curitiba deverá acolher todos os recursos de caixa do Município, independentemente das fontes de recursos, dos titulares ou beneficiários, das vinculações de gasto e dos agentes arrecadadores.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz exatamente o Art. 36, § 3º: \"§ 3º A Conta Única do Município de Curitiba deverá acolher todos os recursos de caixa do Município, independentemente das fontes de recursos, dos seus titulares ou beneficiários, das vinculações de gasto e dos agentes arrecadadores.\"."
+  },
+  {
+    "id": 163,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Entes e fundos abrangidos pela Conta Única",
+    "dispositivo": "[Art. 36, § 4º]",
+    "afirmativa": "[Art. 36, § 4º] A regra de acolhimento na Conta Única compreende os recursos do Poder Executivo e de todos os órgãos e entidades, autarquias, fundações públicas e fundos municipais.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, conforme estabelece o Art. 36, § 4º: \"§ 4º Estão compreendidos nos termos do § 3º os recursos do Poder Executivo e de todos os órgãos e entidades, autarquias, fundações públicas e fundos municipais.\"."
+  },
+  {
+    "id": 164,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exceções ao acolhimento de recursos na Conta Única",
+    "dispositivo": "[Art. 36, § 5º]",
+    "afirmativa": "[Art. 36, § 5º] Ficam excepcionados da Conta Única os fundos previdenciários administrados pelo IPMC, os fundos compostos exclusivamente por recursos federais, os fundos de vinculações constitucionais e os integrados por verbas de natureza alimentar, mas os recursos de convênios e operações de crédito integram obrigatoriamente a Conta Única mesmo quando ato normativo exigir conta corrente específica.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta na parte final. O Art. 36, § 5º, excepciona expressamente os recursos provenientes de operações de crédito, convênios e contratos para os quais ato normativo exija apropriação em conta corrente específica: \"§ 5º Ficam excepcionados do § 3º os fundos de natureza previdenciária administrados pelo Instituto de Previdência dos Servidores do Município de Curitiba - IPMC, os fundos compostos exclusivamente por recursos federais, os fundos decorrentes de vinculações constitucionais, os fundos integrados por verbas de natureza alimentar e os recursos provenientes de operações de crédito, convênios e contratos, em relação aos quais é exigida, por força de ato normativo, a apropriação em conta corrente específica.\"."
+  },
+  {
+    "id": 165,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Detalhamento dos recursos disponíveis por contas escriturais",
+    "dispositivo": "[Art. 36, § 6º]",
+    "afirmativa": "[Art. 36, § 6º] O Sistema da Conta Única do Município de Curitiba detalhará os recursos disponíveis por meio de contas escriturais, na forma disciplinada pela Secretaria de Finanças.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o Art. 36, § 6º: \"§ 6º O Sistema da Conta Única do Município de Curitiba, na forma disciplinada pela Secretaria de Finanças, detalhará os recursos disponíveis, por meio de contas escriturais.\"."
+  },
+  {
+    "id": 166,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Exclusividade da Conta Única para recebimentos e pagamentos",
+    "dispositivo": "[Art. 36, § 7º]",
+    "afirmativa": "[Art. 36, § 7º] Todos os recebimentos e pagamentos no âmbito do Município de Curitiba devem transitar exclusivamente pela Conta Única, excetuados os recebimentos relativos a recursos de terceiros.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta porque o Art. 36, § 7º, inclui expressamente os recursos de terceiros na regra de exclusividade da Conta Única: \"§ 7º Todos os recebimentos, inclusive quando se tratar de recursos de terceiros, bem como todos os pagamentos, no âmbito do Município de Curitiba, deverão ser realizados exclusivamente por intermédio da Conta Única do Município de Curitiba.\"."
+  },
+  {
+    "id": 167,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Aplicação financeira das disponibilidades da Conta Única",
+    "dispositivo": "[Art. 36, § 8º]",
+    "afirmativa": "[Art. 36, § 8º] As disponibilidades de recursos da Conta Única, independentemente da fonte, serão aplicadas no mercado financeiro pela Secretaria de Finanças, constituindo as respectivas receitas Fonte de Recursos Ordinários do Tesouro do Município.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e corresponde exatamente ao disposto no Art. 36, § 8º: \"§ 8º As disponibilidades de recursos da Conta Única do Município de Curitiba, independentemente da fonte, serão aplicadas no mercado financeiro pela Secretaria de Finanças e as receitas decorrentes das aplicações financeiras constituirão Fonte de Recursos Ordinários do Tesouro do Município.\"."
+  },
+  {
+    "id": 168,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Prazo de implementação gradual do Sistema da Conta Única",
+    "dispositivo": "[Art. 37, caput]",
+    "afirmativa": "[Art. 37, caput] O Sistema da Conta Única do Município de Curitiba deverá ser implementado gradualmente, alcançando a totalidade dos recursos descritos nos §§ 3º e 4º do art. 36 até o final do exercício financeiro de 2019.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta quanto ao prazo final. O Art. 37, caput, fixa o término do exercício financeiro de 2018, e não 2019: \"Art. 37 O Sistema da Conta Única do Município de Curitiba deverá ser implementado gradualmente e, até o final do exercício financeiro de 2018, deverá alcançar a totalidade dos recursos descritos nos §§ 3º e 4º do art. 36 desta Lei Complementar.\"."
+  },
+  {
+    "id": 169,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Notificação sobre obrigatoriedade de nota de empenho prévio",
+    "dispositivo": "[Art. 38, caput]",
+    "afirmativa": "[Art. 38, caput] O Município de Curitiba, por meio do Conselho de Gestão e Responsabilidade Fiscal, deverá, no prazo de 60 dias, notificar todos os ordenadores de despesa, fornecedores e prestadores de serviço sobre a obrigatoriedade de obtenção de nota de empenho prévio junto ao órgão executor da despesa para prestação do serviço e/ou entrega do produto.",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta, reproduzindo fielmente o comando do Art. 38, caput: \"Art. 38 O Município de Curitiba, por meio do Conselho de Gestão e Responsabilidade Fiscal, deverá no prazo de 60 (sessenta) dias, notificar todos os ordenadores de despesa, fornecedores e prestadores de serviço da obrigatoriedade de obtenção junto ao órgão executor da despesa de nota de empenho prévio para a prestação do serviço e/ou entrega do produto.\"."
+  },
+  {
+    "id": 170,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Subsistência do dever de notificação diante de vínculo contratual prévio",
+    "dispositivo": "[Art. 38, parágrafo único]",
+    "afirmativa": "[Art. 38, parágrafo único] A existência de vínculo contratual prévio com o Município dispensa a Administração da notificação prevista no caput do art. 38 quanto à obrigatoriedade de nota de empenho prévio.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 38, parágrafo único, estabelece exatamente o oposto: \"Parágrafo único. O vínculo contratual prévio com o Município não desobriga este das providências previstas no caput.\"."
+  },
+  {
+    "id": 171,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Penalidades pelo descumprimento da Lei Complementar Municipal nº 101/2017",
+    "dispositivo": "[Art. 39, caput]",
+    "afirmativa": "[Art. 39, caput] O descumprimento das normas da Lei Complementar Municipal nº 101/2017 sujeita os agentes que lhe derem causa às penalidades previstas na Lei nº 10.028/2000 (Lei de Crimes Fiscais) e na Lei nº 8.429/1992 (Lei de Improbidade Administrativa).",
+    "gabarito": true,
+    "explicacao": "A afirmativa está correta e reproduz fielmente o Art. 39, caput: \"Art. 39 O descumprimento das normas estabelecidas nesta Lei Complementar importará aos agentes que lhe derem causa as penalidades previstas na Lei nº 10.028, de 19 de outubro de 2000 - Lei de Crimes Fiscais e na Lei nº 8.429, de 2 de junho de 1992 - Lei de Improbidade Administrativa.\"."
+  },
+  {
+    "id": 172,
+    "bloco": "Disposições da Lei Complementar",
+    "tema": "Vigência da Lei Complementar Municipal nº 101/2017",
+    "dispositivo": "[Art. 40, caput]",
+    "afirmativa": "[Art. 40, caput] A Lei Complementar Municipal nº 101/2017 entra em vigor após decorrido o prazo de vacatio legis de trinta dias contado de sua publicação.",
+    "gabarito": false,
+    "explicacao": "A afirmativa está incorreta. O Art. 40, caput, estabelece vigência imediata na data de publicação: \"Art. 40 Esta Lei Complementar entra em vigor na data de sua publicação.\"."
+  }
+]
