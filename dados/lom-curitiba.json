@@ -403,5 +403,140 @@
     "afirmativa": "[Art. 19, IV a VI e parágrafo único] Os projetos de lei sujeitos à sanção do Prefeito que versem sobre organização dos serviços municipais, bens públicos e criação, estruturação e atribuições dos órgãos da administração direta e entidades da administração indireta serão analisados por órgão técnico da Câmara Municipal de Curitiba, na forma da lei.",
     "gabarito": true,
     "explicacao": "A afirmativa combina corretamente os incisos IV a VI e o parágrafo único do art. 19 quanto às matérias sujeitas a projeto de lei e à análise por órgão técnico da Câmara Municipal.\n\nRedação legal: \"Art. 19 (...) IV - organização dos serviços municipais e sua forma de prestação. V - bens públicos, aquisição e alienação de bens imóveis, outorga de direito real e concessão de uso. VI - criação, estruturação e atribuições dos órgãos da administração direta e das entidades da administração indireta. Parágrafo Único - Os projetos a que se refere o caput desse artigo serão analisados por órgão técnico da Câmara Municipal de Curitiba, na forma da lei.\""
+  },
+  {
+    "id": 46,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, I a IV]",
+    "afirmativa": "[Art. 20, I a IV] Compete privativamente à Câmara Municipal eleger sua Mesa e destituí-la, elaborar e votar o seu Regimento Interno, tomar o compromisso e dar posse ao Prefeito e ao Vice-Prefeito, bem como representar contra o Prefeito.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente as competências privativas da Câmara Municipal previstas nos incisos I a IV do art. 20.\n\nRedação legal: \"Art. 20 Compete privativamente à Câmara Municipal: I - eleger sua Mesa e destituí-la. II - elaborar e votar o seu Regimento Interno. III - tomar o compromisso e dar posse ao Prefeito e ao Vice-Prefeito. IV - representar contra o Prefeito.\""
+  },
+  {
+    "id": 47,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, V]",
+    "afirmativa": "[Art. 20, V] Compete privativamente à Câmara Municipal fixar a remuneração do Prefeito, do Vice-Prefeito, do Procurador Geral do Município e dos Secretários Municipais mediante decreto legislativo, observado o que dispõe a Constituição Federal.",
+    "gabarito": false,
+    "explicacao": "O inciso V do art. 20 determina que a fixação dessa remuneração seja feita através de lei, e não por decreto legislativo.\n\nRedação legal: \"V - fixar a remuneração do Prefeito, do Vice-Prefeito, do Procurador Geral do Município e dos Secretários Municipais, através de lei, observado o que dispõe a Constituição Federal.\""
+  },
+  {
+    "id": 48,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, VI e VII]",
+    "afirmativa": "[Art. 20, VI e VII] Compete privativamente à Câmara Municipal julgar os Vereadores nos casos especificados na Lei Orgânica e conceder licença ou autorizar o Prefeito e o Vice-Prefeito, mediante Decreto Legislativo, a se ausentarem do País quando a ausência exceder a trinta dias.",
+    "gabarito": false,
+    "explicacao": "O inciso VII do art. 20 exige licença ou autorização da Câmara Municipal quando a ausência do País exceder a quinze dias, e não trinta dias.\n\nRedação legal: \"VI - julgar os Vereadores nos casos especificados nesta Lei. VII - conceder licença ou autorizar o Prefeito e o Vice-Prefeito, mediante Decreto Legislativo, a se ausentarem do País, quando a ausência exceder a quinze dias.\""
+  },
+  {
+    "id": 49,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, VIII e IX]",
+    "afirmativa": "[Art. 20, VIII e IX] Cabe privativamente à Câmara Municipal criar comissões de inquérito sobre fatos determinados e por prazo certo, mediante requerimento de um terço dos seus membros, bem como solicitar informações ao Prefeito sobre assuntos referentes à Administração.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz fielmente os incisos VIII e IX do art. 20.\n\nRedação legal: \"VIII - criar comissões de inquérito sobre fatos determinados e por prazo certo, mediante requerimento de um terço dos seus membros. IX - solicitar informações ao Prefeito sobre assuntos referentes à Administração.\""
+  },
+  {
+    "id": 50,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, X a XII]",
+    "afirmativa": "[Art. 20, X a XII] Compete privativamente à Câmara Municipal apreciar vetos, conceder honrarias nos termos da lei e julgar as contas do Prefeito, excluídas as contas da Administração Indireta.",
+    "gabarito": false,
+    "explicacao": "O inciso XII do art. 20 estabelece que o julgamento das contas do Prefeito pela Câmara Municipal inclui expressamente as contas da Administração Indireta.\n\nRedação legal: \"X - apreciar vetos. XI - conceder honrarias a pessoas que, reconhecida e comprovadamente, tenham prestado serviços relevantes ao Município, regulamentado em lei. XII - julgar as contas do Prefeito, incluídas as da Administração Indireta, na forma da Lei.\""
+  },
+  {
+    "id": 51,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, XIII e XIV]",
+    "afirmativa": "[Art. 20, XIII e XIV] Compete privativamente à Câmara Municipal convocar Secretário do Município ou quaisquer titulares de órgãos municipais para prestarem pessoalmente informações sobre assunto previamente determinado — importando crime de responsabilidade a ausência sem justificação adequada ou o fornecimento de informações inverídicas —, bem como processar e julgar o Prefeito e os Secretários municipais nas infrações político-administrativas.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz com exatidão as competências e consequências jurídicas previstas nos incisos XIII e XIV do art. 20.\n\nRedação legal: \"XIII - convocar Secretário do Município ou quaisquer titulares de órgãos municipais para prestarem, pessoalmente, informações sobre assunto previamente determinado, importando crime de responsabilidade a ausência sem justificação adequada, bem como o fornecimento de informações inverídicas, atendendo o princípio da fé pública. XIV - processar e julgar o Prefeito e os Secretários municipais nas infrações político-administrativas.\""
+  },
+  {
+    "id": 52,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, XV, XVI e XVIII]",
+    "afirmativa": "[Art. 20, XV, XVI e XVIII] Compete privativamente à Câmara Municipal conhecer da renúncia do Prefeito e do Vice-Prefeito, destituí-los do cargo após condenação transitada em julgado por crime comum ou de responsabilidade, bem como autorizar plebiscito e convocar referendo.",
+    "gabarito": false,
+    "explicacao": "O inciso XVIII do art. 20 atribui à Câmara Municipal competência para convocar plebiscito e autorizar referendo, e não o inverso.\n\nRedação legal: \"XV - conhecer da renúncia do Prefeito e do Vice-Prefeito. XVI - destituir do cargo o Prefeito e o Vice-Prefeito após condenação transitada em julgado por crime comum ou de responsabilidade. (...) XVIII - convocar plebiscito e autorizar referendo.\""
+  },
+  {
+    "id": 53,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, XIX a XXI]",
+    "afirmativa": "[Art. 20, XIX a XXI] Compete privativamente à Câmara Municipal sustar os atos normativos do Poder Executivo que exorbitem do poder regulamentar, fiscalizar e controlar os atos do Poder Executivo — incluídos os da administração indireta — e zelar pela preservação de sua competência legislativa em face da atribuição normativa do Prefeito.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde fielmente aos incisos XIX, XX e XXI do art. 20.\n\nRedação legal: \"XIX - sustar os atos normativos do Poder Executivo que exorbitem do poder regulamentar. XX - fiscalizar e controlar os atos do Poder Executivo, incluídos os da administração indireta. XXI - zelar pela preservação de sua competência legislativa em face da atribuição normativa do Prefeito.\""
+  },
+  {
+    "id": 54,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, XXII]",
+    "afirmativa": "[Art. 20, XXII] Compete privativamente à Câmara Municipal fixar o subsídio dos Vereadores em cada Legislatura para a subsequente até trinta dias antes da posse dos eleitos, observadas as normas constitucionais pertinentes.",
+    "gabarito": false,
+    "explicacao": "Segundo o inciso XXII do art. 20, o subsídio dos Vereadores deve ser fixado em cada Legislatura para a subsequente até sessenta dias antes das eleições municipais, e não até trinta dias antes da posse.\n\nRedação legal: \"XXII - fixar o subsídio dos Vereadores em cada Legislatura para a subsequente, até sessenta dias antes das eleições municipais, observado o que dispõem os arts. 29, VI; 37, X e XI; 39, § 4º; 150, II; 153, III e 153, § 2º, I, da Constituição Federal.\""
+  },
+  {
+    "id": 55,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, XXIII e XXIV]",
+    "afirmativa": "[Art. 20, XXIII e XXIV] Compete privativamente à Câmara Municipal convocar autoridades locais para prestar informações pessoais sobre assunto previamente determinado e encaminhar pedidos escritos de informação ao Prefeito, Secretários ou titulares de órgãos municipais, importando infração político-administrativa o não atendimento no prazo de quinze dias.",
+    "gabarito": false,
+    "explicacao": "De acordo com o inciso XXIV do art. 20, o prazo para atendimento dos pedidos escritos de informação é de trinta dias, e não quinze dias.\n\nRedação legal: \"XXIII - convocar autoridades locais para prestarem, pessoalmente, informações sobre assunto previamente determinado, importando ilícito penal, cível e administrativo, conforme o caso, a ausência sem justificação adequada ou prestação de informações falsas. XXIV - encaminhar pedidos escritos de informação ao Prefeito, aos Secretários do Município ou a titulares de órgãos municipais, importando em infração político-administrativa a recusa, ou o não atendimento, no prazo de trinta dias, bem como a prestação de informações falsas.\""
+  },
+  {
+    "id": 56,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, XXV e XXVII]",
+    "afirmativa": "[Art. 20, XXV e XXVII] Compete privativamente à Câmara Municipal dar publicidade de seus atos, pedidos de informação e resultados aferidos pelas comissões processantes, de inquérito e especial, bem como fiscalizar e controlar, através dos Vereadores e das Comissões, os atos da Mesa e da Comissão Executiva.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente as atribuições previstas nos incisos XXV e XXVII do art. 20.\n\nRedação legal: \"XXV - dar publicidade de seus atos e pedidos de informação, bem como dos resultados aferidos pelas comissões processantes, de inquérito e especial. (...) XXVII - fiscalizar e controlar, através dos Vereadores e das Comissões, os atos da Mesa e da Comissão Executiva.\""
+  },
+  {
+    "id": 57,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, XXVI]",
+    "afirmativa": "[Art. 20, XXVI] Compete privativamente à Câmara Municipal receber e fiscalizar o plano de metas do Governo Municipal, que o Prefeito é obrigado a entregar à Casa Legislativa até cento e oitenta dias após a data de sua posse.",
+    "gabarito": false,
+    "explicacao": "O inciso XXVI do art. 20 estabelece o prazo de até 90 dias após a data da posse do Prefeito para a entrega do plano de metas à Câmara Municipal, e não cento e oitenta dias.\n\nRedação legal: \"XXVI - receber e fiscalizar o plano de metas do Governo Municipal, que o Prefeito será obrigado a entregar à Câmara Municipal de Curitiba até 90 dias após a data de sua posse.\""
+  },
+  {
+    "id": 58,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20, parágrafo único]",
+    "afirmativa": "[Art. 20, parágrafo único] As deliberações da Câmara Municipal sobre matéria de sua competência privativa tomarão forma de resolução, quando se tratar de matéria de sua economia interna, e de decreto legislativo, nos demais casos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz literalmente a regra formal das deliberações privativas da Câmara prevista no parágrafo único do art. 20.\n\nRedação legal: \"Parágrafo Único - As deliberações da Câmara sobre matéria de sua competência privativa tomarão forma de resolução, quando se tratar de matéria de sua economia interna, e de decreto legislativo, nos demais casos.\""
+  },
+  {
+    "id": 59,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20-A, caput]",
+    "afirmativa": "[Art. 20-A, caput] A representação judicial nos casos em que detiver personalidade judiciária, a representação extrajudicial quando couber, a assessoria e a consultoria jurídica do Poder Legislativo Municipal são exercidas pelos Procuradores Jurídicos de seu quadro de pessoal, organizados em órgão diretamente vinculado à Mesa da Câmara Municipal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz fielmente a redação vigente do caput do art. 20-A (dada pela Emenda à Lei Orgânica nº 24/2024).\n\nRedação legal: \"Art. 20-A A representação judicial nos casos em que detiver personalidade judiciária, a representação extrajudicial quando couber, a assessoria e a consultoria jurídica do Poder Legislativo Municipal são exercidas pelos Procuradores Jurídicos de seu quadro de pessoal, organizados em órgão diretamente vinculado à Mesa da Câmara Municipal.\""
+  },
+  {
+    "id": 60,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 20-A, §§ 1º e 2º]",
+    "afirmativa": "[Art. 20-A, §§ 1º e 2º] Embora a função de Procurador Chefe seja privativa de Procuradores Jurídicos da Câmara Municipal, os demais cargos de direção da Procuradoria podem ser ocupados por outros servidores efetivos, sendo admitida a realização de suas atribuições por terceiros em caráter excepcional.",
+    "gabarito": false,
+    "explicacao": "O § 1º do art. 20-A determina que tanto a função de Procurador Chefe quanto as demais funções e cargos de direção da Procuradoria são privativos de Procuradores Jurídicos, e o § 2º veda a realização de suas atribuições por terceiros não integrantes da carreira, servidores ou não.\n\nRedação legal: \"§ 1º A função de Procurador Chefe, bem como as demais funções e cargos de direção da Procuradoria são privativos de Procuradores Jurídicos. § 2º Os Procuradores Jurídicos, organizados em carreira própria, típica de Estado, atuarão obrigatoriamente no controle interno da legalidade de atos e exercerão a defesa dos interesses do Poder Legislativo, vedada a realização de suas atribuições por terceiros não integrantes da carreira, servidores ou não.\""
   }
 ]
