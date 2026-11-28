@@ -7,10 +7,10 @@
     "arquivo": "dados/lrf.json"
   },
   {
-    "id": "lom",
+    "id": "lom-curitiba",
     "nome": "Lei Orgânica do Município de Curitiba",
-    "sigla": "LOM",
+    "sigla": "LOM Curitiba",
     "categoria": "Direito Constitucional Municipal",
-    "arquivo": "dados/lom.json"
+    "arquivo": "dados/lom-curitiba.json"
   }
 ]
