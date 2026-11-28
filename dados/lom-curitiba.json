@@ -673,5 +673,140 @@
     "afirmativa": "[Art. 27] O Vereador que, não estando em gozo de licença ou justificativa comprovada, deixar de comparecer às sessões da Câmara Municipal terá descontado um trinta avos de seu subsídio por sessão.",
     "gabarito": true,
     "explicacao": "A afirmativa reproduz exatamente a regra de desconto por ausência injustificada às sessões prevista no art. 27.\n\nRedação legal: \"Art. 27 O Vereador que, não estando em gozo de licença ou justificativa comprovada, deixar de comparecer às sessões da Câmara Municipal terá descontado 1/30 avos de seu subsídio por sessão.\""
+  },
+  {
+    "id": 76,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 28]",
+    "afirmativa": "[Art. 28] Antes da posse e ao término do mandato, os Vereadores deverão apresentar declaração de bens.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz literalmente a exigência de apresentação de declaração de bens prevista no art. 28.\n\nRedação legal: \"Art. 28 Antes da posse e ao término do mandato, os Vereadores deverão apresentar declaração de bens.\""
+  },
+  {
+    "id": 77,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Das Reuniões",
+    "dispositivo": "[Art. 29, caput, §§ 1º e 2º]",
+    "afirmativa": "[Art. 29, caput, §§ 1º e 2º] A Legislatura terá duração de quatro anos, dividindo-se em quatro Sessões Legislativas, nas quais a Câmara Municipal reunir-se-á de 1º de fevereiro a 30 de junho e de 1º de agosto a 22 de dezembro, transferindo-se as sessões marcadas para essas datas para o primeiro dia útil subsequente quando recaírem em sábados, domingos e feriados.",
+    "gabarito": false,
+    "explicacao": "De acordo com o § 1º do art. 29, o segundo período da Sessão Legislativa estende-se de 1º de agosto a 20 de dezembro, e não até 22 de dezembro.\n\nRedação legal: \"Art. 29 A Legislatura, que terá duração de quatro anos, dividir-se-á em quatro Sessões Legislativas. § 1º Em cada Sessão Legislativa a Câmara Municipal reunir-se-á de 1º de fevereiro a 30 de junho e de 1º de agosto a 20 de dezembro. § 2º As sessões marcadas para essas datas serão transferidas para o primeiro dia útil subsequente quando recaírem em sábados, domingos e feriados.\""
+  },
+  {
+    "id": 78,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Das Reuniões",
+    "dispositivo": "[Art. 29, §§ 3º e 4º]",
+    "afirmativa": "[Art. 29, §§ 3º e 4º] As sessões da Câmara Municipal serão ordinárias, extraordinárias, solenes, preparatória e de instalação, na forma regulada no Regimento Interno, não sendo a sessão legislativa interrompida sem a aprovação do projeto de lei de diretrizes orçamentárias.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente os §§ 3º e 4º do art. 29 quanto às espécies de sessões e à vedação de interrupção da sessão legislativa antes da aprovação do projeto da LDO.\n\nRedação legal: \"§ 3º As sessões da Câmara Municipal serão ordinárias, extraordinárias, solenes, preparatória e de instalação, na forma regulada no Regimento Interno. § 4º A sessão legislativa não será interrompida sem a aprovação do projeto de lei de diretrizes orçamentárias.\""
+  },
+  {
+    "id": 79,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Das Reuniões",
+    "dispositivo": "[Art. 30, caput]",
+    "afirmativa": "[Art. 30, caput] A convocação extraordinária da Câmara Municipal far-se-á pelo Prefeito, pelo Presidente da Câmara por sua iniciativa, ou a requerimento da maioria absoluta dos Vereadores, em caso de urgência ou interesse público relevante, exigindo-se em todas as hipóteses a aprovação da maioria absoluta dos membros da Casa.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde fielmente ao caput do art. 30 quanto aos legitimados, aos pressupostos e à exigência de aprovação pela maioria absoluta dos membros da Câmara em todas as hipóteses.\n\nRedação legal: \"Art. 30 A convocação extraordinária da Câmara Municipal far-se-á pelo Prefeito, pelo Presidente da Câmara, por sua iniciativa, ou a requerimento da maioria absoluta dos Vereadores, em caso de urgência ou interesse público relevante, em todas as hipóteses deste artigo com a aprovação da maioria absoluta dos membros da Casa.\""
+  },
+  {
+    "id": 80,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Das Reuniões",
+    "dispositivo": "[Art. 30, §§ 1º e 2º]",
+    "afirmativa": "[Art. 30, §§ 1º e 2º] Na Sessão Legislativa Extraordinária, a Câmara Municipal somente deliberará sobre a matéria para a qual foi convocada, vedado o pagamento de parcela indenizatória, devendo o pedido de convocação durante o recesso parlamentar ser apreciado em sessão convocada pelo Presidente com antecedência mínima de cinco dias.",
+    "gabarito": false,
+    "explicacao": "Nos termos do § 2º do art. 30, a sessão extraordinária para apreciação do pedido de convocação nos períodos de recesso parlamentar deve ser convocada pelo Presidente com antecedência mínima de dois dias da data de sua realização, e não cinco dias.\n\nRedação legal: \"§ 1º Na Sessão Legislativa Extraordinária, a Câmara Municipal somente deliberará sobre matéria para a qual foi convocada, vedado o pagamento de parcela indenizatória, em razão da convocação. § 2º Nos períodos de recesso parlamentar, a apreciação do pedido de convocação extraordinária, nos termos do \\\"caput\\\" deste artigo, far-se-á em sessão extraordinária especialmente convocada pelo Presidente da Câmara para este fim, com antecedência mínima de dois dias da data de sua realização.\""
+  },
+  {
+    "id": 81,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Das Reuniões",
+    "dispositivo": "[Art. 31]",
+    "afirmativa": "[Art. 31] A garantia da tribuna livre na Câmara Municipal depende de autorização prévia por decreto legislativo específico a cada sessão ordinária, não cabendo ao Regimento Interno dispor sobre sua disciplina.",
+    "gabarito": false,
+    "explicacao": "O art. 31 garante a tribuna livre na forma do Regimento Interno, não exigindo decreto legislativo específico para cada sessão.\n\nRedação legal: \"Art. 31 É garantida a tribuna livre, na forma do Regimento Interno.\""
+  },
+  {
+    "id": 82,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Instalação",
+    "dispositivo": "[Art. 32]",
+    "afirmativa": "[Art. 32] No primeiro ano de cada Legislatura, no dia 1º de janeiro, às quatorze horas, em Sessão de Instalação e independentemente de número, os Vereadores prestarão compromisso e tomarão posse sob a presidência do mais votado entre os presentes.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz exatamente a data, o horário, o quórum, a presidência dos trabalhos e o objeto da Sessão de Instalação previstos no art. 32.\n\nRedação legal: \"Art. 32 No primeiro ano de cada Legislatura, no dia 1º de janeiro, às quatorze horas, em Sessão de Instalação, independentemente de número, sob a presidência do mais votado entre os presentes, os Vereadores prestarão compromisso e tomarão posse.\""
+  },
+  {
+    "id": 83,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Instalação",
+    "dispositivo": "[Art. 33]",
+    "afirmativa": "[Art. 33] Na Sessão de Instalação, após o compromisso prestado pelo Presidente, caberá ao Vereador mais idoso fazer a chamada de cada parlamentar, que deverá repetir integralmente o texto do compromisso constitucional.",
+    "gabarito": false,
+    "explicacao": "Segundo o parágrafo único do art. 33, quem faz a chamada de cada Vereador é o Secretário designado para esse fim, e cada Vereador deve proferir a declaração \"ASSIM O PROMETO\", sem necessidade de repetir integralmente o texto do compromisso.\n\nRedação legal: \"Art. 33 O Presidente prestará o seguinte compromisso: \\\"PROMETO CUMPRIR A CONSTITUIÇÃO DA REPÚBLICA FEDERATIVA DO BRASIL, A CONSTITUIÇÃO DO ESTADO DO PARANÁ, A LEI ORGÂNICA DO MUNICÍPIO DE CURITIBA E AS DEMAIS LEIS, DESEMPENHAR, COM LEALDADE, O MANDATO QUE ME FOI OUTORGADO, PROMOVER O BEM GERAL DO POVO E DE CURITIBA, EXERCENDO COM PATRIOTISMO AS FUNÇÕES DE VEREADOR.\\\" Parágrafo Único - Atendido o disposto no \\\"caput\\\" deste artigo, o Secretário designado para este fim fará a chamada de cada Vereador, que deverá proferir a declaração: \\\"ASSIM O PROMETO\\\".\""
+  },
+  {
+    "id": 84,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Instalação",
+    "dispositivo": "[Art. 34]",
+    "afirmativa": "[Art. 34] O Vereador que não tomar posse na Sessão de Instalação poderá fazê-lo até quinze dias depois da primeira sessão ordinária da Legislatura.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz fielmente o prazo de posse extemporânea previsto no art. 34.\n\nRedação legal: \"Art. 34 O Vereador que não tomar posse na sessão prevista no artigo 32 poderá fazê-lo até quinze dias depois da primeira sessão ordinária da Legislatura.\""
+  },
+  {
+    "id": 85,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Mesa",
+    "dispositivo": "[Art. 35, caput]",
+    "afirmativa": "[Art. 35, caput] No dia imediato à sessão de instalação, os Vereadores reunir-se-ão sob a presidência do mais idoso entre os presentes e, havendo maioria absoluta dos membros da Câmara, elegerão os componentes da Mesa por escrutínio secreto e maioria absoluta de votos.",
+    "gabarito": false,
+    "explicacao": "O caput do art. 35 determina que a reunião ocorre sob a presidência do mais votado entre os presentes (e não do mais idoso) e que a eleição dos componentes da Mesa se dá por voto público (e não por escrutínio secreto).\n\nRedação legal: \"Art. 35 No dia imediato à sessão de instalação, os Vereadores reunir-se-ão sob a presidência do mais votado entre os presentes e, havendo maioria absoluta dos membros da Câmara, elegerão os componentes da Mesa por voto público e maioria absoluta de votos, considerando-se automaticamente empossados os eleitos.\""
+  },
+  {
+    "id": 86,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Mesa",
+    "dispositivo": "[Art. 35, §§ 1º e 2º]",
+    "afirmativa": "[Art. 35, §§ 1º e 2º] Na eleição da Mesa, se o candidato não obtiver maioria absoluta de votos, proceder-se-á a nova votação na sessão ordinária subsequente, considerando-se eleito o mais votado ou, em caso de empate, o de maior tempo de mandato.",
+    "gabarito": false,
+    "explicacao": "Nos termos do § 1º do art. 35, não obtida a maioria absoluta, procede-se imediatamente a nova votação, considerando-se eleito o mais votado ou, no caso de empate, o mais idoso.\n\nRedação legal: \"§ 1º Se o candidato não obtiver maioria absoluta de votos, proceder-se-á imediatamente nova votação, considerando-se eleito o mais votado ou, no caso de empate, o mais idoso. § 2º Não havendo número legal, o Vereador que estiver investido nas funções de Presidente dos trabalhos convocará sessões diárias até que haja \\\"quorum\\\" exigido e seja eleita a Mesa.\""
+  },
+  {
+    "id": 87,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Mesa",
+    "dispositivo": "[Art. 36]",
+    "afirmativa": "[Art. 36] A Mesa da Câmara Municipal será composta de um Presidente, um Vice-Presidente, um 2º Vice-Presidente, um 1º Secretário, um 2º Secretário, um 3º Secretário e um 4º Secretário.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz exatamente a composição da Mesa Diretora definida no art. 36.\n\nRedação legal: \"Art. 36 A Mesa será composta de um Presidente, um Vice-Presidente, um 2º Vice-Presidente, um 1º Secretário, um 2º Secretário, um 3º Secretário e um 4º Secretário.\""
+  },
+  {
+    "id": 88,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Mesa",
+    "dispositivo": "[Art. 37]",
+    "afirmativa": "[Art. 37] Na composição da Mesa da Câmara Municipal é vedada a consideração de blocos parlamentares, assegurando-se a representação proporcional apenas aos partidos políticos isoladamente considerados.",
+    "gabarito": false,
+    "explicacao": "O art. 37 assegura, tanto quanto possível, a representação proporcional dos partidos ou dos blocos parlamentares com assento na Casa.\n\nRedação legal: \"Art. 37 Na composição da Mesa será assegurada, tanto quanto possível, a representação proporcional dos partidos ou dos blocos parlamentares com assento na Casa.\""
+  },
+  {
+    "id": 89,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Mesa",
+    "dispositivo": "[Art. 38]",
+    "afirmativa": "[Art. 38] Os membros da Mesa, isoladamente ou em conjunto, são passíveis de destituição mediante resolução aprovada por dois terços dos membros da Câmara, assegurada ampla defesa, iniciando-se o processo por representação subscrita pela maioria absoluta dos Vereadores, lida em plenário, com posterior constituição de Comissão Processante.",
+    "gabarito": true,
+    "explicacao": "A afirmativa sintetiza fielmente o caput e os §§ 1º e 2º do art. 38 quanto aos pressupostos, quórum, iniciativa, leitura em plenário e instauração de Comissão Processante.\n\nRedação legal: \"Art. 38 Os membros da Mesa isoladamente ou em conjunto são passíveis de destituição, desde que exorbitem de suas atribuições, ou delas se omitam, mediante resolução aprovada por dois terços dos membros da Câmara, assegurado o direito de ampla defesa. § 1º O início do processo de destituição dependerá de representação subscrita pela maioria absoluta dos Vereadores, necessariamente lida em plenário por qualquer de seus signatários, com denúncia e circunstanciada fundamentação sobre as irregularidades imputadas. § 2º Oferecida a representação, constituir-se-á Comissão Processante, nos termos regimentais.\""
+  },
+  {
+    "id": 90,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Mesa",
+    "dispositivo": "[Art. 39]",
+    "afirmativa": "[Art. 39] Entre as atribuições da Mesa da Câmara Municipal incluem-se a tomada de providências para a regularidade dos trabalhos legislativos e a designação de Vereadores para missão de representação, não lhe competindo propor ação direta de inconstitucionalidade de lei ou ato normativo municipal.",
+    "gabarito": false,
+    "explicacao": "O inciso III do art. 39 atribui expressamente à Mesa da Câmara Municipal competência para propor ação direta de inconstitucionalidade de lei ou ato normativo municipal.\n\nRedação legal: \"Art. 39 São atribuições da Mesa, entre outras: I - tomar todas as providências necessárias à regularidade dos trabalhos legislativos. II - designar Vereadores para a missão de representação da Câmara Municipal. III - propor ação direta de inconstitucionalidade de lei ou ato normativo municipal.\""
   }
 ]
