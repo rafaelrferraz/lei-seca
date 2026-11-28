@@ -133,5 +133,140 @@
     "afirmativa": "[Art. 7º, caput] Todo poder emana do povo, admitindo-se tanto seu exercício direto quanto seu exercício por meio de representantes eleitos.",
     "gabarito": true,
     "explicacao": "O caput do art. 7º estabelece: \"Todo Poder emana do povo, que o exerce por meio de representantes eleitos, ou diretamente.\""
+  },
+  {
+    "id": 16,
+    "bloco": "Da Organização do Município",
+    "tema": "Soberania popular",
+    "dispositivo": "[Art. 7º, parágrafo único, I]",
+    "afirmativa": "[Art. 7º, parágrafo único, I] A soberania popular será exercida indiretamente pelo Prefeito e pelos Vereadores eleitos para a Câmara Municipal, por sufrágio universal e pelo voto direto e secreto.",
+    "gabarito": true,
+    "explicacao": "O inciso I estabelece: \"indiretamente, pelo Prefeito e pelos Vereadores eleitos para a Câmara Municipal, por sufrágio universal e pelo voto direto e secreto.\""
+  },
+  {
+    "id": 17,
+    "bloco": "Da Organização do Município",
+    "tema": "Soberania popular",
+    "dispositivo": "[Art. 7º, parágrafo único, II]",
+    "afirmativa": "[Art. 7º, parágrafo único, II] O exercício direto da soberania popular restringe-se exclusivamente à iniciativa popular, ao referendo e ao plebiscito.",
+    "gabarito": false,
+    "explicacao": "A expressão \"em especial\" indica que a enumeração não é exclusiva. O dispositivo estabelece: \"diretamente, nos termos da lei, em especial, mediante: a) iniciativa popular; b) referendo; c) plebiscito.\""
+  },
+  {
+    "id": 18,
+    "bloco": "Da Organização do Município",
+    "tema": "Soberania popular",
+    "dispositivo": "[Art. 7º, parágrafo único, II, a]",
+    "afirmativa": "[Art. 7º, parágrafo único, II, a] A iniciativa popular constitui instrumento de exercício direto da soberania popular.",
+    "gabarito": true,
+    "explicacao": "O inciso II prevê o exercício direto da soberania popular, nos termos da lei, em especial, mediante: \"a) iniciativa popular\"."
+  },
+  {
+    "id": 19,
+    "bloco": "Da Organização do Município",
+    "tema": "Soberania popular",
+    "dispositivo": "[Art. 7º, parágrafo único, II, b]",
+    "afirmativa": "[Art. 7º, parágrafo único, II, b] O referendo constitui instrumento de exercício indireto da soberania popular.",
+    "gabarito": false,
+    "explicacao": "O referendo está previsto entre os instrumentos de exercício direto da soberania popular: \"II - diretamente, nos termos da lei, em especial, mediante: [...] b) referendo\"."
+  },
+  {
+    "id": 20,
+    "bloco": "Da Organização do Município",
+    "tema": "Soberania popular",
+    "dispositivo": "[Art. 7º, parágrafo único, II, c]",
+    "afirmativa": "[Art. 7º, parágrafo único, II, c] O plebiscito está expressamente previsto como instrumento de exercício direto da soberania popular.",
+    "gabarito": true,
+    "explicacao": "O dispositivo estabelece: \"II - diretamente, nos termos da lei, em especial, mediante: [...] c) plebiscito.\""
+  },
+  {
+    "id": 21,
+    "bloco": "Da Organização do Município",
+    "tema": "Território e distritos",
+    "dispositivo": "[Art. 8º, caput]",
+    "afirmativa": "[Art. 8º, caput] Os limites territoriais do Município poderão ser alterados mediante observância da Constituição Federal, independentemente da legislação estadual.",
+    "gabarito": false,
+    "explicacao": "A legislação estadual também deve ser observada. O art. 8º estabelece: \"É mantido o território do Município, cujos limites só poderão ser alterados, atendidas a Constituição Federal e a legislação estadual.\""
+  },
+  {
+    "id": 22,
+    "bloco": "Da Organização do Município",
+    "tema": "Território e distritos",
+    "dispositivo": "[Art. 8º, parágrafo único]",
+    "afirmativa": "[Art. 8º, parágrafo único] A criação, a organização e a extinção de distritos dependem de lei municipal, observada a legislação estadual.",
+    "gabarito": true,
+    "explicacao": "O parágrafo único estabelece: \"A criação, a organização e a extinção de distritos dependem de lei municipal, observada a legislação estadual.\""
+  },
+  {
+    "id": 23,
+    "bloco": "Da Organização do Município",
+    "tema": "Símbolos municipais",
+    "dispositivo": "[Art. 9º, caput]",
+    "afirmativa": "[Art. 9º, caput] O brasão, a bandeira e o hino constituem os únicos símbolos admitidos pela Lei Orgânica do Município de Curitiba.",
+    "gabarito": false,
+    "explicacao": "A Lei Orgânica admite outros símbolos. O art. 9º estabelece: \"São símbolos do Município de Curitiba o brasão, a bandeira, o hino e outros, estabelecidos em lei municipal.\""
+  },
+  {
+    "id": 24,
+    "bloco": "Da Organização do Município",
+    "tema": "Símbolos municipais",
+    "dispositivo": "[Art. 9º, parágrafo único]",
+    "afirmativa": "[Art. 9º, parágrafo único] O dia 29 de março é a data magna de Curitiba.",
+    "gabarito": true,
+    "explicacao": "O parágrafo único estabelece: \"O dia 29 de março é a data magna de Curitiba.\""
+  },
+  {
+    "id": 25,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 10, caput e I]",
+    "afirmativa": "[Art. 10, caput e I] A edição da Lei Orgânica constitui uma das formas pelas quais o Município exerce sua autonomia de organização, governo, administração e legislação própria.",
+    "gabarito": true,
+    "explicacao": "O art. 10 estabelece: \"Compete ao Município, no exercício de sua autonomia, a organização, o governo, a administração e a legislação própria, mediante: I - edição da Lei Orgânica.\""
+  },
+  {
+    "id": 26,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 10, II]",
+    "afirmativa": "[Art. 10, II] O exercício da autonomia municipal compreende a eleição do Prefeito e dos Vereadores, não abrangendo a eleição do Vice-Prefeito.",
+    "gabarito": false,
+    "explicacao": "O inciso II inclui expressamente o Vice-Prefeito: \"eleição do Prefeito, Vice-Prefeito e Vereadores.\""
+  },
+  {
+    "id": 27,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 10, III]",
+    "afirmativa": "[Art. 10, III] A organização e a execução dos serviços públicos locais constituem formas de exercício da autonomia municipal.",
+    "gabarito": true,
+    "explicacao": "O inciso III estabelece: \"organização e execução dos serviços públicos locais.\""
+  },
+  {
+    "id": 28,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 10, IV]",
+    "afirmativa": "[Art. 10, IV] No exercício de sua autonomia legislativa, o Município poderá editar normas relativas a quaisquer matérias, independentemente de sua competência.",
+    "gabarito": false,
+    "explicacao": "O dispositivo restringe a edição de normas às matérias de competência municipal: \"edição das normas relativas às matérias de sua competência.\""
+  },
+  {
+    "id": 29,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, caput e I]",
+    "afirmativa": "[Art. 11, caput e I] Compete ao Município instituir e arrecadar os tributos de sua competência, bem como aplicar suas rendas, permanecendo obrigatória a prestação de contas e a publicação de balancetes nos prazos fixados em lei.",
+    "gabarito": true,
+    "explicacao": "O art. 11 estabelece: \"Compete ao Município prover a tudo quanto respeita ao seu interesse e ao bem-estar de sua população, cabendo-lhe, em especial: I - instituir e arrecadar os tributos de sua competência, bem como aplicar suas rendas, sem prejuízo da obrigatoriedade de prestar contas e publicar balancetes nos prazos fixados em lei.\""
+  },
+  {
+    "id": 30,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, II]",
+    "afirmativa": "[Art. 11, II] Compete ao Município elaborar o Plano Plurianual, as Diretrizes Orçamentárias e o Orçamento Anual, fixando a receita e estimando a despesa.",
+    "gabarito": false,
+    "explicacao": "A redação legal determina a estimativa da receita e a fixação da despesa. O inciso II estabelece: \"elaborar o Plano Plurianual, as Diretrizes Orçamentárias e o Orçamento Anual, estimando a receita e fixando a despesa.\""
   }
 ]
