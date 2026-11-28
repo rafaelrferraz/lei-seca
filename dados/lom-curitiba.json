@@ -538,5 +538,140 @@
     "afirmativa": "[Art. 20-A, §§ 1º e 2º] Embora a função de Procurador Chefe seja privativa de Procuradores Jurídicos da Câmara Municipal, os demais cargos de direção da Procuradoria podem ser ocupados por outros servidores efetivos, sendo admitida a realização de suas atribuições por terceiros em caráter excepcional.",
     "gabarito": false,
     "explicacao": "O § 1º do art. 20-A determina que tanto a função de Procurador Chefe quanto as demais funções e cargos de direção da Procuradoria são privativos de Procuradores Jurídicos, e o § 2º veda a realização de suas atribuições por terceiros não integrantes da carreira, servidores ou não.\n\nRedação legal: \"§ 1º A função de Procurador Chefe, bem como as demais funções e cargos de direção da Procuradoria são privativos de Procuradores Jurídicos. § 2º Os Procuradores Jurídicos, organizados em carreira própria, típica de Estado, atuarão obrigatoriamente no controle interno da legalidade de atos e exercerão a defesa dos interesses do Poder Legislativo, vedada a realização de suas atribuições por terceiros não integrantes da carreira, servidores ou não.\""
+  },
+  {
+    "id": 61,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 21, I]",
+    "afirmativa": "[Art. 21, I] Desde a expedição do diploma, os Vereadores não poderão participar de licitação, firmar ou manter contrato com o Município, autarquia, sociedade de economia mista, empresa pública, fundação ou empresa concessionária de serviço público municipal, ainda que o contrato obedeça a cláusulas uniformes.",
+    "gabarito": false,
+    "explicacao": "A alínea \"a\" do inciso I do art. 21 ressalva expressamente os contratos que obedecerem a cláusulas uniformes.\n\nRedação legal: \"Art. 21 Os Vereadores não poderão: I - desde a expedição do diploma: a) participar de licitação, firmar ou manter contrato com o Município, com pessoa jurídica de direito público, autarquia, sociedade de economia mista, empresa pública, fundação e empresa concessionária de serviço público municipal, salvo quando o contrato obedecer a cláusulas uniformes.\""
+  },
+  {
+    "id": 62,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 21, II]",
+    "afirmativa": "[Art. 21, II] Desde a posse, é vedado ao Vereador ser titular de mais de um cargo ou mandato público eletivo, sendo-lhe permitido, todavia, patrocinar causa em que seja interessada empresa concessionária de serviço público municipal.",
+    "gabarito": false,
+    "explicacao": "A alínea \"c\" do inciso II do art. 21 proíbe o Vereador, desde a posse, de patrocinar causa em que seja interessada qualquer das entidades referidas no inciso I, alínea \"a\", entre as quais figura a empresa concessionária de serviço público municipal.\n\nRedação legal: \"II - desde a posse: a) ser proprietário, controlador ou diretor de empresa que goze de favor decorrente de contrato com o Município, ou nele exercer função remunerada; b) ocupar cargo ou função de que sejam demissíveis \\\"ad nutum\\\", nas entidades referidas no inciso I, \\\"a\\\"; c) patrocinar causa em que seja interessada qualquer das entidades a que se refere o inciso I, \\\"a\\\"; d) ser titular de mais de um cargo ou mandato público eletivo.\""
+  },
+  {
+    "id": 63,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 22, I a VI]",
+    "afirmativa": "[Art. 22, I a VI] Perderá o mandato o Vereador que deixar de comparecer, em cada Sessão Legislativa, à terça parte das sessões ordinárias, salvo se em licença ou missão autorizada pela Câmara, bem como aquele que sofrer condenação criminal em sentença transitada em julgado.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente as hipóteses de perda de mandato previstas nos incisos III e VI do art. 22.\n\nRedação legal: \"Art. 22 Perderá o mandato o Vereador: (...) III - que deixar de comparecer, em cada Sessão Legislativa, à terça parte das sessões ordinárias, salvo se em licença ou missão autorizada pela Câmara. (...) VI - que sofrer condenação criminal em sentença transitada em julgado.\""
+  },
+  {
+    "id": 64,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 22, § 1º]",
+    "afirmativa": "[Art. 22, § 1º] Caberá ao Regimento Interno da Câmara definir os procedimentos incompatíveis com o decoro parlamentar, podendo instituir outras formas de penalidade para condutas menos graves, em atenção ao princípio da gradação, segundo a gravidade da infração, assegurada ampla defesa.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz fielmente o disposto no § 1º do art. 22.\n\nRedação legal: \"§ 1º Caberá ao Regimento Interno da Câmara definir os procedimentos incompatíveis com o decoro parlamentar, podendo instituir outras formas de penalidade para condutas menos graves, em atenção ao princípio da gradação, segundo a gravidade da infração, bem como regular o procedimento de apuração respectivo, garantida ampla defesa.\""
+  },
+  {
+    "id": 65,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 22, §§ 2º e 3º]",
+    "afirmativa": "[Art. 22, §§ 2º e 3º] Nos casos de infração às proibições aplicáveis aos Vereadores, procedimento incompatível com o decoro parlamentar ou condenação criminal em sentença transitada em julgado, a perda do mandato será declarada de ofício pela Mesa, dispensada decisão da Câmara de Vereadores.",
+    "gabarito": false,
+    "explicacao": "Nos casos dos incisos I, II e VI do art. 22, o § 2º determina que a perda do mandato será decidida pela Câmara de Vereadores (e não declarada de ofício pela Mesa, o que se aplica aos incisos III, IV e V, conforme o § 3º).\n\nRedação legal: \"§ 2º Nos casos dos incisos I, II e VI, a perda do mandato será decidida pela Câmara de Vereadores, mediante iniciativa da Mesa ou de partido político com representação na Casa, assegurada ampla defesa. § 3º Nos casos dos incisos III, IV e V, a perda será declarada pela Mesa, de ofício, ou mediante iniciativa de qualquer de seus membros, ou de partido político representado na Câmara, assegurada ampla defesa.\""
+  },
+  {
+    "id": 66,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 22, § 4º]",
+    "afirmativa": "[Art. 22, § 4º] A renúncia de parlamentar submetido a processo que vise ou possa levar à perda do mandato terá seus efeitos suspensos até as deliberações finais acerca da perda do mandato.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde fielmente à regra de suspensão dos efeitos da renúncia prevista no § 4º do art. 22.\n\nRedação legal: \"§ 4º A renúncia de parlamentar submetido a processo que vise ou possa levar à perda do mandato, nos termos deste artigo, terá seus efeitos suspensos até as deliberações finais de que tratam os parágrafos anteriores.\""
+  },
+  {
+    "id": 67,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 23, I, a a e]",
+    "afirmativa": "[Art. 23, I, a a e] Não perderá o mandato o Vereador investido no cargo de Secretário Municipal, mas acarretará a perda do mandato a investidura no cargo de Ministro de Estado, de Secretário Estadual ou de presidente de entidade da administração pública indireta do Município.",
+    "gabarito": false,
+    "explicacao": "As alíneas \"a\" e \"b\" do inciso I do art. 23 estabelecem expressamente que o Vereador não perderá o mandato quando investido no cargo de Ministro de Estado, Secretário Estadual ou presidente, superintendente ou diretor de entidade da administração pública indireta do Município.\n\nRedação legal: \"Art. 23 Não perderá o mandato o Vereador: I - Investido do cargo de: a) Ministro de Estado, Secretário Municipal, Estadual e Nacional; b) presidente, superintendente, ou diretor de entidade da administração pública indireta do Município; c) presidente, superintendente, diretor, conselheiro, assessor ou outros cargos análogos, de exoneração \\\"ad nutum\\\", na administração pública estadual ou federal, direta ou indireta; d) presidente, superintendente, ou diretor de sociedades anônimas cujo sócio majoritário seja Município; e) presidente, superintendente, diretor ou conselheiro de sociedades anônimas cujo sócio majoritário seja o Estado ou a União;\""
+  },
+  {
+    "id": 68,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 23, I, f a j]",
+    "afirmativa": "[Art. 23, I, f a j] Não perderá o mandato o Vereador investido no cargo de presidente, superintendente ou diretor de Organizações Sociais ou de Organizações da Sociedade Civil de Interesse Público, desde que a entidade não exerça delegações conferidas pelo Poder Executivo Municipal ou com ele tenha contratos de gestão vigentes.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente as condições previstas nas alíneas \"f\" e \"g\" do inciso I do art. 23.\n\nRedação legal: \"f) presidente, superintendente ou diretor de Organizações Sociais (OS) previstas em lei, desde que a entidade não exerça delegações conferidas pelo Poder Executivo Municipal ou com ele tenha contratos de gestão vigentes; g) presidente, superintendente ou diretor de Organizações da Sociedade Civil de Interesse Público (OSCIP), desde que a Entidade não exerça delegações conferidas pelo Poder Executivo Municipal ou com ele tenha contratos de gestão vigentes\""
+  },
+  {
+    "id": 69,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 23, II e III]",
+    "afirmativa": "[Art. 23, II e III] Não perderá o mandato o Vereador licenciado pela Câmara por motivo de doença ou em razão de nascimento de filho ou adoção, em ambos os casos sem prejuízo da remuneração, nem o licenciado sem remuneração no interesse particular, desde que o afastamento não ultrapasse cento e vinte dias por Sessão Legislativa.",
+    "gabarito": true,
+    "explicacao": "A afirmativa sintetiza com exatidão os incisos II e III (na redação vigente dada pela Emenda à Lei Orgânica nº 22/2023) do art. 23.\n\nRedação legal: \"II - licenciado pela Câmara por motivo de doença sem prejuízo da remuneração, ou sem remuneração no interesse particular, desde que, neste caso, o afastamento não ultrapasse cento e vinte dias por Sessão Legislativa. III - licenciado pela Câmara Municipal em razão de nascimento de filho ou adoção, sem prejuízo da remuneração.\""
+  },
+  {
+    "id": 70,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 23, §§ 1º, 2º e 3º]",
+    "afirmativa": "[Art. 23, §§ 1º, 2º e 3º] Na hipótese de licença em razão de nascimento de filho ou adoção, será concedida licença remunerada de até quinze dias consecutivos para os pais e de até cento e vinte dias para as mães, convocando-se o suplente sempre que a licença parlamentar ultrapassar noventa dias.",
+    "gabarito": false,
+    "explicacao": "O § 3º do art. 23 fixa licença de até 8 dias consecutivos para os pais e até 180 dias para as mães, e o § 1º determina a convocação de suplente nos casos de vaga, investidura em função prevista no artigo ou licença superior a cento e vinte dias.\n\nRedação legal: \"§ 1º O suplente será convocado nos casos de vaga, de investidura em função prevista neste artigo ou de licença superior a cento e vinte dias. § 2º Na hipótese do inciso I, o Vereador poderá optar pela remuneração do mandato. § 3º Na hipótese do inciso III deste artigo, será concedida licença de até 8 (oito) dias consecutivos para os pais e até 180 (cento e oitenta) dias para as mães, mediante requerimento do parlamentar.\""
+  },
+  {
+    "id": 71,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 24]",
+    "afirmativa": "[Art. 24] É permitido ao Vereador fixar domicílio fora do Município de Curitiba durante o exercício do mandato, desde que mantenha residência eleitoral na Região Metropolitana.",
+    "gabarito": false,
+    "explicacao": "O art. 24 proíbe expressamente ao Vereador fixar domicílio fora do Município.\n\nRedação legal: \"Art. 24 É proibido ao vereador fixar domicílio fora do Município.\""
+  },
+  {
+    "id": 72,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 25, caput]",
+    "afirmativa": "[Art. 25, caput] O Vereador é inviolável, no exercício do mandato e na circunscrição do Município, por suas opiniões, palavras e votos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz literalmente a imunidade material prevista no caput do art. 25.\n\nRedação legal: \"Art. 25 O Vereador é inviolável, no exercício do mandato e na circunscrição do Município, por suas opiniões, palavras e votos.\""
+  },
+  {
+    "id": 73,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 25, parágrafo único]",
+    "afirmativa": "[Art. 25, parágrafo único] No exercício do mandato, mesmo sem prévio aviso, o Vereador possui livre acesso às repartições públicas municipais, podendo diligenciar pessoalmente junto aos órgãos da administração direta e indireta e solicitar esclarecimentos e informações sobre ações e atos administrativos, devendo ser atendido pelos respectivos responsáveis, na forma da lei.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz fielmente a prerrogativa de livre acesso e diligência prevista no parágrafo único do art. 25.\n\nRedação legal: \"Parágrafo Único - No exercício do mandato, mesmo sem prévio aviso, o Vereador possui livre acesso às repartições públicas municipais, podendo diligenciar pessoalmente junto aos órgãos da administração direta e indireta, solicitar esclarecimentos e informações a respeito de ações e atos administrativos, devendo ser atendido pelos respectivos responsáveis, na forma da lei.\""
+  },
+  {
+    "id": 74,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 26]",
+    "afirmativa": "[Art. 26] A renúncia do Vereador ao mandato far-se-á mediante requerimento verbal em plenário dirigido ao Primeiro-Secretário da Câmara Municipal, produzindo efeitos imediatos ainda que o parlamentar responda a processo que possa levar à perda do mandato.",
+    "gabarito": false,
+    "explicacao": "O parágrafo único do art. 26 exige que a renúncia seja feita por ofício autenticado e dirigido ao Presidente da Câmara Municipal, e o caput determina a suspensão dos efeitos da renúncia caso o Vereador esteja submetido a processo que vise ou possa levar à perda do mandato, até as deliberações finais de que tratam os parágrafos do art. 22.\n\nRedação legal: \"Art. 26 É livre ao Vereador renunciar ao mandato, tendo seus efeitos suspensos se submetido a processo que vise ou possa levar à perda do mandato, até as deliberações finais de que tratam os parágrafos do artigo 22. Parágrafo Único - A renúncia far-se-á por ofício autenticado e dirigido ao Presidente da Câmara Municipal.\""
+  },
+  {
+    "id": 75,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Dos Vereadores",
+    "dispositivo": "[Art. 27]",
+    "afirmativa": "[Art. 27] O Vereador que, não estando em gozo de licença ou justificativa comprovada, deixar de comparecer às sessões da Câmara Municipal terá descontado um trinta avos de seu subsídio por sessão.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz exatamente a regra de desconto por ausência injustificada às sessões prevista no art. 27.\n\nRedação legal: \"Art. 27 O Vereador que, não estando em gozo de licença ou justificativa comprovada, deixar de comparecer às sessões da Câmara Municipal terá descontado 1/30 avos de seu subsídio por sessão.\""
   }
 ]
