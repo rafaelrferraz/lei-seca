@@ -2698,5 +2698,140 @@
     "afirmativa": "[Art. 176] O não oferecimento do ensino fundamental obrigatório, regular importa em responsabilidade da autoridade competente.",
     "gabarito": true,
     "explicacao": "Correta. O enunciado reproduz literalmente o art. 176: \"Art. 176 O não oferecimento do ensino fundamental obrigatório, regular importa em responsabilidade da autoridade competente.\"."
+  },
+  {
+    "id": 301,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Direito à cultura",
+    "dispositivo": "[Art. 177, caput e parágrafo único]",
+    "afirmativa": "[Art. 177, caput e parágrafo único] O acesso aos bens da cultura e às condições objetivas para produzi-la é direito do cidadão e dos grupos sociais, sendo todo cidadão um agente cultural e cabendo ao Poder Público incentivar de forma democrática os diferentes tipos de manifestação cultural.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 177, caput e parágrafo único: \"Art. 177 O acesso aos bens da cultura e às condições objetivas para produzi-la é direito do cidadão e dos grupos sociais. Parágrafo Único - Todo cidadão é um agente cultural e o Poder Público incentivará de forma democrática os diferentes tipos de manifestação cultural.\"."
+  },
+  {
+    "id": 302,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Patrimônio cultural e reserva legal",
+    "dispositivo": "[Art. 178, caput e incisos I a V]",
+    "afirmativa": "[Art. 178, caput e incisos I a V] Enquanto a gestão da documentação e a proteção do patrimônio cultural serão estabelecidas por lei, a fixação de datas comemorativas de significação cultural é reservada exclusivamente a decreto do Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em excluir da reserva legal a fixação de datas comemorativas de significação cultural, pois o inciso V do art. 178 inclui expressamente essa matéria entre as que a lei estabelecerá. Dispõe o art. 178, caput e incisos I a V: \"Art. 178 A lei estabelecerá: I - A administração, a gestão da documentação e as providências para franquear a consulta a quantos dela necessitem. II - Incentivos para a produção do patrimônio cultural do Município, e a participação da comunidade neste processo. III - A forma de proteção e promoção do patrimônio cultural do Município, e a participação da comunidade neste processo. IV - O processo de tratamento dos documentos, edificações e sítios detentores de reminiscências históricas. V - A fixação de datas comemorativas de significação cultural.\"."
+  },
+  {
+    "id": 303,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Proteção do patrimônio cultural",
+    "dispositivo": "[Art. 179, caput e §§ 1º e 2º]",
+    "afirmativa": "[Art. 179, caput e §§ 1º e 2º] O Poder Público, com a colaboração da comunidade, promoverá e protegerá o patrimônio cultural municipal por meio de inventários, registros, vigilância, tombamento, desapropriação e outras formas de acautelamento e preservação, sendo punidos na forma da lei os danos e ameaças ao patrimônio cultural.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz fielmente o art. 179, caput e §§ 1º e 2º: \"Art. 179 O Poder Público, com a colaboração da comunidade, promoverá e protegerá o patrimônio cultural municipal, por meio de inventários, registros, vigilância, tombamento, desapropriação e outras formas de acautelamento e preservação. § 1º Os danos e ameaças ao patrimônio cultural serão punidos na forma da lei. § 2º As iniciativas para a proteção do patrimônio histórico-cultural serão estabelecidas em lei.\"."
+  },
+  {
+    "id": 304,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Equipamentos culturais e programas de incentivo",
+    "dispositivo": "[Art. 180 e Art. 181]",
+    "afirmativa": "[Art. 180 e Art. 181] Embora o Município deva instituir programas de incentivo à leitura e à cultura popular, constitui mera faculdade do Poder Público construir e manter arquivo público próprio, bibliotecas públicas e museus.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro consiste em transformar uma obrigação em faculdade: o art. 180 estabelece expressamente que o Município se obriga a construir e manter arquivo público próprio, bibliotecas públicas e museus. Dispõem os arts. 180 e 181: \"Art. 180 O Município se obriga a construir e manter arquivo público próprio, bibliotecas públicas e museus, em número compatível com a densidade populacional, destinando-lhes verbas suficientes para aquisição e reposição de acervos e manutenção de recursos humanos especializados.\" e \"Art. 181 O Município instituirá e manterá programas de incentivo à leitura, à pesquisa científica, a manifestações culturais e artísticas, de promoção de eventos culturais, feiras científicas e de divulgação da cultura local, dos seus vários grupos étnicos, todos voltados ao incremento da cultura popular.\"."
+  },
+  {
+    "id": 305,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Fomento ao desporto",
+    "dispositivo": "[Art. 182, caput e incisos I a IV]",
+    "afirmativa": "[Art. 182, caput e incisos I a IV] O Município fomentará as práticas esportivas formais e não formais, observados a autonomia das entidades desportivas e educacionais, o lazer ativo, o estímulo à construção e manutenção de instalações desportivas com destinação de área nos projetos de urbanização, habitacionais e escolares, e a instalação de equipamentos adequados a pessoas com deficiência em centros de criatividade ou escolas especiais, públicas ou conveniadas.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado contempla fielmente os quatro incisos do art. 182 (inciso IV com redação da ELO nº 15/2011): \"Art. 182 O Município fomentará as práticas esportivas formais e não formais, como direito de cada um, observados: I - a autonomia das entidades desportivas e educacionais quanto a sua organização e funcionamento. II - o lazer ativo como forma de bem-estar e promoção social, saúde, higiene e educação de todas as faixas etárias e sociais da população. III - o estímulo à construção, manutenção e aproveitamento de instalações e equipamentos desportivos, com destinação de área para atividades desportivas, nos projetos de urbanização, habitacionais e de construção nas escolas. IV - instalação de equipamentos adequados à prática de exercícios físicos a pessoa com deficiência, em centros de criatividade ou em escolas especiais, públicas ou conveniadas.\"."
+  },
+  {
+    "id": 306,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Ciência e tecnologia",
+    "dispositivo": "[Art. 183 e Art. 184]",
+    "afirmativa": "[Art. 183 e Art. 184] O Município, com a participação da sociedade, promoverá a pesquisa e a capacitação tecnológica, cabendo exclusivamente ao Instituto de Pesquisas e Planejamento Urbano de Curitiba (IPPUC), vedada a atuação de outros órgãos municipais, desenvolver estudos e pesquisas de tecnologias apropriadas à pessoa humana.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em atribuir exclusividade ao IPPUC, pois o art. 184 prevê expressamente a atuação do IPPUC e de outros órgãos. Conforme os arts. 183 e 184 (este com redação da ELO nº 15/2011): \"Art. 183 O Município, com a participação da sociedade, promoverá e incentivará a pesquisa, o desenvolvimento científico e a capacitação tecnológica, visando a solução dos problemas sociais, ao bem comum e ao desenvolvimento integrado da população.\" e \"Art. 184 O Município, através do Instituto de Pesquisas e Planejamento Urbano de Curitiba - IPPUC e outros órgãos, desenvolverá estudos e pesquisas de tecnologias apropriadas à pessoa humana.\"."
+  },
+  {
+    "id": 307,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Comunicação social e liberdade de expressão",
+    "dispositivo": "[Art. 185, Art. 186 e Art. 187]",
+    "afirmativa": "[Art. 185, Art. 186 e Art. 187] O Município promoverá a manifestação do pensamento, a criação, a expressão e a informação priorizando a cultura regional, não podendo lei ou ação do Poder Público Municipal constituir embaraço à liberdade e ao direito de informação, sendo livre a expressão da atividade intelectual, artística, científica e de comunicação, independentemente de censura ou licença.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente os arts. 185, 186 e 187 (este com redação da ELO nº 15/2011): \"Art. 185 Observados os princípios da Constituição Federal, o Município promoverá e incentivará a manifestação do pensamento, a criação, a expressão e a informação, sob qualquer forma, processo ou veículo, priorizando a cultura regional.\", \"Art. 186 Lei ou ação do Poder Público Municipal não poderá constituir embaraço à liberdade e ao direito de informação.\" e \"Art. 187 É livre a expressão da atividade intelectual, artística, científica e de comunicação, independentemente da censura ou licença.\"."
+  },
+  {
+    "id": 308,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Direito ao meio ambiente equilibrado",
+    "dispositivo": "[Art. 188 e Art. 189]",
+    "afirmativa": "[Art. 188 e Art. 189] O meio ambiente ecologicamente equilibrado é bem de uso comum do povo e essencial à sadia qualidade de vida, cabendo ao Município e à coletividade defendê-lo e preservá-lo, bem como ao Município, na sua função reguladora, estabelecer normas, incentivos e restrições ao seu uso e ocupação visando à conservação da natureza e à sustentabilidade da cidade.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz fielmente os arts. 188 e 189 (este com redação da ELO nº 15/2011): \"Art. 188 O meio ambiente ecologicamente equilibrado é bem de uso comum do povo e essencial à sadia qualidade de vida, devendo o Município e a coletividade defendê-lo e preservá-lo para as gerações presentes e futuras.\" e \"Art. 189 O Município, na sua função reguladora, promoverá a conservação, proteção, recuperação e o uso racional do meio ambiente e de seu patrimônio natural, estabelecendo normas, incentivos e restrições ao seu uso e ocupação, visando a conservação da natureza e a sustentabilidade da cidade, para as presentes e futuras gerações.\"."
+  },
+  {
+    "id": 309,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Deveres municipais com o meio ambiente",
+    "dispositivo": "[Art. 190, caput e incisos I a VIII]",
+    "afirmativa": "[Art. 190, caput e incisos I a VIII] O dever do Município com o meio ambiente efetiva-se mediante a criação de unidades de conservação, a promoção da educação ambiental, o controle das cheias e a exigência de estudo prévio de impacto ambiental para obras ou atividades potencialmente degradadoras, o qual tramitará sob sigilo administrativo para resguardar o empreendedor.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em afirmar que o estudo prévio de impacto ambiental tramitará sob sigilo, quando o inciso VI determina expressamente que dele se dará publicidade. Dispõe o art. 190, inciso VI (redação da ELO nº 15/2011): \"VI - exigir a realização de estudo prévio de impacto ambiental e avaliação para construção, instalação, reforma, recuperação, ampliação e operação de atividades ou obras potencialmente causadoras de degradação do meio ambiente, do qual se dará publicidade.\"."
+  },
+  {
+    "id": 310,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Responsabilidade e sanções ambientais",
+    "dispositivo": "[Art. 190, §§ 1º e 2º]",
+    "afirmativa": "[Art. 190, §§ 1º e 2º] Aquele que explorar recursos naturais fica obrigado a recuperar o meio ambiente se o degradar, e a aplicação das sanções administrativas previstas em lei às condutas lesivas ao meio ambiente, como multas diárias e interdição, afasta a obrigação de restaurar os danos causados e exclui a sanção penal cabível.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em afirmar que as sanções administrativas afastam a obrigação de reparação e a sanção penal, pois o § 2º estabelece exatamente o contrário: elas são aplicadas independentemente da obrigação de restaurar os danos e sem prejuízo da sanção penal. Dispõe o art. 190, §§ 1º e 2º: \"§ 1º Aquele que explorar recursos naturais fica obrigado a recuperar o meio ambiente, se o degradar, de acordo com a solução técnica estabelecida pelo órgão competente, na forma da lei. § 2º As condutas e atividades lesivas ao meio ambiente sujeitarão os infratores às sanções administrativas, estabelecidas em lei, e com multas diárias e progressivas no caso de continuidade da infração ou reincidência, incluídas a redução do nível de atividade e a interdição, independente da obrigação de os infratores restaurarem os danos causados, e sem prejuízo da sanção penal cabível.\"."
+  },
+  {
+    "id": 311,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Fundo ambiental, carta de risco e Defesa Civil",
+    "dispositivo": "[Art. 190, § 3º e incisos IX e X]",
+    "afirmativa": "[Art. 190, § 3º e incisos IX e X] Os recursos oriundos de multas administrativas, condenações judiciais por atos lesivos ao meio ambiente e taxas sobre a utilização de recursos ambientais serão destinados a fundo gerido pelo Conselho Municipal do Meio Ambiente, cabendo ainda ao Município elaborar carta de risco geológico-geotécnico com plano de contingência e manter agrupamento permanente da Defesa Civil Municipal.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reúne fielmente o § 3º e os incisos IX e X do art. 190 (estes com redação da ELO nº 15/2011): \"§ 3º Os recursos oriundos de multas administrativas e condenações judiciais por atos lesivos ao meio ambiente e das taxas incidentes sobre a utilização de recursos ambientais, serão destinados a um fundo gerido pelo Conselho Municipal do Meio Ambiente, na forma da lei. IX - elaborar carta de risco geológico-geotécnico com a definição das áreas propícias a apresentarem problemas de instabilidade durante eventos climáticos extremos e plano de contingência para retirada de moradores. X - criar e manter um agrupamento da Defesa Civil Municipal, de forma permanente, especializado e equipado para o enfrentamento de desastres naturais e ambientais.\"."
+  },
+  {
+    "id": 312,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Relatório de Impacto Ambiental",
+    "dispositivo": "[Art. 191]",
+    "afirmativa": "[Art. 191] O Relatório de Impacto Ambiental somente poderá sofrer questionamento por associações ambientais legalmente constituídas, devendo o Poder Público Municipal sempre decidir pelo interesse da preservação ambiental no confronto com outros aspectos, compreendido o econômico.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está na legitimação para questionar o Relatório de Impacto Ambiental: a Lei Orgânica permite que ele sofra questionamento por qualquer pessoa, e não apenas por associações ambientais. Dispõe o art. 191: \"Art. 191 O Relatório de Impacto Ambiental poderá sofrer questionamento por qualquer pessoa, devendo o Poder Público Municipal sempre decidir pelo interesse da preservação ambiental no confronto com outros aspectos, compreendido o econômico.\"."
+  },
+  {
+    "id": 313,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Agrotóxicos e substâncias de risco",
+    "dispositivo": "[Art. 192, caput e parágrafo único]",
+    "afirmativa": "[Art. 192, caput e parágrafo único] Embora o Poder Público deva controlar e fiscalizar substâncias que comportem risco ao meio ambiente — incluídos materiais geneticamente alterados, resíduos químicos e fontes de radioatividade —, é permitido o uso experimental de agrotóxicos ainda não autorizados pela entidade competente.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em admitir o uso experimental de agrotóxicos não autorizados, pois o caput do art. 192 proíbe expressamente o uso de agrotóxicos não autorizados pela entidade competente. Dispõe o art. 192, caput e parágrafo único: \"Art. 192 Não é permitido o uso de agrotóxicos não autorizados pela entidade competente. Parágrafo Único - O Poder Público controlará e fiscalizará a produção, a estocagem, o transporte, a comercialização, a utilização de técnicas e métodos, e as instalações relativas a substâncias que comportem risco efetivo ou potencial para a saudável qualidade de vida, de trabalho e do meio ambiente natural, incluídos os materiais geneticamente alterados pela ação humana, os resíduos químicos e as fontes de radioatividade.\"."
+  },
+  {
+    "id": 314,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Consórcio intermunicipal de recursos naturais",
+    "dispositivo": "[Art. 193]",
+    "afirmativa": "[Art. 193] Fica o Poder Público Municipal autorizado a promover intercâmbio com os Municípios vizinhos objetivando a utilização de recursos naturais em forma de consórcio, proporcionando-lhes o ressarcimento dos recursos utilizados.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 193: \"Art. 193 Fica o Poder Público Municipal autorizado a promover intercâmbio com os Municípios vizinhos objetivando a utilização de recursos naturais em forma de consórcio, proporcionando-lhes o ressarcimento dos recursos utilizados.\"."
+  },
+  {
+    "id": 315,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Lei ambiental, Mata Atlântica e Conselho do Meio Ambiente",
+    "dispositivo": "[Art. 194, caput e parágrafo único, e Art. 195]",
+    "afirmativa": "[Art. 194, caput e parágrafo único, e Art. 195] O Município manterá o Conselho Municipal do Meio Ambiente, com atribuições e composição estabelecidas em lei, e elaborará diretrizes de conservação e recuperação da Mata Atlântica, contemplando exclusivamente a proteção de áreas públicas de interesse ecológico dentro desse bioma.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em restringir as diretrizes de conservação e recuperação da Mata Atlântica às áreas públicas, pois o parágrafo único do art. 194 contempla expressamente áreas públicas e privadas. Dispõem o art. 194, parágrafo único, e o art. 195 (redação da ELO nº 15/2011): \"Parágrafo Único - O Município elaborará diretrizes de conservação e recuperação da Mata Atlântica, contemplando a proteção de áreas públicas e privadas de interesse ecológico dentro deste bioma.\" e \"Art. 195 O Município manterá o Conselho Municipal do Meio Ambiente, com atribuições e composição que a lei estabelecer.\"."
   }
 ]
