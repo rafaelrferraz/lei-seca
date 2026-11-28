@@ -268,5 +268,140 @@
     "afirmativa": "[Art. 11, XXIII a XXVI] Cabe ao Município instituir por lei e aplicar penalidades por infrações de suas leis e regulamentos, manter a guarda municipal, exercer o poder de polícia no que for de seu peculiar interesse e criar, organizar, suprimir ou modificar o nome de bairros mediante consulta à população e observada a legislação.",
     "gabarito": true,
     "explicacao": "A afirmativa sintetiza fielmente as competências dispostas nos incisos XXIII a XXVI do art. 11.\n\nRedação legal: \"XXIII - instituir, por lei, e aplicar as penalidades por infrações das suas leis e regulamentos. XXIV - manter a guarda municipal, como instrumento de preservação de ordem pública e para a proteção de bens, serviços e instalações, conforme dispõem a Constituição Federal e a legislação pertinente. XXV - exercer o poder de polícia em tudo o que for de seu peculiar interesse. XXVI - criar, organizar e suprimir bairros e modificar-lhes o nome mediante consulta à população e observada a legislação.\""
+  },
+  {
+    "id": 31,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 12, caput]",
+    "afirmativa": "[Art. 12, caput] Compete ao Município de Curitiba suplementar a legislação federal e a legislação estadual, no que couber.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz fielmente a competência legislativa suplementar prevista no caput do art. 12.\n\nRedação legal: \"Art. 12 Compete ao Município suplementar a legislação federal e estadual, no que couber.\""
+  },
+  {
+    "id": 32,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 12, parágrafo único]",
+    "afirmativa": "[Art. 12, parágrafo único] No exercício da competência suplementar, o Município poderá legislar para suplementar matérias de competência da União e do Estado independentemente da existência de fundado interesse de âmbito local.",
+    "gabarito": false,
+    "explicacao": "De acordo com o inciso II do parágrafo único do art. 12, o Município só poderá suplementar matérias de competência da União e do Estado nas hipóteses em que houver fundado interesse de âmbito local.\n\nRedação legal: \"Parágrafo Único - O município no exercício da competência suplementar: I - legislará sobre as matérias sujeitas a normas gerais da União e do Estado, respeitadas apenas as que se ativerem aos respectivos campos materiais de competência reservados às normas gerais. II - poderá legislar nos casos de matérias de competência da União e do Estado, de modo a suplementá-las nas hipóteses em que houver fundado interesse de âmbito local.\""
+  },
+  {
+    "id": 33,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 13, I a III]",
+    "afirmativa": "[Art. 13, I a III] Compete ao Município, respeitadas as normas de cooperação fixadas em lei e de forma concorrente cumulativa com a União e o Estado, zelar pela guarda da Constituição, das leis e das instituições democráticas, cuidar da saúde, assistência pública e acessibilidade às pessoas com deficiência, bem como proteger bens de valor histórico, artístico e cultural, paisagens naturais notáveis e sítios geológicos e arqueológicos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente a natureza concorrente cumulativa e o conteúdo dos incisos I a III do art. 13.\n\nRedação legal: \"Art. 13 Compete ao Município, respeitadas as normas de cooperação fixadas em lei, de forma concorrente cumulativa com a União e o Estado: I - zelar pela guarda da Constituição, das leis e das instituições democráticas. II - cuidar da saúde e assistência pública, da proteção e garantia de acessibilidade às pessoas com deficiência. III - proteger os documentos, os monumentos, as obras e outros bens de valor histórico, artístico e cultural, as paisagens naturais notáveis, sítios geológicos e arqueológicos.\""
+  },
+  {
+    "id": 34,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 13, IV a VI]",
+    "afirmativa": "[Art. 13, IV a VI] Constitui competência privativa do Município, exercida com exclusão da União e do Estado, impedir a evasão, a destruição e a descaracterização de obras de arte e bens de valor histórico, proporcionar meios de acesso à cultura, à educação e à ciência e proteger o meio ambiente.",
+    "gabarito": false,
+    "explicacao": "O caput do art. 13 estabelece que tais atribuições competem ao Município de forma concorrente cumulativa com a União e o Estado, respeitadas as normas de cooperação fixadas em lei, e não de forma privativa.\n\nRedação legal: \"Art. 13 Compete ao Município, respeitadas as normas de cooperação fixadas em lei, de forma concorrente cumulativa com a União e o Estado: (...) IV - impedir a evasão, a destruição, a descaracterização de obras de arte e de outros bens de valor histórico, artístico ou cultural e a destruição ou descaracterização de paisagens naturais notáveis e sítios geológicos e arqueológicos. V - proporcionar meios de acesso à cultura, à educação e à ciência. VI - proteger o meio ambiente, em todas as suas formas, assegurando a sua sustentabilidade e a qualidade de vida do cidadão.\""
+  },
+  {
+    "id": 35,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 13, VII e VIII]",
+    "afirmativa": "[Art. 13, VII e VIII] No âmbito de sua competência concorrente cumulativa com a União e o Estado, incumbe ao Município conservar as florestas, a fauna, a flora, rios, bacias hidrográficas e a biodiversidade, além de estabelecer a política municipal do abastecimento visando promover a segurança alimentar, especialmente às populações em situação de risco social.",
+    "gabarito": true,
+    "explicacao": "A afirmativa sintetiza fielmente as atribuições previstas nos incisos VII e VIII do art. 13.\n\nRedação legal: \"VII - conservar as florestas, a fauna e a flora, rios, bacias hidrográficas e a biodiversidade. VIII - estabelecer a política municipal do abastecimento com o objetivo geral de promoção da segurança alimentar à população, especialmente àquelas em situação de risco social, melhorando o seu padrão nutricional e facilitando o acesso a produtos alimentícios básicos de qualidade e com baixo custo.\""
+  },
+  {
+    "id": 36,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 13, IX a XII]",
+    "afirmativa": "[Art. 13, IX a XII] Cabe ao Município promover programas habitacionais e de saneamento básico, combater as causas da pobreza e implantar políticas formais e informais de educação para o trânsito, o meio ambiente e a inclusão social, não lhe competindo, porém, registrar, acompanhar ou fiscalizar concessões de direitos de pesquisa e exploração de recursos hídricos e minerais em seu território.",
+    "gabarito": false,
+    "explicacao": "O inciso XI do art. 13 atribui expressamente ao Município a competência de registrar, acompanhar e fiscalizar as concessões de direitos de pesquisa e exploração de recursos hídricos e minerais em seu território.\n\nRedação legal: \"IX - promover programas de construção de moradias e a melhoria de condições habitacionais, de infraestrutura e saneamento básico. X - combater as causas da pobreza e os fatores de marginalização, promovendo a integração social dos setores desfavorecidos. XI - registrar, acompanhar e fiscalizar as concessões de direitos de pesquisa e exploração de recursos hídricos e minerais em seu território. XII - estabelecer e implantar políticas formais e informais de educação para o trânsito, o meio ambiente e para inclusão social.\""
+  },
+  {
+    "id": 37,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 14, I e II]",
+    "afirmativa": "[Art. 14, I e II] É vedado ao Município recusar fé aos documentos públicos, bem como estabelecer cultos religiosos ou igrejas, subvencioná-los ou manter com eles relações de dependência ou aliança, sendo proibida inclusive a colaboração de interesse público mesmo quando prevista em lei.",
+    "gabarito": false,
+    "explicacao": "O inciso I do art. 14 ressalva expressamente, na forma da lei, a colaboração de interesse público.\n\nRedação legal: \"Art. 14 Ao Município é vedado: I - estabelecer cultos religiosos ou igrejas, subvencioná-los, embaraçar-lhes o funcionamento ou manter com eles ou seus representantes relações de dependência ou aliança, ressalvada, na forma da lei, a colaboração de interesse público. II - recusar fé aos documentos públicos.\""
+  },
+  {
+    "id": 38,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 14, III e IV]",
+    "afirmativa": "[Art. 14, III e IV] Ao Município é vedado criar distinções entre brasileiros ou preferências entre pessoas políticas, bem como permitir ou fazer uso de estabelecimento gráfico, jornal, estação de rádio, televisão ou outro meio de comunicação de sua propriedade para fins estranhos à administração e ao interesse público.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz literalmente as vedações previstas nos incisos III e IV do art. 14.\n\nRedação legal: \"III - criar distinções entre brasileiros ou preferências entre pessoas políticas. IV - permitir ou fazer uso de estabelecimento gráfico, jornal, estação de rádio, televisão ou outro meio de comunicação de sua propriedade para fins estranhos à administração e ao interesse público.\""
+  },
+  {
+    "id": 39,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Disposições Gerais",
+    "dispositivo": "[Art. 15]",
+    "afirmativa": "[Art. 15] São Poderes do Município, independentes e harmônicos entre si, o Legislativo e o Executivo, sendo admitida a delegação de atribuições entre eles desde que autorizada por decreto legislativo.",
+    "gabarito": false,
+    "explicacao": "O parágrafo único do art. 15 veda expressamente a qualquer dos Poderes delegar atribuições, além de proibir que quem estiver investido na função de um deles exerça a de outro.\n\nRedação legal: \"Art. 15 São Poderes do Município, independentes e harmônicos entre si, o Legislativo e o Executivo. Parágrafo Único - É vedado a qualquer dos Poderes delegar atribuições; quem estiver investido na função de um deles não pode exercer a de outro.\""
+  },
+  {
+    "id": 40,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Disposições Gerais",
+    "dispositivo": "[Art. 16, I e II]",
+    "afirmativa": "[Art. 16, I e II] Os Poderes do Município exercem prevalentemente, no caso do Legislativo, as funções legislativas, de fiscalização e de controle, e, no caso do Executivo, as funções executivas, compreendidas as de governo e as de administração.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz fielmente as funções prevalentes atribuídas aos Poderes Legislativo e Executivo pelos incisos I e II do art. 16.\n\nRedação legal: \"Art. 16 Têm os Poderes do Município as seguintes funções, que são exercidas prevalentemente: I - pelo Legislativo, as funções legislativas, de fiscalização e controle. II - pelo Executivo, as funções executivas, compreendidas as de governo e de administração.\""
+  },
+  {
+    "id": 41,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Disposições Gerais",
+    "dispositivo": "[Art. 16, parágrafo único]",
+    "afirmativa": "[Art. 16, parágrafo único] O exercício prevalente das funções típicas pelo Legislativo e pelo Executivo não impede os atos de colaboração nem a prática de atos compreendidos em uma e outra função, nos termos da Constituição Federal e da Lei Orgânica do Município.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde com precisão ao parágrafo único do art. 16 quanto à possibilidade de atos de colaboração e de exercício atípico de funções.\n\nRedação legal: \"Parágrafo Único - O exercício prevalente das funções do Legislativo e do Executivo não impede os atos de colaboração e a prática de atos compreendidos em uma e outra função, nos termos da Constituição Federal e desta Lei Orgânica.\""
+  },
+  {
+    "id": 42,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Disposições Gerais",
+    "dispositivo": "[Art. 17]",
+    "afirmativa": "[Art. 17] O Poder Legislativo Municipal é exercido pela Câmara Municipal, composta de Vereadores representantes do povo na forma da Constituição Federal, dotada de autonomia política e administrativa, mas subordinada financeiramente ao Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "O art. 17 assegura expressamente à Câmara Municipal autonomia política, administrativa e financeira.\n\nRedação legal: \"Art. 17 O Poder Legislativo é exercido pela Câmara Municipal, com autonomia política, administrativa e financeira, composta de Vereadores, representantes do povo, na forma da Constituição Federal.\""
+  },
+  {
+    "id": 43,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Disposições Gerais",
+    "dispositivo": "[Art. 18]",
+    "afirmativa": "[Art. 18] O número de Vereadores será estabelecido em lei complementar, observada a proporcionalidade populacional constitucional, devendo eventual alteração ser aprovada e publicada por lei complementar antes do início do período eleitoral das eleições municipais para vigorar na Legislatura subsequente.",
+    "gabarito": true,
+    "explicacao": "A afirmativa sintetiza fielmente o caput e o parágrafo único do art. 18 quanto à espécie normativa, ao critério constitucional de proporcionalidade e ao prazo de aprovação e publicação para vigência na Legislatura subsequente.\n\nRedação legal: \"Art. 18 O número de Vereadores será estabelecido em lei complementar, observadas as normas constitucionais quanto à proporcionalidade em relação à população. Parágrafo Único - Havendo necessidade de alteração do número de Vereadores, a lei complementar a que se refere o \\\"caput\\\" deste artigo será aprovada e publicada antes do início do período eleitoral das eleições municipais para vigorar na Legislatura subsequente.\""
+  },
+  {
+    "id": 44,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 19, I a III]",
+    "afirmativa": "[Art. 19, I a III] Compete à Câmara Municipal deliberar, mediante decreto legislativo independente de sanção do Prefeito, sobre matéria tributária e orçamentária, Plano Diretor, denominação de logradouros públicos e regime jurídico dos servidores da administração direta e indireta.",
+    "gabarito": false,
+    "explicacao": "De acordo com o caput do art. 19, sobre essas matérias a Câmara Municipal delibera sob a forma de projetos de lei, sujeitos à sanção do Prefeito, e não por decreto legislativo.\n\nRedação legal: \"Art. 19 Compete à Câmara Municipal deliberar, sob forma de projetos de lei, sujeitos à sanção do Prefeito, sobre as matérias de competência do Município, especialmente sobre: I - matéria financeira, tributária e orçamentária: Plano Plurianual, Diretrizes Orçamentárias e Orçamento Anual; abertura de créditos especiais e suplementares, remissão de dívidas, concessão de isenções e anistias fiscais, auxílios e subvenções. II - matéria urbanística, especialmente o Plano Diretor, matéria relativa ao uso e ocupação do solo, parcelamento, edificações, denominação de logradouros públicos e estabelecimento do perímetro urbano e dos bairros. III - regime jurídico dos servidores municipais, criação, transformação e extinção de cargos, empregos e funções públicas, planos de carreira, fixação e aumento de remuneração dos servidores municipais, da administração direta e indireta.\""
+  },
+  {
+    "id": 45,
+    "bloco": "Da Organização dos Poderes",
+    "tema": "Do Poder Legislativo - Da Competência da Câmara Municipal",
+    "dispositivo": "[Art. 19, IV a VI e parágrafo único]",
+    "afirmativa": "[Art. 19, IV a VI e parágrafo único] Os projetos de lei sujeitos à sanção do Prefeito que versem sobre organização dos serviços municipais, bens públicos e criação, estruturação e atribuições dos órgãos da administração direta e entidades da administração indireta serão analisados por órgão técnico da Câmara Municipal de Curitiba, na forma da lei.",
+    "gabarito": true,
+    "explicacao": "A afirmativa combina corretamente os incisos IV a VI e o parágrafo único do art. 19 quanto às matérias sujeitas a projeto de lei e à análise por órgão técnico da Câmara Municipal.\n\nRedação legal: \"Art. 19 (...) IV - organização dos serviços municipais e sua forma de prestação. V - bens públicos, aquisição e alienação de bens imóveis, outorga de direito real e concessão de uso. VI - criação, estruturação e atribuições dos órgãos da administração direta e das entidades da administração indireta. Parágrafo Único - Os projetos a que se refere o caput desse artigo serão analisados por órgão técnico da Câmara Municipal de Curitiba, na forma da lei.\""
   }
 ]
