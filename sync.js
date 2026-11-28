@@ -748,6 +748,10 @@ const LeiSecaInterface = (() => {
         try {
             await LeiSecaAPI.testar(valor);
             LeiSecaAPI.configurarToken(valor);
+            if (window.LeiSecaIA) {
+                void window.LeiSecaIA.iniciar();
+            }
+
             await LeiSecaSync.sincronizar(true);
         } catch (erro) {
             alert("Falha na configuração: " + erro.message);

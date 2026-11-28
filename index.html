@@ -5,210 +5,629 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lei Seca | Estudos</title>
 <style>
+
 :root {
-    --bg: #f1f5f9;
-    --panel: #fff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #dce3ec;
-    --blue: #2563eb;
-    --green: #15803d;
-    --red: #dc2626;
-}
-body.dark {
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --border: #334155;
-    --blue: #60a5fa;
-    --green: #4ade80;
-    --red: #fb7185;
-    color-scheme: dark;
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 15px system-ui, sans-serif;
-}
-header {
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-    padding: 18px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-header strong { font-size: 23px; color: var(--blue); }
-main { max-width: 1050px; margin: auto; padding: 24px; }
-button, select {
-    font: inherit;
-    color: var(--text);
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 11px 15px;
-    cursor: pointer;
-}
-button:hover { border-color: var(--blue); }
-button:disabled { opacity: .45; cursor: default; }
-.filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-label { color: var(--muted); font-size: 12px; }
-select { display: block; width: 100%; margin-top: 5px; }
-.panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 18px;
-}
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
-}
-.stat {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-}
-.stat span { color: var(--muted); font-size: 12px; }
-.stat strong { display: block; font-size: 26px; margin-top: 5px; }
-.green { color: var(--green); }
-.red { color: var(--red); }
-.row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-.muted { color: var(--muted); font-size: 13px; }
-.track {
-    height: 5px;
-    background: var(--border);
-    border-radius: 5px;
-    overflow: hidden;
-    margin: 16px 0 24px;
-}
-#bar { height: 100%; background: var(--blue); }
-#device { color: var(--blue); font-weight: 700; margin-top: 10px; }
-#statement {
-    font-size: 20px;
-    line-height: 1.8;
-    margin: 20px 0 30px;
-    min-height: 100px;
-    white-space: pre-wrap;
-}
-.answers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-.answers button { padding: 18px; font-size: 18px; font-weight: 700; }
-#yes { color: var(--green); border-color: var(--green); }
-#no { color: var(--red); border-color: var(--red); }
-button.right {
-    background: var(--green);
-    color: white !important;
-    opacity: 1;
-}
-button.wrong {
-    background: var(--red);
-    color: white !important;
-    opacity: 1;
-}
-#feedback {
-    margin-top: 20px;
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    line-height: 1.7;
-}
-#feedback.good { border-left: 5px solid var(--green); }
-#feedback.bad { border-left: 5px solid var(--red); }
-#result { margin: 0 0 8px; }
-#explanation { margin: 0; white-space: pre-wrap; }
-#favorite { font-size: 24px; padding: 3px 12px; }
-#favorite.marked { color: #eab308; }
-.navigation {
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-}
-#next { background: #2563eb; color: white; }
-.tools { display: flex; flex-wrap: wrap; gap: 8px; }
-.tools button { font-size: 13px; }
-table { border-collapse: collapse; width: 100%; }
-th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
-.table-wrap { overflow-x: auto; }
-@media(max-width: 600px) {
-    main { padding: 12px; }
-    .panel { padding: 16px; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    #statement { font-size: 17px; }
-    .filters { grid-template-columns: 1fr; }
+    --bg:#f4f6fa;
+    --panel:#ffffff;
+    --text:#17243a;
+    --muted:#68768b;
+    --border:#e1e6ef;
+    --blue:#3459d4;
+    --green:#16804a;
+    --red:#c53c49;
+    --soft:#f0f3fa;
+    --shadow:0 3px 14px rgba(25,40,70,.035);
 }
 
-.ia-painel {
-    display: grid;
-    gap: 14px;
+body.dark {
+    --bg:#101722;
+    --panel:#192333;
+    --text:#e4eaf3;
+    --muted:#9baac0;
+    --border:#303d50;
+    --blue:#91aaff;
+    --green:#58d69a;
+    --red:#ff8490;
+    --soft:#202c40;
+    --shadow:none;
+    color-scheme:dark;
 }
-.ia-orcamento {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,
+         "Segoe UI",system-ui,sans-serif;
 }
-.ia-orcamento progress {
-    width: 100%;
-    height: 8px;
-    accent-color: var(--blue);
+
+button,select,input {font:inherit}
+
+button,select {
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--panel);
+    color:var(--text);
+    padding:10px 14px;
 }
+
+button {
+    cursor:pointer;
+    transition:background .15s,border-color .15s;
+}
+
+button:hover:not(:disabled) {
+    background:var(--soft);
+    border-color:var(--blue);
+}
+
+button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+button:focus-visible,select:focus-visible,summary:focus-visible {
+    outline:3px solid var(--blue);
+    outline-offset:3px;
+}
+
+.app-shell {
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:235px minmax(0,1fr);
+}
+
+#app-sidebar {
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    height:100vh;
+    position:sticky;
+    top:0;
+    display:flex;
+    flex-direction:column;
+    padding:25px 16px;
+    overflow:auto;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:4px 8px 32px;
+}
+
+.brand-icon {
+    background:#3459d4;
+    color:white;
+    width:43px;
+    height:43px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font:700 28px Georgia,serif;
+}
+
+.brand strong {
+    display:block;
+    font-size:20px;
+    letter-spacing:-.7px;
+}
+
+.brand small {
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.nav-caption,.eyebrow {
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1.3px;
+    color:var(--muted);
+}
+
+.nav-caption {padding:10px 12px}
+
+.side-nav {
+    display:grid;
+    gap:5px;
+    margin-bottom:18px;
+}
+
+.side-nav button {
+    border:0;
+    text-align:left;
+    background:transparent;
+    font-weight:550;
+    padding:12px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.side-nav button span {
+    font-size:19px;
+    width:20px;
+    text-align:center;
+}
+
+.side-nav button.active {
+    background:var(--soft);
+    color:var(--blue);
+    font-weight:700;
+}
+
+.sidebar-footer {
+    margin-top:auto;
+    padding:14px 8px 0;
+    border-top:1px solid var(--border);
+}
+
+#syncStatus {
+    font-size:12px;
+    margin:6px 0 12px;
+    overflow-wrap:anywhere;
+}
+
+#syncNow {width:100%;font-size:12px}
+.sidebar-version {font-size:11px;color:var(--muted);margin-top:20px}
+
+main {
+    width:100%;
+    max-width:1220px;
+    margin:0 auto;
+    padding:32px 38px 50px;
+    min-width:0;
+}
+
+.page-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:25px;
+}
+
+h1 {
+    font-size:28px;
+    line-height:1.3;
+    letter-spacing:-.9px;
+    margin:6px 0 0;
+}
+
+h2 {font-size:19px;margin:0 0 10px}
+h3 {font-size:17px}
+
+.panel {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+
+.section-heading {margin-bottom:14px;font-size:15px}
+
+.filters {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    padding-top:14px;
+}
+
+label {
+    color:var(--muted);
+    font-size:12px;
+    font-weight:550;
+    display:block;
+    min-width:0;
+}
+
+select {
+    display:block;
+    width:100%;
+    margin-top:5px;
+}
+
+#law {font-size:15px;font-weight:600}
+
+summary {
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+}
+
+#filter-details {
+    margin-top:16px;
+    padding-top:12px;
+    border-top:1px solid var(--border);
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.stat {
+    padding:15px 18px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.stat span {font-size:12px;color:var(--muted)}
+.stat strong {
+    display:block;
+    font-size:26px;
+    letter-spacing:-1px;
+    font-variant-numeric:tabular-nums;
+}
+
+.green {color:var(--green)}
+.red {color:var(--red)}
+.muted {font-size:12px;color:var(--muted)}
+
+.row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.question-card {padding:28px 32px}
+
+.track {
+    height:5px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin:14px 0 24px;
+}
+
+#bar {
+    height:100%;
+    background:var(--blue);
+    transition:width .2s;
+}
+
+#questionTopic {
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+#device {
+    display:inline-block;
+    color:var(--blue);
+    background:var(--soft);
+    font-size:12px;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:6px;
+}
+
+#device:empty {display:none}
+
+#statement {
+    font-size:21px;
+    line-height:1.75;
+    margin:22px 0 28px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.answers {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.answers button {
+    padding:16px;
+    font-size:16px;
+    font-weight:700;
+}
+
+#yes {color:var(--green);border-color:var(--green)}
+#no {color:var(--red);border-color:var(--red)}
+
+button.right {
+    background:#16804a!important;
+    color:white!important;
+    opacity:1;
+}
+
+button.wrong {
+    background:#c53c49!important;
+    color:white!important;
+    opacity:1;
+}
+
+#favorite {
+    padding:3px 12px;
+    font-size:23px;
+}
+
+#favorite.marked {color:#d9a313}
+
+#feedback {
+    margin-top:20px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:20px;
+    line-height:1.8;
+    background:var(--soft);
+}
+
+#feedback.good {border-left:4px solid var(--green)}
+#feedback.bad {border-left:4px solid var(--red)}
+
+#result {margin:0 0 10px}
+#explanation {white-space:pre-wrap;margin:0}
+
+#legal-details {
+    margin-top:18px;
+    border-top:1px solid var(--border);
+    padding-top:12px;
+}
+
+#legal-text {
+    white-space:pre-wrap;
+    margin-top:12px;
+    font-size:14px;
+}
+
+.assistant {
+    margin-top:22px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+}
+
+.assistant-heading {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.assistant-icon {
+    color:#8b5cf6;
+    background:var(--soft);
+    border-radius:10px;
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    font-size:23px;
+}
+
 .ia-acoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 15px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:14px;
 }
-.ia-conteudo {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-    margin-top: 12px;
+
+#ia-explicar,#ia-variante {
+    color:var(--blue);
+    font-weight:600;
+    flex:1;
 }
-.ia-conteudo p {
-    white-space: pre-wrap;
-    line-height: 1.7;
-}
-.ia-conteudo strong {
-    color: var(--blue);
-}
+
 #ia-status {
-    white-space: pre-wrap;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
-@media(max-width: 600px) {
-    .ia-orcamento {
-        grid-template-columns: 1fr;
+
+#ia-status:empty {display:none}
+
+.assistant details {margin-top:14px}
+
+.ia-conteudo {
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px;
+    margin-top:12px;
+}
+
+.ia-conteudo p {
+    white-space:pre-wrap;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+}
+
+.ia-conteudo strong {color:var(--blue)}
+
+.ia-painel {display:grid;gap:20px}
+
+.ia-orcamento {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.ia-orcamento progress {
+    width:100%;
+    height:8px;
+    accent-color:var(--blue);
+}
+
+#ia-diario,#ia-mensal {
+    font-size:18px;
+    font-weight:650;
+}
+
+#history {margin:18px 0 0}
+
+.navigation {
+    border-top:1px solid var(--border);
+    padding-top:18px;
+    margin-top:20px;
+}
+
+#next {
+    background:#3459d4;
+    color:white;
+    border-color:#3459d4;
+    min-width:135px;
+}
+
+.keyboard-hint {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:7px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+kbd {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:2px 6px;
+}
+
+.tools {display:flex;flex-wrap:wrap;gap:10px}
+table {width:100%;border-collapse:collapse}
+th,td {padding:12px;text-align:left;border-bottom:1px solid var(--border)}
+th {font-size:12px;color:var(--muted)}
+.table-wrap {overflow-x:auto}
+
+@media(max-width:900px) {
+    .app-shell {grid-template-columns:190px minmax(0,1fr)}
+    main {padding:24px}
+    .question-card {padding:24px}
+}
+
+@media(max-width:700px) {
+    .app-shell {display:block}
+    #app-sidebar {
+        position:static;
+        height:auto;
+        padding:12px 14px;
+        border-right:0;
+        border-bottom:1px solid var(--border);
+        overflow:visible;
     }
+    .brand {padding:0 0 12px}
+    .brand-icon {width:34px;height:34px;font-size:23px}
+    .brand strong {font-size:18px}
+    #app-sidebar>.nav-caption {display:none}
+    .side-nav {
+        display:flex;
+        flex-wrap:wrap;
+        gap:4px;
+        margin:0;
+    }
+    .side-nav button {
+        padding:7px 9px;
+        font-size:12px;
+        gap:5px;
+    }
+    .side-nav button span {font-size:15px;width:auto}
+    .sidebar-footer {
+        display:flex;
+        align-items:center;
+        gap:10px;
+        padding:8px 0 0;
+        margin-top:8px;
+    }
+    .sidebar-footer .nav-caption,.sidebar-version {display:none}
+    #syncNow {width:auto;margin-left:auto}
+    #syncStatus {margin:0;font-size:10px}
+    main {padding:18px 12px}
+    h1 {font-size:21px}
+    .eyebrow {font-size:9px}
+    #restart {font-size:11px;padding:8px}
+    .panel {padding:17px}
+    .stats {grid-template-columns:1fr 1fr;gap:8px}
+    .stat {padding:10px 14px}
+    .stat strong {font-size:23px}
+    #statement {font-size:18px;line-height:1.65}
+    .filters {grid-template-columns:1fr}
+    .ia-orcamento {grid-template-columns:1fr}
+    .keyboard-hint {display:none}
 }
 
 </style>
 </head>
+
 <body>
-<header>
-    <strong>⚖ Lei Seca</strong>
-    <button id="theme">◐ Tema</button>
-</header>
-<main>
-    <section class="panel filters">
+<div class="app-shell">
+
+    <aside id="app-sidebar">
+        <div class="brand">
+            <div class="brand-icon">§</div>
+            <div>
+                <strong>Lei Seca</strong>
+                <small>Estudos jurídicos</small>
+            </div>
+        </div>
+
+        <div class="nav-caption">ESPAÇO DE ESTUDO</div>
+
+        <nav class="side-nav">
+            <button id="nav-study" class="active">
+                <span>▤</span> Estudar
+            </button>
+            <button id="stats">
+                <span>▥</span> Desempenho
+            </button>
+        </nav>
+
+        <div class="nav-caption">PREFERÊNCIAS</div>
+
+        <nav class="side-nav">
+            <button id="nav-settings">
+                <span>⚙</span> Configurações
+            </button>
+            <button id="nav-tools">
+                <span>◇</span> Ferramentas
+            </button>
+            <button id="theme">
+                <span>◐</span> Alternar tema
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="nav-caption">CONEXÃO</div>
+            <div id="syncStatus" aria-live="polite">
+                Inicializando...
+            </div>
+            <button id="syncNow">↻ Sincronizar</button>
+            <div class="sidebar-version">Lei Seca · 2.0</div>
+        </div>
+    </aside>
+
+    <main>
+        <header class="page-header">
+            <div>
+                <div class="eyebrow">PLATAFORMA DE ESTUDOS</div>
+                <h1 id="page-title">Estudar legislação</h1>
+            </div>
+            <button id="restart">↻ Nova sessão</button>
+        </header>
+
+        <div id="view-study">
+
+            <section class="panel filter-panel">
+                <div class="section-heading">
+                    <strong>Seleção de questões</strong>
+                </div>
+
+                <div id="law-container"></div>
+
+                <details id="filter-details">
+                    <summary>Filtros avançados</summary>
+                    <section class="filters">
         <label>Legislação<select id="law"></select></label>
         <label>Bloco<select id="block"></select></label>
         <label>Tema<select id="topic"></select></label>
@@ -228,9 +647,123 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border)
             </select>
         </label>
     </section>
+                </details>
+            </section>
+
+            <section class="stats">
+        <div class="stat"><span>Questões</span><strong id="total">0</strong></div>
+        <div class="stat"><span>Acertos</span><strong class="green" id="correct">0</strong></div>
+        <div class="stat"><span>Erros</span><strong class="red" id="errors">0</strong></div>
+        <div class="stat"><span>Aproveitamento</span><strong id="accuracy">—</strong></div>
+    </section><section class="panel question-card">
+        <div class="row">
+            <span class="muted" id="position"></span>
+            <button id="favorite" title="Favoritar">☆</button>
+        </div>
+        <div class="track"><div id="bar"></div></div>
+        <div class="muted" id="questionTopic"></div>
+        <div id="device"></div>
+        <div id="statement">Carregando questões...</div>
+
+        <div class="answers">
+            <button id="yes">✓ Certo</button>
+            <button id="no">✕ Errado</button>
+        </div>
+
+        <div id="feedback" hidden>
+            <h3 id="result"></h3>
+            <p id="explanation"></p>
 
 
-    <section class="panel ia-painel">
+    <details id="legal-details" hidden>
+        <summary>Fundamentação legal</summary>
+        <div id="legal-text"></div>
+    </details>
+
+        </div>
+
+
+    <section class="assistant">
+        <div class="assistant-heading">
+            <span class="assistant-icon">✦</span>
+            <div>
+                <strong>Assistente de estudo</strong>
+                <div class="muted" id="ia-hint">
+                    Responda para utilizar a IA.
+                </div>
+            </div>
+        </div>
+        <div class="ia-acoes">
+                <button id="ia-explicar" disabled>
+                    ✦ Explicar melhor
+                </button>
+                <button id="ia-variante" disabled>
+                    ✦ Gerar variante
+                </button>
+            </div>
+
+            <p id="ia-status"
+               class="muted"
+               aria-live="polite"></p>
+
+            <details>
+                <summary>
+                    Conteúdos salvos
+                    <span id="ia-total-salvos"></span>
+                </summary>
+                <div id="ia-salvos"></div>
+            </details>
+    </section>
+    <p class="muted" id="history"></p>
+
+
+        <div class="row navigation">
+            <button id="prev">← Anterior</button>
+            <button id="next">Próxima →</button>
+        </div>
+    </section>
+
+            <div class="keyboard-hint">
+                <kbd>C</kbd> Certo
+                <kbd>E</kbd> Errado
+                <kbd>Enter</kbd> Próxima
+                <kbd>←</kbd> <kbd>→</kbd> Navegar
+            </div>
+
+        </div>
+
+        <div id="view-performance" hidden>
+            <div id="performance-stats"></div>
+            <section class="panel" id="dashboard" hidden>
+        <h3>Desempenho por dispositivo</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dispositivo</th>
+                        <th>Questões</th>
+                        <th>Acertos</th>
+                        <th>Erros</th>
+                        <th>%</th>
+                    </tr>
+                </thead>
+                <tbody id="statsBody"></tbody>
+            </table>
+        </div>
+    </section>
+        </div>
+
+        <div id="view-settings" hidden>
+            <section class="panel">
+                <h2>Conta e conexão</h2>
+                <p class="muted">
+                    Configure a credencial para sincronizar
+                    seu progresso e utilizar a inteligência artificial.
+                </p>
+                <button id="syncConfig">Configurar credencial</button>
+            </section>
+
+            <section class="panel ia-painel">
         <div class="row">
             <strong>Inteligência artificial</strong>
             <button id="ia-atualizar">↻ Atualizar</button>
@@ -261,103 +794,26 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border)
 
         <span id="ia-por-modelo" class="muted"></span>
     </section>
-
-    <section class="stats">
-        <div class="stat"><span>Questões</span><strong id="total">0</strong></div>
-        <div class="stat"><span>Acertos</span><strong class="green" id="correct">0</strong></div>
-        <div class="stat"><span>Erros</span><strong class="red" id="errors">0</strong></div>
-        <div class="stat"><span>Aproveitamento</span><strong id="accuracy">—</strong></div>
-    </section>
-
-    <section class="panel">
-        <div class="row">
-            <span class="muted" id="position"></span>
-            <button id="favorite" title="Favoritar">☆</button>
-        </div>
-        <div class="track"><div id="bar"></div></div>
-        <div class="muted" id="questionTopic"></div>
-        <div id="device"></div>
-        <div id="statement">Carregando questões...</div>
-
-        <div class="answers">
-            <button id="yes">✓ Certo</button>
-            <button id="no">✕ Errado</button>
         </div>
 
-        <div id="feedback" hidden>
-            <h3 id="result"></h3>
-            <p id="explanation"></p>
-
-            <div class="ia-acoes">
-                <button id="ia-explicar" disabled>
-                    ✦ Explicar melhor
-                </button>
-                <button id="ia-variante" disabled>
-                    ✦ Gerar variante
-                </button>
-            </div>
-
-            <p id="ia-status"
-               class="muted"
-               aria-live="polite"></p>
-
-            <details>
-                <summary>
-                    Conteúdos salvos
-                    <span id="ia-total-salvos"></span>
-                </summary>
-                <div id="ia-salvos"></div>
-            </details>
+        <div id="view-tools" hidden>
+            <section class="panel">
+                <h2>Backup e recuperação</h2>
+                <p class="muted">
+                    Exporte seu histórico ou incorpore um backup existente.
+                </p>
+                <div class="tools">
+                    <button id="export">Exportar progresso</button>
+                    <button id="restore">Importar progresso</button>
+                    <input type="file" id="backup" accept=".json" hidden>
+                </div>
+            </section>
         </div>
+    </main>
+</div>
 
-        <p class="muted" id="history"></p>
-
-        <div class="row navigation">
-            <button id="prev">← Anterior</button>
-            <button id="next">Próxima →</button>
-        </div>
-    </section>
-
-    <p class="muted" style="text-align:center">
-        C: Certo · E: Errado · Enter: Próxima · ← →: Navegar
-    </p>
-
-    <section class="panel tools">
-        <button id="restart">Reiniciar sessão</button>
-        <button id="syncNow">↻ Sincronizar</button>
-        <button id="syncConfig">⚙ Credencial</button>
-        <span id="syncStatus" class="muted"
-              style="align-self:center;width:100%"
-              aria-live="polite">
-            Inicializando sincronização...
-        </span>
-        <button id="stats">Desempenho</button>
-        <button id="export">Exportar progresso</button>
-        <button id="restore">Importar progresso</button>
-        <input type="file" id="backup" accept=".json" hidden>
-    </section>
-
-    <section class="panel" id="dashboard" hidden>
-        <h3>Desempenho por dispositivo</h3>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Dispositivo</th>
-                        <th>Questões</th>
-                        <th>Acertos</th>
-                        <th>Erros</th>
-                        <th>%</th>
-                    </tr>
-                </thead>
-                <tbody id="statsBody"></tbody>
-            </table>
-        </div>
-    </section>
-</main>
-
-<script src="sync.js"></script>
-<script src="ia.js"></script>
+<script src="sync.js?v=2.0"></script>
+<script src="ia.js?v=2.0"></script>
 <script>
 const $ = id => document.getElementById(id);
 const STORAGE = "lei-seca-progress-v1";
@@ -518,6 +974,10 @@ function render() {
     const q = queue[pos];
 
     $("feedback").hidden = true;
+    $("legal-details").hidden = true;
+    $("legal-details").open = false;
+    $("legal-text").textContent = "";
+    $("ia-hint").textContent = "Responda para utilizar a IA.";
     LeiSecaIA.selecionar(null, null);
     $("history").textContent = "";
 
@@ -628,6 +1088,10 @@ function feedback(q, value) {
 
     $("result").className = correct ? "green" : "red";
     $("explanation").textContent = q.explicacao;
+    $("legal-text").textContent = q.texto_legal || "";
+    $("legal-details").hidden = !q.texto_legal;
+    $("ia-hint").textContent =
+        "Aprofunde a explicação ou pratique uma variante.";
     LeiSecaIA.selecionar(lawId, q);
 }
 
@@ -708,10 +1172,56 @@ $("theme").onclick = () => {
     );
 };
 
-$("stats").onclick = () => {
-    $("dashboard").hidden = !$("dashboard").hidden;
-    renderStats();
+
+$("law-container").append($("law").closest("label"));
+
+const views = {
+    study: ["nav-study", "Estudar legislação"],
+    performance: ["stats", "Seu desempenho"],
+    settings: ["nav-settings", "Configurações"],
+    tools: ["nav-tools", "Ferramentas"]
 };
+
+let activeView = "study";
+
+function showView(name) {
+    activeView = name;
+
+    for (const [view, config] of Object.entries(views)) {
+        $("view-" + view).hidden = view !== name;
+        $(config[0]).classList.toggle("active", view === name);
+        $(config[0]).setAttribute(
+            "aria-current", view === name ? "page" : "false"
+        );
+    }
+
+    $("page-title").textContent = views[name][1];
+    $("restart").hidden = name !== "study";
+    $("dashboard").hidden = name !== "performance";
+
+    const indicadores = document.querySelector(".stats");
+
+    if (name === "performance") {
+        $("performance-stats").append(indicadores);
+        renderStats();
+    } else {
+        $("view-study").insertBefore(
+            indicadores,
+            document.querySelector(".question-card")
+        );
+    }
+
+    if (name === "settings") {
+        LeiSecaIA.atualizarOrcamento();
+    }
+
+    window.scrollTo(0, 0);
+}
+
+for (const [view, config] of Object.entries(views)) {
+    $(config[0]).onclick = () => showView(view);
+}
+
 
 $("export").onclick = () => {
     const blob = new Blob(
@@ -779,6 +1289,10 @@ $("backup").onchange = async e => {
 };
 
 document.addEventListener("keydown", e => {
+    if (activeView !== "study") return;
+    if (["BUTTON", "SUMMARY", "A"].includes(
+        document.activeElement?.tagName
+    ) && ["Enter", " "].includes(e.key)) return;
     if (e.ctrlKey || e.altKey || e.metaKey || e.repeat ||
         ["INPUT", "SELECT", "TEXTAREA"].includes(
             document.activeElement?.tagName

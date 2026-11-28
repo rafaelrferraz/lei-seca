@@ -298,6 +298,7 @@ window.LeiSecaIA = (() => {
     return {
         conectar,
         selecionar,
-        atualizarOrcamento
+        atualizarOrcamento,
+        iniciar
     };
 })();
