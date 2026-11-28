@@ -943,5 +943,140 @@
     "afirmativa": "[Art. 51, § 3º] A proposta de emenda à Lei Orgânica será discutida e votada em dois turnos, com interstício mínimo de quinze dias, aprovando-se se obtiver dois terços dos votos dos membros da Câmara em ambos os turnos.",
     "gabarito": false,
     "explicacao": "Art. 51, § 3º: 'A proposta de emenda será discutida e votada em dois turnos, com interstício mínimo de dez dias, considerando-se aprovada se obtiver dois terços dos votos dos membros da Câmara Municipal, em ambos os turnos.' O interstício mínimo é de dez dias, não de quinze."
+  },
+  {
+    "id": 106,
+    "bloco": "Poder Legislativo",
+    "tema": "Iniciativa Legislativa",
+    "dispositivo": "[Art. 52]",
+    "afirmativa": "[Art. 52] A iniciativa de leis complementares e ordinárias cabe a qualquer membro ou comissão da Câmara Municipal, ao Prefeito e aos cidadãos, mediante iniciativa popular.",
+    "gabarito": true,
+    "explicacao": "Art. 52: 'A iniciativa de leis complementares e ordinárias cabe a qualquer membro ou comissão da Câmara Municipal, ao Prefeito e aos cidadãos, mediante iniciativa popular, na forma e nos casos previstos nesta Lei Orgânica.'"
+  },
+  {
+    "id": 107,
+    "bloco": "Poder Legislativo",
+    "tema": "Iniciativa Privativa do Executivo",
+    "dispositivo": "[Art. 53, IV]",
+    "afirmativa": "[Art. 53, IV] É de iniciativa privativa do Executivo a lei que disponha sobre o Plano Diretor de Curitiba.",
+    "gabarito": true,
+    "explicacao": "Art. 53, IV (Redação dada pela ELO nº 15/2011): 'São de iniciativa privativa do Executivo, entre outras previstas nesta Lei Orgânica, leis que disponham sobre: [...] IV - o Plano Diretor de Curitiba.'"
+  },
+  {
+    "id": 108,
+    "bloco": "Poder Legislativo",
+    "tema": "Iniciativa Privativa do Executivo",
+    "dispositivo": "[Art. 53, § 2º]",
+    "afirmativa": "[Art. 53, § 2º] Se a Câmara Municipal não se manifestar em até trinta dias sobre proposição de urgência do Prefeito, esta será incluída na ordem do dia, suspendendo-se a deliberação sobre os demais assuntos.",
+    "gabarito": false,
+    "explicacao": "Art. 53, § 2º: 'se a Câmara Municipal não se manifestar em até quarenta e cinco dias sobre a proposição, será esta incluída na ordem do dia, suspendendo-se a deliberação quanto aos demais assuntos.' O prazo é de quarenta e cinco dias, não de trinta."
+  },
+  {
+    "id": 109,
+    "bloco": "Poder Legislativo",
+    "tema": "Iniciativa Privativa do Executivo",
+    "dispositivo": "[Art. 53, § 3º]",
+    "afirmativa": "[Art. 53, § 3º] O prazo de quarenta e cinco dias para deliberação sobre projeto de urgência do Prefeito não corre durante o período de recesso da Câmara Municipal, e tampouco se aplica a projetos de código.",
+    "gabarito": true,
+    "explicacao": "Art. 53, § 3º: 'O prazo do parágrafo anterior não corre no período de recesso da Câmara Municipal, nem se aplica aos projetos de código.'"
+  },
+  {
+    "id": 110,
+    "bloco": "Poder Legislativo",
+    "tema": "Projetos de Despesa",
+    "dispositivo": "[Art. 54, parágrafo único, I]",
+    "afirmativa": "[Art. 54, parágrafo único, I] Não é admitido aumento de despesa prevista nos projetos de iniciativa privativa do Prefeito, sendo vedadas quaisquer emendas, sem exceção.",
+    "gabarito": false,
+    "explicacao": "Art. 54, Parágrafo Único, I: 'Não é admitido aumento de despesa prevista: I - nos projetos de iniciativa privativa do Prefeito, ressalvadas as emendas aos projetos previstos nos incisos I, II, III do art. 125, desta Lei Orgânica, observado disposto no art. 129.' Há ressalva expressa para certos projetos do art. 125."
+  },
+  {
+    "id": 111,
+    "bloco": "Poder Legislativo",
+    "tema": "Iniciativa Popular",
+    "dispositivo": "[Art. 55]",
+    "afirmativa": "[Art. 55] A iniciativa popular de projetos de lei de interesse específico do Município, da cidade ou de bairros poderá ser exercida por, no mínimo, dez por cento do eleitorado.",
+    "gabarito": false,
+    "explicacao": "Art. 55: 'A iniciativa popular de projetos de lei de interesse específico do Município, da cidade ou de bairros poderá ser exercida por cinco por cento, pelo menos, do eleitorado.' O percentual mínimo é de cinco por cento, não de dez."
+  },
+  {
+    "id": 112,
+    "bloco": "Poder Legislativo",
+    "tema": "Projeto de Lei Rejeitado",
+    "dispositivo": "[Art. 56]",
+    "afirmativa": "[Art. 56] A matéria constante de projeto de lei rejeitado somente pode constituir objeto de novo projeto, na mesma Sessão Legislativa, mediante proposta da maioria absoluta dos membros da Câmara Municipal ou de dez por cento do eleitorado do Município.",
+    "gabarito": true,
+    "explicacao": "Art. 56: 'A matéria constante de projeto de lei rejeitado somente pode constituir objeto de novo projeto, na mesma Sessão Legislativa, mediante proposta da maioria absoluta dos membros da Câmara Municipal ou de dez por cento do eleitorado do Município.'"
+  },
+  {
+    "id": 113,
+    "bloco": "Poder Legislativo",
+    "tema": "Sanção e Veto",
+    "dispositivo": "[Art. 57, § 1º]",
+    "afirmativa": "[Art. 57, § 1º] O Prefeito poderá vetar projeto de lei, total ou parcialmente, no prazo de quinze dias corridos contados da data do recebimento.",
+    "gabarito": false,
+    "explicacao": "Art. 57, § 1º: 'Se o prefeito julgar, no todo ou em parte, inconstitucional ou contrário ao interesse público, vetá-lo-á total ou parcialmente, no prazo de quinze dias úteis, contados da data do recebimento.' O prazo é de quinze dias úteis, não corridos."
+  },
+  {
+    "id": 114,
+    "bloco": "Poder Legislativo",
+    "tema": "Sanção e Veto",
+    "dispositivo": "[Art. 57, § 4º]",
+    "afirmativa": "[Art. 57, § 4º] O veto do Prefeito será apreciado em sessão única, dentro de trinta dias a contar do seu recebimento, só podendo ser rejeitado pelo voto da maioria absoluta dos integrantes da Câmara Municipal, em votação pública e aberta.",
+    "gabarito": true,
+    "explicacao": "Art. 57, § 4º (Redação dada pela ELO nº 16/2013): 'O veto será apreciado em sessão única, dentro de trinta dias a contar do seu recebimento, só podendo ser rejeitado pelo voto da maioria absoluta dos integrantes da Câmara Municipal, em votação pública e aberta.'"
+  },
+  {
+    "id": 115,
+    "bloco": "Poder Legislativo",
+    "tema": "Sanção e Veto",
+    "dispositivo": "[Art. 57, § 7º]",
+    "afirmativa": "[Art. 57, § 7º] Se a lei não for promulgada pelo Prefeito dentro de quarenta e oito horas nos casos de sanção tácita ou de rejeição do veto, o Presidente da Câmara Municipal a promulgará, e, se este não o fizer em igual prazo, competirá ao Vice-Presidente fazê-lo.",
+    "gabarito": true,
+    "explicacao": "Art. 57, § 7º: 'Se a lei não for promulgada pelo Prefeito, dentro de quarenta e oito horas, nos casos dos §§ 3º e 6º, o Presidente da Câmara Municipal a promulgará, e, se este não o fizer, em igual prazo, competirá ao Vice-Presidente fazê-lo.'"
+  },
+  {
+    "id": 116,
+    "bloco": "Poder Legislativo",
+    "tema": "Fiscalização Contábil",
+    "dispositivo": "[Art. 60, parágrafo único]",
+    "afirmativa": "[Art. 60, parágrafo único] O parecer prévio do Tribunal de Contas sobre as contas anuais do Prefeito só deixará de prevalecer por decisão da maioria absoluta dos membros da Câmara Municipal.",
+    "gabarito": false,
+    "explicacao": "Art. 60, Parágrafo Único: 'O parecer prévio, emitido pelo Tribunal, sobre as contas que o Prefeito deve anualmente prestar, só deixará de prevalecer por decisão de dois terços dos membros da Câmara Municipal.' O quórum é de dois terços, não de maioria absoluta."
+  },
+  {
+    "id": 117,
+    "bloco": "Poder Legislativo",
+    "tema": "Controle Financeiro",
+    "dispositivo": "[Art. 61, § 1º]",
+    "afirmativa": "[Art. 61, § 1º] Não prestados os esclarecimentos à Comissão Permanente de Economia, Finanças e Fiscalização ou considerados insuficientes, a Comissão solicitará ao Tribunal de Contas pronunciamento conclusivo sobre a matéria.",
+    "gabarito": true,
+    "explicacao": "Art. 61, § 1º: 'Não prestados os esclarecimentos ou considerados insuficientes, a Comissão solicitará ao Tribunal de Contas pronunciamento conclusivo sobre a matéria.'"
+  },
+  {
+    "id": 118,
+    "bloco": "Poder Legislativo",
+    "tema": "Controle Financeiro",
+    "dispositivo": "[Art. 61, § 3º]",
+    "afirmativa": "[Art. 61, § 3º] No caso de contrato, o ato de sustação será adotado pelo Tribunal de Contas, que solicitará ao Poder Executivo as medidas cabíveis.",
+    "gabarito": false,
+    "explicacao": "Art. 61, § 3º: 'No caso de contrato, o ato de sustação será adotado diretamente pela Câmara Municipal, que solicitará, de imediato, ao Poder Executivo as medidas cabíveis.' É a Câmara Municipal, e não o Tribunal de Contas, quem adota o ato de sustação de contrato."
+  },
+  {
+    "id": 119,
+    "bloco": "Poder Legislativo",
+    "tema": "Controle Interno",
+    "dispositivo": "[Art. 62, parágrafo único]",
+    "afirmativa": "[Art. 62, parágrafo único] Os responsáveis pelo controle interno, ao tomarem conhecimento de qualquer irregularidade ou ilegalidade, dela darão ciência ao Tribunal de Contas, sob pena de responsabilidade solidária.",
+    "gabarito": true,
+    "explicacao": "Art. 62, Parágrafo Único: 'Os responsáveis pelo controle interno, ao tomarem conhecimento de qualquer irregularidade ou ilegalidade, dela darão ciência ao Tribunal de Contas, sob pena de responsabilidade solidária.'"
+  },
+  {
+    "id": 120,
+    "bloco": "Poder Legislativo",
+    "tema": "Ouvidor",
+    "dispositivo": "[Art. 64, § 2º]",
+    "afirmativa": "[Art. 64, § 2º] O Ouvidor será eleito pela Câmara Municipal pelo voto de dois terços dos Vereadores, após arguição pública, entre cidadãos de notório conhecimento de administração pública, de idoneidade moral e reputação ilibada.",
+    "gabarito": false,
+    "explicacao": "Art. 64, § 2º: 'O Ouvidor será eleito pela Câmara Municipal pelo voto da maioria absoluta dos Vereadores, após arguição pública, entre cidadãos de notório conhecimento de administração Pública, de idoneidade moral e reputação ilibada.' O quórum é de maioria absoluta, não de dois terços."
   }
 ]
