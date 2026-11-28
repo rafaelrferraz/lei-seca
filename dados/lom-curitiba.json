@@ -3076,5 +3076,59 @@
     "afirmativa": "[Art. 215] A Lei Orgânica do Município de Curitiba entra em vigor na data de sua publicação no órgão oficial do Município.",
     "gabarito": true,
     "explicacao": "Correta. O enunciado reproduz fielmente o art. 215: \"Art. 215 Esta Lei Orgânica entra em vigor na data de sua publicação no órgão oficial do Município.\"."
+  },
+  {
+    "id": 343,
+    "bloco": "Poder Legislativo",
+    "tema": "Composição proporcional das Comissões",
+    "dispositivo": "[Art. 44]",
+    "afirmativa": "[Art. 44] Na composição das Comissões da Câmara Municipal, constituídas na forma do Regimento Interno, assegurar-se-á, tanto quanto possível, a representação proporcional dos partidos políticos ou dos blocos parlamentares com assento na Casa.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 44 (redação da ELO nº 15/2011): \"Art. 44 Na composição das Comissões, constituídas na forma do Regimento Interno, assegurar-se-á, tanto quanto possível, a representação proporcional dos partidos políticos ou dos blocos parlamentares com assento na Casa.\"."
+  },
+  {
+    "id": 344,
+    "bloco": "Poder Legislativo",
+    "tema": "Regra geral de quórum das deliberações",
+    "dispositivo": "[Art. 48]",
+    "afirmativa": "[Art. 48] Salvo disposição em contrário da Lei Orgânica, as deliberações da Câmara Municipal serão tomadas por maioria absoluta de votos, presente a maioria simples dos Vereadores.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro consiste na inversão dos quóruns de votação e de presença: a regra geral é a deliberação por maioria simples de votos, presente a maioria absoluta dos Vereadores. Dispõe o art. 48: \"Art. 48 Salvo disposição em contrário desta Lei Orgânica, as deliberações serão tomadas por maioria simples de votos, presente a maioria absoluta dos Vereadores.\"."
+  },
+  {
+    "id": 345,
+    "bloco": "Poder Legislativo",
+    "tema": "Nulidade de votação irregular",
+    "dispositivo": "[Art. 49]",
+    "afirmativa": "[Art. 49] Será nula a votação que não for processada nos termos da Lei Orgânica do Município de Curitiba.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 49: \"Art. 49 Será nula a votação, que não for processada nos termos desta Lei.\"."
+  },
+  {
+    "id": 346,
+    "bloco": "Poder Legislativo",
+    "tema": "Resoluções e decretos legislativos",
+    "dispositivo": "[Art. 58]",
+    "afirmativa": "[Art. 58] A elaboração de resoluções e decretos legislativos no âmbito da Câmara Municipal obedecerá ao disposto em lei complementar municipal.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no instrumento normativo que disciplina a matéria: a elaboração de resoluções e decretos legislativos obedece ao Regimento Interno da Câmara Municipal, e não a lei complementar. Dispõe o art. 58: \"Art. 58 A elaboração de resoluções e decretos legislativos obedecerá ao disposto no Regimento Interno da Câmara Municipal.\"."
+  },
+  {
+    "id": 347,
+    "bloco": "Poder Legislativo",
+    "tema": "Fiscalização contábil, financeira e dever de prestar contas",
+    "dispositivo": "[Art. 59, caput e parágrafo único]",
+    "afirmativa": "[Art. 59, caput e parágrafo único] A fiscalização contábil, financeira, orçamentária, operacional e patrimonial do Município, suas entidades da administração direta e indireta e fundos municipais será exercida pela Câmara Municipal, mediante controle externo, e pelo sistema de controle interno de cada Poder, devendo prestar contas qualquer pessoa física ou jurídica, pública ou privada, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens ou valores públicos municipais.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 59, caput e parágrafo único (redação da ELO nº 15/2011): \"Art. 59 A fiscalização contábil, financeira, orçamentária, operacional e patrimonial do Município, suas entidades da administração direta e indireta, inclusive fundos municipais, quanto à legalidade, economicidade, aplicação das subvenções e renúncia de receitas será exercida pela Câmara Municipal, mediante controle externo, e pelo sistema de controle interno de cada Poder. Parágrafo Único - Prestará contas qualquer pessoa física ou jurídica, pública ou privada, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens ou valores públicos ou pelos quais o Município responda, ou que, em nome deste, assuma obrigações de natureza pecuniária.\"."
+  },
+  {
+    "id": 348,
+    "bloco": "Poder Legislativo",
+    "tema": "Legitimidade para denúncia ao Tribunal de Contas",
+    "dispositivo": "[Art. 63]",
+    "afirmativa": "[Art. 63] Apenas partidos políticos, associações e entidades sindicais são partes legítimas para denunciar irregularidades ou ilegalidades ao Tribunal de Contas e outros órgãos competentes, não se estendendo essa legitimidade ao cidadão individualmente.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em excluir o cidadão, pois o art. 63 confere legitimidade expressa a qualquer cidadão, além de partido político, associação ou entidade sindical. Dispõe o art. 63 (redação da ELO nº 15/2011): \"Art. 63 Qualquer cidadão, partido político, associação ou entidade sindical é parte legítima para, nos termos da Lei, denunciar irregularidades ou ilegalidades ao Tribunal de Contas e outros órgãos competentes.\"."
   }
 ]
