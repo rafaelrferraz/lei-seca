@@ -1483,5 +1483,275 @@
     "afirmativa": "[Art. 77, § 2º, I a V] A administração indireta municipal compreende autarquias, fundações públicas, sociedades de economia mista, empresas públicas e fundações estatais sob regime de direito público.",
     "gabarito": false,
     "explicacao": "Os incisos I a IV incluem autarquias, fundações públicas, sociedades de economia mista e empresas públicas. O inciso V inclui as fundações estatais sob regime de direito privado."
+  },
+  {
+    "id": 166,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Vinculação e controle da Administração",
+    "dispositivo": "[Art. 78, caput]",
+    "afirmativa": "[Art. 78, caput] Os órgãos da administração direta vinculam-se ao Prefeito por linha de subordinação hierárquica, e as entidades da administração indireta por linha de tutela, mantendo o Poder Executivo o controle de legalidade, político, institucional, administrativo e financeiro sobre as entidades públicas com personalidade de direito público ou privado.",
+    "gabarito": true,
+    "explicacao": "O art. 78, caput, estabelece exatamente essas linhas de vinculação (subordinação hierárquica para a direta e tutela para a indireta) e a manutenção do controle de legalidade, político, institucional, administrativo e financeiro pelo Poder Executivo."
+  },
+  {
+    "id": 167,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Quarentena e impedimentos contratuais",
+    "dispositivo": "[Art. 78, parágrafo único]",
+    "afirmativa": "[Art. 78, parágrafo único] Enquanto mantiverem vínculo com a administração pública municipal ou antes de decorridos 90 dias após findo o respectivo vínculo, os Secretários Municipais, o Procurador Geral do Município, os Presidentes de Entidades da Administração indireta municipal e os ocupantes de funções que possibilitem ordenação de despesas públicas, bem como seus cônjuges, companheiros ou parentes até o terceiro grau, não poderão ser diretor, proprietário, controlador ou integrar conselho de empresa fornecedora ou que firme contrato com o Município.",
+    "gabarito": false,
+    "explicacao": "Na redação dada pela Emenda à Lei Orgânica nº 22/2023, o prazo de impedimento após findo o vínculo é de 180 (cento e oitenta) dias, e não de 90 dias."
+  },
+  {
+    "id": 168,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Conselhos Municipais e democracia participativa",
+    "dispositivo": "[Art. 79, caput, I e II]",
+    "afirmativa": "[Art. 79, caput, I e II] Em atendimento aos princípios da democracia participativa, o Município disporá, mediante lei, sobre a criação dos Conselhos Municipais integrados por representantes populares dos usuários dos serviços públicos, compreendidas entre suas prerrogativas a participação, mediante propostas e discussões, de planos, programas e projetos a partir do Plano Diretor de Curitiba, do Plano Plurianual, das Diretrizes Orçamentárias e do Orçamento Anual, bem como o acompanhamento da execução dos programas e a fiscalização da aplicação dos recursos.",
+    "gabarito": true,
+    "explicacao": "O caput e os incisos I e II do art. 79 asseguram a criação dos Conselhos Municipais mediante lei e listam exatamente essas prerrogativas de participação, acompanhamento e fiscalização."
+  },
+  {
+    "id": 169,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Funcionamento e remuneração dos Conselhos Municipais",
+    "dispositivo": "[Art. 79, parágrafo único]",
+    "afirmativa": "[Art. 79, parágrafo único] Os Conselhos Municipais funcionarão de forma independente da Administração Municipal, sendo a participação neles considerada de caráter público relevante e exercida gratuitamente em todos os casos, inclusive pelos Conselheiros Tutelares.",
+    "gabarito": false,
+    "explicacao": "O parágrafo único do art. 79 estabelece que a participação é exercida gratuitamente, à exceção dos Conselheiros Tutelares, cujo exercício do mandato será remunerado nos termos estabelecidos em Lei Municipal."
+  },
+  {
+    "id": 170,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Princípios da Administração e concursos públicos",
+    "dispositivo": "[Art. 80, caput e I a IV]",
+    "afirmativa": "[Art. 80, caput e I a IV] A Administração Municipal direta e indireta de qualquer dos Poderes obedecerá aos princípios da legalidade, impessoalidade, moralidade, publicidade, eficiência e razoabilidade, e os concursos públicos terão validade pelo prazo máximo e preferencial de dois anos, prorrogável uma vez por igual período, com prioridade de convocação dos aprovados durante o prazo de validade previsto no edital sobre novos concursados.",
+    "gabarito": true,
+    "explicacao": "O art. 80, caput, enumera os seis princípios indicados, o inciso III fixa a validade máxima e preferencial de dois anos prorrogável uma vez por igual período, e o inciso IV garante a prioridade de convocação sobre novos concursados."
+  },
+  {
+    "id": 171,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Provimento de cargos em comissão e funções gratificadas",
+    "dispositivo": "[Art. 80, V e VI]",
+    "afirmativa": "[Art. 80, V e VI] Os cargos de Secretário Municipal, Procurador Geral do Município, Presidente e dirigente de entidades da administração indireta, bem como os demais cargos em comissão e funções gratificadas, serão exercidos exclusivamente por servidores ocupantes de cargo de carreira técnica ou profissional.",
+    "gabarito": false,
+    "explicacao": "Os incisos V e VI utilizam o critério 'preferencialmente', e não 'exclusivamente'; além disso, o inciso V prevê que aqueles cargos de direção e assessoramento serão exercidos preferencialmente por servidores ocupantes de cargo de níveis de escolaridade superior e/ou médio, nos casos e condições previstos em lei."
+  },
+  {
+    "id": 172,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Associação sindical, greve e reserva de vagas",
+    "dispositivo": "[Art. 80, VII, VIII e IX]",
+    "afirmativa": "[Art. 80, VII, VIII e IX] É garantido ao servidor municipal o direito de livre associação sindical, o direito de greve será exercido nos termos e limites definidos em lei, e a lei reservará percentual dos cargos e empregos públicos às pessoas com deficiência, definindo os critérios de sua admissão.",
+    "gabarito": true,
+    "explicacao": "Os incisos VII, VIII e IX do art. 80 reproduzem exatamente essas três garantias aplicáveis à Administração Pública municipal."
+  },
+  {
+    "id": 173,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Contratação temporária de excepcional interesse público",
+    "dispositivo": "[Art. 80, X, a, b e c]",
+    "afirmativa": "[Art. 80, X, a, b e c] Na contratação por tempo determinado para atender a necessidade temporária de excepcional interesse público, exige-se aprovação em processo seletivo simplificado sem qualquer exceção, com contratos individuais de prazo máximo de 12 meses.",
+    "gabarito": false,
+    "explicacao": "A alínea 'a' ressalva os casos de situação de emergência, calamidade pública, combates a surtos epidêmicos e campanhas de saúde pública de caráter eventual; e a alínea 'b' fixa o prazo máximo de 24 meses para os contratos individuais."
+  },
+  {
+    "id": 174,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Teto remuneratório, efeito cascata e irredutibilidade",
+    "dispositivo": "[Art. 80, XI, XIII e XIV]",
+    "afirmativa": "[Art. 80, XI, XIII e XIV] A lei fixará o limite máximo e a relação de valores entre a maior e a menor remuneração dos servidores públicos, observados como limite máximo os valores percebidos em espécie pelo Prefeito, vedado o cômputo ou acumulação de acréscimos pecuniários para fins de concessão de acréscimos ulteriores sob o mesmo título ou idêntico fundamento, sendo irredutíveis os subsídios e vencimentos nos termos da Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "Os incisos XI, XIII e XIV do art. 80 estabelecem o teto baseado na remuneração em espécie do Prefeito, a vedação ao efeito cascata e a irredutibilidade dos subsídios e vencimentos."
+  },
+  {
+    "id": 175,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Acumulação remunerada de cargos, empregos e funções",
+    "dispositivo": "[Art. 80, XV e XVI]",
+    "afirmativa": "[Art. 80, XV e XVI] A vedação de acumulação remunerada de cargos públicos excepciona, havendo compatibilidade de horários, a acumulação de dois cargos técnicos ou científicos, não se estendendo a proibição às empresas públicas e sociedades de economia mista.",
+    "gabarito": false,
+    "explicacao": "O inciso XV permite apenas dois cargos de professor, um de professor com outro técnico ou científico, ou dois cargos ou empregos privativos de profissionais de saúde com profissões regulamentadas; o inciso XVI estende a proibição a empregos e funções, abrangendo autarquias, empresas públicas, sociedades de economia mista, suas subsidiárias e sociedades controladas pelo Poder Público."
+  },
+  {
+    "id": 176,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Criação e alterações de entidades da administração indireta",
+    "dispositivo": "[Art. 80, XVII e XVIII]",
+    "afirmativa": "[Art. 80, XVII e XVIII] Somente por lei específica poderá ser criada autarquia e autorizada a instituição de empresa pública, de sociedade de economia mista e de fundação, cabendo à lei complementar definir as áreas de atuação desta última, dependendo de autorização legislativa a transformação, fusão, cisão, incorporação, extinção, privatização, criação de subsidiárias e a participação de qualquer delas em empresa privada.",
+    "gabarito": true,
+    "explicacao": "Os incisos XVII e XVIII do art. 80 estabelecem exatamente a exigência de lei específica, lei complementar para as áreas de atuação das fundações e autorização legislativa para as operações societárias, subsidiárias e participação em empresa privada."
+  },
+  {
+    "id": 177,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Incompatibilidades e vedação de nepotismo",
+    "dispositivo": "[Art. 80, XIX e XX]",
+    "afirmativa": "[Art. 80, XIX e XX] As hipóteses de incompatibilidade e vedações visando proteger a probidade administrativa e a moralidade no exercício de cargos em comissão serão estabelecidas por decreto municipal, ficando vedada a nomeação para cargos em comissão apenas do cônjuge, companheiro ou parente até o segundo grau dos respectivos titulares da prerrogativa de nomeação.",
+    "gabarito": false,
+    "explicacao": "O inciso XIX determina que tais hipóteses serão estabelecidas em lei complementar, e o inciso XX (redação da ELO nº 22/2023) veda a nomeação de cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade até o terceiro grau, inclusive por delegação de competência."
+  },
+  {
+    "id": 178,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Preços-teto e orçamentação em licitações",
+    "dispositivo": "[Art. 80, § 1º]",
+    "afirmativa": "[Art. 80, § 1º] A Administração Municipal fica obrigada, nas licitações sob a modalidade de concorrência, a fixar preços-teto ou preços-base, ficando dispensada de manter pessoal apto para projetar e orçar os custos reais das obras e serviços a serem executados.",
+    "gabarito": false,
+    "explicacao": "O § 1º do art. 80 (redação da ELO nº 24/2024) obriga a Administração não só a fixar preços-teto ou preços-base na concorrência, mas também a manter serviço adequado para acompanhamento permanente dos preços e pessoal apto para projetar e orçar os custos reais das obras e serviços."
+  },
+  {
+    "id": 179,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Publicidade oficial e relatório de despesas",
+    "dispositivo": "[Art. 80, §§ 2º e 3º]",
+    "afirmativa": "[Art. 80, §§ 2º e 3º] A publicidade dos atos, programas, obras, serviços e campanhas dos órgãos públicos deverá ter caráter educativo, informativo ou de orientação social, vedada a promoção pessoal de autoridades ou servidores públicos ainda que custeada por entidade privada, devendo a administração direta e indireta publicar semestralmente, no órgão oficial do Município, relatórios das despesas com propaganda e publicidade, especificando os nomes dos veículos de divulgação.",
+    "gabarito": true,
+    "explicacao": "Os §§ 2º e 3º do art. 80 estabelecem exatamente essas regras sobre a finalidade da publicidade oficial, a vedação de promoção pessoal mesmo com custeio privado e a publicação semestral de relatórios especificando os veículos de divulgação."
+  },
+  {
+    "id": 180,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Improbidade, prescrição e responsabilidade civil",
+    "dispositivo": "[Art. 80, §§ 4º a 8º]",
+    "afirmativa": "[Art. 80, §§ 4º a 8º] As pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável apenas nos casos de dolo, sujeitando-se as ações de ressarcimento ao erário aos prazos de prescrição fixados em lei.",
+    "gabarito": false,
+    "explicacao": "O § 8º assegura o direito de regresso nos casos de dolo ou culpa, e o § 7º ressalva expressamente as ações de ressarcimento dos prazos de prescrição estabelecidos em lei para ilícitos administrativos."
+  },
+  {
+    "id": 181,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Direito a informações dos órgãos municipais",
+    "dispositivo": "[Art. 82]",
+    "afirmativa": "[Art. 82] Todos têm direito a receber dos órgãos e entidades municipais informações de seu interesse particular, ou de interesse coletivo ou geral, que serão prestadas no prazo máximo de trinta dias, sob pena de responsabilidade da autoridade ou servidor que retardar, sonegar ou prestar informação incompleta, incorreta ou falsa.",
+    "gabarito": true,
+    "explicacao": "O art. 82 assegura exatamente esse direito de acesso a informações no prazo máximo de trinta dias, sob pena de responsabilidade da autoridade ou servidor nas hipóteses mencionadas."
+  },
+  {
+    "id": 182,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Direito de petição e obtenção de certidões",
+    "dispositivo": "[Art. 83, caput, I e II]",
+    "afirmativa": "[Art. 83, caput, I e II] São a todos assegurados, mediante o pagamento das taxas respectivas, o direito de petição aos Poderes Públicos do Município e a obtenção de certidões em quaisquer repartições públicas, no prazo máximo de quinze dias, para defesa de direitos e esclarecimentos de situação de interesse pessoal.",
+    "gabarito": false,
+    "explicacao": "O art. 83 assegura tais direitos independentemente do pagamento de taxas, e o inciso II estabelece o prazo máximo de trinta dias (e não quinze) para obtenção de certidões e atendimento de requisições judiciais sem outro prazo fixado."
+  },
+  {
+    "id": 183,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Disponibilidade das contas públicas",
+    "dispositivo": "[Art. 84]",
+    "afirmativa": "[Art. 84] As contas apresentadas pelo Chefe do Poder Executivo, referentes à Administração direta, fundações, autarquias, empresas públicas e sociedades de economia mista, e pela Comissão Executiva da Câmara, ficarão disponíveis, durante todo o exercício, na Câmara Municipal e nos órgãos técnicos responsáveis pela sua elaboração, para consulta e apreciação pelos cidadãos e instituições da sociedade.",
+    "gabarito": true,
+    "explicacao": "O art. 84 (redação da ELO nº 15/2011) prevê exatamente a disponibilidade permanente durante todo o exercício dessas contas na Câmara Municipal e nos órgãos técnicos responsáveis por sua elaboração."
+  },
+  {
+    "id": 184,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Motivação obrigatória dos atos administrativos",
+    "dispositivo": "[Art. 85]",
+    "afirmativa": "[Art. 85] Os atos administrativos deverão ser motivados apenas quando restringirem direitos individuais, constituindo a motivação condição de eficácia, mas não de validade do ato.",
+    "gabarito": false,
+    "explicacao": "O art. 85 determina que os atos administrativos deverão ser, obrigatoriamente, motivados, como condição de sua validade, considerando-se os motivos indicados relativamente a cada um como determinantes de sua produção."
+  },
+  {
+    "id": 185,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Publicação dos atos administrativos de efeitos externos",
+    "dispositivo": "[Art. 86]",
+    "afirmativa": "[Art. 86] Os atos administrativos de efeitos externos deverão ser obrigatoriamente publicados no órgão oficial do Município, como condição de eficácia e validade.",
+    "gabarito": true,
+    "explicacao": "O art. 86 (redação da ELO nº 15/2011) exige a publicação obrigatória no órgão oficial do Município dos atos administrativos de efeitos externos como condição de eficácia e validade."
+  },
+  {
+    "id": 186,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Movimentação e aplicações financeiras da Administração",
+    "dispositivo": "[Art. 87]",
+    "afirmativa": "[Art. 87] A Administração Municipal direta e indireta manterá suas contas e fará movimentação e aplicações financeiras exclusivamente em bancos privados credenciados, vedada a utilização de estabelecimentos estatais.",
+    "gabarito": false,
+    "explicacao": "O art. 87 determina que a Administração Municipal direta e indireta manterá, na forma da lei, suas contas e fará movimentação e aplicações financeiras em estabelecimentos ou bancos estatais, ressalvadas as hipóteses previstas."
+  },
+  {
+    "id": 187,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Planos de carreira dos servidores públicos",
+    "dispositivo": "[Art. 88]",
+    "afirmativa": "[Art. 88] O Município instituirá planos de carreira para os servidores da Administração Pública direta, das autarquias e das fundações públicas.",
+    "gabarito": true,
+    "explicacao": "O art. 88 (redação da ELO nº 15/2011) estabelece exatamente que o Município instituirá planos de carreira para os servidores da Administração Pública direta, das autarquias e das fundações públicas."
+  },
+  {
+    "id": 188,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Direitos remuneratórios dos servidores públicos",
+    "dispositivo": "[Art. 89, I a VI]",
+    "afirmativa": "[Art. 89, I a VI] Entre os direitos dos servidores públicos municipais assegurados pela Lei Orgânica incluem-se a irredutibilidade dos vencimentos, o décimo terceiro vencimento com base na remuneração integral ou no valor da aposentadoria e o salário-família para os dependentes no valor máximo de cinco por cento do salário mínimo.",
+    "gabarito": false,
+    "explicacao": "O inciso VI do art. 89 assegura salário-família para os dependentes, no mínimo, de cinco por cento do valor do salário mínimo, e não no valor máximo."
+  },
+  {
+    "id": 189,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Jornada de trabalho, hora extra e férias",
+    "dispositivo": "[Art. 89, VII a X]",
+    "afirmativa": "[Art. 89, VII a X] A duração da jornada de trabalho normal dos servidores públicos municipais não será superior a quarenta e quatro horas semanais, assegurando-se remuneração do serviço extraordinário superior em, no mínimo, cinquenta por cento à do normal e gozo de férias anuais remuneradas com um terço a mais, permitida a contagem em dobro.",
+    "gabarito": false,
+    "explicacao": "O inciso VII fixa a duração da jornada normal em não superior a quarenta horas semanais (excetuadas jornadas inferiores previstas em lei), e o inciso X veda expressamente a contagem em dobro das férias."
+  },
+  {
+    "id": 190,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Licença à gestante, paternidade e adoção",
+    "dispositivo": "[Art. 89, XI a XV e § 1º]",
+    "afirmativa": "[Art. 89, XI a XV e § 1º] É assegurada à servidora pública municipal licença à gestante, sem prejuízo do emprego e dos vencimentos, com duração de 180 dias consecutivos, mediante inspeção médica, nos termos da lei, sendo os direitos à licença à gestante e à licença-paternidade também exercidos pelo pai e mãe adotivos, nos termos da lei.",
+    "gabarito": true,
+    "explicacao": "O inciso XI (redação da ELO nº 10/2007) garante a licença à gestante de 180 dias consecutivos, e o § 1º estende os direitos dos incisos XI e XII ao pai e mãe adotivos, nos termos da lei."
+  },
+  {
+    "id": 191,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Proibição de discriminação e licenças dos servidores",
+    "dispositivo": "[Art. 89, XVI a XIX]",
+    "afirmativa": "[Art. 89, XVI a XIX] A Lei Orgânica proíbe diferença de vencimentos, de exercício de funções e de critérios de admissão por motivo de sexo, idade, cor, estado civil, religião ou estado físico, mas restringe a licença por motivo de doença de pessoa da família apenas aos servidores estáveis.",
+    "gabarito": false,
+    "explicacao": "O inciso XVIII (redação da ELO nº 18/2019) assegura licença sem vencimento, licença para tratamento de saúde e licença por motivo de doença de pessoa da família para todos os servidores, na forma da lei."
+  },
+  {
+    "id": 192,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Licença-prêmio dos servidores municipais",
+    "dispositivo": "[Art. 89, § 2º]",
+    "afirmativa": "[Art. 89, § 2º] Fica assegurado o direito à licença-prêmio para todos os servidores admitidos até a data de promulgação da Emenda à Lei Orgânica nº 18/2019, na forma da lei.",
+    "gabarito": true,
+    "explicacao": "O § 2º do art. 89, acrescido pela Emenda à Lei Orgânica nº 18/2019, assegura o direito à licença-prêmio para todos os servidores admitidos até a data de promulgação da referida Emenda, na forma da lei."
+  },
+  {
+    "id": 193,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Servidor municipal em exercício de mandato eletivo",
+    "dispositivo": "[Art. 90]",
+    "afirmativa": "[Art. 90] Ao servidor municipal em exercício de mandato eletivo aplicam-se exclusivamente as normas do Estatuto dos Funcionários Públicos Municipais, afastada a incidência do art. 38 da Constituição Federal.",
+    "gabarito": false,
+    "explicacao": "O art. 90 determina expressamente que ao servidor municipal em exercício de mandato eletivo aplicam-se as disposições do art. 38 da Constituição Federal."
+  },
+  {
+    "id": 194,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Aposentadoria e idades mínimas dos servidores efetivos",
+    "dispositivo": "[Art. 91, caput e §§ 1º a 4º]",
+    "afirmativa": "[Art. 91, caput e §§ 1º a 4º] O servidor público será aposentado voluntariamente, por incapacidade permanente ou compulsoriamente, nos termos de lei complementar municipal, ficando instituída a idade mínima de 62 anos para mulheres e 65 anos para homens para a aposentadoria voluntária dos titulares de cargo efetivo, reduzida em cinco anos para o titular do cargo efetivo de professor que comprove efetivo exercício das funções de magistério na educação infantil e no ensino fundamental e médio.",
+    "gabarito": true,
+    "explicacao": "O art. 91, caput e §§ 1º e 2º (redação da ELO nº 21/2021), estabelecem exatamente essas modalidades de aposentadoria, as idades mínimas de 62 e 65 anos e a redução de cinco anos para professores da educação infantil e do ensino fundamental e médio."
+  },
+  {
+    "id": 195,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Regras de transição da aposentadoria",
+    "dispositivo": "[Art. 91-A, caput, I, II e parágrafo único]",
+    "afirmativa": "[Art. 91-A, caput, I, II e parágrafo único] Para os servidores que ingressaram no serviço público em cargo efetivo até 31 de dezembro de 2021, a idade mínima para a regra de transição por soma de pontos é de 57 anos para mulher e 60 anos para homem, sem redução de idade para professores.",
+    "gabarito": false,
+    "explicacao": "No art. 91-A (acrescido pela ELO nº 25/2025), a regra de transição por soma de pontos (inciso I) fixa 57 anos para mulher e 62 anos para homem (60 anos para homem aplica-se ao inciso II, com adicional de tempo de contribuição), e o parágrafo único reduz a idade em 5 anos para o titular do cargo efetivo de professor."
   }
 ]
