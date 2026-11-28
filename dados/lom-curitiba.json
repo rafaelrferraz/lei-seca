@@ -2428,5 +2428,140 @@
     "afirmativa": "[Art. 144] O Município promoverá e incentivará o turismo como fator de desenvolvimento econômico e social.",
     "gabarito": true,
     "explicacao": "Correta. O enunciado reproduz literalmente o art. 144: \"Art. 144 O Município promoverá e incentivará o turismo como fator de desenvolvimento econômico e social.\"."
+  },
+  {
+    "id": 271,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Política de desenvolvimento urbano e função social",
+    "dispositivo": "[Art. 145, caput e § 1º]",
+    "afirmativa": "[Art. 145, caput e § 1º] A política de desenvolvimento urbano, conforme diretrizes fixadas no Plano Diretor, objetiva propiciar melhores condições para o desenvolvimento integrado e sustentável e o bem-estar social da comunidade de Curitiba, integrada com a Região Metropolitana, cumprindo a propriedade urbana sua função social quando atende às exigências fundamentais de ordenação da Cidade expressas no Plano Diretor.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 145, caput e § 1º (redação da ELO nº 15/2011): \"Art. 145 A política de desenvolvimento urbano, conforme diretrizes fixadas no Plano Diretor, tem por objetivo propiciar melhores condições para o desenvolvimento integrado e sustentável e o bem-estar social da comunidade de Curitiba, integrada com a Região Metropolitana. § 1º A propriedade urbana cumpre sua função social quando atende às exigências fundamentais de ordenação da Cidade expressas no Plano Diretor de Curitiba.\"."
+  },
+  {
+    "id": 272,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Instrumentos de aproveitamento do solo urbano",
+    "dispositivo": "[Art. 145, § 2º, incisos I a III]",
+    "afirmativa": "[Art. 145, § 2º, incisos I a III] É facultado ao Município, mediante lei específica para área incluída no Plano Diretor, exigir do proprietário do solo urbano não edificado, subutilizado ou não utilizado o seu adequado aproveitamento, sob pena, sucessivamente, de parcelamento ou edificação compulsórios, IPTU progressivo no tempo e desapropriação com pagamento mediante títulos da dívida pública aprovados pelo Senado Federal, com prazo de resgate de quinze anos.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no prazo de resgate dos títulos da dívida pública: a Lei Orgânica estabelece o prazo de dez anos, e não quinze anos. Dispõe o art. 145, § 2º, incisos I a III: \"§ 2º É facultado ao Município, mediante lei específica para área incluída no Plano Diretor, exigir, nos termos da lei federal, do proprietário do solo urbano não edificado, subutilizado ou não utilizado, que promova seu adequado aproveitamento, sob pena de, sucessivamente: I - Parcelamento ou edificação compulsórios. II - Imposto sobre a propriedade predial e territorial urbana, progressivo no tempo. III - Desapropriação com pagamento mediante títulos da dívida pública, de emissão previamente aprovada pelo Senado Federal, com prazo de resgate de dez anos, em parcelas anuais, iguais e sucessivas, assegurados o valor real da indenização e os juros legais.\"."
+  },
+  {
+    "id": 273,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Planejamento permanente e participativo",
+    "dispositivo": "[Art. 146]",
+    "afirmativa": "[Art. 146] O Município deverá organizar sua administração e exercer suas atividades dentro de um processo de planejamento permanente e participativo, promovendo o pleno desenvolvimento das funções sociais da cidade, da propriedade e o bem-estar de seus habitantes.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 146 (redação da ELO nº 15/2011): \"Art. 146 O Município deverá organizar sua administração e exercer suas atividades dentro de um processo de planejamento permanente e participativo, promovendo o pleno desenvolvimento das funções sociais da cidade, da propriedade e o bem estar de seus habitantes.\"."
+  },
+  {
+    "id": 274,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Objetivos da política de desenvolvimento urbano",
+    "dispositivo": "[Art. 147, caput, incisos I a VI e parágrafo único]",
+    "afirmativa": "[Art. 147, caput, incisos I a VI e parágrafo único] A política de desenvolvimento urbano visa assegurar, com participação direta da população e de associações representativas, a regulação pública sobre o solo urbano, a promoção da qualidade de vida, a prioridade ao transporte coletivo público, a conservação do ambiente natural e a prioridade de veículos automotores sobre veículos não motorizados.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está na inversão da prioridade entre veículos: o inciso VI estabelece prioridade de veículos não motorizados sobre veículos automotores, e não o contrário. Conforme o art. 147, incisos I a VI e parágrafo único (redação da ELO nº 15/2011): \"VI - prioridade de veículos não motorizados sobre veículos automotores.\" e \"Parágrafo Único - Será assegurada a participação direta da população e de associações representativas de vários segmentos da comunidade na formulação, execução e acompanhamento de planos, programas e projetos de desenvolvimento urbano sustentável.\"."
+  },
+  {
+    "id": 275,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Conteúdo do Plano Diretor e controle do solo urbano",
+    "dispositivo": "[Art. 148, caput, incisos I a IV e parágrafo único, incisos I a VII]",
+    "afirmativa": "[Art. 148, caput, incisos I a IV e parágrafo único, incisos I a VII] O Plano Diretor disporá sobre desenvolvimento urbano sustentável, parcelamento, uso e ocupação do solo, zoneamento, mobilidade e acessibilidade urbana e proteção ambiental, implicando o controle do uso e ocupação do solo urbano em medidas como regulamentação do zoneamento, especificação dos usos com previsão de áreas para moradias populares, aprovação ou restrição de loteamentos, controle das construções, proteção da paisagem e monumentos, proteção dos ambientes naturais e controle da poluição.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado sintetiza fielmente o art. 148, caput (incisos I a IV) e parágrafo único (incisos I a VII): \"Art. 148 O Plano Diretor disporá, entre outras matérias, sobre: I - normas relativas ao desenvolvimento urbano sustentável; II - critério de parcelamento, uso e ocupação do solo, zoneamento, atendendo às funções sociais da propriedade e da cidade; III - mobilidade e acessibilidade urbana; IV - proteção ambiental nos aspectos da sustentabilidade urbana e da conservação do patrimônio natural; Parágrafo Único - O controle do uso e ocupação do solo urbano implica, entre outras, nas seguintes medidas: I - regulamentação do zoneamento. II - especificação dos usos do solo, permitidos ou permissíveis em relação a cada área, zona ou bairro da cidade, prevendo áreas destinadas a moradias populares, com facilidade de acesso aos locais de trabalho, serviços e lazer. III - aprovação ou restrição de loteamentos. IV - controle das construções urbanas. V - proteção da paisagem urbana, dos monumentos e da história da cultura da cidade. VI - proteção dos ambientes naturais e controle da poluição. VII - controle da poluição.\"."
+  },
+  {
+    "id": 276,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Diretrizes do Plano Diretor",
+    "dispositivo": "[Art. 149, caput e incisos I e II]",
+    "afirmativa": "[Art. 149, caput e incisos I e II] Na elaboração do Plano Diretor, devem ser consideradas diretrizes de planejamento global do Município — como a integração com a Região Metropolitana e a hierarquização do sistema viário — e de proteção ambiental, admitindo-se a exploração controlada de mineração ao longo do rio Iguaçu com dispensa da obrigação de recomposição ou recuperação das áreas atingidas.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em dispensar a obrigação de recomposição ou recuperação das áreas atingidas pela mineração ao longo do rio Iguaçu, pois a Lei Orgânica a impõe expressamente. Dispõe o art. 149, inciso II, alínea \"c\": \"II - a proteção do meio ambiente e conservação do patrimônio natural, em especial: (...) c) pela exploração controlada das atividades de mineração, especialmente ao longo do rio Iguaçu, impondo-se a obrigação da recomposição ou recuperação das áreas atingidas, ou ainda o seu adequado aproveitamento alternativo.\"."
+  },
+  {
+    "id": 277,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Diretrizes e instrumentos jurídicos do Plano Diretor",
+    "dispositivo": "[Art. 149, incisos III, IV e V]",
+    "afirmativa": "[Art. 149, incisos III, IV e V] O Plano Diretor deve observar diretrizes de economia de custos, funcionalidade e comodidade urbanas, a aplicação de institutos jurídicos como a contribuição de melhoria e a concessão de índices construtivos, bem como a regularização fundiária, limitando a dimensão dos condomínios em até um quarteirão sem admitir qualquer ressalva legal.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em afirmar que a limitação de dimensão dos condomínios não admite ressalva legal, pois o inciso III, alínea \"d\" (redação da ELO nº 15/2011), ressalva expressamente os casos indicados em lei no interesse da proteção ambiental e conservação do patrimônio natural: \"d) condomínios, com limitação de sua dimensão em até um quarteirão, entendido este como a área compreendida dentro dos segmentos de quatro quadras, ressalvados os casos indicados em lei, no interesse da proteção ambiental e conservação do patrimônio natural.\"."
+  },
+  {
+    "id": 278,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Setores especiais e harmonização do planejamento",
+    "dispositivo": "[Art. 150 e Art. 151]",
+    "afirmativa": "[Art. 150 e Art. 151] Entre os setores especiais incluem-se os de produção científica e cultural, para os quais serão traçadas diretrizes peculiares de uso e ocupação do solo, cabendo ao Plano Diretor definir o sistema, diretrizes e bases do planejamento municipal equilibrado, harmonizando-o com o planejamento estadual e nacional.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz com precisão os arts. 150 e 151 (este com redação da ELO nº 15/2011): \"Art. 150 Entre os setores especiais incluir-se-ão os de produção científica e cultural, localizados em regiões onde se concentrem instituições voltadas à ciência, à cultura e às artes, para os quais serão traçadas diretrizes peculiares de uso e ocupação do solo.\" e \"Art. 151 O Plano Diretor definirá o sistema, diretrizes e bases do planejamento municipal equilibrado, harmonizando-o com o planejamento estadual e nacional.\"."
+  },
+  {
+    "id": 279,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Aprovação do Plano Diretor",
+    "dispositivo": "[Art. 152]",
+    "afirmativa": "[Art. 152] A promulgação do Plano Diretor se fará por lei municipal específica, aprovada por maioria absoluta dos votos dos membros da Câmara Municipal, em duas votações, com interstício de dez dias.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no quórum de aprovação: a Lei Orgânica exige maioria de dois terços dos votos dos membros da Câmara Municipal, e não maioria absoluta. Estabelece o art. 152 (redação da ELO nº 15/2011): \"Art. 152 A promulgação do Plano Diretor se fará por lei municipal específica, aprovada por maioria de dois terços dos votos dos membros da Câmara Municipal, em duas votações, com interstício de dez dias.\"."
+  },
+  {
+    "id": 280,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Sistema de informações georreferenciadas",
+    "dispositivo": "[Art. 153]",
+    "afirmativa": "[Art. 153] O Município, por iniciativa própria ou com a colaboração do Estado, providenciará o estabelecimento de um sistema de informações georreferenciadas, com dados sobre parcelamento, uso do solo e edificações, que servirá como base para o planejamento.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 153 (redação da ELO nº 15/2011): \"Art. 153 O Município, por iniciativa própria, ou com a colaboração do Estado, providenciará o estabelecimento de um sistema de informações georreferenciadas, com dados sobre parcelamento, uso do solo e edificações, que servirá como base para o planejamento.\"."
+  },
+  {
+    "id": 281,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Entidade de planejamento e Conselho Municipal",
+    "dispositivo": "[Art. 154 e Art. 155]",
+    "afirmativa": "[Art. 154 e Art. 155] O planejamento municipal será realizado por entidade municipal responsável por sistematizar informações, coordenar estudos e supervisionar a implantação do Plano Diretor, sendo criado um Conselho Municipal de Planejamento formado exclusivamente por servidores efetivos do Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está na composição do Conselho Municipal de Planejamento: a Lei Orgânica estabelece que ele é formado por representantes de distintas entidades da sociedade civil, e não exclusivamente por servidores do Executivo. Dispõem os arts. 154 e 155: \"Art. 154 O planejamento municipal será realizado, na forma da lei, por entidade municipal, que sistematizará as informações básicas, coordenará os estudos, elaborará os planos e projetos relativos ao Plano Diretor e supervisionará a sua implantação.\" e \"Art. 155 Será criado um Conselho Municipal de Planejamento, formado por representantes de distintas entidades da sociedade civil, que terão parte na elaboração e execução do Plano Diretor do Município.\"."
+  },
+  {
+    "id": 282,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Direitos sociais",
+    "dispositivo": "[Art. 156]",
+    "afirmativa": "[Art. 156] O Município de Curitiba, em ação conjunta e integrada com a União e o Estado, assegurará os direitos relativos à educação, à saúde, à alimentação, à moradia, à cultura, à capacitação ao trabalho, à assistência social, à segurança pública, ao lazer, ao desporto e ao meio ambiente equilibrado, priorizando a dignidade da pessoa humana.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz literalmente o art. 156 (redação da ELO nº 15/2011): \"Art. 156 O Município de Curitiba, em ação conjunta e integrada com a União e o Estado, assegurará os direitos relativos à educação, à saúde, à alimentação, à moradia, à cultura, à capacitação ao trabalho, à assistência social, à segurança pública, ao lazer, ao desporto e ao meio ambiente equilibrado, priorizando a dignidade da pessoa humana.\"."
+  },
+  {
+    "id": 283,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Direito à saúde e financiamento",
+    "dispositivo": "[Art. 157, caput e parágrafo único]",
+    "afirmativa": "[Art. 157, caput e parágrafo único] A saúde é direito de todos os cidadãos, competindo ao Município, como integrante do Sistema Único de Saúde, aplicar recursos conforme a Constituição Federal e implementar políticas que assegurem o acesso integral e igualitário às ações e serviços de saúde, condicionado à prévia contribuição previdenciária.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em condicionar o acesso às ações e serviços de saúde à prévia contribuição previdenciária, quando o art. 157 assegura acesso geral, integral, gratuito e igualitário. Dispõe o art. 157, caput e parágrafo único (redação da ELO nº 15/2011): \"Art. 157 A saúde é direito de todos os cidadãos e o Município, como integrante do Sistema Único de Saúde, implementará políticas sociais e econômicas que visem a prevenção, a redução, a eliminação do risco de doenças e de outros agravos à saúde, bem como ao acesso geral, integral, gratuito e igualitário às ações e serviços para promoção, proteção e recuperação da saúde. Parágrafo Único - O Município aplicará recursos nas ações e serviços públicos de saúde conforme o previsto na Constituição Federal.\"."
+  },
+  {
+    "id": 284,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Sistema Único de Saúde no Município",
+    "dispositivo": "[Art. 158, caput e incisos I a VII]",
+    "afirmativa": "[Art. 158, caput e incisos I a VII] As ações e serviços de saúde pública são de relevância pública, prestados por meio do SUS nos termos da lei, que disporá sobre sua regulamentação, fiscalização e controle, execução através dos serviços públicos oficiais, universalização, participação da comunidade, hierarquização do Sistema, integração com meio ambiente e saneamento básico, e participação da iniciativa privada de forma complementar.",
+    "gabarito": true,
+    "explicacao": "Correta. Todos os elementos constam expressamente no art. 158, caput e incisos I a VII (incisos II, IV, VI e VII com redação da ELO nº 15/2011): \"Art. 158 As ações e serviços de saúde pública são de relevância pública, prestados por meio do Sistema único de Saúde - SUS, nos termos da lei, que disporá sobre a: I - sua regulamentação, fiscalização e controle. II - execução através dos serviços públicos oficiais. III - universalização dos serviços. IV - participação da comunidade. V - hierarquização do Sistema. VI - integração dos serviços que desenvolvam a saúde, o meio ambiente e o saneamento básico em ações preventivas e curativas, adequadas às realidades epidemiológicas. VII - participação da iniciativa privada de forma complementar.\"."
+  },
+  {
+    "id": 285,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Fundo Municipal de Saúde",
+    "dispositivo": "[Art. 159, caput e §§ 1º e 2º]",
+    "afirmativa": "[Art. 159, caput e §§ 1º e 2º] O Município manterá um Fundo de Saúde acompanhado e fiscalizado pelo Conselho Municipal de Saúde, cujo volume de recursos será definido na Lei Orçamentária observado o piso constitucional, admitindo-se a destinação de subvenções a instituições privadas com fins lucrativos mediante convênio.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em admitir a destinação de subvenções a instituições privadas com fins lucrativos, pois o § 2º do art. 159 a proíbe expressamente. Conforme o art. 159, caput e §§ 1º e 2º (caput e § 1º com redação da ELO nº 15/2011): \"Art. 159 O Município manterá um Fundo de Saúde, regulamentado na forma da lei, que será acompanhado e fiscalizado pelo Conselho Municipal de Saúde e financiado com recursos orçamentários da seguridade social da União, do Estado e do Município, além de outras fontes. § 1º O volume de recursos destinados ao Fundo de Saúde será definido na Lei Orçamentária, observado o piso constitucional aprovado. § 2º É vedada a destinação de recursos auxílio ou subvenção a instituições privadas com fins lucrativos.\"."
   }
 ]
