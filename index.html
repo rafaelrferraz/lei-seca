@@ -227,6 +227,13 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border)
 
     <section class="panel tools">
         <button id="restart">Reiniciar sessão</button>
+        <button id="syncNow">↻ Sincronizar</button>
+        <button id="syncConfig">⚙ Credencial</button>
+        <span id="syncStatus" class="muted"
+              style="align-self:center;width:100%"
+              aria-live="polite">
+            Inicializando sincronização...
+        </span>
         <button id="stats">Desempenho</button>
         <button id="export">Exportar progresso</button>
         <button id="restore">Importar progresso</button>
@@ -252,6 +259,7 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border)
     </section>
 </main>
 
+<script src="sync.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const STORAGE = "lei-seca-progress-v1";
@@ -476,16 +484,28 @@ function answer(value) {
 
     const r = record(q);
 
-    r.attempts.push({
+    const tentativa = {
+        id_tentativa: crypto.randomUUID(),
         answer: value,
         correct: value === q.gabarito,
-        date: new Date().toISOString()
-    });
+        date: new Date().toISOString(),
+        tempo_ms: null
+    };
+
+    r.attempts.push(tentativa);
 
     progress[key(q)] = r;
     session.set(key(q), value);
     save();
     render();
+
+    LeiSecaInterface.registrar(
+        q, value, tentativa, lawId
+    ).catch(erro => {
+        console.error("Falha no armazenamento:", erro);
+        $("syncStatus").textContent =
+            "Resposta salva localmente. Sincronização pendente.";
+    });
 }
 
 function feedback(q, value) {
@@ -631,11 +651,26 @@ $("backup").onchange = async e => {
             }
         }
 
-        if (!confirm("Substituir o progresso atual pelo backup?")) return;
+        if (!confirm("Incorporar o histórico do backup ao progresso atual?")) return;
 
-        progress = data.progress;
-        save();
+        await LeiSecaSync.migrar(progress);
+        await LeiSecaSync.migrar(data.progress);
+
+        for (const [chave, registro] of Object.entries(data.progress)) {
+            if (!progress[chave]) {
+                progress[chave] = {
+                    attempts: [],
+                    favorite: registro.favorite
+                };
+            } else if (registro.favorite) {
+                progress[chave].favorite = true;
+            }
+        }
+
+        await LeiSecaInterface.atualizarHistorico();
         build();
+
+        void LeiSecaSync.sincronizar(true);
     } catch (err) {
         alert(err.message);
     } finally {
@@ -661,7 +696,16 @@ document.addEventListener("keydown", e => {
     if (k === "arrowleft") move(-1);
 });
 
-init();
+init().then(async () => {
+    try {
+        await LeiSecaInterface.iniciar();
+    } catch (erro) {
+        console.error("Inicialização da sincronização:", erro);
+
+        $("syncStatus").textContent =
+            "Sincronização indisponível. Progresso local preservado.";
+    }
+});
 </script>
 </body>
 </html>
