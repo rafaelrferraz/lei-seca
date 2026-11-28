@@ -808,5 +808,140 @@
     "afirmativa": "[Art. 39] Entre as atribuições da Mesa da Câmara Municipal incluem-se a tomada de providências para a regularidade dos trabalhos legislativos e a designação de Vereadores para missão de representação, não lhe competindo propor ação direta de inconstitucionalidade de lei ou ato normativo municipal.",
     "gabarito": false,
     "explicacao": "O inciso III do art. 39 atribui expressamente à Mesa da Câmara Municipal competência para propor ação direta de inconstitucionalidade de lei ou ato normativo municipal.\n\nRedação legal: \"Art. 39 São atribuições da Mesa, entre outras: I - tomar todas as providências necessárias à regularidade dos trabalhos legislativos. II - designar Vereadores para a missão de representação da Câmara Municipal. III - propor ação direta de inconstitucionalidade de lei ou ato normativo municipal.\""
+  },
+  {
+    "id": 91,
+    "bloco": "Poder Legislativo",
+    "tema": "Mesa da Câmara",
+    "dispositivo": "[Art. 40]",
+    "afirmativa": "[Art. 40] O mandato da Mesa da Câmara Municipal de Curitiba será de dois anos, vedada a reeleição para o mesmo cargo.",
+    "gabarito": true,
+    "explicacao": "Art. 40 (Redação dada pela ELO nº 15/2011): 'O mandato da Mesa será de dois anos, vedada a reeleição para o mesmo cargo.'"
+  },
+  {
+    "id": 92,
+    "bloco": "Poder Legislativo",
+    "tema": "Mesa da Câmara",
+    "dispositivo": "[Art. 40]",
+    "afirmativa": "[Art. 40] O mandato da Mesa da Câmara Municipal de Curitiba será de dois anos, sendo permitida uma única reeleição para o mesmo cargo.",
+    "gabarito": false,
+    "explicacao": "Art. 40: 'O mandato da Mesa será de dois anos, vedada a reeleição para o mesmo cargo.' A reeleição é absolutamente vedada, não admitindo nenhuma exceção."
+  },
+  {
+    "id": 93,
+    "bloco": "Poder Legislativo",
+    "tema": "Presidente da Câmara",
+    "dispositivo": "[Art. 41, I]",
+    "afirmativa": "[Art. 41, I] Compete ao Presidente da Câmara Municipal representar o Município em juízo ou fora dele.",
+    "gabarito": false,
+    "explicacao": "Art. 41, I: 'representar a Câmara Municipal em juízo ou fora dele.' O Presidente representa a Câmara Municipal, não o Município. A representação do Município é atribuição do Prefeito (Art. 72, I)."
+  },
+  {
+    "id": 94,
+    "bloco": "Poder Legislativo",
+    "tema": "Presidente da Câmara",
+    "dispositivo": "[Art. 41, III]",
+    "afirmativa": "[Art. 41, III] Compete ao Presidente da Câmara Municipal promulgar as leis não sancionadas ou não promulgadas pelo Prefeito.",
+    "gabarito": true,
+    "explicacao": "Art. 41: 'Compete ao Presidente da Câmara Municipal, entre outras atribuições: [...] III - promulgar as leis não sancionadas ou não promulgadas pelo Prefeito.'"
+  },
+  {
+    "id": 95,
+    "bloco": "Poder Legislativo",
+    "tema": "Comissão Executiva",
+    "dispositivo": "[Art. 42]",
+    "afirmativa": "[Art. 42] A Comissão Executiva da Câmara Municipal será composta pelo Presidente, pelo 1º Secretário e pelo 2º Secretário.",
+    "gabarito": true,
+    "explicacao": "Art. 42: 'A Comissão Executiva será composta dos seguintes membros da Mesa: Presidente, 1º Secretário e 2º Secretário.'"
+  },
+  {
+    "id": 96,
+    "bloco": "Poder Legislativo",
+    "tema": "Comissão Executiva",
+    "dispositivo": "[Art. 42]",
+    "afirmativa": "[Art. 42] A Comissão Executiva da Câmara Municipal será composta pelo Presidente, Vice-Presidente, 1º Secretário e 2º Secretário.",
+    "gabarito": false,
+    "explicacao": "Art. 42: 'A Comissão Executiva será composta dos seguintes membros da Mesa: Presidente, 1º Secretário e 2º Secretário.' O Vice-Presidente não integra a Comissão Executiva."
+  },
+  {
+    "id": 97,
+    "bloco": "Poder Legislativo",
+    "tema": "Competências da Comissão Executiva",
+    "dispositivo": "[Art. 43, IV]",
+    "afirmativa": "[Art. 43, IV] Por meio de ato, compete à Comissão Executiva nomear, promover, comissionar, conceder gratificações, licenças, pôr em disponibilidade, exonerar, demitir e punir funcionários da Casa, nos termos estritos da lei, não incluindo mais a concessão de aposentadoria.",
+    "gabarito": true,
+    "explicacao": "Art. 43, IV (Redação dada pela ELO nº 22/2023): 'por meio de ato, nomear, promover, comissionar, conceder gratificações, licenças, pôr em disponibilidade, exonerar, demitir e punir funcionários da Casa, nos termos estritos da lei.' A redação anterior incluía 'aposentar', suprimido pela ELO 22/2023."
+  },
+  {
+    "id": 98,
+    "bloco": "Poder Legislativo",
+    "tema": "Comissões Parlamentares de Inquérito",
+    "dispositivo": "[Art. 45]",
+    "afirmativa": "[Art. 45] As Comissões Parlamentares de Inquérito serão criadas mediante requerimento de um terço dos Vereadores, para apuração de fato determinado e por prazo certo, sendo suas conclusões, se for o caso, encaminhadas ao Ministério Público.",
+    "gabarito": true,
+    "explicacao": "Art. 45: 'As Comissões Parlamentares de Inquérito, que terão poderes de investigação próprios das autoridades judiciais, [...] serão criadas mediante requerimento de um terço dos Vereadores, para apuração de fato determinado e por prazo certo, sendo suas conclusões, se for o caso, encaminhadas ao Ministério Público, para que promova a responsabilidade civil ou criminal dos infratores.'"
+  },
+  {
+    "id": 99,
+    "bloco": "Poder Legislativo",
+    "tema": "Comissões Parlamentares de Inquérito",
+    "dispositivo": "[Art. 45]",
+    "afirmativa": "[Art. 45] As Comissões Parlamentares de Inquérito serão criadas mediante requerimento da maioria absoluta dos Vereadores.",
+    "gabarito": false,
+    "explicacao": "Art. 45: as CPIs são criadas 'mediante requerimento de um terço dos Vereadores', e não da maioria absoluta."
+  },
+  {
+    "id": 100,
+    "bloco": "Poder Legislativo",
+    "tema": "Deliberações",
+    "dispositivo": "[Art. 46]",
+    "afirmativa": "[Art. 46] As deliberações da Câmara Municipal serão tomadas mediante duas discussões e duas votações com o interstício mínimo de quarenta e oito horas.",
+    "gabarito": false,
+    "explicacao": "Art. 46: 'As deliberações da Câmara Municipal serão tomadas mediante duas discussões e duas votações com o interstício mínimo de vinte e quatro horas.' O interstício mínimo é de vinte e quatro horas, não de quarenta e oito."
+  },
+  {
+    "id": 101,
+    "bloco": "Poder Legislativo",
+    "tema": "Quóruns especiais",
+    "dispositivo": "[Art. 47, § 2º]",
+    "afirmativa": "[Art. 47, § 2º] Dependerá de voto favorável de dois terços dos membros da Câmara a deliberação sobre as contas do Município contra o parecer prévio do Tribunal de Contas.",
+    "gabarito": true,
+    "explicacao": "Art. 47, § 2º, I: 'Dependerá de voto favorável de dois terços dos membros da Câmara: I - a deliberação sobre as contas do Município contra o parecer prévio do Tribunal de Contas.'"
+  },
+  {
+    "id": 102,
+    "bloco": "Poder Legislativo",
+    "tema": "Quóruns especiais",
+    "dispositivo": "[Art. 47, § 3º]",
+    "afirmativa": "[Art. 47, § 3º] A rejeição do veto do Prefeito dependerá de voto favorável de dois terços dos membros da Câmara Municipal.",
+    "gabarito": false,
+    "explicacao": "Art. 47, § 3º, I (Redação dada pela ELO nº 15/2011): 'Dependerá de voto favorável da maioria absoluta dos membros da Câmara: I - a rejeição do veto do Prefeito.' O quórum exigido é de maioria absoluta, não de dois terços."
+  },
+  {
+    "id": 103,
+    "bloco": "Poder Legislativo",
+    "tema": "Processo Legislativo",
+    "dispositivo": "[Art. 50]",
+    "afirmativa": "[Art. 50] O processo legislativo municipal compreende a elaboração de emendas à Lei Orgânica, leis complementares, leis ordinárias, decretos legislativos e resoluções.",
+    "gabarito": true,
+    "explicacao": "Art. 50: 'O processo legislativo compreende a elaboração de: I - emendas à Lei Orgânica. II - leis complementares. III - leis ordinárias. IV - decretos legislativos. V - resoluções.'"
+  },
+  {
+    "id": 104,
+    "bloco": "Poder Legislativo",
+    "tema": "Emenda à Lei Orgânica",
+    "dispositivo": "[Art. 51, § 1º]",
+    "afirmativa": "[Art. 51, § 1º] A Lei Orgânica não poderá sofrer emendas na vigência de estado de sítio, estado de defesa, ou quando o Município estiver sob intervenção estadual.",
+    "gabarito": true,
+    "explicacao": "Art. 51, § 1º: 'A Lei Orgânica não poderá sofrer emendas na vigência de estado de sítio ou estado de defesa ou ainda no caso de o Município estar sob intervenção estadual.'"
+  },
+  {
+    "id": 105,
+    "bloco": "Poder Legislativo",
+    "tema": "Emenda à Lei Orgânica",
+    "dispositivo": "[Art. 51, § 3º]",
+    "afirmativa": "[Art. 51, § 3º] A proposta de emenda à Lei Orgânica será discutida e votada em dois turnos, com interstício mínimo de quinze dias, aprovando-se se obtiver dois terços dos votos dos membros da Câmara em ambos os turnos.",
+    "gabarito": false,
+    "explicacao": "Art. 51, § 3º: 'A proposta de emenda será discutida e votada em dois turnos, com interstício mínimo de dez dias, considerando-se aprovada se obtiver dois terços dos votos dos membros da Câmara Municipal, em ambos os turnos.' O interstício mínimo é de dez dias, não de quinze."
   }
 ]
