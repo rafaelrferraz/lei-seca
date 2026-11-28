@@ -2833,5 +2833,140 @@
     "afirmativa": "[Art. 194, caput e parágrafo único, e Art. 195] O Município manterá o Conselho Municipal do Meio Ambiente, com atribuições e composição estabelecidas em lei, e elaborará diretrizes de conservação e recuperação da Mata Atlântica, contemplando exclusivamente a proteção de áreas públicas de interesse ecológico dentro desse bioma.",
     "gabarito": false,
     "explicacao": "Incorreta. O erro está em restringir as diretrizes de conservação e recuperação da Mata Atlântica às áreas públicas, pois o parágrafo único do art. 194 contempla expressamente áreas públicas e privadas. Dispõem o art. 194, parágrafo único, e o art. 195 (redação da ELO nº 15/2011): \"Parágrafo Único - O Município elaborará diretrizes de conservação e recuperação da Mata Atlântica, contemplando a proteção de áreas públicas e privadas de interesse ecológico dentro deste bioma.\" e \"Art. 195 O Município manterá o Conselho Municipal do Meio Ambiente, com atribuições e composição que a lei estabelecer.\"."
+  },
+  {
+    "id": 316,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Proteção à família e planejamento familiar",
+    "dispositivo": "[Art. 196, caput e §§ 1º e 2º]",
+    "afirmativa": "[Art. 196, caput e §§ 1º e 2º] O Município assegurará, no âmbito de suas competências, a proteção e a assistência à família — especialmente à maternidade, à infância, à adolescência, à juventude e à velhice — e a educação da pessoa com deficiência, cabendo-lhe executar programas de planejamento familiar baseados em métodos que respeitem a fisiologia e a psicologia humanas e a liberdade de escolha do casal.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 196, caput (redação da ELO nº 15/2011) e §§ 1º e 2º: \"Art. 196 O Município assegurará, no âmbito de suas competências, a proteção e a assistência à família, especialmente à maternidade, à infância, à adolescência, à juventude e à velhice, bem como a educação da pessoa com deficiência, na forma da Constituição Federal. § 1º Cabe ao Município executar programas de planejamento familiar, nos termos da Constituição Federal. § 2º O planejamento familiar será baseado em métodos que respeitem a fisiologia e a psicologia humanas, e a liberdade de escolha do casal, cabendo ao Município divulgá-los expondo suas vantagens, desvantagens ou limitações.\"."
+  },
+  {
+    "id": 317,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Conselhos municipais de direitos",
+    "dispositivo": "[Art. 197, caput e §§ 1º e 2º]",
+    "afirmativa": "[Art. 197, caput e §§ 1º e 2º] A lei disporá sobre os Conselhos Municipais dos Direitos da Mulher, da Criança e do Adolescente, da Juventude, da Pessoa Idosa e da Pessoa com Deficiência, sendo o Conselho Municipal dos Direitos da Mulher órgão de caráter exclusivamente consultivo e o Conselho Municipal da Juventude órgão colegiado consultivo, deliberativo e fiscalizador.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em restringir o caráter do Conselho Municipal dos Direitos da Mulher a exclusivamente consultivo, pois o § 1º do art. 197 estabelece que ele é órgão consultivo e deliberativo. Dispõe o art. 197, §§ 1º e 2º (redação da ELO nº 15/2011): \"§ 1º O Conselho Municipal dos Direitos da Mulher é órgão consultivo e deliberativo, instituído por lei, com a finalidade de promover em âmbito municipal políticas que visem eliminar a discriminação da mulher, assegurando-lhe condições de liberdade e de igualdade de direitos, bem como sua plena participação nas atividades políticas, econômicas e culturais. § 2º O Conselho Municipal da Juventude é órgão colegiado de caráter consultivo, deliberativo e fiscalizador, instituído por lei, com o objetivo de elaborar, propor e fiscalizar as políticas públicas sobre a proteção dos direitos econômicos, sociais e culturais da juventude.\"."
+  },
+  {
+    "id": 318,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Direitos da juventude",
+    "dispositivo": "[Art. 198, caput, alíneas \"a\" a \"d\" e parágrafo único]",
+    "afirmativa": "[Art. 198, caput, alíneas \"a\" a \"d\" e parágrafo único] O Município protegerá os direitos econômicos, sociais e culturais dos jovens mediante políticas específicas voltadas à formação profissional e desenvolvimento da cultura, acesso ao primeiro emprego e à habitação, lazer e segurança social, cujas diretrizes serão asseguradas pelo Estatuto da Juventude e pelo Plano Estadual e Municipal da Juventude, instituídos por lei.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz integralmente o art. 198, caput, alíneas \"a\" a \"d\" e parágrafo único (redação da ELO nº 15/2011): \"Art. 198 O Município protegerá os direitos econômicos, sociais e culturais dos jovens, mediante políticas específicas, visando assegurar-lhes: a) formação profissional e o desenvolvimento da cultura; b) acesso ao primeiro emprego e à habitação; c) lazer; d) segurança social. Parágrafo Único - As diretrizes das políticas a que se refere o caput deste artigo serão asseguradas pelo Estatuto da Juventude e pelo Plano Estadual e Municipal da Juventude, instituídos por lei.\"."
+  },
+  {
+    "id": 319,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Amparo ao idoso e incentivo a entidades",
+    "dispositivo": "[Art. 199 e Art. 200]",
+    "afirmativa": "[Art. 199 e Art. 200] A família, a sociedade e o Município têm o dever de amparar as pessoas idosas, devendo o Município incentivar com auxílio financeiro e amparo técnico as entidades particulares, com ou sem fins lucrativos, atuantes na política do bem-estar da criança, do adolescente, da pessoa com deficiência e da pessoa idosa.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em estender o auxílio financeiro e amparo técnico a entidades particulares com fins lucrativos, pois o art. 200 restringe o incentivo às entidades particulares sem fins lucrativos, devidamente registradas nos órgãos competentes. Dispõem os arts. 199 e 200 (este com redação da ELO nº 15/2011): \"Art. 199 A família, a sociedade e o Município têm o dever de amparar as pessoas idosas, assegurando sua participação na comunidade, defendendo-lhes o bem-estar e o direito à vida digna.\" e \"Art. 200 O Município incentivará as entidades particulares sem fins lucrativos, atuantes na política do bem-estar da criança, do adolescente, da pessoa com deficiência e da pessoa idosa, devidamente registradas nos órgãos competentes, subvencionando-as com auxílio financeiro e amparo técnico.\"."
+  },
+  {
+    "id": 320,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Acessibilidade e amparo a idosos e pessoas com deficiência",
+    "dispositivo": "[Art. 201, caput e §§ 1º e 2º]",
+    "afirmativa": "[Art. 201, caput e §§ 1º e 2º] A lei municipal disporá sobre acessibilidade, construção de logradouros e edifícios públicos, adaptação de transporte coletivo, sonorização de sinais luminosos de trânsito e identificação em braile; além disso, o Município apoiará idosos e pessoas com deficiência no recebimento do salário mínimo mensal constitucional e executará os programas de amparo às pessoas idosas preferencialmente em seus lares.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado sintetiza fielmente o art. 201, caput e §§ 1º e 2º (redação da ELO nº 15/2011): \"Art. 201 A lei municipal disporá sobre a acessibilidade, construção de logradouros e de edifícios públicos, a adaptação de veículos de transporte coletivo, a sonorização de sinais luminosos de trânsito, a identificação em braile e outras tecnologias em suas formas adequadas, a fim de permitir seu uso adequado à pessoa com deficiência e à pessoa idosa. § 1º O Município promoverá o apoio necessário às pessoas idosas e às pessoas com deficiência para fins de recebimento do salário mínimo mensal, previsto no art. 203, inciso V, da Constituição Federal. § 2º Os programas de amparo às pessoas idosas serão executados preferencialmente em seus lares.\"."
+  },
+  {
+    "id": 321,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Combate à violência e atendimento especializado",
+    "dispositivo": "[Art. 202 e Art. 203]",
+    "afirmativa": "[Art. 202 e Art. 203] Compete ao Município criar programas de atendimento especializado para pessoas com deficiência e, em colaboração com o Estado, criar e manter Centros de Referência e Casas Abrigo destinados exclusivamente às mulheres em situação de violência, não alcançando as pessoas idosas.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em excluir as pessoas idosas em situação de violência, pois o art. 202 assegura expressamente a criação e manutenção de Centros de Referência e Casas Abrigo às mulheres e pessoas idosas em situação de violência. Dispõem os arts. 202 e 203 (redação da ELO nº 15/2011): \"Art. 202 Compete ao Município, em consonância com a Constituição Federal, criar mecanismos para garantir a execução de uma política de combate e prevenção da violência contra a mulher e contra a pessoa idosa, assegurando em colaboração com o Estado assistência médica, social, psicológica e jurídica, a criação e a manutenção de Centros de Referência e Casas Abrigo às mulheres e pessoas idosas em situação de violência.\" e \"Art. 203 O Município criará programas de atendimento especializado para pessoas com deficiência, mediante treinamento, dos que forem adolescentes, para o trabalho, a convivência e a facilitação do acesso aos bens e serviços coletivos.\"."
+  },
+  {
+    "id": 322,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Defesa dos Direitos Humanos",
+    "dispositivo": "[Art. 203-A e Art. 203-B]",
+    "afirmativa": "[Art. 203-A e Art. 203-B] Compete ao Município, em consonância com a Constituição Federal, tratados e convenções internacionais, criar mecanismos de incentivo à defesa e promoção dos Direitos Humanos, ficando criado o Conselho Municipal dos Direitos Humanos, órgão normativo, deliberativo e fiscalizador, com estrutura colegiada, composto por representantes do poder público e da sociedade civil.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 203-A (acrescido pela ELO nº 12/2009) e a redação vigente do art. 203-B (dada pela ELO nº 23/2023): \"Art. 203-A Compete ao Município, em consonância com a Constituição Federal, tratados e convenções internacionais, criar mecanismos de incentivo à defesa e promoção dos Direitos Humanos.\" e \"Art. 203-B Fica criado o Conselho Municipal dos Direitos Humanos, órgão normativo, deliberativo e fiscalizador, com estrutura colegiada, composto por representantes do poder público e da sociedade civil, que deverá definir, apoiar e promover os mecanismos necessários à implementação da política municipal de direitos humanos, segundo lei que definirá suas atribuições e composição.\"."
+  },
+  {
+    "id": 323,
+    "bloco": "Das Disposições Finais",
+    "tema": "Publicação anual da relação de servidores",
+    "dispositivo": "[Art. 204]",
+    "afirmativa": "[Art. 204] O Município publicará anualmente, no mês de março, a relação completa dos servidores lotados por órgão ou entidade em cada um dos Poderes, indicando cargo, função e local de atividade, excluídos dessa obrigação os ocupantes de cargo de provimento em comissão.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em excluir os ocupantes de cargo de provimento em comissão, pois o art. 204 os inclui expressamente. Estabelece o art. 204: \"Art. 204 O Município publicará anualmente, no mês de março, a relação completa dos servidores lotados por órgão ou entidade, em cada um dos Poderes, indicando o cargo, a função e o local de sua atividade, para fins de recenseamento e controle, inclusive dos ocupantes de cargo de provimento em comissão.\"."
+  },
+  {
+    "id": 324,
+    "bloco": "Das Disposições Finais",
+    "tema": "Adaptação de logradouros e veículos",
+    "dispositivo": "[Art. 205]",
+    "afirmativa": "[Art. 205] A lei municipal disporá sobre a adaptação dos logradouros, dos edifícios de uso público e dos veículos de transporte coletivo atualmente existentes, a fim de garantir acesso adequado à pessoa com deficiência e à pessoa idosa, conforme disposto na Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 205 (redação da ELO nº 15/2011): \"Art. 205 A lei municipal disporá sobre a adaptação dos logradouros, dos edifícios de uso público e dos veículos de transporte coletivo atualmente existentes, a fim de garantir acesso adequado à pessoa com deficiência e à pessoa idosa, conforme disposto na Constituição Federal.\"."
+  },
+  {
+    "id": 325,
+    "bloco": "Das Disposições Finais",
+    "tema": "Vedações relativas a nomes e placas de bens públicos",
+    "dispositivo": "[Art. 206, caput e incisos I a III]",
+    "afirmativa": "[Art. 206, caput e incisos I a III] Embora sejam vedadas a inscrição de símbolo ou nome de autoridade em placas de obras ou veículos públicos e a alteração imotivada de nomes de próprios municipais com nomes de pessoas ou fatos históricos, admite-se a atribuição de nome de pessoa viva a bem público municipal mediante autorização da Câmara Municipal por maioria absoluta.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em admitir exceção para atribuir nome de pessoa viva a bem público municipal, pois o inciso III do art. 206 veda expressamente essa prática sem ressalvas. Dispõe o art. 206, caput e incisos I a III: \"Art. 206 É vedada: I - a alteração de nomes de próprios municipais que contenham nome de pessoa, fatos históricos ou geográficos, salvo para correção ou adequação aos termos de lei. II - a inscrição de símbolo ou nome de autoridade ou administrador em placas indicadores de obras ou em veículos de propriedade ou a serviço ou administração direta ou indireta. III - a atribuição de nome de pessoa viva a bem público de qualquer natureza, pertencente ao Município.\"."
+  },
+  {
+    "id": 326,
+    "bloco": "Das Disposições Finais",
+    "tema": "Medicina do trabalho e transporte especial",
+    "dispositivo": "[Art. 207 e Art. 208]",
+    "afirmativa": "[Art. 207 e Art. 208] A lei preverá, na estrutura da Administração Municipal, órgão de medicina e segurança do trabalho onde melhor atender aos interesses dos servidores, e o Município manterá o Sistema Integrado de Transporte Especial (SITES).",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente os arts. 207 e 208: \"Art. 207 A lei preverá, na estrutura da Administração Municipal, órgão de medicina e segurança do trabalho, onde melhor atender aos interesses dos servidores.\" e \"Art. 208 O Município manterá o Sistema Integrado de Transporte Especial - SITES.\"."
+  },
+  {
+    "id": 327,
+    "bloco": "Das Disposições Finais",
+    "tema": "Aerossóis nocivos e prevenção à dependência",
+    "dispositivo": "[Art. 209 e Art. 210]",
+    "afirmativa": "[Art. 209 e Art. 210] O Município estimulará programas voltados ao esclarecimento, prevenção e tratamento dos malefícios de substâncias capazes de gerar dependência, sendo vedada no território municipal apenas a produção de aerossóis que contenham clorofluorcarbono ou outra substância nociva ao meio ambiente, não alcançando a sua distribuição.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em restringir a proibição apenas à produção, pois o art. 209 veda expressamente tanto a produção quanto a distribuição. Dispõem os arts. 209 (redação da ELO nº 15/2011) e 210: \"Art. 209 São vedadas, no território municipal, a produção e a distribuição de aerossóis que contenham clorofluorcarbono, ou outra substância nociva ao meio ambiente.\" e \"Art. 210 O Município estimulará e apoiará o desenvolvimento de programas voltados para o esclarecimento, prevenção e tratamento dos malefícios provocados por substâncias capazes de gerar dependência no organismo humano.\"."
+  },
+  {
+    "id": 328,
+    "bloco": "Das Disposições Finais",
+    "tema": "Preservação de mananciais metropolitanos",
+    "dispositivo": "[Art. 211]",
+    "afirmativa": "[Art. 211] Poderá o Município de Curitiba criar ou participar de programas, planos ou obras destinados à preservação de mananciais que abasteçam Curitiba, mesmo os localizados em outros municípios da Região Metropolitana.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 211: \"Art. 211 Poderá o Município de Curitiba criar ou participar de programas, planos ou obras, destinados à preservação de mananciais que abasteçam Curitiba, mesmo os localizados em outros municípios da Região Metropolitana.\"."
+  },
+  {
+    "id": 329,
+    "bloco": "Das Disposições Finais",
+    "tema": "Prazos de regulamentação inicial",
+    "dispositivo": "[Art. 212 e Art. 213]",
+    "afirmativa": "[Art. 212 e Art. 213] Tanto a aprovação do Regimento Interno pela Câmara Municipal de Curitiba quanto a regulamentação dos conselhos municipais previstos na Lei Orgânica deveriam ocorrer no prazo máximo de noventa dias após a promulgação da Lei Orgânica.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no prazo de regulamentação dos conselhos municipais: enquanto o Regimento Interno da Câmara tinha prazo máximo de noventa dias, os conselhos municipais tinham prazo de cento e oitenta dias. Dispõem os arts. 212 e 213: \"Art. 212 A Câmara Municipal de Curitiba, no prazo máximo de noventa dias após a promulgação da presente Lei Orgânica, elaborará, discutirá e aprovará o seu Regimento Interno.\" e \"Art. 213 Os conselhos municipais de que trata esta Lei Orgânica deverão ser regulamentados no prazo de cento e oitenta dias da sua promulgação.\"."
+  },
+  {
+    "id": 330,
+    "bloco": "Das Disposições Finais",
+    "tema": "Recepção da legislação ordinária",
+    "dispositivo": "[Art. 214]",
+    "afirmativa": "[Art. 214] Continuam em vigor as normas da legislação ordinária compatíveis com o texto da Lei Orgânica do Município de Curitiba.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 214: \"Art. 214 Continuam em vigor as normas da legislação ordinária compatíveis com o texto desta Lei Orgânica.\"."
   }
 ]
