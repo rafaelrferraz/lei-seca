@@ -1213,5 +1213,275 @@
     "afirmativa": "[Art. 71, § 2º, IV] O Prefeito e o Vice-Prefeito têm direito à remuneração em missão de representação do Município, mas a hipótese do inciso IV exclui o afastamento a serviço do Município.",
     "gabarito": false,
     "explicacao": "Art. 71, § 2º, IV: 'O Prefeito e o Vice-Prefeito terão direito a perceber remuneração quando:'; 'IV - a serviço ou em missão de representação do Município.' O inciso IV prevê expressamente as duas hipóteses."
+  },
+  {
+    "id": 136,
+    "bloco": "Poder Executivo",
+    "tema": "Representação do Município e Secretários Municipais",
+    "dispositivo": "[Art. 72, I e II]",
+    "afirmativa": "[Art. 72, I e II] Compete ao Prefeito representar o Município em juízo ou fora dele, bem como nomear e exonerar os Secretários Municipais.",
+    "gabarito": true,
+    "explicacao": "Os incisos I e II atribuem ao Prefeito tanto a representação judicial e extrajudicial do Município quanto a nomeação e a exoneração dos Secretários Municipais."
+  },
+  {
+    "id": 137,
+    "bloco": "Poder Executivo",
+    "tema": "Processo legislativo e organização administrativa",
+    "dispositivo": "[Art. 72, III a V]",
+    "afirmativa": "[Art. 72, III a V] O Prefeito pode iniciar o processo legislativo nas hipóteses que ele próprio estabelecer em regulamento, assim como pode expedir decretos para a fiel execução das leis.",
+    "gabarito": false,
+    "explicacao": "O inciso III condiciona a iniciativa à forma e aos casos previstos na Lei Orgânica. O inciso IV atribui ao Prefeito sancionar, promulgar e fazer publicar as leis e expedir decretos e regulamentos para sua fiel execução. Pelo inciso V, a organização e o funcionamento da Administração Municipal devem observar a forma da lei."
+  },
+  {
+    "id": 138,
+    "bloco": "Poder Executivo",
+    "tema": "Veto do Prefeito",
+    "dispositivo": "[Art. 72, VI]",
+    "afirmativa": "[Art. 72, VI] O Prefeito pode vetar projeto de lei total ou parcialmente, por inconstitucionalidade ou no interesse público, com plena justificação.",
+    "gabarito": true,
+    "explicacao": "O inciso VI admite tanto o veto total quanto o parcial pelos dois fundamentos indicados e exige que o veto seja plenamente justificado."
+  },
+  {
+    "id": 139,
+    "bloco": "Poder Executivo",
+    "tema": "Relações com a Câmara Municipal",
+    "dispositivo": "[Art. 72, VII e VIII]",
+    "afirmativa": "[Art. 72, VII e VIII] O Prefeito pode comparecer à Câmara Municipal por iniciativa própria e dispõe de quinze dias corridos, prorrogáveis uma única vez por igual período, para prestar as informações solicitadas pela Câmara.",
+    "gabarito": false,
+    "explicacao": "O comparecimento por iniciativa própria está previsto no inciso VIII. O prazo do inciso VII é de quinze dias úteis, com uma única prorrogação por igual período."
+  },
+  {
+    "id": 140,
+    "bloco": "Poder Executivo",
+    "tema": "Intervenção estadual e plano de metas",
+    "dispositivo": "[Art. 72, IX e X]",
+    "afirmativa": "[Art. 72, IX e X] Cabe ao Prefeito solicitar a intervenção estadual nos termos da Constituição Estadual e remeter mensagem e plano de metas à Câmara em até sessenta dias da abertura de cada sessão legislativa da legislatura.",
+    "gabarito": false,
+    "explicacao": "O inciso IX atribui ao Prefeito a solicitação de intervenção estadual nos termos da Constituição Estadual. Pelo inciso X, o prazo de até sessenta dias vale para a primeira sessão legislativa. Nas subsequentes, a remessa ocorre na abertura da sessão, expondo a situação do Município."
+  },
+  {
+    "id": 141,
+    "bloco": "Poder Executivo",
+    "tema": "Prestação de contas e planejamento orçamentário",
+    "dispositivo": "[Art. 72, XI e XII]",
+    "afirmativa": "[Art. 72, XI e XII] O Prefeito presta contas anualmente à Câmara Municipal em até noventa dias após o encerramento do exercício e também lhe envia o Plano Plurianual, o Projeto de Lei de Diretrizes Orçamentárias e a Proposta de Orçamento Anual.",
+    "gabarito": true,
+    "explicacao": "O inciso XI estabelece a periodicidade anual e o prazo contado do encerramento do exercício. O inciso XII atribui ao Prefeito o envio à Câmara dos três instrumentos orçamentários citados."
+  },
+  {
+    "id": 142,
+    "bloco": "Poder Executivo",
+    "tema": "Convênios e consórcios",
+    "dispositivo": "[Art. 72, XIII]",
+    "afirmativa": "[Art. 72, XIII] Nos convênios ou consórcios celebrados pelo Prefeito com entidades públicas ou particulares, na forma da lei, o extrato simplificado deve ser remetido à Câmara Municipal em quinze dias contados da assinatura, e a Câmara pode requisitar o inteiro teor, com remessa em igual prazo.",
+    "gabarito": true,
+    "explicacao": "O inciso XIII exige extrato com o conteúdo e a abrangência do instrumento no prazo de quinze dias da assinatura e preserva a faculdade de a Câmara requisitar o inteiro teor, com remessa em igual prazo."
+  },
+  {
+    "id": 143,
+    "bloco": "Poder Executivo",
+    "tema": "Convocação extraordinária e alienação de imóveis",
+    "dispositivo": "[Art. 72, XIV e XV]",
+    "afirmativa": "[Art. 72, XIV e XV] Em matéria de interesse público relevante e urgente, a convocação extraordinária da Câmara pelo Prefeito permite que a autorização expressa para alienar bem imóvel seja dada depois da alienação.",
+    "gabarito": false,
+    "explicacao": "A relevância e a urgência são requisitos da convocação extraordinária prevista no inciso XIV. Pelo inciso XV, a autorização da Câmara para a alienação de imóvel deve ser prévia e expressa."
+  },
+  {
+    "id": 144,
+    "bloco": "Poder Executivo",
+    "tema": "Uso de bens e execução de serviços públicos",
+    "dispositivo": "[Art. 72, XVI e XVII]",
+    "afirmativa": "[Art. 72, XVI e XVII] Nos termos da lei, o Prefeito pode ceder, conceder, permitir ou autorizar o uso de bens municipais por terceiros e pode conceder ou permitir a execução de serviços públicos por terceiros.",
+    "gabarito": true,
+    "explicacao": "O inciso XVI, na redação da Emenda à Lei Orgânica nº 24/2024, inclui a cessão entre as formas de uso de bens municipais por terceiros. O inciso XVII prevê concessão ou permissão para a execução de serviços públicos por terceiros, na forma da lei."
+  },
+  {
+    "id": 145,
+    "bloco": "Poder Executivo",
+    "tema": "Execução orçamentária, multas e preços públicos",
+    "dispositivo": "[Art. 72, XVIII a XX]",
+    "afirmativa": "[Art. 72, XVIII a XX] Compete ao Prefeito executar o orçamento e aplicar multas previstas em leis e contratos, podendo fixar os preços dos serviços públicos independentemente dos critérios estabelecidos em lei.",
+    "gabarito": false,
+    "explicacao": "Os incisos XVIII e XIX atribuem ao Prefeito a execução do orçamento e a aplicação das multas. O inciso XX exige que a fixação dos preços dos serviços públicos observe os critérios estabelecidos em lei."
+  },
+  {
+    "id": 146,
+    "bloco": "Poder Executivo",
+    "tema": "Operações de crédito, duodécimos e crédito extraordinário",
+    "dispositivo": "[Art. 72, XXI a XXIII]",
+    "afirmativa": "[Art. 72, XXI a XXIII] O Prefeito precisa de autorização prévia da Câmara para contrair empréstimos e realizar operações de crédito, deve remeter-lhe os duodécimos até o dia 20 de cada mês e, em caso de calamidade pública, pode abrir crédito extraordinário com comunicação à Câmara.",
+    "gabarito": true,
+    "explicacao": "Os incisos XXI, XXII e XXIII estabelecem, respectivamente, a autorização prévia para as operações indicadas, o prazo mensal de remessa das parcelas orçamentárias despendidas por duodécimos e a comunicação da abertura de crédito extraordinário em caso de calamidade pública."
+  },
+  {
+    "id": 147,
+    "bloco": "Poder Executivo",
+    "tema": "Atos funcionais e apuração administrativa",
+    "dispositivo": "[Art. 72, XXIV a XXVI]",
+    "afirmativa": "[Art. 72, XXIV a XXVI] Além de nomear e demitir servidores nos termos da lei e determinar a abertura de sindicância e a instauração de inquérito administrativo, o Prefeito pode expedir atos de revisão de benefícios previdenciários como parte de sua atribuição sobre a situação funcional dos servidores.",
+    "gabarito": false,
+    "explicacao": "Os incisos XXV e XXVI preveem, respectivamente, a nomeação e demissão e a abertura de sindicância e instauração de inquérito. O inciso XXIV, na redação da Emenda à Lei Orgânica nº 22/2023, excetua os atos de concessão ou revisão de benefícios previdenciários."
+  },
+  {
+    "id": 148,
+    "bloco": "Poder Executivo",
+    "tema": "Projetos técnicos, desapropriação e segurança",
+    "dispositivo": "[Art. 72, XXVII a XXIX]",
+    "afirmativa": "[Art. 72, XXVII a XXIX] Compete ao Prefeito aprovar projetos técnicos de edificação, de arruamento e de loteamento, desapropriar bens mediante declaração de utilidade ou necessidade públicas ou de interesse social, inclusive para fins de moradia, e solicitar auxílio aos órgãos de segurança, podendo determinar à guarda municipal o cumprimento de seus atos.",
+    "gabarito": true,
+    "explicacao": "Os incisos XXVII, XXVIII e XXIX atribuem ao Prefeito a aprovação dos projetos listados, a desapropriação mediante os atos declaratórios indicados e a competência de solicitar auxílio e determinar à guarda municipal o cumprimento de seus atos."
+  },
+  {
+    "id": 149,
+    "bloco": "Poder Executivo",
+    "tema": "Ações e capital de empresas estatais",
+    "dispositivo": "[Art. 72, XXX e XXXI]",
+    "afirmativa": "[Art. 72, XXX e XXXI] Se o Prefeito houver adquirido ações de sociedade de economia mista na forma da lei, poderá dispor de parte delas sem autorização expressa da Câmara Municipal.",
+    "gabarito": false,
+    "explicacao": "A aquisição está prevista no inciso XXX. O inciso XXXI exige autorização expressa da Câmara para dispor, a qualquer título, no todo ou em parte, das ações ou do capital que o Prefeito tenha subscrito, adquirido, realizado ou aumentado."
+  },
+  {
+    "id": 150,
+    "bloco": "Poder Executivo",
+    "tema": "Doação de imóveis e uso da propriedade particular",
+    "dispositivo": "[Art. 72, XXXII e XXXIII]",
+    "afirmativa": "[Art. 72, XXXII e XXXIII] Compete ao Prefeito expedir atos relativos à doação de imóveis de terceiros ao Município por utilidade ou necessidade públicas ou interesse social, inclusive para fins de moradia, e os relativos a servidões administrativas e uso da propriedade particular em caso de necessidade pública, perigo iminente ou calamidade pública.",
+    "gabarito": true,
+    "explicacao": "Os incisos XXXII e XXXIII, acrescidos pela Emenda à Lei Orgânica nº 24/2024, atribuem ao Prefeito a expedição desses atos e especificam as finalidades da doação e as hipóteses para servidões administrativas e uso da propriedade particular."
+  },
+  {
+    "id": 151,
+    "bloco": "Poder Executivo",
+    "tema": "Delegação de competências do Prefeito",
+    "dispositivo": "[Art. 73, caput]",
+    "afirmativa": "[Art. 73, caput] O Prefeito pode delegar a um Secretário Municipal ou ao presidente de entidade da Administração Indireta a atribuição de desapropriar bens mediante declaração de interesse social para fins de moradia.",
+    "gabarito": false,
+    "explicacao": "O art. 73 admite delegação a Secretários Municipais e presidentes de entidades da Administração Indireta, com exceções. Na redação da Emenda à Lei Orgânica nº 24/2024, o rol de exceções inclui o inciso XXVIII do art. 72, que trata da desapropriação."
+  },
+  {
+    "id": 152,
+    "bloco": "Poder Executivo",
+    "tema": "Impedimentos e responsabilidades na delegação",
+    "dispositivo": "[Art. 73, parágrafo único]",
+    "afirmativa": "[Art. 73, parágrafo único] Os titulares de atribuições delegadas pelo Prefeito incorrem nos mesmos impedimentos e responsabilidades do Prefeito.",
+    "gabarito": true,
+    "explicacao": "O parágrafo único estende aos titulares das atribuições delegadas tanto os impedimentos quanto as responsabilidades do Prefeito."
+  },
+  {
+    "id": 153,
+    "bloco": "Poder Executivo",
+    "tema": "Representação e consultoria jurídica do Município",
+    "dispositivo": "[Art. 74, caput]",
+    "afirmativa": "[Art. 74, caput] A representação judicial e extrajudicial, o assessoramento e a consultoria jurídica do Município são exercidos por Procuradores do Município, membros da Procuradoria-Geral, que se vincula diretamente ao Prefeito e supervisiona os serviços jurídicos da administração direta e indireta no âmbito do Poder Executivo.",
+    "gabarito": true,
+    "explicacao": "O caput, na redação da Emenda à Lei Orgânica nº 24/2024, atribui essas funções aos Procuradores do Município e define a Procuradoria-Geral como instituição essencial à justiça e órgão central do sistema jurídico municipal, diretamente vinculado ao Prefeito."
+  },
+  {
+    "id": 154,
+    "bloco": "Poder Executivo",
+    "tema": "Nomeação e cargos de direção da Procuradoria-Geral",
+    "dispositivo": "[Art. 74, § 1º]",
+    "afirmativa": "[Art. 74, § 1º] O Prefeito deve nomear o Procurador Geral do Município obrigatoriamente entre os integrantes da carreira, e os demais cargos de direção são privativos de Procuradores do Município.",
+    "gabarito": false,
+    "explicacao": "O cargo de Procurador Geral é de livre nomeação do Prefeito, com preferência pelos integrantes da carreira, e tem tratamento e prerrogativas de Secretário Municipal. A reserva aos Procuradores do Município aplica-se aos demais cargos de direção."
+  },
+  {
+    "id": 155,
+    "bloco": "Poder Executivo",
+    "tema": "Ingresso na carreira de Procurador do Município",
+    "dispositivo": "[Art. 74, § 2º]",
+    "afirmativa": "[Art. 74, § 2º] O ingresso na carreira de Procurador do Município depende de concurso público de provas e títulos realizado pela Procuradoria-Geral do Município, com participação da Ordem dos Advogados do Brasil somente na fase de títulos.",
+    "gabarito": false,
+    "explicacao": "O § 2º prevê carreira própria, típica de Estado, e ingresso por concurso público de provas e títulos realizado pela Procuradoria-Geral. A participação da Ordem dos Advogados do Brasil é assegurada em todas as fases."
+  },
+  {
+    "id": 156,
+    "bloco": "Poder Executivo",
+    "tema": "Controle interno da legalidade",
+    "dispositivo": "[Art. 74, § 3º]",
+    "afirmativa": "[Art. 74, § 3º] A Procuradoria-Geral deve atuar no controle interno da legalidade dos atos do Poder Executivo e defender os interesses do Município, inclusive os de natureza financeiro-orçamentária.",
+    "gabarito": true,
+    "explicacao": "O § 3º determina a atuação obrigatória da Procuradoria-Geral no controle interno da legalidade desses atos e inclui os interesses de natureza financeiro-orçamentária na defesa dos interesses municipais."
+  },
+  {
+    "id": 157,
+    "bloco": "Poder Executivo",
+    "tema": "Cobrança da dívida ativa",
+    "dispositivo": "[Art. 74, § 4º]",
+    "afirmativa": "[Art. 74, § 4º] Compete exclusivamente à Procuradoria-Geral do Município cobrar a dívida ativa municipal, tanto judicial quanto extrajudicialmente.",
+    "gabarito": true,
+    "explicacao": "O § 4º reserva à Procuradoria-Geral do Município as duas vias de cobrança da dívida ativa municipal."
+  },
+  {
+    "id": 158,
+    "bloco": "Poder Executivo",
+    "tema": "Exclusividade das atribuições da Procuradoria-Geral",
+    "dispositivo": "[Art. 74, § 5º]",
+    "afirmativa": "[Art. 74, § 5º] Servidores municipais alheios à carreira de Procurador podem exercer atribuições da Procuradoria-Geral, desde que sob a supervisão de um Procurador integrante da carreira.",
+    "gabarito": false,
+    "explicacao": "O § 5º reserva o exercício das atribuições da Procuradoria-Geral aos Procuradores integrantes da carreira e veda sua realização por terceiros, inclusive servidores."
+  },
+  {
+    "id": 159,
+    "bloco": "Poder Executivo",
+    "tema": "Crimes de responsabilidade e infrações político-administrativas",
+    "dispositivo": "[Art. 75, caput]",
+    "afirmativa": "[Art. 75, caput] Os crimes de responsabilidade e as infrações político-administrativas do Prefeito, do Vice-Prefeito, do Procurador Geral do Município e dos Secretários Municipais, assim como as respectivas sanções, normas e procedimento de julgamento, serão estabelecidos em lei complementar e no Regimento Interno da Câmara Municipal.",
+    "gabarito": true,
+    "explicacao": "O caput do art. 75 abrange os quatro grupos de autoridades citados e prevê lei complementar e Regimento Interno da Câmara Municipal para disciplinar essas matérias."
+  },
+  {
+    "id": 160,
+    "bloco": "Poder Executivo",
+    "tema": "Julgamento de infrações político-administrativas",
+    "dispositivo": "[Art. 75, parágrafo único]",
+    "afirmativa": "[Art. 75, parágrafo único] A Câmara Municipal processa e julga o Prefeito e o Vice-Prefeito nas infrações político-administrativas e também o Procurador Geral do Município e os Secretários Municipais nos delitos dessa natureza, mesmo sem conexão com as infrações do Prefeito ou do Vice-Prefeito.",
+    "gabarito": false,
+    "explicacao": "A Câmara processa e julga o Prefeito e o Vice-Prefeito nas infrações político-administrativas. Para o Procurador Geral e os Secretários, o parágrafo único exige que os delitos da mesma natureza sejam conexos com aquelas infrações."
+  },
+  {
+    "id": 161,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Direção superior da Administração Municipal",
+    "dispositivo": "[Art. 76, caput]",
+    "afirmativa": "[Art. 76, caput] O governo do Município é exercido pelo Prefeito, a quem cabe a direção superior da Administração Municipal com o auxílio dos Secretários Municipais e dos presidentes das entidades da administração indireta.",
+    "gabarito": true,
+    "explicacao": "O caput atribui ao Prefeito o exercício do governo municipal e a direção superior da Administração Municipal, indicando expressamente os Secretários e os presidentes das entidades da administração indireta como auxiliares."
+  },
+  {
+    "id": 162,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Orientação, coordenação e supervisão administrativa",
+    "dispositivo": "[Art. 76, § 1º]",
+    "afirmativa": "[Art. 76, § 1º] A orientação, a coordenação e a supervisão dos órgãos e entidades da Administração Municipal, nas respectivas áreas de competência, cabem exclusivamente aos Secretários Municipais.",
+    "gabarito": false,
+    "explicacao": "O § 1º atribui essas funções aos Secretários Municipais e aos presidentes das entidades da administração indireta, nas respectivas áreas de competência."
+  },
+  {
+    "id": 163,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Referenda dos atos do Prefeito",
+    "dispositivo": "[Art. 76, § 2º]",
+    "afirmativa": "[Art. 76, § 2º] Compete aos Secretários Municipais referendar os atos e decretos do Prefeito Municipal.",
+    "gabarito": true,
+    "explicacao": "O § 2º atribui expressamente aos Secretários Municipais a referenda dos atos e decretos do Prefeito."
+  },
+  {
+    "id": 164,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Estrutura da administração direta",
+    "dispositivo": "[Art. 77, caput e § 1º]",
+    "afirmativa": "[Art. 77, caput e § 1º] A estrutura orgânica e funcional do Município observa os princípios da desconcentração e da descentralização, e a administração direta, estruturada a partir de Secretarias Municipais, deve incluir administrações regionais.",
+    "gabarito": false,
+    "explicacao": "O caput prevê os dois princípios mencionados. O § 1º estabelece que a administração direta se estrutura a partir de Secretarias Municipais e prevê a criação de administrações regionais como faculdade."
+  },
+  {
+    "id": 165,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Entidades da administração indireta",
+    "dispositivo": "[Art. 77, § 2º, I a V]",
+    "afirmativa": "[Art. 77, § 2º, I a V] A administração indireta municipal compreende autarquias, fundações públicas, sociedades de economia mista, empresas públicas e fundações estatais sob regime de direito público.",
+    "gabarito": false,
+    "explicacao": "Os incisos I a IV incluem autarquias, fundações públicas, sociedades de economia mista e empresas públicas. O inciso V inclui as fundações estatais sob regime de direito privado."
   }
 ]
