@@ -1,1 +1,137 @@
-[]
+[
+  {
+    "id": 1,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 1º]",
+    "afirmativa": "[Art. 1º] O Município de Curitiba, entidade integrante da Federação Brasileira e Capital do Estado do Paraná, é pessoa jurídica de direito público interno, dotada de autonomia política, administrativa e financeira, nos termos da Constituição Federal e da Lei Orgânica do Município.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz fielmente a natureza jurídica, a posição federativa e a tríplice autonomia do Município de Curitiba previstas no art. 1º.\n\nRedação legal: \"Art. 1º O Município de Curitiba, entidade integrante da Federação Brasileira, Capital do Estado do Paraná, é pessoa jurídica de direito público interno, com autonomia política, administrativa e financeira, nos termos da Constituição Federal e desta Lei Orgânica.\""
+  },
+  {
+    "id": 2,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 2º]",
+    "afirmativa": "[Art. 2º] A promoção da integração da organização, do planejamento e da execução das funções públicas de interesse comum da Região Metropolitana de Curitiba constitui faculdade do Município, disciplinada por decreto executivo.",
+    "gabarito": false,
+    "explicacao": "O art. 2º estabelece um dever do Município (\"promoverá\"), e não mera faculdade, devendo essa integração ocorrer nos termos da lei, e não por decreto executivo.\n\nRedação legal: \"Art. 2º O Município promoverá a integração da organização, do planejamento e da execução das funções públicas de interesse comum da Região Metropolitana de Curitiba, nos termos da lei.\""
+  },
+  {
+    "id": 3,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 3º]",
+    "afirmativa": "[Art. 3º] O Município de Curitiba tem a faculdade de firmar convênios ou consórcios com a União, Estados ou Municípios objetivando a execução de lei, serviço ou decisão.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde ao art. 3º, preservando o caráter facultativo (\"poderá\"), os entes envolvidos e as finalidades previstas no texto legal.\n\nRedação legal: \"Art. 3º O Município de Curitiba poderá firmar convênios ou consórcios com a União, Estados ou Municípios para a execução de lei, serviço ou decisão.\""
+  },
+  {
+    "id": 4,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 4º, I a IV]",
+    "afirmativa": "[Art. 4º, I a IV] Entre os objetivos fundamentais e diretrizes do Município de Curitiba incluem-se a defesa do regime democrático, a independência e harmonia entre os poderes e a garantia da participação popular nas decisões governamentais, ressalvada a vedação ao controle popular direto nas ações de governo.",
+    "gabarito": false,
+    "explicacao": "Não há vedação ao controle popular; ao contrário, o inciso IV do art. 4º consagra expressamente o controle popular nas ações de governo entre os objetivos fundamentais e diretrizes do Município.\n\nRedação legal: \"Art. 4º Constituem objetivos fundamentais e diretrizes do Município de Curitiba: I - a defesa do regime democrático; II - a luta pela independência, a autonomia e a harmonia entre os poderes; III - a garantia da participação popular nas decisões governamentais; IV - a moralidade, a transparência, a publicidade, a impessoalidade, a eficiência e o controle popular nas ações de governo;\""
+  },
+  {
+    "id": 5,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 4º, V a VII]",
+    "afirmativa": "[Art. 4º, V a VII] Constituem objetivos fundamentais e diretrizes do Município de Curitiba o respeito à opinião pública qualificada, em especial da sociedade civil organizada e dos movimentos sociais, a articulação e cooperação com os demais entes federados e a centralização administrativa como diretriz de gestão.",
+    "gabarito": false,
+    "explicacao": "O inciso VII do art. 4º prevê como diretriz a desconcentração e a descentralização administrativas, e não a centralização administrativa.\n\nRedação legal: \"Art. 4º (...) V - o respeito à opinião pública qualificada, em especial da sociedade civil organizada e dos movimentos sociais; VI - a articulação e cooperação com os demais entes federados; VII - a desconcentração e a descentralização administrativas;\""
+  },
+  {
+    "id": 6,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 4º, VIII e IX]",
+    "afirmativa": "[Art. 4º, VIII e IX] São objetivos fundamentais e diretrizes do Município de Curitiba a garantia da universalização dos serviços públicos e a materialização dos direitos fundamentais, bem como a defesa e a preservação do território, dos recursos naturais, do meio ambiente e dos valores históricos e culturais municipais, visando à construção de uma cidade econômica, social e ambientalmente sustentável.",
+    "gabarito": true,
+    "explicacao": "A afirmativa sintetiza com precisão os incisos VIII e IX do art. 4º, mantendo todos os elementos e as três dimensões de sustentabilidade previstas.\n\nRedação legal: \"Art. 4º (...) VIII - a garantia da universalização dos serviços públicos e a materialização dos direitos fundamentais, em especial o acesso dos seus habitantes aos bens, serviços e condições de vida indispensáveis a uma existência humana com dignidade; IX - a defesa e a preservação do território, dos recursos naturais e do meio ambiente e a preservação dos valores históricos e culturais municipais, objetivando a construção de uma cidade econômica, social e ambientalmente sustentável.\""
+  },
+  {
+    "id": 7,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 5º]",
+    "afirmativa": "[Art. 5º] O Município assegura, em sua ação normativa e em seu âmbito de jurisdição, a observância e o exercício dos princípios da liberdade, da legalidade, da igualdade e da justa distribuição dos benefícios e encargos públicos.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente os princípios assegurados pelo Município e o âmbito de sua observância definidos no art. 5º.\n\nRedação legal: \"Art. 5º São assegurados pelo Município, em sua ação normativa e em seu âmbito de jurisdição, a observância e o exercício dos princípios da liberdade, legalidade, igualdade e justa distribuição dos benefícios e encargos públicos.\""
+  },
+  {
+    "id": 8,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 6º]",
+    "afirmativa": "[Art. 6º] Os direitos e as garantias expressos na Lei Orgânica do Município de Curitiba compreendem outros decorrentes do regime e dos princípios adotados pela Constituição Federal e pela própria Lei Orgânica, não alcançando, contudo, os decorrentes da Constituição Estadual.",
+    "gabarito": false,
+    "explicacao": "O art. 6º inclui expressamente os direitos e garantias decorrentes do regime e dos princípios adotados pela Constituição Estadual, além da Constituição Federal e da própria Lei Orgânica.\n\nRedação legal: \"Art. 6º Os direitos e as garantias expressos nesta Lei Orgânica não excluem outros decorrentes do regime e dos princípios adotados pela Constituição Federal, pela Constituição Estadual e por ela própria.\""
+  },
+  {
+    "id": 9,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 7º, caput]",
+    "afirmativa": "[Art. 7º, caput] Todo Poder emana do povo, que o exerce por meio de representantes eleitos ou diretamente.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz literalmente o princípio da soberania popular previsto no caput do art. 7º.\n\nRedação legal: \"Art. 7º Todo Poder emana do povo, que o exerce por meio de representantes eleitos, ou diretamente.\""
+  },
+  {
+    "id": 10,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 7º, parágrafo único, I]",
+    "afirmativa": "[Art. 7º, parágrafo único, I] A soberania popular será exercida indiretamente pelo Prefeito, pelo Vice-Prefeito e pelos Secretários Municipais, bem como pelos Vereadores eleitos para a Câmara Municipal, por sufrágio universal e voto direto e secreto.",
+    "gabarito": false,
+    "explicacao": "O inciso I do parágrafo único do art. 7º atribui o exercício indireto da soberania popular ao Prefeito e aos Vereadores eleitos para a Câmara Municipal, não mencionando o Vice-Prefeito nem os Secretários Municipais.\n\nRedação legal: \"Parágrafo Único - A soberania popular será exercida: I - indiretamente, pelo Prefeito e pelos Vereadores eleitos para a Câmara Municipal, por sufrágio universal e pelo voto direto e secreto.\""
+  },
+  {
+    "id": 11,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 7º, parágrafo único, II]",
+    "afirmativa": "[Art. 7º, parágrafo único, II] A soberania popular será exercida diretamente, nos termos da lei, em especial mediante iniciativa popular, referendo e plebiscito.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz com exatidão os instrumentos de exercício direto da soberania popular previstos no inciso II do parágrafo único do art. 7º.\n\nRedação legal: \"II - diretamente, nos termos da lei, em especial, mediante: a) iniciativa popular; b) referendo; c) plebiscito.\""
+  },
+  {
+    "id": 12,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 8º, caput]",
+    "afirmativa": "[Art. 8º, caput] É mantido o território do Município de Curitiba, cujos limites somente poderão ser alterados quando atendidas a Constituição Federal e a legislação estadual.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde fielmente ao caput do art. 8º quanto à manutenção do território municipal e aos requisitos para alteração de seus limites.\n\nRedação legal: \"Art. 8º É mantido o território do Município, cujos limites só poderão ser alterados, atendidas a Constituição Federal e a legislação estadual.\""
+  },
+  {
+    "id": 13,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 8º, parágrafo único]",
+    "afirmativa": "[Art. 8º, parágrafo único] A criação, a organização e a extinção de distritos no Município de Curitiba dependem de decreto do Chefe do Poder Executivo, observada a legislação estadual.",
+    "gabarito": false,
+    "explicacao": "O parágrafo único do art. 8º exige lei municipal, e não decreto do Chefe do Poder Executivo, para a criação, organização e extinção de distritos, observada a legislação estadual.\n\nRedação legal: \"Parágrafo Único - A criação, a organização e a extinção de distritos dependem de lei municipal, observada a legislação estadual.\""
+  },
+  {
+    "id": 14,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 9º, caput]",
+    "afirmativa": "[Art. 9º, caput] Os símbolos do Município de Curitiba restringem-se ao brasão, à bandeira e ao hino, sendo vedada a instituição de outros símbolos por lei municipal.",
+    "gabarito": false,
+    "explicacao": "O caput do art. 9º permite expressamente a existência de outros símbolos estabelecidos em lei municipal, além do brasão, da bandeira e do hino.\n\nRedação legal: \"Art. 9º São símbolos do Município de Curitiba o brasão, a bandeira, o hino e outros, estabelecidos em lei municipal.\""
+  },
+  {
+    "id": 15,
+    "bloco": "Da Organização do Município",
+    "tema": "Disposições Preliminares",
+    "dispositivo": "[Art. 9º, parágrafo único]",
+    "afirmativa": "[Art. 9º, parágrafo único] O dia 29 de março constitui a data magna do Município de Curitiba.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente a data magna do Município definida no parágrafo único do art. 9º.\n\nRedação legal: \"Parágrafo Único - O dia 29 de março é a data magna de Curitiba.\""
+  }
+]
