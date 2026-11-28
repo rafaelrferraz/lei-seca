@@ -2158,5 +2158,140 @@
     "afirmativa": "[Art. 120] O Município facilitará a utilização dos bens municipais pela população para atividades culturais, educacionais, esportivas e recreativas, na forma da lei.",
     "gabarito": true,
     "explicacao": "Correta. A afirmativa reproduz literalmente a redação vigente do art. 120 (dada pela ELO nº 15/2011): \"Art. 120 O Município facilitará a utilização dos bens municipais pela população para atividades culturais, educacionais, esportivas e recreativas, na forma da lei.\"."
+  },
+  {
+    "id": 241,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Competência tributária municipal",
+    "dispositivo": "[Art. 121, caput e incisos I a V]",
+    "afirmativa": "[Art. 121, caput e incisos I a V] Compete ao Município de Curitiba instituir os impostos previstos na Constituição Federal, taxas em razão do poder de polícia ou de serviços públicos específicos e divisíveis, contribuição de melhoria decorrente de obras públicas, contribuição social cobrada de seus servidores para custeio do sistema de previdência e assistência social em benefício destes, e contribuição para o custeio do serviço de iluminação pública.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado enumera fielmente as cinco espécies tributárias de competência do Município previstas no art. 121: \"Art. 121 Compete ao Município instituir: I - impostos previstos na Constituição Federal, observado, no que couber, o disposto no seu art. 145, § 1º. II - taxas, em razão do exercício do poder de polícia ou pela utilização, efetiva ou potencial, de serviços públicos específicos e divisíveis, prestados ou postos à disposição do contribuinte. III - contribuição de melhoria, decorrente de obras públicas. IV - contribuição social, cobrada de seus servidores para custeio, em benefício destes, do sistema de previdência e assistência social. V - contribuição para o custeio do serviço de iluminação pública. (Redação dada pela Emenda à Lei Orgânica nº 15/2011)\"."
+  },
+  {
+    "id": 242,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Reserva de lei complementar tributária",
+    "dispositivo": "[Art. 122, caput e incisos I a IV]",
+    "afirmativa": "[Art. 122, caput e incisos I a IV] Lei ordinária municipal estabelecerá as hipóteses de incidência, a base de cálculo e os sujeitos passivos da obrigação tributária, o lançamento e a forma de sua notificação, os casos de exclusão, suspensão e extinção de créditos tributários, bem como a progressividade dos impostos.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no instrumento normativo exigido: a Lei Orgânica exige lei complementar, e não lei ordinária, para disciplinar essas matérias. Dispõe o art. 122, caput e incisos I a IV: \"Art. 122 Lei complementar estabelecerá: I - as hipóteses de incidência, base de cálculo e sujeitos passivos da obrigação tributária. II - o lançamento e a forma de sua notificação. III - os casos de exclusão, suspensão e extinção de créditos tributários. IV - a progressividade dos impostos.\"."
+  },
+  {
+    "id": 243,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Lançamento tributário e defesa do contribuinte",
+    "dispositivo": "[Art. 122, parágrafo único]",
+    "afirmativa": "[Art. 122, parágrafo único] O lançamento tributário no Município de Curitiba observará o devido processo legal, cabendo à lei complementar dispor sobre o Código de Defesa do Contribuinte.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz exatamente o disposto no art. 122, parágrafo único (redação da ELO nº 15/2011): \"Parágrafo Único - O lançamento tributário observará o devido processo legal e a lei complementar disporá a respeito do Código de Defesa do Contribuinte.\"."
+  },
+  {
+    "id": 244,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Anistia e remissão tributárias",
+    "dispositivo": "[Art. 123]",
+    "afirmativa": "[Art. 123] É vedada a anistia ou remissão que envolva matéria tributária, exceto em caso de calamidade pública, grande relevância social ou programas de recuperação fiscal, mediante lei ordinária específica.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro reside na espécie normativa exigida para as exceções: a Lei Orgânica exige lei complementar, e não lei ordinária. Conforme o art. 123 (redação da ELO nº 17/2015): \"Art. 123 É vedada a anistia ou remissão que envolva matéria tributária, exceto em caso de calamidade pública, grande relevância social ou programas de recuperação fiscal, mediante lei complementar.\"."
+  },
+  {
+    "id": 245,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Convênios e repasses tributários",
+    "dispositivo": "[Art. 124, caput e parágrafo único]",
+    "afirmativa": "[Art. 124, caput e parágrafo único] O Município poderá celebrar convênios com a União, o Estado e outros Municípios sobre matéria tributária, devendo acompanhar o repasse das receitas tributárias que lhe cabem conforme a Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reflete fielmente o art. 124, caput e parágrafo único (este com redação da ELO nº 15/2011): \"Art. 124 O Município poderá celebrar convênios com a União, o Estado e outros Municípios, sobre matéria tributária. Parágrafo Único - O Município acompanhará o repasse das receitas tributárias que lhe cabem conforme a Constituição Federal.\"."
+  },
+  {
+    "id": 246,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Leis orçamentárias e Plano Plurianual",
+    "dispositivo": "[Art. 125, caput, incisos I a III e § 1º]",
+    "afirmativa": "[Art. 125, caput, incisos I a III e § 1º] Leis de iniciativa concorrente dos Poderes Executivo e Legislativo estabelecerão o Plano Plurianual, as Diretrizes Orçamentárias e os Orçamentos Anuais, devendo o Plano Plurianual fixar as diretrizes, objetivos e metas da Administração Municipal direta e indireta.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está na iniciativa legislativa: o Plano Plurianual, as Diretrizes Orçamentárias e os Orçamentos Anuais são objeto de leis de iniciativa do Poder Executivo, e não de iniciativa concorrente. Estabelece o art. 125, caput, incisos I a III e § 1º (este com redação da ELO nº 15/2011): \"Art. 125 Leis de iniciativa do Poder Executivo estabelecerão: I - o Plano Plurianual. II - as Diretrizes Orçamentárias. III - os Orçamentos Anuais. § 1º A lei que instituir o Plano Plurianual estabelecerá as diretrizes, objetivos e metas da Administração Municipal direta e indireta, abrangendo os programas de manutenção e expansão das ações de governo e outras delas decorrentes e para as despesas de duração continuada.\"."
+  },
+  {
+    "id": 247,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Lei de Diretrizes Orçamentárias",
+    "dispositivo": "[Art. 125, § 2º, incisos I a VI]",
+    "afirmativa": "[Art. 125, § 2º, incisos I a VI] A Lei de Diretrizes Orçamentárias, de caráter anual, compreenderá as prioridades e metas da Administração Municipal, as orientações para elaboração dos Orçamentos Anuais, os ajustamentos do Plano Plurianual decorrentes de reavaliação da realidade econômica e social do Município, as disposições sobre alteração da legislação tributária, a política de aplicação das agências financeiras oficiais de fomento e a projeção das despesas de capital para o exercício financeiro subsequente.",
+    "gabarito": true,
+    "explicacao": "Correta. Todos os seis itens constam expressamente no art. 125, § 2º, incisos I a VI: \"§ 2º A Lei de Diretrizes Orçamentárias, de caráter anual, compreenderá: I - as prioridades e metas da Administração Municipal. II - as orientações para elaboração dos Orçamentos Anuais. III - os ajustamentos do Plano Plurianual decorrentes de reavaliação da realidade econômica e social do Município. IV - as disposições sobre a alteração da legislação tributária. V - a política de aplicação das agências financeiras oficiais de fomento. VI - a projeção das despesas de capital para o exercício financeiro subsequente.\"."
+  },
+  {
+    "id": 248,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Composição dos Orçamentos Anuais",
+    "dispositivo": "[Art. 125, § 3º, incisos I a III]",
+    "afirmativa": "[Art. 125, § 3º, incisos I a III] Os Orçamentos Anuais compreenderão o orçamento fiscal dos Poderes do Município, o orçamento da seguridade social e o orçamento de investimento de todas as empresas em que o Município detenha participação societária, ainda que minoritária.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no alcance do orçamento de investimento: ele abrange apenas as empresas em que o Município, direta ou indiretamente, detenha a maioria do capital social com direito a voto, e não qualquer participação minoritária. Dispõe o art. 125, § 3º, incisos I a III (redação da ELO nº 15/2011 nos incisos I e III): \"§ 3º Os Orçamentos Anuais compreenderão: I - o orçamento fiscal referente aos Poderes do Município, seus fundos, órgãos e entidades da administração direta e indireta, inclusive fundações instituídas e mantidas pelo Poder Público; II - o orçamento de investimento das empresas em que o Município, direta ou indiretamente, detenha a maioria do capital social com direito a voto. III - o orçamento da seguridade social, abrangendo todas as entidades e órgãos a ela vinculados, da administração direta ou indireta, bem como os fundos e fundações instituídos e mantidos pelo Poder Público.\"."
+  },
+  {
+    "id": 249,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Princípio da exclusividade orçamentária",
+    "dispositivo": "[Art. 125, § 4º]",
+    "afirmativa": "[Art. 125, § 4º] A Lei dos Orçamentos Anuais não conterá dispositivo estranho à previsão da receita e à fixação da despesa, não se incluindo nessa proibição a autorização para abertura de créditos suplementares e a contratação de operações de crédito, ainda que por antecipação de receita, nos termos da lei.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 125, § 4º (redação da ELO nº 15/2011): \"§ 4º A Lei dos Orçamentos Anuais não conterá dispositivo estranho à previsão da receita e à fixação da despesa, não se incluindo na proibição a autorização para abertura de créditos suplementares e a contratação de operações de crédito, ainda que por antecipação de receita, nos termos da lei.\"."
+  },
+  {
+    "id": 250,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Prazos das leis orçamentárias",
+    "dispositivo": "[Art. 126, caput e incisos I a III]",
+    "afirmativa": "[Art. 126, caput e incisos I a III] Os projetos do Plano Plurianual e da Lei Orçamentária Anual serão encaminhados pelo Executivo ao Legislativo até 30 de setembro e devolvidos para sanção até o encerramento da sessão legislativa, enquanto o projeto da Lei de Diretrizes Orçamentárias será encaminhado até 15 de abril de cada exercício financeiro e devolvido até o encerramento do primeiro período da sessão legislativa.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está na data de encaminhamento da Lei de Diretrizes Orçamentárias: a Lei Orgânica estabelece o prazo de até 15 de maio de cada exercício financeiro, e não 15 de abril. Conforme o art. 126, incisos I a III (redação da ELO nº 15/2011): \"I - o projeto do Plano Plurianual, para vigência até o final do primeiro exercício financeiro do mandato do Prefeito subsequente, será encaminhado até 30 de setembro do primeiro exercício financeiro de mandato e devolvido para sanção até o encerramento da sessão legislativa. II - o projeto da Lei de Diretrizes Orçamentárias será encaminhado até 15 de maio de cada exercício financeiro e devolvido para sanção até o encerramento do primeiro período da sessão legislativa. III - o projeto de Lei Orçamentária Anual do Município será encaminhado até 30 de setembro de cada exercício financeiro e devolvido para sanção até o encerramento da sessão legislativa.\"."
+  },
+  {
+    "id": 251,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Regras de tramitação dos prazos orçamentários",
+    "dispositivo": "[Art. 126, §§ 1º, 2º e 3º]",
+    "afirmativa": "[Art. 126, §§ 1º, 2º e 3º] A sessão legislativa não será interrompida sem a aprovação do projeto de Lei de Diretrizes Orçamentárias; não sendo aprovado o Plano Plurianual no prazo legal, o Presidente da Câmara convocará sessões extraordinárias até que se ultime a votação, sobrestando as demais matérias em trâmite, vigorando os prazos previstos no art. 126 até a entrada em vigor da lei complementar federal a que se refere o art. 165, § 9º, I e II, da Constituição Federal.",
+    "gabarito": true,
+    "explicacao": "Correta. As três normas reproduzem integralmente os §§ 1º, 2º e 3º do art. 126 (redação da ELO nº 15/2011): \"§ 1º A sessão legislativa não será interrompida sem a aprovação do projeto de Lei de Diretrizes Orçamentárias. § 2º No caso de não aprovação do Plano Plurianual no prazo estabelecido no inciso I deste artigo, serão convocadas sessões extraordinárias pelo Presidente da Câmara Municipal até que se ultime a votação, sobrestando as demais matérias em trâmite. § 3º Os prazos de que trata este artigo vigorarão até a entrada em vigor da lei complementar a que se refere o art. 165, § 9º, I e II, da Constituição Federal.\"."
+  },
+  {
+    "id": 252,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Demonstrativo de renúncia de receitas",
+    "dispositivo": "[Art. 127]",
+    "afirmativa": "[Art. 127] O projeto de Lei de Diretrizes Orçamentárias será acompanhado de demonstrativo dos efeitos sobre as receitas e despesas públicas decorrentes de isenções, anistias, remissões, subsídios e benefícios de natureza financeira, tributária e creditícia concedidos pela Administração Municipal.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro consiste em vincular o demonstrativo ao projeto de Lei de Diretrizes Orçamentárias, quando a Lei Orgânica exige que ele acompanhe o projeto de Lei dos Orçamentos Anuais. Dispõe o art. 127 (redação da ELO nº 15/2011): \"Art. 127 O projeto de Lei dos Orçamentos Anuais será acompanhado de demonstrativo dos efeitos sobre as receitas e despesas públicas decorrentes de isenções, anistias, remissões, subsídios e benefícios de natureza financeira, tributária e creditícia concedidos pela Administração Municipal.\"."
+  },
+  {
+    "id": 253,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Comissão Permanente de Orçamento",
+    "dispositivo": "[Art. 128, caput e incisos I e II]",
+    "afirmativa": "[Art. 128, caput e incisos I e II] Cabe à respectiva Comissão Permanente do Poder Legislativo examinar e emitir parecer sobre os projetos do Plano Plurianual, das Diretrizes Orçamentárias, dos Orçamentos Anuais, sobre as contas anuais do Prefeito e sobre os planos e programas previstos na Lei Orgânica, bem como exercer o acompanhamento e a fiscalização contábil, financeira, orçamentária, operacional e patrimonial, sem prejuízo da atuação das demais Comissões.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado corresponde exatamente ao art. 128, caput e incisos I e II (redação da ELO nº 15/2011): \"Art. 128 Caberá à respectiva Comissão Permanente do Poder Legislativo: I - examinar e emitir parecer sobre os projetos do Plano Plurianual, das Diretrizes Orçamentárias, dos Orçamentos Anuais e sobre as contas apresentadas anualmente pelo Prefeito. II - examinar e emitir parecer sobre os planos e programas previstos nesta Lei Orgânica e exercer o acompanhamento e a fiscalização contábil, financeira, orçamentária, operacional e patrimonial, sem prejuízo da atuação das demais Comissões do Poder Legislativo.\"."
+  },
+  {
+    "id": 254,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Emendas ao projeto de Lei Orçamentária Anual",
+    "dispositivo": "[Art. 129, caput e § 1º, incisos I a III]",
+    "afirmativa": "[Art. 129, caput e § 1º, incisos I a III] As emendas ao projeto de Lei Orçamentária Anual, apresentadas à Comissão Técnica competente e apreciadas pelo Plenário, somente podem ser aprovadas se compatíveis com o PPA e a LDO e se indicarem recursos provenientes de anulação de despesas, admitindo-se inclusive a anulação de dotações destinadas a pessoal e seus encargos e ao serviço da dívida, ou se relacionadas à correção de erros ou omissões ou aos dispositivos do texto do projeto.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em admitir a anulação de dotações para pessoal e seus encargos e para o serviço da dívida, pois o § 1º, inciso II, exclui expressamente essas dotações. Estabelece o art. 129, § 1º, inciso II (alíneas com redação da ELO nº 15/2011): \"§ 1º As emendas ao projeto de Lei de Orçamentária Anual somente poderão ser aprovadas caso: I - sejam compatíveis com o Plano Plurianual e com a Lei das Diretrizes Orçamentárias. II - indiquem os recursos necessários, admitidos apenas os provenientes de anulação de despesas, excluídas as que incidem sobre: a) dotações para pessoal e seus encargos, desde que comprovada a exatidão da proposta; b) serviço da dívida, desde que comprovada a exatidão da proposta; ou III - sejam relacionadas com: a) a correção de erros ou omissões; b) os dispositivos do texto do projeto de lei.\"."
+  },
+  {
+    "id": 255,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Emendas à LDO e modificação pelo Prefeito",
+    "dispositivo": "[Art. 129, §§ 2º e 3º]",
+    "afirmativa": "[Art. 129, §§ 2º e 3º] As emendas ao projeto de Lei de Diretrizes Orçamentárias não podem ser aprovadas quando incompatíveis com o Plano Plurianual, e o Prefeito poderá enviar mensagem à Câmara Municipal para propor modificação de qualquer dos projetos orçamentários enquanto não tiver sido iniciada a votação, em Plenário, da parte cuja alteração é proposta.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no momento-limite para o Prefeito propor modificação: a Lei Orgânica fixa como limite o início da votação na comissão técnica, e não em Plenário. Dispõe o art. 129, §§ 2º e 3º: \"§ 2º As emendas ao projeto de Lei de Diretrizes Orçamentárias não poderão ser aprovadas, quando incompatíveis com o Plano Plurianual. § 3º O Prefeito poderá enviar mensagem à Câmara Municipal, para propor modificação de qualquer dos projetos a que se refere este artigo, enquanto não tiver sido iniciada a votação, na comissão técnica, da parte cuja alteração é proposta.\"."
   }
 ]
