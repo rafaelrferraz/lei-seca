@@ -2968,5 +2968,113 @@
     "afirmativa": "[Art. 214] Continuam em vigor as normas da legislação ordinária compatíveis com o texto da Lei Orgânica do Município de Curitiba.",
     "gabarito": true,
     "explicacao": "Correta. O enunciado reproduz fielmente o art. 214: \"Art. 214 Continuam em vigor as normas da legislação ordinária compatíveis com o texto desta Lei Orgânica.\"."
+  },
+  {
+    "id": 331,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Compromisso de posse e revisão da Lei Orgânica",
+    "dispositivo": "[ADCT, Art. 1º e Art. 2º]",
+    "afirmativa": "[ADCT, Art. 1º e Art. 2º] O Prefeito e os Vereadores, no ato e na data da promulgação da Lei Orgânica, prestarão compromisso de mantê-la, defendê-la e cumpri-la, sendo que a revisão da Lei Orgânica será realizada após as revisões das Constituições Federal e Estadual.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente os arts. 1º e 2º do Ato das Disposições Transitórias: \"Art. 1º O Prefeito e os Vereadores, no ato e na data da promulgação desta Lei, prestarão compromisso de manter, defender e cumprir a Lei Orgânica do Município de Curitiba.\" e \"Art. 2º A revisão da Lei Orgânica será realizada após as revisões das Constituições Federal e Estadual.\"."
+  },
+  {
+    "id": 332,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Redução de remunerações em excesso",
+    "dispositivo": "[ADCT, Art. 3º]",
+    "afirmativa": "[ADCT, Art. 3º] Os vencimentos, remuneração, vantagens, adicionais e proventos de aposentadoria percebidos em desacordo com as Constituições Federal e Estadual e com a Lei Orgânica serão reduzidos aos limites legais, admitindo-se, porém, a invocação de direito adquirido para resguardar a percepção em excesso.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em admitir a invocação de direito adquirido, pois o art. 3º do ADCT a veda expressamente. Dispõe o art. 3º do Ato das Disposições Transitórias: \"Art. 3º Os vencimentos, a remuneração, as vantagens e adicionais, bem como os proventos de aposentadoria que estejam sendo percebidos em desacordo com as Constituições Federal e Estadual e com esta Lei Orgânica serão imediatamente reduzidos aos limites delas decorrentes, não se admitindo, neste caso, invocação de direito adquirido, ou percepção em excesso a qualquer título.\"."
+  },
+  {
+    "id": 333,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Liberação de FGTS no ingresso ao regime único",
+    "dispositivo": "[ADCT, Art. 4º]",
+    "afirmativa": "[ADCT, Art. 4º] Os órgãos de pessoal da administração direta, das autarquias e das fundações públicas são obrigados ao preenchimento da guia de liberação do Fundo de Garantia por Tempo de Serviço (FGTS), sob o código 01, relativamente aos servidores celetistas que ingressarem no regime único.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 4º do Ato das Disposições Transitórias: \"Art. 4º Os órgãos de pessoal da administração direta, das autarquias e fundações públicas são obrigados ao preenchimento da guia de liberação do Fundo de Garantia por Tempo de Serviço (FGTS), sob o código 01, relativamente aos servidores celetistas que ingressarem no regime único.\"."
+  },
+  {
+    "id": 334,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Identificação e delimitação de imóveis municipais",
+    "dispositivo": "[ADCT, Art. 5º]",
+    "afirmativa": "[ADCT, Art. 5º] O Município, no prazo máximo de dois anos a partir da promulgação da Lei Orgânica, adotará as medidas administrativas necessárias à identificação e delimitação de seus imóveis situados exclusivamente na área urbana, participando do processo a Comissão Técnica da Câmara Municipal.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em restringir a identificação e delimitação aos imóveis da área urbana, pois o art. 5º do ADCT inclui expressamente os imóveis da área rural. Dispõe o art. 5º do Ato das Disposições Transitórias: \"Art. 5º O Município, no prazo máximo de dois anos a partir da promulgação desta Lei, adotará as medidas administrativas necessárias à identificação e delimitação de seus imóveis, inclusive na área rural, participando do processo a Comissão Técnica da Câmara Municipal.\"."
+  },
+  {
+    "id": 335,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Limite transitório de despesa com pessoal",
+    "dispositivo": "[ADCT, Art. 6º, caput e parágrafo único]",
+    "afirmativa": "[ADCT, Art. 6º, caput e parágrafo único] Até a promulgação da lei complementar referida no art. 169 da Constituição Federal, o Município não poderá despender com pessoal mais de sessenta e cinco por cento das receitas correntes, devendo, caso exceda esse limite, retornar a ele reduzindo o percentual excedente à razão de um terço por ano.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está na fração anual de redução do excedente: o parágrafo único do art. 6º do ADCT prevê a redução à razão de um quinto por ano, e não de um terço. Dispõe o art. 6º do Ato das Disposições Transitórias: \"Art. 6º Até a promulgação da lei complementar referida no art. 169 da Constituição Federal, o Município não poderá despender, com pessoal, mais de sessenta e cinco por cento do valor das receitas correntes. Parágrafo Único - Caso a despesa de pessoal venha a exceder o limite previsto neste artigo, o Município deverá retornar àquele limite, reduzindo o percentual excedente a razão de um quinto por ano.\"."
+  },
+  {
+    "id": 336,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Serviços públicos delegados",
+    "dispositivo": "[ADCT, Art. 7º, caput e parágrafo único]",
+    "afirmativa": "[ADCT, Art. 7º, caput e parágrafo único] Os serviços públicos prestados por delegação continuarão regidos pelos respectivos atos de concessão ou permissão pelo prazo neles estabelecido ou até que ocorra causa de rescisão ou revogação; vencido o prazo sem que o Executivo tenha promovido nova licitação, o concessionário ou permissionário continuará prestando o serviço a título precário até que se promova a concorrência ou licitação.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 7º, caput e parágrafo único, do Ato das Disposições Transitórias: \"Art. 7º Os serviços públicos que vêm sendo prestados por delegação continuarão regidos pelos respectivos atos de concessão ou permissão, pelo prazo nestes estabelecidos ou até que ocorra causa que autorize a sua rescisão ou revogação. Parágrafo Único - Vencido o prazo do ato de delegação sem que o Poder Executivo tenha promovido nova concorrência ou licitação, o concessionário ou permissionário continuará prestando o serviço público a título precário, até que se promova a concorrência ou licitação, na forma da lei.\"."
+  },
+  {
+    "id": 337,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Recadastramento de entidades beneficentes",
+    "dispositivo": "[ADCT, Art. 8º]",
+    "afirmativa": "[ADCT, Art. 8º] Para o recebimento de recursos públicos, a partir de 1991, todas as entidades beneficentes serão submetidas a reexame e recadastramento para verificação de sua condição de utilidade pública ou benemerência, como exige a lei pertinente.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 8º do Ato das Disposições Transitórias: \"Art. 8º Para o recebimento de recursos públicos, a partir de 1991, todas as entidades beneficentes serão submetidas a reexame e recadastramento para verificação de sua condição de utilidade pública ou benemerência, como exige a lei pertinente.\"."
+  },
+  {
+    "id": 338,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Comissão de estudos da Câmara Municipal",
+    "dispositivo": "[ADCT, Art. 10, caput e parágrafo único]",
+    "afirmativa": "[ADCT, Art. 10, caput e parágrafo único] A Câmara Municipal criará, dentro de cento e oitenta dias contados da promulgação da Lei Orgânica, uma comissão para apresentar estudos sobre as implicações da nova Lei e anteprojetos de legislação complementar, podendo ouvir cidadãos de notórios conhecimentos.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no prazo para criação da comissão: o art. 10 do ADCT fixa o prazo de noventa dias, e não cento e oitenta dias. Dispõe o art. 10 do Ato das Disposições Transitórias: \"Art. 10 A Câmara Municipal criará, dentro de noventa dias contados da promulgação desta Lei, uma comissão para apresentar estudos sobre as implicações da nova Lei Orgânica e anteprojetos de legislação complementar. Parágrafo Único - A comissão de que trata este artigo ouvirá, solicitando pareceres, se julgar necessário, cidadãos de notórios conhecimentos pertinentes às matérias objeto dos estudos dela.\"."
+  },
+  {
+    "id": 339,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Recenseamento escolar e número de Vereadores",
+    "dispositivo": "[ADCT, Art. 11 e Art. 12]",
+    "afirmativa": "[ADCT, Art. 11 e Art. 12] O Município promoverá o recenseamento escolar no prazo de cento e oitenta dias contados da promulgação da Lei Orgânica, e o número de Vereadores na legislatura vigente à época da promulgação foi fixado em trinta e três, na forma da diplomação efetuada pela Justiça Eleitoral.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente os arts. 11 e 12 do Ato das Disposições Transitórias: \"Art. 11 O Município promoverá, no prazo de cento e oitenta dias contados da promulgação desta Lei, o recenseamento escolar.\" e \"Art. 12 O número de Vereadores na legislatura vigente será de trinta e três, na forma da diplomação efetuada pela Justiça Eleitoral.\"."
+  },
+  {
+    "id": 340,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Prazo de votação de leis e contagem de férias",
+    "dispositivo": "[ADCT, Art. 13 e Art. 14]",
+    "afirmativa": "[ADCT, Art. 13 e Art. 14] As leis previstas na Lei Orgânica sem prazo definido para sua elaboração devem ser votadas até o final da Sessão Legislativa de 1991, ficando vedada a contagem em dobro das férias mesmo para os servidores que tiverem cumprido o período aquisitivo até a data da entrada em vigor da Lei Orgânica.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em afirmar que ficou vedada a contagem em dobro das férias, pois o art. 14 do ADCT a garante expressamente aos servidores que tiverem cumprido o período aquisitivo até a data da entrada em vigor da Lei Orgânica. Dispõem os arts. 13 e 14 do Ato das Disposições Transitórias: \"Art. 13 As leis a que se refere esta Lei Orgânica sem prazo definido para sua elaboração, devem ser votadas até o final da Sessão Legislativa de 1991.\" e \"Art. 14 É garantida a contagem em dobro, relativamente às férias dos servidores que tiverem cumprido o período aquisitivo até a data da entrada em vigor desta Lei Orgânica.\"."
+  },
+  {
+    "id": 341,
+    "bloco": "Ato das Disposições Transitórias",
+    "tema": "Edição popular da Lei Orgânica",
+    "dispositivo": "[ADCT, Art. 15]",
+    "afirmativa": "[ADCT, Art. 15] O Município promoverá edição popular do texto da Lei Orgânica, com distribuição onerosa a preço de custo às escolas municipais, bibliotecas, universidades, órgãos públicos, sindicatos e associações.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em afirmar que a distribuição seria onerosa a preço de custo, pois o art. 15 do ADCT determina expressamente distribuição gratuita. Dispõe o art. 15 do Ato das Disposições Transitórias: \"Art. 15 O Município promoverá edição popular do texto da Lei Orgânica, com distribuição gratuita às escolas municipais, bibliotecas, universidades, demais órgãos e entidades públicas, sindicatos, associações e outras instituições.\"."
+  },
+  {
+    "id": 342,
+    "bloco": "Das Disposições Finais",
+    "tema": "Vigência da Lei Orgânica",
+    "dispositivo": "[Art. 215]",
+    "afirmativa": "[Art. 215] A Lei Orgânica do Município de Curitiba entra em vigor na data de sua publicação no órgão oficial do Município.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 215: \"Art. 215 Esta Lei Orgânica entra em vigor na data de sua publicação no órgão oficial do Município.\"."
   }
 ]
