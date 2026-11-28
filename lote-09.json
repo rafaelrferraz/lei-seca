@@ -1,0 +1,137 @@
+[
+  {
+    "id": 121,
+    "bloco": "Poder Executivo",
+    "tema": "Exercício do Poder Executivo",
+    "dispositivo": "[Art. 65]",
+    "afirmativa": "[Art. 65] O Poder Executivo é exercido pelo Prefeito, com o auxílio dos secretários municipais.",
+    "gabarito": true,
+    "explicacao": "Art. 65: 'O Poder Executivo é exercido pelo Prefeito, auxiliado pelos secretários municipais.'"
+  },
+  {
+    "id": 122,
+    "bloco": "Poder Executivo",
+    "tema": "Posse do Prefeito e do Vice-Prefeito",
+    "dispositivo": "[Art. 66, caput]",
+    "afirmativa": "[Art. 66, caput] O Prefeito e o Vice-Prefeito tomarão posse em sessão ordinária da Câmara Municipal.",
+    "gabarito": false,
+    "explicacao": "Art. 66, caput: 'O Prefeito e o Vice-Prefeito tomarão posse em sessão solene, na Câmara Municipal, especialmente convocada para este fim.' A posse exige sessão solene convocada para essa finalidade."
+  },
+  {
+    "id": 123,
+    "bloco": "Poder Executivo",
+    "tema": "Declaração de bens",
+    "dispositivo": "[Art. 66, § 1º]",
+    "afirmativa": "[Art. 66, § 1º] O Prefeito apresentará à Câmara Municipal declaração de seus bens ao prestar compromisso e ao deixar o cargo.",
+    "gabarito": true,
+    "explicacao": "Art. 66, § 1º: 'Ao prestar compromisso e ao deixar o cargo, o Prefeito apresentará declaração de seus bens à Câmara Municipal.'"
+  },
+  {
+    "id": 124,
+    "bloco": "Poder Executivo",
+    "tema": "Compromisso do Prefeito",
+    "dispositivo": "[Art. 66, § 2º]",
+    "afirmativa": "[Art. 66, § 2º] O compromisso do Prefeito inclui defender e cumprir a Constituição da República Federativa do Brasil, a Constituição do Estado do Paraná, a Lei Orgânica do Município de Curitiba e as demais leis.",
+    "gabarito": true,
+    "explicacao": "Art. 66, § 2º: 'PROMETO DEFENDER E CUMPRIR A CONSTITUIÇÃO DA REPÚBLICA FEDERATIVA DO BRASIL, A CONSTITUIÇÃO DO ESTADO DO PARANÁ, A LEI ORGÂNICA DO MUNICÍPIO DE CURITIBA E AS DEMAIS LEIS'."
+  },
+  {
+    "id": 125,
+    "bloco": "Poder Executivo",
+    "tema": "Vacância por falta de posse",
+    "dispositivo": "[Art. 66, § 3º]",
+    "afirmativa": "[Art. 66, § 3º] Decorridos dez dias da data fixada para a posse, será declarado vago o cargo que o Prefeito ou o Vice-Prefeito não tiver assumido, ainda que por motivo de força maior.",
+    "gabarito": false,
+    "explicacao": "Art. 66, § 3º: 'Se, decorridos dez dias da data fixada para a posse, o Prefeito ou o Vice-Prefeito, salvo motivo de força maior, não tiver assumido o cargo, este será declarado vago.' A força maior é ressalvada expressamente."
+  },
+  {
+    "id": 126,
+    "bloco": "Poder Executivo",
+    "tema": "Atribuições do Vice-Prefeito",
+    "dispositivo": "[Art. 67]",
+    "afirmativa": "[Art. 67] O Vice-Prefeito auxiliará o Prefeito em missões especiais sempre que convocado pelo Presidente da Câmara Municipal.",
+    "gabarito": false,
+    "explicacao": "Art. 67: 'O Vice-Prefeito, além de outras atribuições que lhe forem conferidas por lei, auxiliará o Prefeito, sempre que por ele for convocado para missões especiais.' A convocação prevista no artigo cabe ao Prefeito."
+  },
+  {
+    "id": 127,
+    "bloco": "Poder Executivo",
+    "tema": "Substituição e sucessão do Prefeito",
+    "dispositivo": "[Art. 68]",
+    "afirmativa": "[Art. 68] O Vice-Prefeito substitui o Prefeito em caso de impedimento e o sucede em caso de vaga.",
+    "gabarito": true,
+    "explicacao": "Art. 68: 'O Vice-Prefeito substituirá o Prefeito em caso de impedimento e sucedê-lo-á no de vaga.'"
+  },
+  {
+    "id": 128,
+    "bloco": "Poder Executivo",
+    "tema": "Ordem de chamamento",
+    "dispositivo": "[Art. 69, caput]",
+    "afirmativa": "[Art. 69, caput] Em caso de impedimento do Vice-Prefeito ou de vacância do cargo, o Presidente da Câmara Municipal precede o 1º e o 2º Vice-Presidentes da Câmara na ordem de chamamento ao exercício. Se os três estiverem impedidos, serão chamados os demais membros da Mesa da Câmara e, persistindo o impedimento, sucessivamente os Vereadores mais votados.",
+    "gabarito": true,
+    "explicacao": "Art. 69, caput: 'Em caso de impedimento do Vice-Prefeito ou de vacância do cargo, serão chamados ao exercício, respectivamente, o Presidente, o 1º Vice-Presidente e o 2º Vice-Presidente da Câmara Municipal, e, no caso de impedimento destes, serão chamados os demais membros da Mesa da Câmara, e, persistindo o impedimento, serão chamados, sucessivamente, os Vereadores mais votados.'"
+  },
+  {
+    "id": 129,
+    "bloco": "Poder Executivo",
+    "tema": "Recusa a assumir o cargo de Prefeito",
+    "dispositivo": "[Art. 69, parágrafo único]",
+    "afirmativa": "[Art. 69, parágrafo único] Se do exercício do cargo de Prefeito resultar incompatibilidade eleitoral e o Presidente da Câmara Municipal for candidato a outro cargo eletivo, ele deverá renunciar ao mandato de Vereador no prazo legal de desincompatibilização.",
+    "gabarito": false,
+    "explicacao": "Art. 69, parágrafo único: 'salvo se do exercício resultar incompatibilidade eleitoral, caso em que, sendo candidato a outro cargo eletivo, terá que renunciar ao cargo da Mesa da Câmara, no mesmo prazo fixado em lei para a desincompatibilização.' A renúncia prevista nessa hipótese recai sobre o cargo da Mesa da Câmara."
+  },
+  {
+    "id": 130,
+    "bloco": "Poder Executivo",
+    "tema": "Eleição por dupla vacância",
+    "dispositivo": "[Art. 70]",
+    "afirmativa": "[Art. 70] Ressalvada a vacância nos últimos dois anos do mandato, a nova eleição por vacância dos cargos de Prefeito e Vice-Prefeito ocorrerá noventa dias depois de aberta a primeira vaga.",
+    "gabarito": false,
+    "explicacao": "Art. 70: 'Vagando os cargos de Prefeito e Vice-Prefeito, proceder-se-á a nova eleição, na forma da lei, noventa dias depois de aberta a última vaga, devendo os eleitos completar o período de seus antecessores, exceto se a vacância ocorrer nos últimos dois anos do mandato.' O prazo é contado da abertura da última vaga."
+  },
+  {
+    "id": 131,
+    "bloco": "Poder Executivo",
+    "tema": "Autorização para ausência",
+    "dispositivo": "[Art. 71, caput]",
+    "afirmativa": "[Art. 71, caput] O Prefeito e o Vice-Prefeito precisam de autorização da Câmara Municipal para se ausentar do País ou do Município por período superior a quinze dias, sob pena de perda do cargo.",
+    "gabarito": true,
+    "explicacao": "Art. 71, caput: 'O Prefeito e o Vice-Prefeito não poderão, sem autorização da Câmara Municipal, ausentar-se do País ou do Município por período superior a 15 (quinze) dias, sob pena de perda do cargo.'"
+  },
+  {
+    "id": 132,
+    "bloco": "Poder Executivo",
+    "tema": "Comunicação de viagem",
+    "dispositivo": "[Art. 71, § 1º]",
+    "afirmativa": "[Art. 71, § 1º] O Prefeito e o Vice-Prefeito devem oficiar tempestivamente à Câmara Municipal, comunicando o destino, o prazo de duração e os objetivos da viagem.",
+    "gabarito": true,
+    "explicacao": "Art. 71, § 1º: 'Tempestivamente, o Prefeito e o Vice-Prefeito oficiarão à Câmara Municipal comunicando o destino, o prazo de duração e os objetivos de sua viagem'."
+  },
+  {
+    "id": 133,
+    "bloco": "Poder Executivo",
+    "tema": "Remuneração durante a ausência",
+    "dispositivo": "[Art. 71, § 2º, I e II]",
+    "afirmativa": "[Art. 71, § 2º, I e II] O inciso II permite ao Prefeito e ao Vice-Prefeito receber remuneração durante ausência superior a quinze dias com a simples comunicação prevista no § 1º, dispensada a licença da Câmara Municipal.",
+    "gabarito": false,
+    "explicacao": "Art. 71, § 2º, I e II: 'O Prefeito e o Vice-Prefeito terão direito a perceber remuneração quando:'; 'I - cumprida a exigência contida no § 1º.'; 'II - licenciados pela Câmara Municipal, quando o período de ausência ultrapassar 15 (quinze) dias;'. Para a ausência superior a quinze dias, o inciso II exige licença da Câmara Municipal."
+  },
+  {
+    "id": 134,
+    "bloco": "Poder Executivo",
+    "tema": "Remuneração por impedimento decorrente de doença",
+    "dispositivo": "[Art. 71, § 2º, III]",
+    "afirmativa": "[Art. 71, § 2º, III] O Prefeito e o Vice-Prefeito têm direito a perceber remuneração quando estiverem impossibilitados de exercer os respectivos cargos por motivo de doença devidamente comprovada.",
+    "gabarito": true,
+    "explicacao": "Art. 71, § 2º, III: 'O Prefeito e o Vice-Prefeito terão direito a perceber remuneração quando:'; 'III - impossibilitados para o exercício dos respectivos cargos por motivo de doença devidamente comprovada;'."
+  },
+  {
+    "id": 135,
+    "bloco": "Poder Executivo",
+    "tema": "Remuneração em serviço ou missão",
+    "dispositivo": "[Art. 71, § 2º, IV]",
+    "afirmativa": "[Art. 71, § 2º, IV] O Prefeito e o Vice-Prefeito têm direito à remuneração em missão de representação do Município, mas a hipótese do inciso IV exclui o afastamento a serviço do Município.",
+    "gabarito": false,
+    "explicacao": "Art. 71, § 2º, IV: 'O Prefeito e o Vice-Prefeito terão direito a perceber remuneração quando:'; 'IV - a serviço ou em missão de representação do Município.' O inciso IV prevê expressamente as duas hipóteses."
+  }
+]
