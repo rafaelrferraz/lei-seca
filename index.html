@@ -157,6 +157,49 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border)
     #statement { font-size: 17px; }
     .filters { grid-template-columns: 1fr; }
 }
+
+.ia-painel {
+    display: grid;
+    gap: 14px;
+}
+.ia-orcamento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.ia-orcamento progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--blue);
+}
+.ia-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+.ia-conteudo {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 12px;
+}
+.ia-conteudo p {
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+.ia-conteudo strong {
+    color: var(--blue);
+}
+#ia-status {
+    white-space: pre-wrap;
+}
+@media(max-width: 600px) {
+    .ia-orcamento {
+        grid-template-columns: 1fr;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -186,6 +229,39 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border)
         </label>
     </section>
 
+
+    <section class="panel ia-painel">
+        <div class="row">
+            <strong>Inteligência artificial</strong>
+            <button id="ia-atualizar">↻ Atualizar</button>
+        </div>
+
+        <label>Modelo de IA
+            <select id="ia-modelo">
+                <option value="gemini-3.5-flash-lite">
+                    Gemini 3.5 Flash Lite
+                </option>
+            </select>
+        </label>
+
+        <div class="ia-orcamento">
+            <div>
+                <span class="muted">Consumo diário estimado</span>
+                <div id="ia-diario">—</div>
+                <progress id="ia-barra-diaria"
+                          max="100" value="0"></progress>
+            </div>
+            <div>
+                <span class="muted">Consumo mensal estimado</span>
+                <div id="ia-mensal">—</div>
+                <progress id="ia-barra-mensal"
+                          max="100" value="0"></progress>
+            </div>
+        </div>
+
+        <span id="ia-por-modelo" class="muted"></span>
+    </section>
+
     <section class="stats">
         <div class="stat"><span>Questões</span><strong id="total">0</strong></div>
         <div class="stat"><span>Acertos</span><strong class="green" id="correct">0</strong></div>
@@ -211,6 +287,27 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border)
         <div id="feedback" hidden>
             <h3 id="result"></h3>
             <p id="explanation"></p>
+
+            <div class="ia-acoes">
+                <button id="ia-explicar" disabled>
+                    ✦ Explicar melhor
+                </button>
+                <button id="ia-variante" disabled>
+                    ✦ Gerar variante
+                </button>
+            </div>
+
+            <p id="ia-status"
+               class="muted"
+               aria-live="polite"></p>
+
+            <details>
+                <summary>
+                    Conteúdos salvos
+                    <span id="ia-total-salvos"></span>
+                </summary>
+                <div id="ia-salvos"></div>
+            </details>
         </div>
 
         <p class="muted" id="history"></p>
@@ -260,6 +357,7 @@ th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border)
 </main>
 
 <script src="sync.js"></script>
+<script src="ia.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const STORAGE = "lei-seca-progress-v1";
@@ -420,6 +518,7 @@ function render() {
     const q = queue[pos];
 
     $("feedback").hidden = true;
+    LeiSecaIA.selecionar(null, null);
     $("history").textContent = "";
 
     for (const id of ["yes", "no"]) {
@@ -529,6 +628,7 @@ function feedback(q, value) {
 
     $("result").className = correct ? "green" : "red";
     $("explanation").textContent = q.explicacao;
+    LeiSecaIA.selecionar(lawId, q);
 }
 
 function move(delta) {
@@ -695,6 +795,8 @@ document.addEventListener("keydown", e => {
     if (k === "enter" || k === "arrowright") move(1);
     if (k === "arrowleft") move(-1);
 });
+
+LeiSecaIA.conectar();
 
 init().then(async () => {
     try {
