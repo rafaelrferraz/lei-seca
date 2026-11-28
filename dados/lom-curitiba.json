@@ -133,5 +133,140 @@
     "afirmativa": "[Art. 9º, parágrafo único] O dia 29 de março constitui a data magna do Município de Curitiba.",
     "gabarito": true,
     "explicacao": "A afirmativa reproduz corretamente a data magna do Município definida no parágrafo único do art. 9º.\n\nRedação legal: \"Parágrafo Único - O dia 29 de março é a data magna de Curitiba.\""
+  },
+  {
+    "id": 16,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 10]",
+    "afirmativa": "[Art. 10] No exercício de sua autonomia, compete ao Município a organização, o governo, a administração e a legislação própria, entre outros meios, mediante edição da Lei Orgânica, eleição do Prefeito e dos Vereadores e nomeação do Vice-Prefeito pelo Chefe do Executivo.",
+    "gabarito": false,
+    "explicacao": "O inciso II do art. 10 prevê expressamente a eleição do Prefeito, do Vice-Prefeito e dos Vereadores, não havendo nomeação do Vice-Prefeito pelo Chefe do Executivo.\n\nRedação legal: \"Art. 10 Compete ao Município, no exercício de sua autonomia, a organização, o governo, a administração e a legislação própria, mediante: I - edição da Lei Orgânica. II - eleição do Prefeito, Vice-Prefeito e Vereadores. III - organização e execução dos serviços públicos locais. IV - edição das normas relativas às matérias de sua competência.\""
+  },
+  {
+    "id": 17,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, I e II]",
+    "afirmativa": "[Art. 11, I e II] Compete ao Município instituir e arrecadar os tributos de sua competência e aplicar suas rendas, sem prejuízo da obrigatoriedade de prestar contas e publicar balancetes nos prazos fixados em lei, bem como elaborar o Plano Plurianual, as Diretrizes Orçamentárias e o Orçamento Anual, estimando a receita e fixando a despesa.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente as competências tributárias, financeiras e orçamentárias previstas nos incisos I e II do art. 11.\n\nRedação legal: \"Art. 11 Compete ao Município prover a tudo quanto respeita ao seu interesse e ao bem-estar de sua população, cabendo-lhe, em especial: I - instituir e arrecadar os tributos de sua competência, bem como aplicar suas rendas, sem prejuízo da obrigatoriedade de prestar contas e publicar balancetes nos prazos fixados em lei. II - elaborar o Plano Plurianual, as Diretrizes Orçamentárias e o Orçamento Anual, estimando a receita e fixando a despesa.\""
+  },
+  {
+    "id": 18,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, III]",
+    "afirmativa": "[Art. 11, III] Compete ao Município organizar e prestar diretamente os serviços públicos de interesse local, incluído o transporte coletivo, podendo submetê-los ao regime de concessão, mediante licitação, ou de permissão, caso em que o procedimento licitatório é dispensado.",
+    "gabarito": false,
+    "explicacao": "Segundo o inciso III do art. 11, tanto a concessão quanto a permissão de serviços públicos de interesse local dependem de licitação.\n\nRedação legal: \"III - organizar e prestar diretamente, ou submeter ao regime de concessão ou permissão, mediante licitação, os serviços públicos de interesse local, incluindo o transporte coletivo, que tem caráter essencial.\""
+  },
+  {
+    "id": 19,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, IV e V]",
+    "afirmativa": "[Art. 11, IV e V] Compete ao Município manter programas de educação infantil e de ensino fundamental, bem como prestar serviços de atendimento à saúde da população, em ambos os casos com a cooperação técnica e financeira da União e do Estado.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde fielmente aos incisos IV e V do art. 11 quanto às competências municipais nas áreas de educação e saúde e à cooperação da União e do Estado.\n\nRedação legal: \"IV - manter, com a cooperação técnica e financeira da União e do Estado, programas de educação infantil e de ensino fundamental. V - prestar, com a cooperação técnica e financeira da União e do Estado, serviços de atendimento à saúde da população.\""
+  },
+  {
+    "id": 20,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, VI]",
+    "afirmativa": "[Art. 11, VI] Cabe ao Município, no provimento do seu interesse e do bem-estar de sua população, elaborar o Plano Diretor de Curitiba e o Plano de Metas do Governo Municipal.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz corretamente a competência prevista no inciso VI do art. 11.\n\nRedação legal: \"VI - elaborar o Plano Diretor de Curitiba e o Plano de Metas do Governo Municipal.\""
+  },
+  {
+    "id": 21,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, VII, a e b]",
+    "afirmativa": "[Art. 11, VII, a e b] No exercício do controle do uso e ocupação do solo quanto a estabelecimentos industriais, comerciais e de prestação de serviços, o Município pode conceder ou renovar autorização ou licença para construção ou funcionamento, bem como expedir a licença de ocupação ou \"habite-se\" previamente à vistoria de conclusão de obras, condicionada a verificação posterior.",
+    "gabarito": false,
+    "explicacao": "A alínea \"b\" do inciso VII do art. 11 determina que a licença de ocupação ou \"habite-se\" é concedida após a vistoria de conclusão de obras que ateste a conformidade com o projeto e o cumprimento das condições legais, e não previamente.\n\nRedação legal: \"VII - promover o adequado ordenamento territorial, mediante o controle do uso e ocupação do solo e o respeito às exigências ambientais, dispondo sobre parcelamento, zoneamento e edificações, fixando as limitações urbanísticas, podendo, quanto aos estabelecimentos e às atividades industriais, comerciais e de prestação de serviços: a) conceder ou renovar a autorização ou a licença, conforme o caso, para a sua construção ou funcionamento; b) conceder a licença de ocupação ou \\\"habite-se\\\", após a vistoria de conclusão de obras, que ateste a sua conformidade com o projeto e o cumprimento das condições especificadas em lei;\""
+  },
+  {
+    "id": 22,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, VII, c e d]",
+    "afirmativa": "[Art. 11, VII, c e d] Quanto aos estabelecimentos industriais, comerciais e de prestação de serviços, o Município pode revogar ou cassar licença de atividades prejudiciais à saúde, ao sossego ou danosas ao meio ambiente, bem como promover o fechamento dos que funcionem sem autorização, sendo-lhe defeso, contudo, determinar ou proceder à demolição de construção ou edificação.",
+    "gabarito": false,
+    "explicacao": "A alínea \"d\" do inciso VII do art. 11 autoriza expressamente o Município a interditar atividades e determinar ou proceder à demolição de construção ou edificação, nos casos e de acordo com a lei.\n\nRedação legal: \"c) revogar ou cassar a autorização ou a licença, conforme o caso, daquele cujas atividades se tornarem prejudiciais à saúde, à higiene, ao bem-estar, à recreação, ao sossego ou aos bons costumes, ou se mostrarem danosas ao meio ambiente; d) promover o fechamento daqueles que estejam funcionando sem autorização ou licença, ou depois de sua revogação, anulação ou cassação, podendo interditar atividades, determinar ou proceder a demolição de construção ou edificação, nos casos e de acordo com a lei.\""
+  },
+  {
+    "id": 23,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, VIII e IX]",
+    "afirmativa": "[Art. 11, VIII e IX] Compete ao Município prover a limpeza dos logradouros públicos e a gestão integrada dos resíduos sólidos, além de dispor sobre os serviços funerários, a administração dos cemitérios públicos e a fiscalização dos cemitérios particulares.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz com exatidão as competências municipais previstas nos incisos VIII e IX do art. 11.\n\nRedação legal: \"VIII - prover a limpeza dos logradouros públicos e a gestão integrada dos resíduos sólidos. IX - dispor sobre os serviços funerários, a administração dos cemitérios públicos e a fiscalização dos cemitérios particulares.\""
+  },
+  {
+    "id": 24,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, X e XI]",
+    "afirmativa": "[Art. 11, X e XI] Compete ao Município dispor sobre a apreensão, depósito e destino de animais e mercadorias apreendidas por transgressão da legislação municipal, bem como disciplinar a publicidade externa instalada em logradouros públicos, não alcançando aquela exibida em imóveis particulares mesmo quando visível da via pública ou em locais de acesso ao público.",
+    "gabarito": false,
+    "explicacao": "O inciso X do art. 11 abrange expressamente a publicidade ou propaganda em logradouros públicos ou visíveis destes, bem como em locais de acesso ao público.\n\nRedação legal: \"X - dispor sobre a publicidade externa, em especial sobre a exibição de cartazes e anúncios, ou quaisquer outros meios de publicidade ou propaganda em logradouros públicos ou visíveis destes, ou em locais de acesso ao público. XI - dispor sobre a apreensão, depósito e destino de animais e mercadorias apreendidas em decorrência de transgressão da legislação municipal.\""
+  },
+  {
+    "id": 25,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XII e XIII]",
+    "afirmativa": "[Art. 11, XII e XIII] Cabe ao Município promover a proteção ao meio ambiente e o controle da poluição ambiental, bem como preservar a ordem pública e dispor sobre espetáculos e diversões públicas.",
+    "gabarito": true,
+    "explicacao": "A afirmativa corresponde fielmente aos incisos XII e XIII do art. 11.\n\nRedação legal: \"XII - promover a proteção ao meio ambiente e o controle da poluição ambiental. XIII - preservar a ordem pública e dispor sobre espetáculos e diversões públicas.\""
+  },
+  {
+    "id": 26,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIV]",
+    "afirmativa": "[Art. 11, XIV] No disciplinamento da utilização dos logradouros públicos, compete ao Município regular os locais de estacionamento, os itinerários e pontos de parada do transporte coletivo, as áreas de silêncio, as obras nas vias e a acessibilidade, cabendo ao Estado definir a tonelagem máxima permitida para os serviços de carga e descarga.",
+    "gabarito": false,
+    "explicacao": "De acordo com a alínea \"d\" do inciso XIV do art. 11, compete ao próprio Município disciplinar os serviços de carga e descarga e a tonelagem máxima permitida.\n\nRedação legal: \"XIV - dispor sobre a utilização dos logradouros públicos, disciplinando: a) os locais de estacionamento; b) os itinerários e pontos de parada dos veículos de transporte coletivo; c) os limites e a sinalização das áreas de silêncio; d) os serviços de carga e descarga, e a tonelagem máxima permitida; e) a realização e a sinalização de obras e serviços nas vias e logradouros públicos, e; f) promovendo a acessibilidade.\""
+  },
+  {
+    "id": 27,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XV a XVIII]",
+    "afirmativa": "[Art. 11, XV a XVIII] Compete ao Município dispor sobre seus servidores, sobre seus bens e sobre o horário de funcionamento de estabelecimentos industriais, comerciais e de prestação de serviços, bem como disciplinar o trânsito local, aplicando penalidades e arrecadando multas de trânsito urbano nos termos da legislação estadual.",
+    "gabarito": false,
+    "explicacao": "O inciso XV do art. 11 estabelece que a disciplina do trânsito local, a aplicação de penalidades e a arrecadação de multas ocorrem nos termos da legislação federal, e não da legislação estadual.\n\nRedação legal: \"XV - disciplinar o trânsito local, sinalizando as vias urbanas e estradas municipais, aplicar penalidades e promover a arrecadação de multas, especialmente as relativas ao trânsito urbano, nos termos da legislação federal. XVI - dispor sobre a aquisição, a administração, a utilização e a alienação de bens do Município. XVII - dispor sobre os seus servidores. XVIII - dispor sobre as atividades urbanas, fixando o horário de funcionamento dos estabelecimentos industriais, comerciais e de prestação de serviços.\""
+  },
+  {
+    "id": 28,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIX e XX]",
+    "afirmativa": "[Art. 11, XIX e XX] Compete ao Município estabelecer e manter atualizado um Sistema de Informações físicas, territoriais, sociais e econômicas, com a finalidade de acompanhar o desenvolvimento e as transformações da Cidade, além de dispor sobre o comércio ambulante, feiras e exposições em geral.",
+    "gabarito": true,
+    "explicacao": "A afirmativa reproduz com exatidão as competências municipais dos incisos XIX e XX do art. 11.\n\nRedação legal: \"XIX - estabelecer e manter atualizado um Sistema de Informações físicas, territoriais, sociais e econômicas, tendo por finalidade o acompanhamento do desenvolvimento e das transformações da Cidade. XX - dispor sobre o comércio ambulante, feiras e exposições em geral.\""
+  },
+  {
+    "id": 29,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XXI e XXII]",
+    "afirmativa": "[Art. 11, XXI e XXII] Compete ao Município desapropriar bens por necessidade, utilidade pública ou interesse social, bem como estabelecer servidões administrativas e usar a propriedade particular em casos de perigo iminente ou calamidade pública, assegurada indenização prévia independentemente da ocorrência de dano.",
+    "gabarito": false,
+    "explicacao": "Nos termos do inciso XXII do art. 11, no uso da propriedade particular em casos de perigo iminente ou calamidade pública, a indenização assegurada é ulterior, e somente ocorre se houver dano.\n\nRedação legal: \"XXI - desapropriar bens por necessidade, utilidade pública ou por interesse social. XXII - estabelecer servidões administrativas e usar a propriedade particular nos casos de perigo iminente ou calamidade pública, assegurada indenização ulterior, ocorrendo dano.\""
+  },
+  {
+    "id": 30,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XXIII a XXVI]",
+    "afirmativa": "[Art. 11, XXIII a XXVI] Cabe ao Município instituir por lei e aplicar penalidades por infrações de suas leis e regulamentos, manter a guarda municipal, exercer o poder de polícia no que for de seu peculiar interesse e criar, organizar, suprimir ou modificar o nome de bairros mediante consulta à população e observada a legislação.",
+    "gabarito": true,
+    "explicacao": "A afirmativa sintetiza fielmente as competências dispostas nos incisos XXIII a XXVI do art. 11.\n\nRedação legal: \"XXIII - instituir, por lei, e aplicar as penalidades por infrações das suas leis e regulamentos. XXIV - manter a guarda municipal, como instrumento de preservação de ordem pública e para a proteção de bens, serviços e instalações, conforme dispõem a Constituição Federal e a legislação pertinente. XXV - exercer o poder de polícia em tudo o que for de seu peculiar interesse. XXVI - criar, organizar e suprimir bairros e modificar-lhes o nome mediante consulta à população e observada a legislação.\""
   }
 ]
