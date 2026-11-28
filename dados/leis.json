@@ -5,5 +5,12 @@
     "sigla": "LRF",
     "categoria": "Direito Financeiro",
     "arquivo": "dados/lrf.json"
+  },
+  {
+    "id": "lom",
+    "nome": "Lei Orgânica do Município de Curitiba",
+    "sigla": "LOM",
+    "categoria": "Direito Constitucional Municipal",
+    "arquivo": "dados/lom.json"
   }
 ]
