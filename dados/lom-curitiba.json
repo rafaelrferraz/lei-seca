@@ -2293,5 +2293,140 @@
     "afirmativa": "[Art. 129, §§ 2º e 3º] As emendas ao projeto de Lei de Diretrizes Orçamentárias não podem ser aprovadas quando incompatíveis com o Plano Plurianual, e o Prefeito poderá enviar mensagem à Câmara Municipal para propor modificação de qualquer dos projetos orçamentários enquanto não tiver sido iniciada a votação, em Plenário, da parte cuja alteração é proposta.",
     "gabarito": false,
     "explicacao": "Incorreta. O erro está no momento-limite para o Prefeito propor modificação: a Lei Orgânica fixa como limite o início da votação na comissão técnica, e não em Plenário. Dispõe o art. 129, §§ 2º e 3º: \"§ 2º As emendas ao projeto de Lei de Diretrizes Orçamentárias não poderão ser aprovadas, quando incompatíveis com o Plano Plurianual. § 3º O Prefeito poderá enviar mensagem à Câmara Municipal, para propor modificação de qualquer dos projetos a que se refere este artigo, enquanto não tiver sido iniciada a votação, na comissão técnica, da parte cuja alteração é proposta.\"."
+  },
+  {
+    "id": 256,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Processo legislativo orçamentário e recursos sem despesa",
+    "dispositivo": "[Art. 130 e Art. 131]",
+    "afirmativa": "[Art. 130 e Art. 131] Aplicam-se aos projetos do Plano Plurianual, das Diretrizes Orçamentárias, dos Orçamentos Anuais e de créditos adicionais, no que não contrariar o capítulo orçamentário, as demais normas relativas ao processo legislativo; ademais, os recursos que ficarem sem despesas correspondentes em decorrência de veto, emenda ou rejeição do projeto de Lei dos Orçamentos Anuais poderão ser utilizados mediante créditos especiais ou suplementares, com prévia e específica autorização do Poder Legislativo.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente os arts. 130 e 131 (ambos com redação da ELO nº 15/2011): \"Art. 130 Aplicam-se aos projetos mencionados no art. 125 e aos destinados a abertura de créditos adicionais, no que não contrariar o disposto neste capítulo, as demais normas relativas ao processo legislativo.\" e \"Art. 131 Os recursos que, em decorrência de veto, emenda ou rejeição do projeto de Lei dos Orçamentos Anuais, ficarem sem despesas correspondentes poderão ser utilizados, conforme o caso, mediante créditos especiais ou suplementares, com prévia e específica autorização do Poder Legislativo.\"."
+  },
+  {
+    "id": 257,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Vedações orçamentárias",
+    "dispositivo": "[Art. 132, caput e incisos I a IV]",
+    "afirmativa": "[Art. 132, caput e incisos I a IV] São vedados o início de programas ou projetos não incluídos na Lei dos Orçamentos Anuais, a realização de despesas que excedam os créditos orçamentários ou adicionais, a vinculação de receita de impostos ressalvadas as previsões constitucionais, bem como a realização de operações de crédito que excedam o montante das despesas de capital, ressalvadas as autorizadas mediante créditos suplementares ou especiais com finalidade precisa aprovados pelo Poder Legislativo por maioria simples.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no quórum exigido para a ressalva do inciso III: a Lei Orgânica exige aprovação por maioria absoluta do Poder Legislativo, e não por maioria simples. Dispõe o art. 132, caput e incisos I a IV (redação da ELO nº 15/2011): \"Art. 132 São vedados: I - o início de programas ou projetos não incluídos na Lei dos Orçamentos Anuais. II - a realização de despesas ou a assunção de obrigações diretas que excedam os créditos orçamentários ou adicionais. III - a realização de operações de crédito que excedam o montante das despesas de capital, com ressalva das autorizadas mediante créditos suplementares ou especiais, com finalidade precisa, aprovados pelo Poder Legislativo, por maioria absoluta. IV - a vinculação de receita de impostos a órgão, fundo ou despesa, ressalvadas as vinculações previstas na Constituição Federal.\"."
+  },
+  {
+    "id": 258,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Vedações orçamentárias",
+    "dispositivo": "[Art. 132, incisos V a IX]",
+    "afirmativa": "[Art. 132, incisos V a IX] É vedada a abertura de crédito suplementar ou especial sem prévia autorização legislativa e indicação dos recursos correspondentes, a transposição, o remanejamento ou a transferência de recursos de uma categoria de programação para outra ou de um órgão para outro sem prévia autorização legislativa, a concessão ou utilização de créditos ilimitados, a utilização sem autorização legislativa específica de recursos dos orçamentos fiscal e da seguridade social para cobrir déficit de empresas, fundações e fundos, e a instituição de fundo sem prévia autorização legislativa.",
+    "gabarito": true,
+    "explicacao": "Correta. Todas as cinco vedações constam literalmente no art. 132, incisos V a IX (inciso VIII com redação da ELO nº 15/2011): \"V - a abertura de crédito suplementar ou especial, sem prévia autorização legislativa e sem indicação dos recursos correspondentes. VI - a transposição, o remanejamento ou a transferência de recursos de uma categoria de programação para outra ou de um órgão para outro, sem prévia autorização legislativa. VII - a concessão ou utilização de créditos ilimitados. VIII - a utilização, sem autorização legislativa específica, de recursos dos orçamentos fiscal e da seguridade social para suprir necessidade ou cobrir déficit de empresas, fundações e fundos. IX - a instituição de fundo sem prévia autorização legislativa.\"."
+  },
+  {
+    "id": 259,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Investimentos plurianuais",
+    "dispositivo": "[Art. 132, parágrafo único]",
+    "afirmativa": "[Art. 132, parágrafo único] Nenhum investimento cuja execução ultrapasse um exercício financeiro poderá ser iniciado sem prévia inclusão na Lei de Diretrizes Orçamentárias, ou sem lei que autorize a sua inclusão, sob pena de crime de responsabilidade.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no instrumento orçamentário exigido: a Lei Orgânica exige prévia inclusão no Plano Plurianual (PPA), e não na Lei de Diretrizes Orçamentárias. Dispõe o art. 132, parágrafo único (redação da ELO nº 15/2011): \"Parágrafo Único - Nenhum investimento cuja execução ultrapasse um exercício financeiro poderá ser iniciado sem prévia inclusão no Plano Plurianual, ou sem lei que autorize a sua inclusão, sob pena de crime de responsabilidade.\"."
+  },
+  {
+    "id": 260,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Créditos especiais e extraordinários",
+    "dispositivo": "[Art. 133, caput e parágrafo único]",
+    "afirmativa": "[Art. 133, caput e parágrafo único] Os créditos especiais e extraordinários terão vigência no exercício financeiro em que forem autorizados, salvo se o ato de autorização for promulgado nos últimos seis meses daquele exercício, caso em que serão reabertos nos limites de seus saldos e incorporados ao orçamento do exercício subsequente, sendo o crédito extraordinário admitido apenas para despesas imprevistas e urgentes, como as decorrentes de guerra, comoção interna ou calamidade pública.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no prazo para reabertura no exercício subsequente: a Lei Orgânica prevê os últimos quatro meses do exercício, e não seis meses. Conforme o art. 133, caput (redação da ELO nº 15/2011) e parágrafo único: \"Art. 133 Os créditos especiais e extraordinários terão vigência no exercício financeiro em que forem autorizados, salvo se o ato de autorização for promulgado nos últimos quatro meses daquele exercício, caso em que, reabertos nos limites de seus saldos, serão incorporados ao orçamento do exercício financeiro subsequente. Parágrafo Único - A abertura de crédito extraordinário somente será admitida para atender às despesas imprevistas e urgentes, como as decorrentes de guerra, comoção interna ou calamidade pública.\"."
+  },
+  {
+    "id": 261,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Repasse de duodécimos ao Legislativo",
+    "dispositivo": "[Art. 134]",
+    "afirmativa": "[Art. 134] Os recursos correspondentes às dotações orçamentárias, compreendidos os créditos suplementares e especiais, destinados ao Poder Legislativo, ser-lhe-ão entregues até o dia vinte de cada mês.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 134 (redação da ELO nº 15/2011): \"Art. 134 Os recursos correspondentes às dotações orçamentárias, compreendidos os créditos suplementares e especiais, destinados ao Poder Legislativo, ser-lhe-ão entregues até o dia vinte de cada mês.\"."
+  },
+  {
+    "id": 262,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Despesa com pessoal",
+    "dispositivo": "[Art. 135, caput, parágrafo único e incisos I e II]",
+    "afirmativa": "[Art. 135, caput, parágrafo único e incisos I e II] A despesa com pessoal ativo e inativo do Município não poderá exceder os limites estabelecidos em lei complementar federal, e a concessão de qualquer vantagem, aumento de remuneração, criação de cargos ou admissão de pessoal só poderá ser feita se houver prévia dotação orçamentária suficiente e autorização específica na Lei de Diretrizes Orçamentárias, exigência esta aplicável inclusive às empresas públicas e às sociedades de economia mista.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em estender a exigência de autorização específica na Lei de Diretrizes Orçamentárias às empresas públicas e às sociedades de economia mista, pois o inciso II as ressalva expressamente. Dispõe o art. 135, caput e parágrafo único (redação da ELO nº 15/2011): \"Art. 135 A despesa com o pessoal ativo e inativo do Município não poderá exceder os limites estabelecidos em lei complementar federal. Parágrafo Único - A concessão de qualquer vantagem ou aumento de remuneração, a criação de cargos, empregos e funções ou alteração de estrutura de carreiras, bem como a admissão de pessoal, a qualquer título, pelos órgãos e entidades da administração direta ou indireta, mantidas pelo Município, só poderão ser feitas se: I - houver prévia dotação orçamentária suficiente para atender às projeções de despesa de pessoal e aos acréscimos dela decorrentes. II - houver autorização específica na Lei de Diretrizes Orçamentárias, ressalvadas as empresas públicas e as sociedades de economia mista.\"."
+  },
+  {
+    "id": 263,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Transparência fiscal",
+    "dispositivo": "[Art. 136]",
+    "afirmativa": "[Art. 136] O Poder Executivo e o Poder Legislativo, na forma da legislação complementar federal e nos prazos legais, publicarão no órgão oficial do Município e em meio eletrônico nos respectivos sítios na internet os relatórios resumidos de execução orçamentária e os relatórios de gestão fiscal.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz fielmente o art. 136 (redação da ELO nº 15/2011): \"Art. 136 O Poder Executivo e o Poder Legislativo, na forma da legislação complementar federal e nos prazos legais, publicarão no órgão oficial do Município e em meio eletrônico nos respectivos sítios na internet os relatórios resumidos de execução orçamentária e os relatórios de gestão fiscal.\"."
+  },
+  {
+    "id": 264,
+    "bloco": "Da Tributação e dos Orçamentos",
+    "tema": "Divulgação de arrecadação tributária",
+    "dispositivo": "[Art. 137]",
+    "afirmativa": "[Art. 137] O Município divulgará no Órgão de Imprensa Oficial do Município e em meio eletrônico no sítio da internet, até o décimo dia útil do mês subsequente ao da arrecadação, os montantes de cada um dos tributos arrecadados e os recursos recebidos das outras entidades públicas.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no prazo de divulgação: a Lei Orgânica estabelece até o último dia do mês subsequente ao da arrecadação, e não até o décimo dia útil. Conforme o art. 137 (redação da ELO nº 15/2011): \"Art. 137 O Município divulgará no Órgão de Imprensa Oficial do Município e em meio eletrônico no sítio da internet, até o último dia do mês subsequente ao da arrecadação, os montantes de cada um dos tributos arrecadados e os recursos recebidos das outras entidades públicas.\"."
+  },
+  {
+    "id": 265,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Atuação normativa e reguladora do Município",
+    "dispositivo": "[Art. 138]",
+    "afirmativa": "[Art. 138] Como agente normativo e regulador da atividade econômica, o Município exercerá, na forma da lei, as funções de fiscalização, incentivo e planejamento, sendo este determinante para o setor público e indicativo para o setor privado.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 138: \"Art. 138 Como agente normativo e regulador da atividade econômica, o Município exercerá, na forma da lei, as funções de fiscalização, incentivo e planejamento, sendo este determinante para o setor público e indicativo para o setor privado.\"."
+  },
+  {
+    "id": 266,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Princípios da ordem econômica",
+    "dispositivo": "[Art. 139, caput e parágrafo único]",
+    "afirmativa": "[Art. 139, caput e parágrafo único] A ordem econômica, fundada na valorização do trabalho humano e na livre iniciativa, observa entre seus princípios a defesa do meio ambiente mediante tratamento diferenciado conforme o impacto ambiental dos produtos e serviços e o tratamento favorecido para empresas de pequeno porte constituídas sob as leis brasileiras com sede e administração no País, cabendo ao Município, no exercício do poder de polícia, impor restrições e sanções às atividades que se opuserem a tais princípios.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reflete com fidelidade o art. 139, caput (redação da ELO nº 15/2011) e parágrafo único: \"Art. 139 A ordem econômica, fundada na valorização do trabalho humano e na livre iniciativa, tem por fim assegurar a todos existência digna, conforme os ditames da justiça social, observados os princípios da soberania nacional, da propriedade privada, da função social da propriedade, da livre concorrência, da defesa do consumidor, da defesa do meio ambiente, mediante tratamento diferenciado conforme o impacto ambiental dos produtos e serviços e de seus processos de elaboração e prestação; da redução das desigualdades regionais e sociais; da busca do pleno emprego; e do tratamento favorecido para as empresas de pequeno porte constituídas sob as leis brasileiras e que tenham sua sede e administração no País. Parágrafo Único - O Município, no exercício do seu poder de polícia relativo às atividades que, em algum aspecto, dependam da sua regulamentação e fiscalização, imporá restrições, instituindo sanções àquelas que, em seu exercício, se opuserem ou se tornarem contrárias aos princípios previstos neste artigo.\"."
+  },
+  {
+    "id": 267,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Cooperativismo e trabalho em espaços públicos",
+    "dispositivo": "[Art. 140 e Art. 141]",
+    "afirmativa": "[Art. 140 e Art. 141] A lei apoiará o cooperativismo e outras formas de associativismo, e é assegurado o exercício de atividades aos vendedores ambulantes e artesãos nos espaços públicos disponíveis, em conformidade com a lei e o regulamento.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente os arts. 140 e 141: \"Art. 140 A lei apoiará o cooperativismo e outras formas de associativismo.\" e \"Art. 141 É assegurado o exercício de atividades aos vendedores ambulantes e artesãos nos espaços públicos disponíveis, em conformidade com a lei e o regulamento.\"."
+  },
+  {
+    "id": 268,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Microempresas e empresas de pequeno porte",
+    "dispositivo": "[Art. 142]",
+    "afirmativa": "[Art. 142] A microempresa e a empresa de pequeno porte receberão do Município tratamento jurídico diferenciado, visando ao incentivo de sua criação pela simplificação de suas obrigações administrativas e tributárias, podendo estas ser reduzidas ou eliminadas por decreto do Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no instrumento normativo: a redução ou eliminação das obrigações administrativas e tributárias depende de lei, e não de decreto do Poder Executivo. Dispõe o art. 142: \"Art. 142 A microempresa e a de pequeno porte, assim definidas em lei, receberão do Município tratamento jurídico diferenciado, visando ao incentivo de sua criação, pela simplificação de suas obrigações administrativas e tributárias, podendo estas ser reduzidas ou eliminadas por lei.\"."
+  },
+  {
+    "id": 269,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Exploração de atividade econômica pelo Município",
+    "dispositivo": "[Art. 143]",
+    "afirmativa": "[Art. 143] É vedado ao Município explorar atividade econômica, ainda que em caso de relevante interesse coletivo e por meio de empresa pública ou sociedade de economia mista.",
+    "gabarito": false,
+    "explicacao": "Incorreta. Ao contrário do afirmado, a Lei Orgânica autoriza expressamente o Município a explorar atividade econômica em caso de relevante interesse coletivo. Estabelece o art. 143: \"Art. 143 O Município poderá, em caso de relevante interesse coletivo, por meio de empresa pública, sociedade de economia mista ou outra entidade, explorar atividade econômica, nos termos da lei.\"."
+  },
+  {
+    "id": 270,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Incentivo ao turismo",
+    "dispositivo": "[Art. 144]",
+    "afirmativa": "[Art. 144] O Município promoverá e incentivará o turismo como fator de desenvolvimento econômico e social.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 144: \"Art. 144 O Município promoverá e incentivará o turismo como fator de desenvolvimento econômico e social.\"."
   }
 ]
