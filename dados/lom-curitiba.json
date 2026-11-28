@@ -2563,5 +2563,140 @@
     "afirmativa": "[Art. 159, caput e §§ 1º e 2º] O Município manterá um Fundo de Saúde acompanhado e fiscalizado pelo Conselho Municipal de Saúde, cujo volume de recursos será definido na Lei Orçamentária observado o piso constitucional, admitindo-se a destinação de subvenções a instituições privadas com fins lucrativos mediante convênio.",
     "gabarito": false,
     "explicacao": "Incorreta. O erro está em admitir a destinação de subvenções a instituições privadas com fins lucrativos, pois o § 2º do art. 159 a proíbe expressamente. Conforme o art. 159, caput e §§ 1º e 2º (caput e § 1º com redação da ELO nº 15/2011): \"Art. 159 O Município manterá um Fundo de Saúde, regulamentado na forma da lei, que será acompanhado e fiscalizado pelo Conselho Municipal de Saúde e financiado com recursos orçamentários da seguridade social da União, do Estado e do Município, além de outras fontes. § 1º O volume de recursos destinados ao Fundo de Saúde será definido na Lei Orçamentária, observado o piso constitucional aprovado. § 2º É vedada a destinação de recursos auxílio ou subvenção a instituições privadas com fins lucrativos.\"."
+  },
+  {
+    "id": 286,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Participação privada complementar no SUS",
+    "dispositivo": "[Art. 160]",
+    "afirmativa": "[Art. 160] As instituições privadas poderão participar, de forma complementar, do Sistema Único de Saúde, mediante contrato de direito público ou convênio, tendo preferência as entidades filantrópicas e as sem fins lucrativos, podendo a lei conceder isenções condicionadas a objetivas contrapartidas em comprovado benefício aos usuários do SUS.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente o art. 160 (redação da ELO nº 15/2011): \"Art. 160 As instituições privadas poderão participar, de forma complementar, do Sistema Único de Saúde, mediante contrato de direito público ou convênio, tendo preferência as entidades filantrópicas e as sem fins lucrativos, podendo a lei conceder isenções condicionadas a objetivas contrapartidas, em comprovado benefício aos usuários do SUS.\"."
+  },
+  {
+    "id": 287,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Instâncias colegiadas da saúde",
+    "dispositivo": "[Art. 161]",
+    "afirmativa": "[Art. 161] A lei manterá, no âmbito do Município, duas instâncias colegiadas de caráter meramente consultivo: a Conferência Municipal de Saúde e o Conselho Municipal de Saúde.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está na natureza jurídica das instâncias colegiadas: a Lei Orgânica atribui-lhes caráter deliberativo, e não meramente consultivo. Dispõe o art. 161 (redação da ELO nº 15/2011): \"Art. 161 A lei manterá, no âmbito do Município, duas instâncias colegiadas de caráter deliberativo: a Conferência Municipal de Saúde e o Conselho Municipal de Saúde.\"."
+  },
+  {
+    "id": 288,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Objetivos da assistência social",
+    "dispositivo": "[Art. 162, caput e incisos I a IV]",
+    "afirmativa": "[Art. 162, caput e incisos I a IV] A assistência social será prestada a quem dela necessitar, independentemente de contribuição à seguridade social, tendo por objetivos a proteção à família, à infância, à adolescência e à velhice, o amparo às crianças e aos adolescentes carentes, a promoção da integração ao mercado de trabalho e a reabilitação, habilitação e amparo às pessoas com deficiência e sua inclusão social à vida comunitária.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz fielmente o art. 162, caput e incisos I a IV (caput e incisos I e IV com redação da ELO nº 15/2011): \"Art. 162 A assistência social será prestada a quem dela necessitar, independentemente de contribuição à seguridade social, e tem por objetivo: I - a proteção à família, à infância, à adolescência e à velhice. II - o amparo às crianças e aos adolescentes carentes. III - a promoção da integração ao mercado de trabalho. IV - a reabilitação, a habilitação e o amparo às pessoas com deficiência e sua inclusão social à vida comunitária.\"."
+  },
+  {
+    "id": 289,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Custeio e princípios da assistência social",
+    "dispositivo": "[Art. 163, caput e incisos I e II]",
+    "afirmativa": "[Art. 163, caput e incisos I e II] As ações na área social serão custeadas na forma do art. 195 da Constituição Federal e organizadas com base na coordenação e execução dos programas de sua esfera pelo Município e na participação da população restrita à formulação das políticas, não abrangendo o controle das ações.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em restringir a participação da população à formulação das políticas, excluindo o controle das ações, pois o inciso II assegura expressamente ambos. Conforme o art. 163, caput e incisos I e II (inciso II com redação da ELO nº 15/2011): \"Art. 163 As ações na área social serão custeadas na forma do art. 195 da Constituição Federal e organizadas com base nos seguintes princípios: I - coordenação e execução dos programas de sua esfera pelo Município. II - participação da população na formulação das políticas e no controle das ações.\"."
+  },
+  {
+    "id": 290,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Política de abastecimento e segurança alimentar",
+    "dispositivo": "[Art. 164, caput, incisos I a VII e §§ 1º e 2º]",
+    "afirmativa": "[Art. 164, caput, incisos I a VII e §§ 1º e 2º] A política municipal do abastecimento objetiva promover a segurança alimentar e nutricional mediante medidas como educação alimentar, incentivo à produção de hortaliças e plantas medicinais e viabilização de alimentação em situações emergenciais, sendo garantida por ações integradas entre órgãos públicos e sociedade civil referendadas pelo Conselho Municipal de Segurança Alimentar de Curitiba, ao qual o Município garantirá autonomia financeira.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado sintetiza fielmente o art. 164, caput, incisos I a VII e §§ 1º e 2º (redação da ELO nº 15/2011): \"Art. 164 A política municipal do abastecimento terá como objetivo a promoção da segurança alimentar e nutricional à população (...)\", \"§ 1º A promoção da segurança alimentar e nutricional será garantida por ações desenvolvidas de forma integrada entre órgãos públicos e sociedade civil organizada referendadas pelo Conselho Municipal de Segurança Alimentar de Curitiba.\" e \"§ 2º O Município garantirá autonomia financeira ao Conselho Municipal de Segurança Alimentar de Curitiba.\"."
+  },
+  {
+    "id": 291,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Conselho Municipal de Defesa do Consumidor",
+    "dispositivo": "[Art. 165]",
+    "afirmativa": "[Art. 165] O Município criará o Conselho Municipal de Defesa do Consumidor, cujas atribuições e composição serão estabelecidas por decreto do Poder Executivo.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no instrumento normativo exigido: as atribuições e a composição do Conselho Municipal de Defesa do Consumidor devem ser estabelecidas por lei, e não por decreto. Dispõe o art. 165: \"Art. 165 O Município criará o Conselho Municipal de Defesa do Consumidor, com atribuições e composição que a lei estabelecer.\"."
+  },
+  {
+    "id": 292,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Saneamento básico",
+    "dispositivo": "[Art. 166]",
+    "afirmativa": "[Art. 166] O Município, juntamente com o Estado ou a União, é responsável pela execução e fiscalização da operação dos serviços de abastecimento de água potável, esgotamento sanitário, limpeza urbana e manejo de resíduos sólidos, drenagem urbana e manejo de águas pluviais incluídos no saneamento básico.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 166 (redação da ELO nº 15/2011): \"Art. 166 O Município, juntamente com o Estado ou a União, é responsável pela execução e fiscalização da operação dos serviços de abastecimento de água potável, esgotamento sanitário, limpeza urbana e manejo de resíduos sólidos, drenagem urbana e manejo de águas pluviais incluídos no saneamento básico.\"."
+  },
+  {
+    "id": 293,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Programa anual de saneamento básico",
+    "dispositivo": "[Art. 167, caput e parágrafo único]",
+    "afirmativa": "[Art. 167, caput e parágrafo único] Será elaborado programa quadrienal de saneamento básico, de responsabilidade do Poder Público Municipal com auxílio do Estado e da União, abrangendo o abastecimento de água, o esgotamento sanitário e o manejo de águas pluviais visando à melhoria da salubridade ambiental.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está na periodicidade do programa: a Lei Orgânica determina a elaboração de programa anual de saneamento básico, e não quadrienal. Estabelece o art. 167, caput e parágrafo único (redação da ELO nº 15/2011): \"Art. 167 Será elaborado programa anual de saneamento básico, de responsabilidade do Poder Público Municipal, com auxílio do Estado e da União com metas e dotações orçamentárias para a solução dos problemas decorrentes da falta de saneamento básico. Parágrafo Único - O programa anual de saneamento básico deve abranger o abastecimento de água, o esgotamento sanitário e o manejo de águas pluviais visando a melhoria da salubridade ambiental.\"."
+  },
+  {
+    "id": 294,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Manejo de resíduos sólidos",
+    "dispositivo": "[Art. 168]",
+    "afirmativa": "[Art. 168] O Poder Público Municipal organizará o serviço de manejo dos resíduos sólidos, implantando o Plano Municipal de Gestão Integrada de Resíduos Sólidos, contendo a origem, o volume, a caracterização dos resíduos e as formas de destinação e disposição final adotadas.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 168 (redação da ELO nº 15/2011): \"Art. 168 O Poder Público Municipal organizará o serviço de manejo dos resíduos sólidos, implantando o Plano Municipal de Gestão Integrada de Resíduos Sólidos, contendo a origem, o volume, a caracterização dos resíduos e as formas de destinação e disposição final adotadas.\"."
+  },
+  {
+    "id": 295,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Política habitacional",
+    "dispositivo": "[Art. 169, caput e incisos I a V]",
+    "afirmativa": "[Art. 169, caput e incisos I a V] A política habitacional do Município, integrada à da União e à do Estado, observará os princípios de ofertas de lotes urbanizados, estímulos e incentivos à formação de cooperativas populares de habitação, atendimento prioritário à família carente, programas habitacionais pelo sistema de mutirão e autoconstrução, e atendimento prioritário à pessoa com deficiência e em risco de vulnerabilidade social.",
+    "gabarito": true,
+    "explicacao": "Correta. Todos os cinco princípios constam expressamente no art. 169, caput e incisos I a V (inciso V com redação da ELO nº 15/2011): \"Art. 169 A política habitacional do Município, integrada a da União e a do Estado, objetivará a solução da carência habitacional de acordo com os seguintes princípios: I - ofertas de lotes urbanizados. II - estímulos e incentivos à formação de cooperativas populares de habitação. III - atendimento prioritário à família carente. IV - formação de programas habitacionais pelo sistema de mutirão e autoconstrução. V - atendimento prioritário à pessoa com deficiência e em risco de vulnerabilidade social.\"."
+  },
+  {
+    "id": 296,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Financiamento da política habitacional",
+    "dispositivo": "[Art. 170 e Art. 171]",
+    "afirmativa": "[Art. 170 e Art. 171] O Poder Público manterá o Fundo Municipal de Habitação (F.M.H.) para implementar sua política habitacional, mas apenas as entidades da administração direta responsáveis pelo setor habitacional contarão com recursos orçamentários próprios e específicos, excluída a administração indireta.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em excluir a administração indireta, pois o art. 170 assegura recursos orçamentários próprios e específicos tanto às entidades da administração direta quanto às da administração indireta responsáveis pelo setor habitacional. Dispõem os arts. 170 e 171: \"Art. 170 As entidades da administração direta e indireta, responsáveis pelo setor habitacional, contarão com recursos orçamentários próprios e específicos à implantação da política habitacional do Município.\" e \"Art. 171 O Poder Público manterá, entre outros, o Fundo Municipal de Habitação (F.M.H.) para angariar recursos e implementar sua política habitacional.\"."
+  },
+  {
+    "id": 297,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Plano Municipal de Educação e prioridades",
+    "dispositivo": "[Art. 172 e Art. 173]",
+    "afirmativa": "[Art. 172 e Art. 173] Compete ao Município elaborar o Plano Municipal de Educação, respeitadas as diretrizes dos Planos Nacional e Estadual de Educação, tendo a educação — dever do Estado e da Família — prioridade no ensino fundamental e na educação infantil, inspirada nos princípios da liberdade, solidariedade humana e gestão democrática.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado sintetiza com fidelidade os arts. 172 e 173 (este com redação da ELO nº 15/2011): \"Art. 172 Compete ao Município elaborar o Plano Municipal de Educação, respeitadas as diretrizes e normas gerais estabelecidas pelos Planos Nacional e Estadual de Educação, com fixação de prioridades e metas para o setor.\" e \"Art. 173 A educação, dever do Estado e da Família, terá prioridade no ensino fundamental e educação infantil, inspirada nos princípios da liberdade, nos ideais de solidariedade humana, gestão democrática e tem por finalidade o pleno desenvolvimento do educando, seu preparo para o exercício da cidadania e sua qualificação para o trabalho.\"."
+  },
+  {
+    "id": 298,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Aplicação mínima de recursos na educação",
+    "dispositivo": "[Art. 174]",
+    "afirmativa": "[Art. 174] O Município aplicará anualmente na manutenção e desenvolvimento do ensino nunca menos de vinte por cento da receita resultante dos impostos, compreendida a proveniente de transferências.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no percentual mínimo: a Lei Orgânica exige nunca menos de vinte e cinco por cento (25%), e não vinte por cento. Dispõe o art. 174: \"Art. 174 O Município aplicará anualmente na manutenção e desenvolvimento de ensino nunca menos de vinte e cinco por cento da receita resultante dos impostos, compreendida a proveniente de transferências.\"."
+  },
+  {
+    "id": 299,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Princípios do ensino e ensino religioso",
+    "dispositivo": "[Art. 175, caput, incisos I a XIX e parágrafo único]",
+    "afirmativa": "[Art. 175, caput, incisos I a XIX e parágrafo único] O ensino municipal observará princípios como a gratuidade em estabelecimentos da rede pública, a aplicação do Custo Aluno Qualidade Inicial (CAQI), a educação infantil para crianças de zero a cinco anos e a educação laica e pluralista, constituindo o ensino religioso disciplina de matrícula obrigatória nos horários normais das escolas públicas de ensino fundamental.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em afirmar que o ensino religioso é de matrícula obrigatória, pois o parágrafo único do art. 175 estabelece expressamente que é de matrícula facultativa. Dispõe o art. 175, parágrafo único (redação da ELO nº 15/2011): \"Parágrafo Único - O ensino religioso, de matrícula facultativa, constituirá disciplina nos horários normais das escolas públicas de ensino fundamental.\"."
+  },
+  {
+    "id": 300,
+    "bloco": "Da Ordem Econômica e Social",
+    "tema": "Responsabilidade pelo não oferecimento do ensino",
+    "dispositivo": "[Art. 176]",
+    "afirmativa": "[Art. 176] O não oferecimento do ensino fundamental obrigatório, regular importa em responsabilidade da autoridade competente.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz literalmente o art. 176: \"Art. 176 O não oferecimento do ensino fundamental obrigatório, regular importa em responsabilidade da autoridade competente.\"."
   }
 ]
