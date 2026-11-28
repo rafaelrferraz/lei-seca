@@ -1753,5 +1753,410 @@
     "afirmativa": "[Art. 91-A, caput, I, II e parágrafo único] Para os servidores que ingressaram no serviço público em cargo efetivo até 31 de dezembro de 2021, a idade mínima para a regra de transição por soma de pontos é de 57 anos para mulher e 60 anos para homem, sem redução de idade para professores.",
     "gabarito": false,
     "explicacao": "No art. 91-A (acrescido pela ELO nº 25/2025), a regra de transição por soma de pontos (inciso I) fixa 57 anos para mulher e 62 anos para homem (60 anos para homem aplica-se ao inciso II, com adicional de tempo de contribuição), e o parágrafo único reduz a idade em 5 anos para o titular do cargo efetivo de professor."
+  },
+  {
+    "id": 196,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Estabilidade do servidor",
+    "dispositivo": "[Art. 92, caput]",
+    "afirmativa": "[Art. 92, caput] São estáveis, após três anos de efetivo exercício, os servidores nomeados em virtude de concurso público.",
+    "gabarito": true,
+    "explicacao": "O caput do art. 92 (redação da ELO nº 15/2011) fixa estabilidade após três anos de efetivo exercício para os servidores nomeados em virtude de concurso público."
+  },
+  {
+    "id": 197,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Perda do cargo do servidor estável",
+    "dispositivo": "[Art. 92, § 1º]",
+    "afirmativa": "[Art. 92, § 1º] O servidor público estável só perderá o cargo em virtude de sentença judicial transitada em julgado ou mediante processo administrativo, sendo dispensada a ampla defesa quando houver avaliação periódica de desempenho.",
+    "gabarito": false,
+    "explicacao": "O § 1º prevê três hipóteses (sentença transitada em julgado, processo administrativo ou avaliação periódica de desempenho na forma de lei complementar), mas a ampla defesa é assegurada em qualquer caso, e não dispensada."
+  },
+  {
+    "id": 198,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Reintegração de servidor estável",
+    "dispositivo": "[Art. 92, § 2º]",
+    "afirmativa": "[Art. 92, § 2º] Invalidada por sentença judicial a demissão do servidor estável, ele será reintegrado e o eventual ocupante da vaga reconduzido ao cargo de origem, sem direito a indenização, aproveitado em outro cargo ou posto em disponibilidade.",
+    "gabarito": true,
+    "explicacao": "O § 2º dispõe exatamente que o reintegrado retorna e o ocupante da vaga é reconduzido, sem indenização, aproveitado em outro cargo ou posto em disponibilidade."
+  },
+  {
+    "id": 199,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Disponibilidade do servidor estável",
+    "dispositivo": "[Art. 92, §§ 3º e 4º]",
+    "afirmativa": "[Art. 92, §§ 3º e 4º] Extinto o cargo ou declarada sua desnecessidade, o servidor estável será exonerado, e a avaliação especial de desempenho por comissão instituída para essa finalidade é facultativa para a aquisição da estabilidade.",
+    "gabarito": false,
+    "explicacao": "Pelo § 3º o servidor estável fica em disponibilidade remunerada até adequado aproveitamento (não é exonerado), e pelo § 4º a avaliação especial de desempenho por comissão é obrigatória como condição para a estabilidade."
+  },
+  {
+    "id": 200,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Direitos do dirigente sindical",
+    "dispositivo": "[Art. 93, caput e parágrafo único]",
+    "afirmativa": "[Art. 93, caput e parágrafo único] Aos servidores públicos eleitos para cargos de direção sindical são assegurados todos os direitos inerentes ao cargo, e os mesmos direitos são assegurados, até um ano após a eleição, aos candidatos não eleitos.",
+    "gabarito": true,
+    "explicacao": "O art. 93 assegura os direitos inerentes ao cargo aos eleitos para direção sindical e, no parágrafo único, os mesmos direitos até um ano após a eleição aos candidatos não eleitos."
+  },
+  {
+    "id": 201,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Previdência dos servidores",
+    "dispositivo": "[Art. 94, caput]",
+    "afirmativa": "[Art. 94, caput] Cabe ao Município a implantação e gestão de sistema de previdência social para seus servidores, garantida a participação dos representantes dos servidores nos colegiados, sendo dispensada a observância das normas gerais previstas na Constituição Federal.",
+    "gabarito": false,
+    "explicacao": "O caput do art. 94 exige o atendimento aos princípios e normas gerais previstas na Constituição Federal e na legislação complementar aplicável; não há dispensa."
+  },
+  {
+    "id": 202,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Inscrição no RPPS e vinculação ao RGPS",
+    "dispositivo": "[Art. 94, § 1º]",
+    "afirmativa": "[Art. 94, § 1º] A inscrição no Regime Próprio de Previdência Social é compulsória para o servidor ocupante de cargo efetivo, vinculando-se ao Regime Geral de Previdência Social o ocupante exclusivamente de cargo em comissão de livre nomeação e exoneração, bem como o agente contratado para função pública temporária ou emprego público.",
+    "gabarito": true,
+    "explicacao": "O § 1º do art. 94 estabelece a compulsoriedade do RPPS para o ocupante de cargo efetivo e a vinculação ao RGPS das demais categorias mencionadas."
+  },
+  {
+    "id": 203,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Pensão e sistema previdenciário",
+    "dispositivo": "[Art. 94, §§ 2º e 3º]",
+    "afirmativa": "[Art. 94, §§ 2º e 3º] Os dependentes do servidor e os reconhecidos na qualidade de dependentes do segurado terão direito à pensão previdenciária na forma de lei complementar municipal, e o sistema de previdência dos servidores compreende apenas o Regime Próprio de Previdência Social.",
+    "gabarito": false,
+    "explicacao": "O § 3º estabelece que o sistema compreende o RPPS e também o Regime de Previdência Complementar - RPC; a primeira parte (§ 2º) está correta."
+  },
+  {
+    "id": 204,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Contribuição previdenciária e gestão do RPPS",
+    "dispositivo": "[Art. 94, §§ 4º e 5º]",
+    "afirmativa": "[Art. 94, §§ 4º e 5º] A contribuição do Município e a de seus servidores e dependentes para o sistema de previdência e assistência será definida na forma de lei específica, sendo o IPMC o único responsável pela gestão do RPPS.",
+    "gabarito": true,
+    "explicacao": "O § 4º remete a contribuição a lei específica e o § 5º atribui ao IPMC a gestão única do RPPS."
+  },
+  {
+    "id": 205,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Competência exclusiva do IPMC",
+    "dispositivo": "[Art. 94, § 6º]",
+    "afirmativa": "[Art. 94, § 6º] Compete ao IPMC, com exclusividade, a administração, gerenciamento e operacionalização do RPPS, englobando a arrecadação e gestão de recursos e fundos previdenciários e a concessão, pagamento e manutenção dos benefícios de aposentadoria e pensão por morte.",
+    "gabarito": true,
+    "explicacao": "O § 6º atribui ao IPMC, com exclusividade, essas competências."
+  },
+  {
+    "id": 206,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Contribuição de aposentados e pensionistas",
+    "dispositivo": "[Art. 94, § 7º]",
+    "afirmativa": "[Art. 94, § 7º] Verificada a existência de déficit atuarial, a contribuição ordinária dos aposentados e pensionistas poderá incidir sobre a integralidade dos proventos, sem garantia de isenção sobre qualquer valor mínimo.",
+    "gabarito": false,
+    "explicacao": "O § 7º (ELO nº 21/2021) garante a isenção de contribuição sobre, ao menos, o valor correspondente a um salário-mínimo, na forma de lei complementar."
+  },
+  {
+    "id": 207,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Educação infantil dos dependentes de servidores",
+    "dispositivo": "[Art. 95, caput e parágrafo único]",
+    "afirmativa": "[Art. 95, caput e parágrafo único] É garantida educação infantil gratuita aos filhos e dependentes do servidor municipal, desde o nascimento até 5 anos de idade, e a Câmara Municipal manterá creche e pré-escola ou proporcionará meios para garantir a seus servidores esse direito.",
+    "gabarito": true,
+    "explicacao": "O art. 95 garante educação infantil gratuita do nascimento até 5 anos e o parágrafo único impõe à Câmara manter creche e pré-escola ou proporcionar meios."
+  },
+  {
+    "id": 208,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Servidora gestante",
+    "dispositivo": "[Art. 96]",
+    "afirmativa": "[Art. 96] Fica assegurado à servidora gestante o exercício de outras funções que não as próprias de seu cargo, sem prejuízo de sua remuneração, independentemente de determinação médica.",
+    "gabarito": false,
+    "explicacao": "O art. 96 condiciona o direito à determinação médica expressa do órgão competente de Saúde dos Servidores Municipais."
+  },
+  {
+    "id": 209,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Auxílios ao servidor",
+    "dispositivo": "[Art. 97]",
+    "afirmativa": "[Art. 97] Ao servidor municipal é assegurada a percepção de auxílio para alimentação e transporte, nas condições que a lei estabelecer.",
+    "gabarito": true,
+    "explicacao": "Texto literal do art. 97."
+  },
+  {
+    "id": 210,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Vedação de vínculo com empresas contratadas",
+    "dispositivo": "[Art. 98, caput e §§ 1º a 3º]",
+    "afirmativa": "[Art. 98, caput e §§ 1º a 3º] Nenhum servidor efetivo, empregado público ou comissionado da Administração direta, autárquica e fundacional do Município poderá ser diretor, proprietário, controlador ou integrar conselho diretivo de empresa fornecedora ou contratada pelo Município, vedação que se aplica também às sociedades de economia mista, empresas públicas e fundações de direito privado.",
+    "gabarito": false,
+    "explicacao": "Pelo § 3º, ficam excetuadas da vedação as sociedades de economia mista, as empresas públicas e as fundações de direito privado, regidas por regime jurídico próprio."
+  },
+  {
+    "id": 211,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Participação em arrecadação",
+    "dispositivo": "[Art. 99]",
+    "afirmativa": "[Art. 99] É vedada a participação de servidores públicos no produto da arrecadação de tributos e multas, dívida ativa e valores provenientes de processos judiciais, ressalvado o direito dos procuradores do Município aos honorários de sucumbência.",
+    "gabarito": true,
+    "explicacao": "Texto do art. 99 (ELO nº 9/2001), que ressalva os honorários de sucumbência dos procuradores."
+  },
+  {
+    "id": 212,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Participação dos servidores em colegiados",
+    "dispositivo": "[Art. 101]",
+    "afirmativa": "[Art. 101] É assegurada a participação dos servidores nos colegiados dos órgãos públicos em que seus interesses profissionais e previdenciários sejam objeto de discussão e deliberação.",
+    "gabarito": true,
+    "explicacao": "O art. 101 assegura essa participação nos colegiados quando estiverem em discussão interesses profissionais e previdenciários."
+  },
+  {
+    "id": 213,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Guarda Municipal",
+    "dispositivo": "[Art. 102]",
+    "afirmativa": "[Art. 102] O Município manterá uma Guarda Municipal para desempenho das atribuições definidas em regulamento do Prefeito, nos termos da Constituição Federal.",
+    "gabarito": false,
+    "explicacao": "As atribuições são definidas em lei, e não em regulamento do Prefeito."
+  },
+  {
+    "id": 214,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Execução de obras públicas",
+    "dispositivo": "[Art. 103]",
+    "afirmativa": "[Art. 103] As obras públicas municipais serão executadas pela Prefeitura Municipal exclusivamente por administração direta, sempre na conformidade com o Plano Diretor, o Plano de Mobilidade Urbana e o Planejamento Estratégico Municipal.",
+    "gabarito": false,
+    "explicacao": "O art. 103 admite execução por administração direta ou indireta e terceirizada, e não exclusivamente direta."
+  },
+  {
+    "id": 215,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Prestação de serviços públicos",
+    "dispositivo": "[Art. 104, caput e incisos I a IV]",
+    "afirmativa": "[Art. 104, caput e incisos I a IV] O Município prestará diretamente, ou sob regime de permissão ou concessão, sempre por meio de licitação, os serviços públicos de sua competência, mediante lei que disporá sobre o regime das empresas concessionárias e permissionárias, os direitos dos usuários, a política tarifária e a obrigação de manter serviço adequado.",
+    "gabarito": true,
+    "explicacao": "Reproduz o caput e os quatro incisos do art. 104."
+  },
+  {
+    "id": 216,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Gratuidade do transporte coletivo",
+    "dispositivo": "[Art. 105, caput]",
+    "afirmativa": "[Art. 105, caput] É garantida, na forma da lei, a gratuidade do transporte coletivo urbano às pessoas maiores de sessenta anos, às pessoas com deficiência e aos aposentados por invalidez.",
+    "gabarito": false,
+    "explicacao": "O art. 105 fixa idade superior a sessenta e cinco anos, e não sessenta."
+  },
+  {
+    "id": 217,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Isenção para acompanhante",
+    "dispositivo": "[Art. 105, parágrafo único]",
+    "afirmativa": "[Art. 105, parágrafo único] A isenção do pagamento da tarifa do transporte coletivo urbano será válida também para o acompanhante da pessoa com deficiência, de acordo com a lei.",
+    "gabarito": true,
+    "explicacao": "Texto do parágrafo único do art. 105."
+  },
+  {
+    "id": 218,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Fixação de preços de serviços",
+    "dispositivo": "[Art. 106]",
+    "afirmativa": "[Art. 106] Os preços dos serviços públicos e de utilidade pública serão fixados pela Câmara Municipal, nos termos da lei.",
+    "gabarito": false,
+    "explicacao": "O art. 106 atribui a fixação ao Prefeito, nos termos da lei."
+  },
+  {
+    "id": 219,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Contratação com empresas",
+    "dispositivo": "[Art. 107]",
+    "afirmativa": "[Art. 107] É vedada à administração direta e à indireta a contratação de serviços e obras com empresas que não atendam às normas relativas à saúde, segurança do trabalho e proteção do meio ambiente, nos termos da lei.",
+    "gabarito": true,
+    "explicacao": "Texto do art. 107."
+  },
+  {
+    "id": 220,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Retomada de serviços",
+    "dispositivo": "[Art. 108]",
+    "afirmativa": "[Art. 108] O Município retomará os serviços públicos municipais permitidos ou concedidos, se executados em desconformidade com a lei, ato ou contrato.",
+    "gabarito": true,
+    "explicacao": "Texto do art. 108."
+  },
+  {
+    "id": 221,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Obras de grande vulto",
+    "dispositivo": "[Art. 109]",
+    "afirmativa": "[Art. 109] As obras e serviços de grande vulto, que envolvam endividamento considerável e impliquem significativa alteração do aspecto da cidade ou do meio ambiente, serão submetidos a audiência pública e posterior plebiscito, a critério da Câmara Municipal, devendo este ser aprovado por deliberação de dois terços dos Vereadores.",
+    "gabarito": false,
+    "explicacao": "O plebiscito deve ser aprovado por deliberação da maioria absoluta dos Vereadores, e não por dois terços."
+  },
+  {
+    "id": 222,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Conselho Municipal de Transportes",
+    "dispositivo": "[Art. 110]",
+    "afirmativa": "[Art. 110] O Conselho Municipal de Transportes será criado por lei que disporá sobre sua composição, seu caráter e funcionamento.",
+    "gabarito": true,
+    "explicacao": "Texto do art. 110 (ELO nº 15/2011)."
+  },
+  {
+    "id": 223,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Bens municipais e cadastramento",
+    "dispositivo": "[Art. 111, caput e parágrafo único]",
+    "afirmativa": "[Art. 111, caput e parágrafo único] Constituem bens municipais todos os que, a qualquer título, pertençam ao Município, sendo obrigatório o cadastramento periódico apenas dos bens imóveis.",
+    "gabarito": false,
+    "explicacao": "O parágrafo único obriga o cadastramento periódico de todos os bens móveis e imóveis."
+  },
+  {
+    "id": 224,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Classificação dos bens públicos",
+    "dispositivo": "[Art. 112, caput, incisos I a III e parágrafo único]",
+    "afirmativa": "[Art. 112, caput, incisos I a III e parágrafo único] Classificam-se os bens públicos em de uso comum do povo, de uso especial e dominicais, podendo o uso dos bens públicos ser gratuito ou oneroso, conforme disposto em lei.",
+    "gabarito": true,
+    "explicacao": "Reproduz os incisos I a III e o parágrafo único do art. 112."
+  },
+  {
+    "id": 225,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Administração dos bens municipais",
+    "dispositivo": "[Art. 113]",
+    "afirmativa": "[Art. 113] Compete à Câmara Municipal a administração dos bens municipais, ressalvada a competência do Prefeito em relação aos seus bens.",
+    "gabarito": false,
+    "explicacao": "O art. 113 atribui a administração ao Prefeito, ressalvada a competência da Câmara em relação aos bens dela."
+  },
+  {
+    "id": 226,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Alienação de bens imóveis",
+    "dispositivo": "[Art. 114, caput e inciso I, alíneas \"a\" a \"e\"]",
+    "afirmativa": "[Art. 114, caput e inciso I, alíneas \"a\" a \"e\"] A alienação de bens imóveis municipais, subordinada à existência de interesse público devidamente justificado e precedida de avaliação, depende de autorização legislativa para órgãos da administração direta, autarquias e fundações, bem como de licitação, a qual é dispensada, entre outras hipóteses, na permuta por outros imóveis que atendam às finalidades precípuas da Administração, desde que a diferença apurada não ultrapasse 25% do valor do imóvel ofertado pelo Município.",
+    "gabarito": false,
+    "explicacao": "Incorreta. A alteração indevida está no limite da diferença apurada na permuta: a Lei Orgânica estabelece que a diferença não pode ultrapassar a metade (50%) do valor do imóvel ofertado pelo Município, e não 25%. Dispõe o art. 114, caput e inciso I, alínea \"c\" (redação da ELO nº 24/2024): \"A alienação dos bens municipais, subordinada à existência de interesse público devidamente justificado, será precedida de avaliação e obedecerá às seguintes normas: I - quando imóveis, dependerá de autorização legislativa para órgãos da administração direta e entidades autárquicas e fundacionais, dependerá de licitação, dispensada esta nos seguintes casos: (...) c) permuta por outros imóveis que atendam aos requisitos relacionados às finalidades precípuas da Administração, desde que a diferença apurada não ultrapasse a metade do valor do imóvel que será ofertado pelo Município, segundo avaliação prévia, e ocorra a torna de valores, sempre que for o caso;\". Também dispensam licitação a dação em pagamento (alínea \"a\"), a doação exclusivamente para outro órgão ou entidade da administração pública de qualquer esfera, ressalvadas as alíneas \"f\" e \"g\" (alínea \"b\"), a investidura (alínea \"d\") e a venda a outro órgão ou entidade da administração pública de qualquer esfera (alínea \"e\")."
+  },
+  {
+    "id": 227,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Alienação de bens imóveis",
+    "dispositivo": "[Art. 114, inciso I, alíneas \"f\" e \"g\"]",
+    "afirmativa": "[Art. 114, inciso I, alíneas \"f\" e \"g\"] Na alienação de bens imóveis municipais, é dispensada a licitação na alienação gratuita ou onerosa, aforamento, concessão de direito real de uso, locação ou permissão de uso de bens imóveis residenciais no âmbito de programas habitacionais ou de regularização fundiária de interesse social, bem como de imóveis de uso comercial de âmbito local com área de até 250 m² inseridos em programas de regularização fundiária de interesse social desenvolvidos por órgãos ou entidades da administração pública, nos termos da lei.",
+    "gabarito": true,
+    "explicacao": "Correta. O enunciado reproduz fielmente as hipóteses de dispensa de licitação previstas nas alíneas \"f\" e \"g\" do inciso I do art. 114 (redação da ELO nº 24/2024): \"f) alienação gratuita ou onerosa, aforamento, concessão de direito real de uso, locação ou permissão de uso de bens imóveis residenciais construídos, destinados ou efetivamente utilizados no âmbito de programas habitacionais ou de regularização fundiária de interesse social desenvolvidos por órgãos ou entidades da administração pública, nos termos da lei; g) alienação gratuita ou onerosa, aforamento, concessão de direito real de uso, locação ou permissão de uso de bens imóveis de uso comercial de âmbito local com área de até 250 m² (duzentos e cinquenta metros quadrados) e inseridos no âmbito de programas de regularização fundiária de interesse social desenvolvidos por órgãos ou entidades da administração pública, nos termos da lei;\"."
+  },
+  {
+    "id": 228,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Alienação de bens móveis",
+    "dispositivo": "[Art. 114, inciso II, alíneas \"a\" a \"f\"]",
+    "afirmativa": "[Art. 114, inciso II, alíneas \"a\" a \"f\"] A alienação de bens móveis municipais depende de avaliação prévia e de licitação, sendo esta dispensada, entre outros casos, na venda de ações em bolsa, na venda de títulos, na doação exclusivamente para fins e uso de interesse social a entidades sociais declaradas de utilidade pública municipal e registradas junto ao Executivo, e na permuta entre órgãos públicos ou entre estes e entidades privadas sem fins lucrativos.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em estender a dispensa de licitação na permuta de bens móveis a entidades privadas sem fins lucrativos: a Lei Orgânica restringe essa permuta exclusivamente a órgãos ou entidades da Administração Pública. Segundo o art. 114, inciso II, alínea \"b\" (redação da ELO nº 24/2024): \"II - quando móveis, dependerá de avaliação prévia e de licitação, dispensada esta nos seguintes casos: (...) b) permuta, permitida exclusivamente entre órgãos ou entidades da Administração Pública;\". As demais hipóteses previstas no inciso II — doação de interesse social com avaliação socioeconômica e publicidade (alínea \"a\"), venda de ações em bolsa (alínea \"c\"), venda de títulos (alínea \"d\"), venda de bens produzidos ou comercializados em virtude de suas finalidades (alínea \"e\") e venda de materiais e equipamentos sem utilização previsível a outros órgãos públicos (alínea \"f\") — estão em conformidade com o texto legal."
+  },
+  {
+    "id": 229,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Alienação de bens imóveis",
+    "dispositivo": "[Art. 114, §§ 1º e 2º]",
+    "afirmativa": "[Art. 114, §§ 1º e 2º] A alienação de bens imóveis da Administração Pública adquiridos por meio de procedimentos judiciais ou de dação em pagamento dispensa autorização legislativa, exigindo apenas avaliação prévia e licitação; já os imóveis doados a outro órgão ou entidade da administração pública reverterão ao patrimônio da pessoa jurídica doadora quando cessarem as razões que justificaram a doação, vedada sua alienação pelo beneficiário.",
+    "gabarito": true,
+    "explicacao": "Correta. As duas regras correspondem exatamente aos §§ 1º e 2º do art. 114 (redação da ELO nº 24/2024): \"§ 1º A alienação de bens imóveis da Administração Pública cuja aquisição tenha sido derivada de procedimentos judiciais ou de dação em pagamento dispensará autorização legislativa e exigirá apenas avaliação prévia e licitação.\" e \"§ 2º Os imóveis doados com base na alínea 'b' do inciso I deste artigo, cessadas as razões que justificaram a sua doação, reverterão ao patrimônio da pessoa jurídica doadora, vedada a sua alienação pelo beneficiário.\"."
+  },
+  {
+    "id": 230,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Alienação de bens imóveis",
+    "dispositivo": "[Art. 114, § 3º]",
+    "afirmativa": "[Art. 114, § 3º] Para a venda de bens imóveis municipais, será concedido direito de preferência ao ocupante do imóvel, dispensando-se, nesse caso, a sua submissão às regras do edital de licitação.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro consiste em afirmar que o ocupante fica dispensado de se submeter às regras do edital. Ao contrário, a Lei Orgânica exige expressamente que o licitante se submeta a todas as regras do edital para exercer o direito de preferência. Estabelece o art. 114, § 3º (redação da ELO nº 24/2024): \"§ 3º Para a venda de bens imóveis, será concedido direito de preferência ao licitante que, submetendo-se a todas as regras do edital, comprove a ocupação do imóvel objeto da licitação.\"."
+  },
+  {
+    "id": 231,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Doação de bem público com encargo",
+    "dispositivo": "[Art. 114, §§ 4º, 5º e 6º]",
+    "afirmativa": "[Art. 114, §§ 4º, 5º e 6º] A doação de bem público com encargo a terceiros, ressalvada a doação a outro órgão ou entidade da administração pública, será licitada — dispensada a licitação em caso de interesse público devidamente justificado — e de seu instrumento constarão obrigatoriamente os encargos, o prazo de cumprimento e a cláusula de reversão, sob pena de nulidade; caso o donatário necessite oferecer o imóvel em garantia de financiamento, a cláusula de reversão e as demais obrigações serão garantidas por hipoteca em primeiro grau em favor do doador.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O único erro está no grau da hipoteca: a Lei Orgânica prevê hipoteca em segundo grau em favor do doador, e não em primeiro grau. Dispõe o art. 114, §§ 4º a 6º (redação da ELO nº 24/2024): \"§ 4º A doação de bem público com encargo a terceiros será licitada e de seu instrumento constarão, obrigatoriamente, os encargos, o prazo de seu cumprimento e a cláusula de reversão, sob pena de nulidade do ato, dispensada a licitação em caso de interesse público devidamente justificado. § 5º Na hipótese do § 4º deste artigo, caso o donatário necessite oferecer o imóvel em garantia de financiamento, a cláusula de reversão e as demais obrigações serão garantidas por hipoteca em segundo grau em favor do doador. § 6º Ficam ressalvadas do disposto na regra do § 4º as situações previstas no art. 114, inciso I, alínea 'b'.\"."
+  },
+  {
+    "id": 232,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Concessão de direito real de uso",
+    "dispositivo": "[Art. 115]",
+    "afirmativa": "[Art. 115] O Município, preferencialmente à venda de bens imóveis, poderá conceder título de propriedade ou de direito real de uso de imóveis, mediante prévia autorização legislativa e licitação, dispensada esta quando houver interesse público devidamente justificado ou o uso destinar-se a outro órgão ou entidade da Administração Pública, qualquer que seja a localização do imóvel.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz a redação vigente do art. 115 (dada pela ELO nº 24/2024), que acrescentou a expressão relativa à localização do imóvel: \"Art. 115. O Município, preferencialmente à venda de bens imóveis, poderá conceder título de propriedade ou de direito real de uso de imóveis, mediante prévia autorização legislativa e licitação, dispensada esta quando houver interesse público devidamente justificado ou o uso destinar-se a outro órgão ou entidade da Administração Pública, qualquer que seja a localização do imóvel.\"."
+  },
+  {
+    "id": 233,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Investidura",
+    "dispositivo": "[Art. 116, caput]",
+    "afirmativa": "[Art. 116, caput] Entende-se por investidura a alienação, ao proprietário de imóvel lindeiro, de área remanescente ou resultante de obra pública que se torne inaproveitável isoladamente, por preço que não seja inferior ao da avaliação nem superior a 100% do valor máximo permitido para dispensa de licitação de bens e serviços previstos em lei.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está no limite máximo do preço: a Lei Orgânica fixa o teto em 50% do valor máximo permitido para dispensa de licitação de bens e serviços, e não 100%. Conforme o art. 116, caput (redação da ELO nº 24/2024): \"Art. 116. Entende-se por investidura, para os fins desta Lei, a alienação ao proprietário de imóvel lindeiro, de área remanescente ou resultante de obra pública que se torne inaproveitável isoladamente, por preço que não seja inferior ao da avaliação, nem superior a 50% (cinquenta por cento) do valor máximo permitido para dispensa de licitação de bens e serviços previstos em lei.\"."
+  },
+  {
+    "id": 234,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Alienação a proprietário lindeiro",
+    "dispositivo": "[Art. 116, parágrafo único, incisos I e II]",
+    "afirmativa": "[Art. 116, parágrafo único, incisos I e II] É possível a alienação ao proprietário lindeiro, por inexigibilidade de licitação, de área municipal que não atenda às dimensões mínimas de zoneamento, uso e ocupação do solo para compor um lote isolado, tanto para incorporação ao titular do único imóvel lindeiro quanto para incorporação a titular de imóvel lindeiro mediante apresentação de declaração expressa de desinteresse dos titulares de direito real sobre os demais imóveis confrontantes.",
+    "gabarito": true,
+    "explicacao": "Correta. O parágrafo único do art. 116 e seus incisos I e II (acrescidos pela ELO nº 24/2024) preveem exatamente essas duas hipóteses de inexigibilidade de licitação: \"Parágrafo único. É também possível a alienação ao proprietário lindeiro, por inexigibilidade de licitação: I - área municipal que não atende à legislação vigente de zoneamento, uso e ocupação do solo, no que se refere às dimensões mínimas para compor um lote isolado, para incorporação ao titular do único imóvel lindeiro; II - área municipal que não atenda à legislação vigente de zoneamento, uso e ocupação do solo, no que se refere às dimensões mínimas para compor um lote isolado, para incorporação a titular de lindeiro, na hipótese de apresentação de declaração expressa de desinteresse por parte dos titulares de direito real sobre os demais imóveis que confrontam com a área objeto de alienação.\"."
+  },
+  {
+    "id": 235,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Uso de bens municipais por terceiros",
+    "dispositivo": "[Art. 117, caput e §§ 1º e 2º]",
+    "afirmativa": "[Art. 117, caput e §§ 1º e 2º] O uso de bens municipais por terceiros poderá ser concedido, permitido, cedido ou autorizado, a título gratuito ou oneroso, a critério do Executivo, quando houver interesse público devidamente justificado; contudo, a concessão administrativa dos bens públicos de uso especial ou dominical dependerá sempre de autorização legislativa e de licitação, não se admitindo a dispensa desta última.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em afirmar que não se admite a dispensa de licitação na concessão administrativa de bens de uso especial ou dominical, pois o § 1º permite expressamente a dispensa quando houver interesse público devidamente justificado. Dispõe o art. 117, caput e §§ 1º e 2º (redação da ELO nº 24/2024): \"Art. 117. O uso de bens municipais por terceiros poderá ser concedido, permitido, cedido ou autorizado, quando houver interesse público, devidamente justificado, a título gratuito ou oneroso, a critério do Executivo. § 1º A concessão administrativa dos bens públicos de uso especial ou dominical dependerá de autorização legislativa e de licitação, dispensada esta quando houver interesse público devidamente justificado. § 2º A concessão administrativa de bens de uso comum do povo somente será concedida mediante autorização legislativa.\"."
+  },
+  {
+    "id": 236,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Permissão de uso de bens públicos",
+    "dispositivo": "[Art. 117, § 3º, incisos I e II]",
+    "afirmativa": "[Art. 117, § 3º, incisos I e II] A permissão de uso, que pode incidir sobre qualquer bem público, é concedida a título precário por decreto, devendo observar procedimento de seleção conforme regulamento específico quando houver viabilidade de competição entre terceiros interessados, podendo tal procedimento ser dispensado quando a permissão se destinar a órgão ou entidade da Administração Pública de qualquer esfera do governo.",
+    "gabarito": true,
+    "explicacao": "Correta. O texto corresponde integralmente ao art. 117, § 3º, incisos I e II (redação da ELO nº 24/2024): \"§ 3º A permissão, que poderá incidir sobre qualquer bem público, será concedida a título precário, por decreto, e observará as seguintes normas: I - na hipótese de viabilidade de competição entre terceiros interessados, será estabelecido procedimento de seleção, conforme regras previstas em regulamento específico; II - quando destinada a órgão ou entidade da Administração Pública de qualquer esfera do governo, poderá ser dispensado o procedimento de seleção.\"."
+  },
+  {
+    "id": 237,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Autorização e cessão de uso",
+    "dispositivo": "[Art. 117, §§ 4º e 5º]",
+    "afirmativa": "[Art. 117, §§ 4º e 5º] A autorização de uso, que poderá incidir sobre qualquer bem público, será concedida para atividades específicas e transitórias, enquanto a cessão de uso consiste na transferência gratuita ou onerosa da posse de um bem público de uma entidade ou órgão para outro de qualquer esfera.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em admitir que a cessão de uso seja onerosa: a Lei Orgânica define a cessão de uso exclusivamente como transferência gratuita da posse. Estabelece o art. 117, §§ 4º e 5º (ELO nº 24/2024): \"§ 4º A autorização, que poderá incidir sobre qualquer bem público, será concedida para atividades específicas e transitórias. § 5º A cessão de uso é a transferência gratuita da posse de um bem público de uma entidade ou órgão para outro de qualquer esfera.\"."
+  },
+  {
+    "id": 238,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Avaliação de bens municipais",
+    "dispositivo": "[Art. 118, caput e incisos I a III]",
+    "afirmativa": "[Art. 118, caput e incisos I a III] As avaliações de bens municipais previstas no capítulo relativo aos bens públicos serão apresentadas em forma de laudo técnico elaborado pelo órgão competente da Administração Municipal, por comissão designada pelo Legislativo para esse fim específico ou por terceiro devidamente cadastrado para tal finalidade.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz as três possibilidades previstas no art. 118, caput e incisos I a III: \"Art. 118 As avaliações previstas neste capítulo serão apresentadas em forma de laudo técnico elaborado: I - pelo órgão competente da Administração Municipal. II - por comissão designada pelo Legislativo para este fim específico. III - por terceiro devidamente cadastrado para este fim.\"."
+  },
+  {
+    "id": 239,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Bens inservíveis",
+    "dispositivo": "[Art. 119, caput e parágrafo único]",
+    "afirmativa": "[Art. 119, caput e parágrafo único] Os bens considerados inservíveis deverão ser protegidos da ação do tempo ou levados a leilão o mais rápido possível, sendo submetidos previamente a vistoria com expedição de laudo que indicará apenas o seu estado, dispensada a discriminação de componentes e acessórios mesmo quando se tratar de veículos e equipamentos.",
+    "gabarito": false,
+    "explicacao": "Incorreta. O erro está em dispensar a indicação de componentes e acessórios para veículos e equipamentos, pois o parágrafo único a exige expressamente. Dispõe o art. 119, caput e parágrafo único: \"Art. 119 Os bens considerados inservíveis deverão ser protegidos da ação do tempo ou levados a leilão o mais rápido possível, visando à obtenção do melhor preço, em função de seu estado e utilidade. Parágrafo Único - O bem, para ser considerado inservível, será submetido a vistoria com expedição de laudo, o qual indicará o seu estado e, em se tratando de veículos e equipamentos, também os seus componentes e acessórios.\"."
+  },
+  {
+    "id": 240,
+    "bloco": "Organização do Governo Municipal",
+    "tema": "Utilização de bens pela população",
+    "dispositivo": "[Art. 120]",
+    "afirmativa": "[Art. 120] O Município facilitará a utilização dos bens municipais pela população para atividades culturais, educacionais, esportivas e recreativas, na forma da lei.",
+    "gabarito": true,
+    "explicacao": "Correta. A afirmativa reproduz literalmente a redação vigente do art. 120 (dada pela ELO nº 15/2011): \"Art. 120 O Município facilitará a utilização dos bens municipais pela população para atividades culturais, educacionais, esportivas e recreativas, na forma da lei.\"."
   }
 ]
