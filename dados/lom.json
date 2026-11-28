@@ -403,5 +403,140 @@
     "afirmativa": "[Art. 11, XIII] Compete ao Município preservar a ordem pública e dispor sobre espetáculos e diversões públicas.",
     "gabarito": true,
     "explicacao": "O inciso XIII estabelece: \"preservar a ordem pública e dispor sobre espetáculos e diversões públicas.\""
+  },
+  {
+    "id": 46,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIV]",
+    "afirmativa": "[Art. 11, XIV] Compete ao Município dispor sobre a utilização dos logradouros públicos, inclusive disciplinando aspectos relacionados ao estacionamento, ao transporte coletivo e à realização de obras e serviços.",
+    "gabarito": true,
+    "explicacao": "O inciso XIV estabelece: \"dispor sobre a utilização dos logradouros públicos, disciplinando: a) os locais de estacionamento; b) os itinerários e pontos de parada dos veículos de transporte coletivo; c) os limites e a sinalização das áreas de silêncio; d) os serviços de carga e descarga, e a tonelagem máxima permitida; e) a realização e a sinalização de obras e serviços nas vias e logradouros públicos, e; f) promovendo a acessibilidade.\""
+  },
+  {
+    "id": 47,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIV, a]",
+    "afirmativa": "[Art. 11, XIV, a] Compete ao Município disciplinar os locais de estacionamento na utilização dos logradouros públicos.",
+    "gabarito": true,
+    "explicacao": "A alínea a estabelece: \"os locais de estacionamento;\"."
+  },
+  {
+    "id": 48,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIV, b]",
+    "afirmativa": "[Art. 11, XIV, b] A competência municipal relativa à utilização dos logradouros públicos abrange a definição dos pontos de parada dos veículos de transporte coletivo, mas não a disciplina de seus itinerários.",
+    "gabarito": false,
+    "explicacao": "Ambos estão previstos na alínea b: \"os itinerários e pontos de parada dos veículos de transporte coletivo;\"."
+  },
+  {
+    "id": 49,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIV, c]",
+    "afirmativa": "[Art. 11, XIV, c] Compete ao Município disciplinar tanto os limites quanto a sinalização das áreas de silêncio.",
+    "gabarito": true,
+    "explicacao": "A alínea c estabelece: \"os limites e a sinalização das áreas de silêncio;\"."
+  },
+  {
+    "id": 50,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIV, d]",
+    "afirmativa": "[Art. 11, XIV, d] Ao disciplinar a utilização dos logradouros públicos, compete ao Município estabelecer os serviços de carga e descarga e a tonelagem mínima permitida.",
+    "gabarito": false,
+    "explicacao": "O dispositivo refere-se à tonelagem máxima, e não à mínima. A alínea d estabelece: \"os serviços de carga e descarga, e a tonelagem máxima permitida;\"."
+  },
+  {
+    "id": 51,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIV, e]",
+    "afirmativa": "[Art. 11, XIV, e] A competência municipal abrange a disciplina da realização e da sinalização de obras e serviços nas vias e logradouros públicos.",
+    "gabarito": true,
+    "explicacao": "A alínea e estabelece: \"a realização e a sinalização de obras e serviços nas vias e logradouros públicos, e;\"."
+  },
+  {
+    "id": 52,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIV, f]",
+    "afirmativa": "[Art. 11, XIV, f] A promoção da acessibilidade não integra as competências municipais expressamente previstas no inciso relativo à utilização dos logradouros públicos.",
+    "gabarito": false,
+    "explicacao": "A acessibilidade está expressamente prevista na alínea f: \"promovendo a acessibilidade.\""
+  },
+  {
+    "id": 53,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XV]",
+    "afirmativa": "[Art. 11, XV] Compete ao Município disciplinar o trânsito local, sinalizar as vias urbanas e estradas municipais, aplicar penalidades e promover a arrecadação de multas, especialmente as relativas ao trânsito urbano, nos termos da legislação federal.",
+    "gabarito": true,
+    "explicacao": "O inciso XV estabelece: \"disciplinar o trânsito local, sinalizando as vias urbanas e estradas municipais, aplicar penalidades e promover a arrecadação de multas, especialmente as relativas ao trânsito urbano, nos termos da legislação federal.\""
+  },
+  {
+    "id": 54,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XVI]",
+    "afirmativa": "[Art. 11, XVI] A competência municipal relativa aos seus bens compreende a aquisição, a administração e a utilização, ficando a alienação excluída dessa competência.",
+    "gabarito": false,
+    "explicacao": "A alienação também está expressamente prevista. O inciso XVI estabelece: \"dispor sobre a aquisição, a administração, a utilização e a alienação de bens do Município.\""
+  },
+  {
+    "id": 55,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XVII]",
+    "afirmativa": "[Art. 11, XVII] A Lei Orgânica atribui expressamente ao Município competência para dispor sobre os seus servidores.",
+    "gabarito": true,
+    "explicacao": "O inciso XVII estabelece: \"dispor sobre os seus servidores.\""
+  },
+  {
+    "id": 56,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XVIII]",
+    "afirmativa": "[Art. 11, XVIII] A competência municipal para fixar horários de funcionamento dos estabelecimentos urbanos abrange os estabelecimentos comerciais e de prestação de serviços, mas exclui os estabelecimentos industriais.",
+    "gabarito": false,
+    "explicacao": "Os estabelecimentos industriais também estão contemplados. O inciso XVIII estabelece: \"dispor sobre as atividades urbanas, fixando o horário de funcionamento dos estabelecimentos industriais, comerciais e de prestação de serviços.\""
+  },
+  {
+    "id": 57,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XIX]",
+    "afirmativa": "[Art. 11, XIX] Compete ao Município estabelecer e manter atualizado um Sistema de Informações físicas, territoriais, sociais e econômicas, destinado ao acompanhamento do desenvolvimento e das transformações da Cidade.",
+    "gabarito": true,
+    "explicacao": "O inciso XIX estabelece: \"estabelecer e manter atualizado um Sistema de Informações físicas, territoriais, sociais e econômicas, tendo por finalidade o acompanhamento do desenvolvimento e das transformações da Cidade.\""
+  },
+  {
+    "id": 58,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XX]",
+    "afirmativa": "[Art. 11, XX] A competência municipal prevista neste inciso abrange o comércio ambulante e as feiras, restringindo-se, quanto às exposições, àquelas de natureza comercial.",
+    "gabarito": false,
+    "explicacao": "O dispositivo não estabelece essa restrição. O inciso XX prevê: \"dispor sobre o comércio ambulante, feiras e exposições em geral.\""
+  },
+  {
+    "id": 59,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XXI]",
+    "afirmativa": "[Art. 11, XXI] Compete ao Município desapropriar bens por necessidade, utilidade pública ou por interesse social.",
+    "gabarito": true,
+    "explicacao": "O inciso XXI estabelece: \"desapropriar bens por necessidade, utilidade pública ou por interesse social.\""
+  },
+  {
+    "id": 60,
+    "bloco": "Da Organização do Município",
+    "tema": "Da Competência do Município",
+    "dispositivo": "[Art. 11, XXII]",
+    "afirmativa": "[Art. 11, XXII] Nos casos de perigo iminente ou calamidade pública, o uso da propriedade particular pelo Município está condicionado ao pagamento de indenização prévia, quando houver dano.",
+    "gabarito": false,
+    "explicacao": "A indenização prevista é ulterior, caso ocorra dano. O inciso XXII estabelece: \"estabelecer servidões administrativas e usar a propriedade particular nos casos de perigo iminente ou calamidade pública, assegurada indenização ulterior, ocorrendo dano.\""
   }
 ]
