@@ -1038,7 +1038,29 @@
                 return;
             }
             if (msg.tipo === "PONG" || msg.tipo === "EXTRACAO_RESULTADO" || msg.tipo === "GERACAO_RESULTADO") {
-                finalizarSolicitacao(msg.requestId, "ok", msg.payload);
+                const resultado = finalizarSolicitacao(
+                    msg.requestId, "ok", msg.payload
+                );
+
+                if (msg.tipo === "GERACAO_RESULTADO") {
+                    console.log(
+                        "[LEI SECA][FRONTEND] Resposta recebida",
+                        {
+                            requestId: msg.requestId,
+                            resultado
+                        }
+                    );
+
+                    if (!resultado.ignorada ||
+                        resultado.motivo === "duplicada_ou_atrasada") {
+                        canal.postMessage({
+                            namespace: "lei-seca-ponte-v1",
+                            direcao: "site->ponte",
+                            tipo: "CONFIRMAR_RESPOSTA",
+                            requestId: msg.requestId
+                        }, canal.location?.origin || "*");
+                    }
+                }
             } else if (msg.tipo === "ERRO") {
                 finalizarSolicitacao(msg.requestId, "erro", msg.payload);
             } else if (msg.tipo === "STATUS") {
@@ -1089,7 +1111,9 @@
                         }
                         reject(new Error(`Timeout na ponte Tampermonkey (${timeoutMs}ms) para ${tipo}.`));
                     }
-                }, timeoutMs);
+                }, timeoutMs + (
+                    tipo === "GERAR_COM_GEMINI" ? 60000 : 0
+                ));
 
                 if (signal) {
                     signal.addEventListener("abort", onAbort, { once: true });

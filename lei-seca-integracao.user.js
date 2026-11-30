@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name Lei Seca - Integração
 // @namespace lei-seca-integracao
-// @version 2.0
+// @version 2.1
 // @match https://leiseca.rrferraz-server.com.br/*
 // @match https://gemini.google.com/*
 // @run-at document-idle
@@ -677,12 +677,62 @@ if(SITE){
  function limparAtivo(id){const a=ativos.get(id);if(a?.timer)clearTimeout(a.timer);ativos.delete(id);return a;}
  function erro(id,e){limparAtivo(id);emitir('ERRO',id,{erro:String(e?.message||e)});}
  GM_addValueChangeListener(STATUS,(_k,_o,d)=>{if(!d||!ativos.has(d.id))return;if(d.erro)erro(d.id,d.mensagem);else emitir('STATUS',d.id,{status:d.mensagem});});
- GM_addValueChangeListener(RESPOSTA,(_k,_o,d)=>{if(!d||!ativos.has(d.id))return;const a=limparAtivo(d.id);debug('SITE_RECEBEU_RESPOSTA',{requestId:d.id,idLote:a.idLote,tipo:a.tipo,jsonValido:d.json!==null});emitir('GERACAO_RESULTADO',d.id,{...d,idLote:a.idLote,tipo:a.tipo,resposta_ia_bruta:d.textoOriginal});});
+
+ function entregarResposta(d) {
+     if (!d || !ativos.has(d.id)) return;
+
+     const a = ativos.get(d.id);
+
+     a.resposta = {
+         ...d,
+         idLote: a.idLote,
+         tipo: a.tipo,
+         resposta_ia_bruta: d.textoOriginal
+     };
+
+     debug('SITE_RECEBEU_RESPOSTA', {
+         requestId: d.id,
+         idLote: a.idLote,
+         jsonValido: d.json !== null
+     });
+
+     emitir('GERACAO_RESULTADO', d.id, a.resposta);
+ }
+
+ GM_addValueChangeListener(
+     RESPOSTA,
+     (_k, _o, d) => entregarResposta(d)
+ );
+
+ setInterval(() => {
+     for (const [id, a] of ativos) {
+         if (!a.idLote) continue;
+
+         const recuperada = GM_getValue(
+             RESPOSTA + ':' + id, null
+         );
+
+         if (recuperada) {
+             entregarResposta(recuperada);
+         } else if (a.resposta) {
+             emitir('GERACAO_RESULTADO', id, a.resposta);
+         }
+     }
+ }, 2000);
+
  window.addEventListener('message',ev=>{
  const m=ev.data;if(ev.origin!==location.origin||m?.namespace!==NS||m.direcao!=='site->ponte'||typeof m.requestId!=='string')return;
  console.log('[LEI SECA] Mensagem recebida:',m.tipo);
  const id=m.requestId,p=m.payload||{};
- if(m.tipo==='PING'){emitir('PONG',id,{versao:'1.7',extrator:true});return;}
+
+ if(m.tipo==='CONFIRMAR_RESPOSTA'){
+     limparAtivo(id);
+     GM_setValue(RESPOSTA + ':' + id, null);
+     debug('ENTREGA_CONFIRMADA', {requestId:id});
+     return;
+ }
+
+ if(m.tipo==='PING'){emitir('PONG',id,{versao:'2.1',extrator:true});return;}
  if(m.tipo==='CANCELAR'){const a=limparAtivo(id);if(a?.abort)a.abort();GM_setValue(CANCELAMENTO,{id,motivo:'usuario'});return;}
  if(ativos.has(id))return;
  if(m.tipo==='EXTRAIR_LEGISLACAO'){
@@ -691,7 +741,7 @@ if(SITE){
  if(typeof p.prompt!=='string'||!p.prompt.trim()){erro(id,'Solicitação inválida');return;}
  if([...ativos.values()].some(a=>a.idLote)){erro(id,'Já existe uma geração nesta aba');return;}
  const timeoutPedido=Number.isFinite(p.timeoutMs)&&p.timeoutMs>=30000?Math.min(p.timeoutMs,30*60*1000):TIMEOUT;
- const timer=setTimeout(()=>{if(ativos.has(id)){GM_setValue(CANCELAMENTO,{id,motivo:'timeout'});erro(id,'Tempo limite excedido');}},timeoutPedido);
+ const timer=setTimeout(()=>{if(ativos.has(id)){GM_setValue(CANCELAMENTO,{id,motivo:'timeout'});erro(id,'Tempo limite excedido');}},timeoutPedido + 30000);
  ativos.set(id,{idLote:p.idLote,tipo:p.tipo,timer});
  const mensagem=p.prompt.trim().endsWith('Retorne exclusivamente JSON válido.')?p.prompt:p.prompt+'\n\nRetorne exclusivamente JSON válido.';
  GM_setValue(PEDIDO,{id,mensagem,enviadoEm:Date.now(),timeoutMs:timeoutPedido});}
@@ -1308,6 +1358,11 @@ if(SITE){
                     ? Date.now() - debugGeracao
                     : null
             });
+
+            GM_setValue(
+                RESPOSTA + ':' + respostaFinal.id,
+                respostaFinal
+            );
 
             GM_setValue(RESPOSTA, respostaFinal);
 
