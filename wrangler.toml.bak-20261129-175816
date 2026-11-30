@@ -1,0 +1,14 @@
+name = "lei-seca"
+compatibility_date = "2026-11-28"
+pages_build_output_dir = "./public"
+
+[[services]]
+binding = "API"
+service = "lei-seca-api"
+
+[vars]
+ACCESS_HOST = "leiseca.rrferraz-server.com.br"
+ACCESS_ISSUER = "https://rrferraz-server.cloudflareaccess.com"
+ACCESS_EMAIL = "rafaelrferraz@gmail.com"
+# Preencher após criar a aplicação "Lei Seca" no Cloudflare Access (Zero Trust)
+ACCESS_AUD = ""

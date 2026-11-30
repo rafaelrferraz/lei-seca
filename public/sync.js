@@ -1,28 +1,12 @@
 "use strict";
 
+const LEI_SECA_EPOCH = "2026-11-29-d1-v1";
+const LEI_SECA_EPOCH_KEY = "lei-seca-epoch-v1";
+
 const LeiSecaAPI = (() => {
-    const URL = "https://lei-seca-api.rafaelrferraz.workers.dev";
-    const TOKEN_KEY = "lei-seca-api-token-v1";
+    const URL = "/api";
 
-    function token() {
-        return localStorage.getItem(TOKEN_KEY) || "";
-    }
-
-    function configurarToken(valor) {
-        valor = valor.trim();
-
-        if (valor) {
-            localStorage.setItem(TOKEN_KEY, valor);
-        } else {
-            localStorage.removeItem(TOKEN_KEY);
-        }
-    }
-
-    async function request(path, method = "GET", body = null, credencial = token()) {
-        if (!credencial) {
-            throw new Error("Credencial não configurada");
-        }
-
+    async function request(path, method = "GET", body = null) {
         const controller = new AbortController();
 
         const timeout = setTimeout(
@@ -31,7 +15,6 @@ const LeiSecaAPI = (() => {
 
         try {
             const headers = {
-                "Authorization": "Bearer " + credencial,
                 "Accept": "application/json"
             };
 
@@ -45,22 +28,29 @@ const LeiSecaAPI = (() => {
                 body: body === null
                     ? undefined
                     : JSON.stringify(body),
+                credentials: "same-origin",
+                redirect: "manual",
                 signal: controller.signal,
                 cache: "no-store"
             });
 
-            if (response.status === 401) {
-                throw new Error("Credencial inválida");
+            if (
+                response.type === "opaqueredirect" ||
+                response.status === 401 ||
+                response.status === 403
+            ) {
+                throw new Error("Sessão expirada. Recarregue a página para entrar novamente.");
             }
 
-            if (!response.ok) {
-                throw new Error("Erro HTTP " + response.status);
+            const ct = response.headers.get("Content-Type") || "";
+            if (!ct.includes("application/json")) {
+                throw new Error("Sessão expirada. Recarregue a página para entrar novamente.");
             }
 
             const data = await response.json();
 
-            if (!data.ok) {
-                throw new Error(data.erro || "Falha na API");
+            if (!response.ok || !data.ok) {
+                throw new Error(data.erro || ("Erro HTTP " + response.status));
             }
 
             return data;
@@ -70,15 +60,6 @@ const LeiSecaAPI = (() => {
         }
     }
 
-    async function testar(credencial) {
-        return request(
-            "/respostas?desde=0&limite=1",
-            "GET",
-            null,
-            credencial.trim()
-        );
-    }
-
     async function enviar(respostas) {
         if (!Array.isArray(respostas) ||
             respostas.length > 100 ||
@@ -86,7 +67,10 @@ const LeiSecaAPI = (() => {
             throw new Error("Lote inválido");
         }
 
-        return request("/respostas", "POST", {respostas});
+        return request("/respostas", "POST", {
+            epoch: LEI_SECA_EPOCH,
+            respostas
+        });
     }
 
     async function receber(desde = 0, limite = 500) {
@@ -97,9 +81,6 @@ const LeiSecaAPI = (() => {
     }
 
     return {
-        token,
-        configurarToken,
-        testar,
         enviar,
         receber
     };
@@ -107,7 +88,7 @@ const LeiSecaAPI = (() => {
 
 const LeiSecaDB = (() => {
     const DB_NAME = "lei-seca-sync-v1";
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
 
     let abertura = null;
 
@@ -143,6 +124,26 @@ const LeiSecaDB = (() => {
                     db.createObjectStore(
                         "meta",
                         {keyPath: "chave"}
+                    );
+                }
+
+                if (!db.objectStoreNames.contains("catalogo")) {
+                    db.createObjectStore(
+                        "catalogo",
+                        {keyPath: "id"}
+                    );
+                }
+
+                if (!db.objectStoreNames.contains("questoes")) {
+                    const qStore = db.createObjectStore(
+                        "questoes",
+                        {keyPath: ["legislacao", "id"]}
+                    );
+
+                    qStore.createIndex(
+                        "por_legislacao",
+                        "legislacao",
+                        {unique: false}
                     );
                 }
             };
@@ -335,6 +336,90 @@ const LeiSecaDB = (() => {
         );
     }
 
+    async function lerCatalogo() {
+        return transacao(
+            ["catalogo"],
+            "readonly",
+            (tx, resultado) => {
+                const req = tx.objectStore("catalogo").getAll();
+                req.onsuccess = () => resultado(req.result || []);
+            }
+        );
+    }
+
+    async function salvarCatalogo(legislacoes) {
+        return transacao(
+            ["catalogo"],
+            "readwrite",
+            tx => {
+                const store = tx.objectStore("catalogo");
+                store.clear();
+                for (const leg of legislacoes) {
+                    store.put(leg);
+                }
+            }
+        );
+    }
+
+    async function lerQuestoes(legislacao) {
+        return transacao(
+            ["questoes"],
+            "readonly",
+            (tx, resultado) => {
+                const req = tx.objectStore("questoes")
+                    .index("por_legislacao")
+                    .getAll(IDBKeyRange.only(legislacao));
+                req.onsuccess = () => {
+                    const lista = req.result || [];
+                    lista.sort((a, b) => a.id - b.id);
+                    resultado(lista);
+                };
+            }
+        );
+    }
+
+    async function substituirQuestoes(legislacao, questoes, versao) {
+        return transacao(
+            ["questoes", "meta"],
+            "readwrite",
+            tx => {
+                const store = tx.objectStore("questoes");
+                const idx = store.index("por_legislacao");
+                const cur = idx.openKeyCursor(IDBKeyRange.only(legislacao));
+
+                cur.onsuccess = () => {
+                    const cursor = cur.result;
+                    if (cursor) {
+                        store.delete(cursor.primaryKey);
+                        cursor.continue();
+                    } else {
+                        for (const q of questoes) {
+                            store.put({ ...q, legislacao });
+                        }
+                    }
+                };
+
+                tx.objectStore("meta").put({
+                    chave: "versao_leg:" + legislacao,
+                    valor: versao
+                });
+            }
+        );
+    }
+
+    async function limparTudo() {
+        return transacao(
+            ["tentativas", "meta", "catalogo", "questoes"],
+            "readwrite",
+            tx => {
+                tx.objectStore("tentativas").clear();
+                tx.objectStore("meta").clear();
+                tx.objectStore("catalogo").clear();
+                tx.objectStore("questoes").clear();
+            }
+        );
+    }
+
     return {
         abrir,
         registrar,
@@ -344,7 +429,12 @@ const LeiSecaDB = (() => {
         importarPagina,
         todas,
         lerMeta,
-        salvarMeta
+        salvarMeta,
+        lerCatalogo,
+        salvarCatalogo,
+        lerQuestoes,
+        substituirQuestoes,
+        limparTudo
     };
 })();
 
@@ -366,7 +456,7 @@ const LeiSecaSync = (() => {
 
     async function status() {
         aoStatus({
-            configurada: Boolean(LeiSecaAPI.token()),
+            configurada: true,
             online: navigator.onLine,
             sincronizando: ocupada,
             pendentes: await LeiSecaDB.contarPendentes(),
@@ -555,7 +645,6 @@ const LeiSecaSync = (() => {
     async function sincronizar(receber = true) {
         if (
             ocupada ||
-            !LeiSecaAPI.token() ||
             !navigator.onLine
         ) return false;
 
@@ -634,7 +723,28 @@ const LeiSecaSync = (() => {
         void sincronizar(true);
     }
 
+    async function garantirEpochAtual() {
+        // Remove eventual token Bearer legado do navegador
+        localStorage.removeItem("lei-seca-api-token-v1");
+
+        if (localStorage.getItem(LEI_SECA_EPOCH_KEY) === LEI_SECA_EPOCH) {
+            return false;
+        }
+
+        // Remove apenas dados vinculados às questões antigas.
+        // Preserva: lei-seca-theme, lei-seca-ia-modelo-v1.
+        localStorage.removeItem("lei-seca-progress-v1");
+        localStorage.removeItem("lei-seca-last-law");
+
+        await LeiSecaDB.abrir();
+        await LeiSecaDB.limparTudo();
+
+        localStorage.setItem(LEI_SECA_EPOCH_KEY, LEI_SECA_EPOCH);
+        return true;
+    }
+
     return {
+        garantirEpochAtual,
         migrar,
         registrar,
         sincronizar,
@@ -733,31 +843,6 @@ const LeiSecaInterface = (() => {
         }
     }
 
-    async function configurar() {
-        const valor = prompt(
-            "Informe a credencial exclusiva da API Lei Seca:"
-        );
-
-        if (valor === null) return;
-
-        if (!/^[a-f0-9]{64}$/i.test(valor.trim())) {
-            alert("Formato de credencial inválido.");
-            return;
-        }
-
-        try {
-            await LeiSecaAPI.testar(valor);
-            LeiSecaAPI.configurarToken(valor);
-            if (window.LeiSecaIA) {
-                void window.LeiSecaIA.iniciar();
-            }
-
-            await LeiSecaSync.sincronizar(true);
-        } catch (erro) {
-            alert("Falha na configuração: " + erro.message);
-        }
-    }
-
     async function registrar(q, value, tentativa, legislacao) {
         await LeiSecaSync.registrar({
             id_tentativa: tentativa.id_tentativa,
@@ -786,15 +871,9 @@ const LeiSecaInterface = (() => {
         await LeiSecaDB.abrir();
         await migrar();
 
-        document.getElementById("syncConfig").onclick = configurar;
-
         document.getElementById("syncNow").onclick = async () => {
-            if (!LeiSecaAPI.token()) {
-                await configurar();
-            } else {
-                await migrar();
-                await LeiSecaSync.sincronizar(true);
-            }
+            await migrar();
+            await LeiSecaSync.sincronizar(true);
         };
 
         await LeiSecaSync.iniciar({

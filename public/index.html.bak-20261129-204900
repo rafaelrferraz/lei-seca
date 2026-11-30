@@ -377,6 +377,12 @@ button.wrong {
     padding-top:12px;
 }
 
+#legal-reference {
+    margin-top:12px;
+    font-size:14px;
+    font-weight:600;
+}
+
 #legal-text {
     white-space:pre-wrap;
     margin-top:12px;
@@ -557,6 +563,38 @@ th {font-size:12px;color:var(--muted)}
     .keyboard-hint {display:none}
 }
 
+
+.performance-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.performance-grid .panel {
+    margin:0;
+    padding:20px;
+}
+
+.performance-grid strong {
+    display:block;
+    font-size:30px;
+    margin-top:8px;
+}
+
+#performance-law {
+    width:100%;
+    max-width:600px;
+}
+
+@media(max-width:650px) {
+    .performance-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .performance-grid .panel {
+        padding:14px;
+    }
+}
 </style>
 </head>
 
@@ -677,6 +715,7 @@ th {font-size:12px;color:var(--muted)}
 
     <details id="legal-details" hidden>
         <summary>Fundamentação legal</summary>
+        <div id="legal-reference"></div>
         <div id="legal-text"></div>
     </details>
 
@@ -733,15 +772,78 @@ th {font-size:12px;color:var(--muted)}
         </div>
 
         <div id="view-performance" hidden>
-            <div id="performance-stats"></div>
+            
+    <section class="panel" style="margin-bottom:18px">
+        <label>Legislação
+            <select id="performance-law">
+                <option value="">Todas as legislações</option>
+            </select>
+        </label>
+        <p id="performance-status" class="muted"
+           aria-live="polite"></p>
+    </section>
+
+    <div id="performance-stats">
+        <div class="performance-grid">
+            <div class="panel">
+                <span class="muted">Disponíveis</span>
+                <strong id="perf-total">—</strong>
+            </div>
+            <div class="panel">
+                <span class="muted">Respondidas</span>
+                <strong id="perf-answered">—</strong>
+            </div>
+            <div class="panel">
+                <span class="muted">Tentativas</span>
+                <strong id="perf-attempts">—</strong>
+            </div>
+            <div class="panel">
+                <span class="muted">Acertos</span>
+                <strong id="perf-correct" class="green">—</strong>
+            </div>
+            <div class="panel">
+                <span class="muted">Erros</span>
+                <strong id="perf-errors" class="red">—</strong>
+            </div>
+            <div class="panel">
+                <span class="muted">Aproveitamento</span>
+                <strong id="perf-accuracy">—</strong>
+            </div>
+        </div>
+    </div>
+
+    <section class="panel" id="performance-laws"
+             style="margin-bottom:18px">
+        <h3>Desempenho por legislação</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Legislação</th>
+                        <th>Disponíveis</th>
+                        <th>Respondidas</th>
+                        <th>Tentativas</th>
+                        <th>Acertos</th>
+                        <th>Erros</th>
+                        <th>%</th>
+                    </tr>
+                </thead>
+                <tbody id="performance-laws-body"></tbody>
+            </table>
+        </div>
+    </section>
+
             <section class="panel" id="dashboard" hidden>
         <h3>Desempenho por dispositivo</h3>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
+                        <th>Legislação</th>
                         <th>Dispositivo</th>
-                        <th>Questões</th>
+                        <th>Disponíveis</th>
+                        <th>Respondidas</th>
+                        <th>Tentativas</th>
                         <th>Acertos</th>
                         <th>Erros</th>
                         <th>%</th>
@@ -755,12 +857,13 @@ th {font-size:12px;color:var(--muted)}
 
         <div id="view-settings" hidden>
             <section class="panel">
-                <h2>Conta e conexão</h2>
+                <h2>Conta e sessão</h2>
                 <p class="muted">
-                    Configure a credencial para sincronizar
-                    seu progresso e utilizar a inteligência artificial.
+                    Acesso autenticado via Cloudflare Access (Google).
                 </p>
-                <button id="syncConfig">Configurar credencial</button>
+                <div class="tools">
+                    <button id="authLogout" onclick="location.href='/cdn-cgi/access/logout'">Sair</button>
+                </div>
             </section>
 
             <section class="panel ia-painel">
@@ -798,6 +901,151 @@ th {font-size:12px;color:var(--muted)}
 
         <div id="view-tools" hidden>
             <section class="panel">
+                <h2>Banco de questões (D1)</h2>
+                <p class="muted">
+                    Importe questões em JSON (objeto individual ou array, um ou vários arquivos),
+                    gerencie lotes importados ou exporte o banco completo.
+                </p>
+                <div class="tools" style="margin-bottom:14px">
+                    <button id="banco-adicionar">Adicionar JSON</button>
+                    <input type="file" id="banco-arquivos" accept=".json" multiple hidden>
+                    <button id="banco-exportar">Exportar banco (JSON)</button>
+                </div>
+
+                <details style="margin-bottom:14px">
+                    <summary>Colar JSON diretamente</summary>
+                    <div style="margin-top:10px">
+                        <textarea id="banco-texto" rows="6" placeholder="Cole aqui um objeto JSON ou array de questões..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--text);font-family:monospace;font-size:12px"></textarea>
+                        <div class="tools" style="margin-top:8px">
+                            <button id="banco-analisar-texto">Analisar JSON colado</button>
+                        </div>
+                    </div>
+                </details>
+
+                <p id="banco-status" class="muted" aria-live="polite"></p>
+                <div id="banco-previa" hidden style="border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:12px;background:var(--soft)"></div>
+            </section>
+
+            <section class="panel">
+                <div class="row" style="margin-bottom:10px">
+                    <h2 style="margin:0">Histórico de importações</h2>
+                    <button id="banco-atualizar-historico">↻ Atualizar</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Origem / Arquivos</th>
+                                <th>Questões</th>
+                                <th>Status</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="banco-historico-body">
+                            <tr><td colspan="5" class="muted">Abra esta aba para carregar o histórico.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel" id="gerador-panel">
+                <div class="row" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">
+                    <h2 style="margin:0">Gerador de questões (Gemini Web + D1)</h2>
+                    <span id="ger-ponte-status" class="muted" style="font-size:12px">Verificando ponte...</span>
+                </div>
+                <p class="muted">
+                    Cadastre legislações, acompanhe o progresso real no D1 por artigo e dispositivo,
+                    gere questões via ponte Tampermonkey (envio manual no Gemini Web) e importe atomicamente.
+                </p>
+
+                <div class="tools" style="margin-bottom:12px;flex-wrap:wrap;gap:8px">
+                    <button type="button" id="ger-ponte-verificar">Verificar ponte</button>
+                    <button type="button" id="ger-atualizar-fontes">↻ Atualizar fontes</button>
+                    <button type="button" id="ger-sincronizar-fila">Sincronizar respostas locais</button>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">
+                        <input type="checkbox" id="ger-incluir-incompletas"> Mostrar cadastros incompletos
+                    </label>
+                </div>
+
+                <div style="margin-bottom:12px">
+                    <label for="ger-fonte-select">Legislação cadastrada (D1)</label>
+                    <select id="ger-fonte-select" style="width:100%;margin-top:4px"></select>
+                </div>
+
+                <div id="ger-progresso-box" style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--soft)">
+                    <span class="muted">Selecione uma legislação para visualizar o progresso real persistido no D1.</span>
+                </div>
+
+                <div class="tools" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">
+                    <select id="ger-filtro-estado">
+                        <option value="">Todos os estados</option>
+                        <option value="pendente">Pendentes</option>
+                        <option value="processando">Em processamento</option>
+                        <option value="gerado">Gerados</option>
+                        <option value="validado">Validados</option>
+                        <option value="importado">Importados</option>
+                        <option value="concluido_sem_questoes">Concluídos sem questões</option>
+                        <option value="erro">Com erro</option>
+                    </select>
+                    <button type="button" id="ger-sel-pendentes">Selecionar pendentes</button>
+                    <button type="button" id="ger-sel-continuar">Continuar de onde parou</button>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">
+                        <input type="checkbox" id="ger-permitir-reproc"> Permitir reprocessamento
+                    </label>
+                    <button type="button" id="ger-criar-lote">Criar lote com selecionados</button>
+                </div>
+
+                <div class="table-wrap" style="margin-bottom:12px">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sel.</th>
+                                <th>Ordem</th>
+                                <th>Artigo / Contexto</th>
+                                <th>Estado</th>
+                                <th>Dispositivos</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ger-artigos-body">
+                            <tr><td colspan="6" class="muted">Selecione uma legislação para listar os artigos.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="ger-dispositivos-box" hidden style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--soft)"></div>
+
+                <div style="margin-bottom:12px">
+                    <h3 style="margin-bottom:6px">Lotes pendentes / interrompidos</h3>
+                    <div id="ger-lotes-pendentes"><p class="muted">Nenhum lote carregado.</p></div>
+                </div>
+
+                <div id="ger-lote-ativo" hidden style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--soft)"></div>
+
+                <details style="margin-bottom:12px">
+                    <summary>Configuração de prompts (Inventário, Geração e Auditoria)</summary>
+                    <div style="margin-top:10px;display:grid;gap:10px">
+                        <label>Prompt de inventário
+                            <textarea id="ger-prompt-inventario" rows="4" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-family:monospace;font-size:12px"></textarea>
+                        </label>
+                        <label>Prompt de geração de questões
+                            <textarea id="ger-prompt-geracao" rows="4" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-family:monospace;font-size:12px"></textarea>
+                        </label>
+                        <label>Prompt de auditoria semântica
+                            <textarea id="ger-prompt-auditoria" rows="4" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-family:monospace;font-size:12px"></textarea>
+                        </label>
+                        <div class="tools">
+                            <button type="button" id="ger-salvar-prompts">Salvar prompts</button>
+                            <button type="button" id="ger-restaurar-prompts">Restaurar padrão</button>
+                        </div>
+                    </div>
+                </details>
+
+                <p id="ger-status" class="muted" aria-live="polite"></p>
+            </section>
+
+            <section class="panel">
                 <h2>Backup e recuperação</h2>
                 <p class="muted">
                     Exporte seu histórico ou incorpore um backup existente.
@@ -812,8 +1060,10 @@ th {font-size:12px;color:var(--muted)}
     </main>
 </div>
 
-<script src="sync.js?v=2.0"></script>
-<script src="ia.js?v=2.0"></script>
+<script src="sync.js?v=2.3"></script>
+<script src="banco.js?v=2.3"></script>
+<script src="ia.js?v=2.3"></script>
+<script src="gerador.js?v=1.0"></script>
 <script>
 const $ = id => document.getElementById(id);
 const STORAGE = "lei-seca-progress-v1";
@@ -848,10 +1098,40 @@ function fill(id, values, label) {
     }
 }
 
-async function getJSON(url) {
-    const r = await fetch(url);
-    if (!r.ok) throw new Error("Falha ao carregar " + url);
-    return r.json();
+async function recarregarBanco() {
+    try {
+        const atualSelecionada = $("law").value || localStorage.getItem("lei-seca-last-law");
+        catalog = await LeiSecaBanco.carregarCatalogo();
+        performanceCache.clear();
+        atualizarSeletorDesempenho();
+
+        $("law").replaceChildren();
+
+        if (!catalog.length) {
+            questions = [];
+            queue = [];
+            lawId = "";
+            pos = 0;
+            fill("block", [], "Todos os blocos");
+            fill("topic", [], "Todos os temas");
+            fill("article", [], "Todos os dispositivos");
+            render();
+            $("statement").textContent = "Nenhuma legislação cadastrada. Importe questões na aba Ferramentas.";
+            return;
+        }
+
+        for (const law of catalog) {
+            $("law").add(new Option(law.nome, law.id));
+        }
+
+        if (catalog.some(l => l.id === atualSelecionada)) {
+            $("law").value = atualSelecionada;
+        }
+
+        await loadLaw();
+    } catch (e) {
+        $("statement").textContent = e.message;
+    }
 }
 
 async function init() {
@@ -859,21 +1139,21 @@ async function init() {
         "dark", localStorage.getItem("lei-seca-theme") === "dark"
     );
 
-    try {
-        catalog = await getJSON("dados/leis.json");
-
-        for (const law of catalog) {
-            $("law").add(new Option(law.nome, law.id));
-        }
-
-        const last = localStorage.getItem("lei-seca-last-law");
-
-        if (catalog.some(l => l.id === last)) $("law").value = last;
-
-        await loadLaw();
-    } catch (e) {
-        $("statement").textContent = e.message;
+    const reiniciou = await LeiSecaSync.garantirEpochAtual();
+    if (reiniciou) {
+        progress = {};
     }
+
+    LeiSecaBanco.conectar({
+        aoAtualizarBanco: recarregarBanco
+    });
+    if (window.LeiSecaGerador) {
+        LeiSecaGerador.conectar({
+            aoAtualizarBanco: recarregarBanco
+        });
+    }
+
+    await recarregarBanco();
 }
 
 async function loadLaw() {
@@ -888,10 +1168,10 @@ async function loadLaw() {
     $("statement").textContent = "Carregando...";
 
     try {
-        const data = await getJSON(law.arquivo);
+        const data = await LeiSecaBanco.carregarQuestoes(law.id, law.versao);
         if (version !== loadVersion) return;
 
-        if (!Array.isArray(data)) throw new Error("JSON inválido.");
+        if (!Array.isArray(data)) throw new Error("Dados inválidos.");
 
         questions = data;
         lawId = law.id;
@@ -1018,7 +1298,13 @@ function render() {
         text = text.slice(q.dispositivo.length).trim();
     }
 
-    $("statement").textContent = text;
+    $("statement").textContent = text.replace(
+        /^\s*\[([^\]]+)\]\s*/,
+        (prefixo, referencia) =>
+            referencia.trim() === String(q.dispositivo || "").trim()
+                ? ""
+                : prefixo
+    );
 
     const r = record(q);
     $("favorite").textContent = r.favorite ? "★" : "☆";
@@ -1067,6 +1353,48 @@ function answer(value) {
     });
 }
 
+function formatarTextoLegal(texto, dispositivo) {
+    const original = String(texto || "").trim();
+    const ref = String(dispositivo || "").trim();
+
+    if (!original || !ref) return original;
+
+    const escapar = valor =>
+        valor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const artigo = ref.match(/\bArt\.?\s*(\d+[º°]?(?:-[A-Z])?)/i);
+    const paragrafo = ref.match(/§\s*(\d+[º°]?(?:-[A-Z])?)/i);
+    const unico = /parágrafo\s+único/i.test(ref);
+    const inciso = ref.match(/(?:inciso\s+|,\s*)([IVXLCDM]+)\b/i);
+    const alinea = ref.match(/(?:alínea\s+|,\s*)([a-z])\)?$/i);
+
+    const separador = "\\s*(?:[.\\-–—:]\\s*|\\s+)";
+
+    let prefixo = "";
+
+    if (alinea) {
+        prefixo = escapar(alinea[1]) + "\\s*\\)\\s*";
+    } else if (inciso) {
+        prefixo = escapar(inciso[1]) + separador;
+    } else if (unico) {
+        prefixo = "Parágrafo\\s+único" + separador;
+    } else if (paragrafo) {
+        prefixo = "§\\s*" +
+            escapar(paragrafo[1]) + separador;
+    } else if (artigo) {
+        prefixo = "Art\\.?\\s*" +
+            escapar(artigo[1]) + separador;
+    }
+
+    if (!prefixo) return original;
+
+    const resultado = original.replace(
+        new RegExp("^" + prefixo, "i"), ""
+    ).trim();
+
+    return resultado || original;
+}
+
 function feedback(q, value) {
     const correct = value === q.gabarito;
 
@@ -1083,12 +1411,26 @@ function feedback(q, value) {
     $("feedback").className = correct ? "good" : "bad";
 
     $("result").textContent =
-        (correct ? "✓ Você acertou!" : "✕ Você errou!") +
-        " — Gabarito: " + (q.gabarito ? "Certo" : "Errado");
+        correct
+            ? "✓ Você acertou!"
+            : "✕ Você errou! — Gabarito: " +
+              (q.gabarito ? "Certo" : "Errado");
 
     $("result").className = correct ? "green" : "red";
     $("explanation").textContent = q.explicacao;
-    $("legal-text").textContent = q.texto_legal || "";
+    const nomeLei =
+        catalog.find(l => l.id === lawId)?.nome ||
+        q.nome_lei || lawId;
+
+    $("legal-reference").textContent =
+        [nomeLei, q.dispositivo].filter(Boolean).join(" — ");
+
+    const textoLegal = formatarTextoLegal(
+        q.texto_legal, q.dispositivo
+    );
+
+    $("legal-text").textContent =
+        textoLegal ? "“" + textoLegal + "”" : "";
     $("legal-details").hidden = !q.texto_legal;
     $("ia-hint").textContent =
         "Aprofunde a explicação ou pratique uma variante.";
@@ -1103,41 +1445,196 @@ function move(delta) {
     }
 }
 
-function renderStats() {
-    if ($("dashboard").hidden) return;
 
-    const groups = new Map();
+let performanceVersion = 0;
+const performanceCache = new Map();
 
-    for (const q of filtered()) {
-        const name = q.dispositivo || "Sem dispositivo";
+function atualizarSeletorDesempenho() {
+    const select = $("performance-law");
+    const anterior = select.value;
 
-        if (!groups.has(name)) groups.set(name, [0, 0, 0]);
+    select.replaceChildren(
+        new Option("Todas as legislações", "")
+    );
 
-        const g = groups.get(name);
-        g[0]++;
-
-        for (const a of record(q).attempts) {
-            g[a.correct ? 1 : 2]++;
-        }
+    for (const lei of catalog) {
+        select.add(new Option(lei.nome, lei.id));
     }
 
-    $("statsBody").replaceChildren();
-
-    for (const [name, g] of groups) {
-        const tr = document.createElement("tr");
-        const n = g[1] + g[2];
-
-        for (const value of [
-            name, ...g, n ? Math.round(g[1] / n * 100) + "%" : "—"
-        ]) {
-            const td = document.createElement("td");
-            td.textContent = value;
-            tr.append(td);
-        }
-
-        $("statsBody").append(tr);
+    if (catalog.some(lei => lei.id === anterior)) {
+        select.value = anterior;
     }
 }
+
+function perfNovoGrupo() {
+    return {
+        total: 0,
+        respondidas: 0,
+        tentativas: 0,
+        acertos: 0,
+        erros: 0
+    };
+}
+
+function perfSomar(destino, origem) {
+    for (const campo of Object.keys(destino)) {
+        destino[campo] += origem[campo];
+    }
+}
+
+function perfPercentual(g) {
+    return g.tentativas
+        ? Math.round(g.acertos / g.tentativas * 100) + "%"
+        : "—";
+}
+
+function perfValores(g) {
+    return [
+        g.total,
+        g.respondidas,
+        g.tentativas,
+        g.acertos,
+        g.erros,
+        perfPercentual(g)
+    ];
+}
+
+function perfLinha(tbody, valores) {
+    const tr = document.createElement("tr");
+
+    for (const valor of valores) {
+        const td = document.createElement("td");
+        td.textContent = valor;
+        tr.append(td);
+    }
+
+    tbody.append(tr);
+}
+
+async function perfCarregarQuestoes(lei) {
+    const chave = lei.id + ":" + lei.versao;
+
+    if (!performanceCache.has(chave)) {
+        performanceCache.set(
+            chave,
+            LeiSecaBanco.carregarQuestoes(
+                lei.id, lei.versao
+            )
+        );
+    }
+
+    try {
+        return await performanceCache.get(chave);
+    } catch (erro) {
+        performanceCache.delete(chave);
+        throw erro;
+    }
+}
+
+async function renderStats() {
+    if ($("dashboard").hidden) return;
+
+    const versao = ++performanceVersion;
+    const selecionada = $("performance-law").value;
+
+    const leis = catalog.filter(lei =>
+        !selecionada || lei.id === selecionada
+    );
+
+    $("performance-status").textContent =
+        "Calculando desempenho...";
+
+    try {
+        const dados = [];
+
+        for (const lei of leis) {
+            const qs = await perfCarregarQuestoes(lei);
+
+            if (versao !== performanceVersion ||
+                $("dashboard").hidden) return;
+
+            dados.push({lei, qs});
+        }
+
+        const geral = perfNovoGrupo();
+        const tabelaLeis = $("performance-laws-body");
+        const tabelaDispositivos = $("statsBody");
+
+        tabelaLeis.replaceChildren();
+        tabelaDispositivos.replaceChildren();
+
+        for (const {lei, qs} of dados) {
+            const totalLei = perfNovoGrupo();
+            const dispositivos = new Map();
+
+            for (const q of qs) {
+                const g = perfNovoGrupo();
+                const tentativas =
+                    progress[lei.id + ":" + q.id]?.attempts || [];
+
+                g.total = 1;
+                g.respondidas = tentativas.length ? 1 : 0;
+                g.tentativas = tentativas.length;
+                g.acertos = tentativas.filter(a => a.correct).length;
+                g.erros = g.tentativas - g.acertos;
+
+                const nome = q.dispositivo || "Sem dispositivo";
+
+                if (!dispositivos.has(nome)) {
+                    dispositivos.set(nome, perfNovoGrupo());
+                }
+
+                perfSomar(dispositivos.get(nome), g);
+                perfSomar(totalLei, g);
+            }
+
+            perfSomar(geral, totalLei);
+
+            perfLinha(tabelaLeis, [
+                lei.nome, ...perfValores(totalLei)
+            ]);
+
+            for (const [dispositivo, g] of dispositivos) {
+                perfLinha(tabelaDispositivos, [
+                    lei.nome,
+                    dispositivo,
+                    ...perfValores(g)
+                ]);
+            }
+        }
+
+        $("perf-total").textContent = geral.total;
+        $("perf-answered").textContent = geral.respondidas;
+        $("perf-attempts").textContent = geral.tentativas;
+        $("perf-correct").textContent = geral.acertos;
+        $("perf-errors").textContent = geral.erros;
+        $("perf-accuracy").textContent = perfPercentual(geral);
+
+        $("performance-laws").hidden = !!selecionada;
+
+        $("performance-status").textContent =
+            leis.length ? "" : "Nenhuma legislação cadastrada.";
+
+    } catch (erro) {
+        if (versao !== performanceVersion) return;
+
+        for (const id of [
+            "perf-total", "perf-answered", "perf-attempts",
+            "perf-correct", "perf-errors", "perf-accuracy"
+        ]) {
+            $(id).textContent = "—";
+        }
+
+        $("statsBody").replaceChildren();
+        $("performance-laws-body").replaceChildren();
+
+        $("performance-status").textContent =
+            "Não foi possível calcular o desempenho: " +
+            erro.message;
+    }
+}
+
+$("performance-law").onchange = renderStats;
 
 $("law").onchange = loadLaw;
 $("block").onchange = updateTopics;
@@ -1199,20 +1696,20 @@ function showView(name) {
     $("restart").hidden = name !== "study";
     $("dashboard").hidden = name !== "performance";
 
-    const indicadores = document.querySelector(".stats");
-
     if (name === "performance") {
-        $("performance-stats").append(indicadores);
+        performanceCache.clear();
+        atualizarSeletorDesempenho();
         renderStats();
     } else {
-        $("view-study").insertBefore(
-            indicadores,
-            document.querySelector(".question-card")
-        );
+        performanceVersion++;
     }
 
     if (name === "settings") {
         LeiSecaIA.atualizarOrcamento();
+    }
+
+    if (name === "tools") {
+        LeiSecaBanco.atualizarHistoricoImportacoes();
     }
 
     window.scrollTo(0, 0);

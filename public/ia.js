@@ -1,8 +1,5 @@
 window.LeiSecaIA = (() => {
-    const API =
-        "https://lei-seca-api.rafaelrferraz.workers.dev";
-
-    const TOKEN_KEY = "lei-seca-api-token-v1";
+    const API = "/api";
     const MODELO_KEY = "lei-seca-ia-modelo-v1";
 
     const $ = id => document.getElementById(id);
@@ -18,20 +15,14 @@ window.LeiSecaIA = (() => {
         });
 
     async function requisicao(rota, body) {
-        const token = localStorage.getItem(TOKEN_KEY);
-
-        if (!token) {
-            throw new Error(
-                "Configure a credencial do sistema primeiro."
-            );
-        }
-
         const r = await fetch(API + rota, {
             method: body ? "POST" : "GET",
             headers: {
-                "Authorization": "Bearer " + token,
-                "Content-Type": "application/json"
+                "Accept": "application/json",
+                ...(body ? { "Content-Type": "application/json" } : {})
             },
+            credentials: "same-origin",
+            redirect: "manual",
             cache: "no-store",
             signal: AbortSignal.timeout(
                 rota === "/ia/gerar" ? 210000 : 15000
@@ -40,6 +31,23 @@ window.LeiSecaIA = (() => {
                 body: JSON.stringify(body)
             } : {})
         });
+
+        if (
+            r.type === "opaqueredirect" ||
+            r.status === 401 ||
+            r.status === 403
+        ) {
+            throw new Error(
+                "Sessão expirada. Recarregue a página para entrar novamente."
+            );
+        }
+
+        const ct = r.headers.get("Content-Type") || "";
+        if (!ct.includes("application/json")) {
+            throw new Error(
+                "Sessão expirada. Recarregue a página para entrar novamente."
+            );
+        }
 
         const dados = await r.json();
 

@@ -1,0 +1,286 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { DatabaseSync } from "node:sqlite";
+
+const require = createRequire(import.meta.url);
+const GeradorFE = require("../public/gerador.js");
+
+import { rotaGerador } from "../../lei-seca-api/src/gerador.js";
+import { rotaBancoAdmin, rotaBancoPublica } from "../../lei-seca-api/src/banco.js";
+
+const API_ROOT = path.resolve(import.meta.dirname, "../../lei-seca-api");
+const SCHEMA_BANCO = fs.readFileSync(path.join(API_ROOT, "schema-banco.sql"), "utf8");
+const SCHEMA_GERADOR = fs.readFileSync(path.join(API_ROOT, "schema-gerador.sql"), "utf8");
+
+function criarD1Local() {
+    const db = new DatabaseSync(":memory:");
+    db.exec("PRAGMA foreign_keys = ON;");
+    db.exec(SCHEMA_BANCO);
+    db.exec(SCHEMA_GERADOR);
+
+    function executarStmt(sql, params) {
+        const stmt = db.prepare(sql);
+        const trimUpper = sql.trim().toUpperCase();
+        if (trimUpper.startsWith("SELECT") || trimUpper.startsWith("PRAGMA")) {
+            return { results: stmt.all(...params), meta: { changes: 0 } };
+        }
+        const info = stmt.run(...params);
+        return { results: [], meta: { changes: Number(info.changes || 0) } };
+    }
+
+    return {
+        prepare(sql) {
+            function makeBound(bound) {
+                return {
+                    _sql: sql,
+                    _bound: bound,
+                    bind(...args) { return makeBound(args); },
+                    async run() { return executarStmt(sql, bound); },
+                    async first() { return db.prepare(sql).get(...bound) ?? null; },
+                    async all() { return { results: db.prepare(sql).all(...bound) }; }
+                };
+            }
+            return makeBound([]);
+        },
+        async batch(statements) {
+            const res = [];
+            db.exec("BEGIN");
+            try {
+                for (const s of statements) {
+                    res.push(executarStmt(s._sql, s._bound));
+                }
+                db.exec("COMMIT");
+                return res;
+            } catch (err) {
+                db.exec("ROLLBACK");
+                throw err;
+            }
+        }
+    };
+}
+
+function criarFetcherIntegrado(env, opcoes = {}) {
+    return async (urlStr, init = {}) => {
+        if (opcoes.falharRede && opcoes.falharRede()) {
+            throw new Error("Failed to fetch (simulação offline)");
+        }
+        const pathname = urlStr.replace(/^\/api/, "");
+        const req = new Request(`https://api.local${pathname}`, {
+            method: init.method || "GET",
+            headers: init.headers || {},
+            body: init.body
+        });
+        const json = (data, status = 200) =>
+            new Response(JSON.stringify(data), {
+                status,
+                headers: { "Content-Type": "application/json" }
+            });
+
+        if (pathname.startsWith("/gerador/")) {
+            return await rotaGerador(req, env, json);
+        }
+        if (pathname === "/banco/catalogo" || pathname === "/banco/questoes") {
+            return await rotaBancoPublica(req, env, json);
+        }
+        return await rotaBancoAdmin(req, env, json);
+    };
+}
+
+function criarStorageMemoria() {
+    const m = new Map();
+    return {
+        getItem: (k) => (m.has(k) ? m.get(k) : null),
+        setItem: (k, v) => m.set(k, String(v)),
+        removeItem: (k) => m.delete(k)
+    };
+}
+
+test("1. Ponte Tampermonkey simulada: disponibilidade, extração, geração, timeout, cancelamento e duplicatas/atrasos", async () => {
+    let responderAtrasada = null;
+    const ponte = GeradorFE.criarPonteTampermonkey({
+        adaptadorSimulado: {
+            enviar(msg, responder) {
+                if (msg.tipo === "PING") {
+                    responder({ versao: "0.3-simulada", extrator: true });
+                } else if (msg.tipo === "EXTRAIR_LEGISLACAO") {
+                    responder({
+                        nome: "Lei Orgânica Simulada",
+                        versao_fonte: "2026-11-29",
+                        blocos: [{ ordem: 1, tipo: "artigo", texto: "Art. 1º..." }],
+                        artigos: [{ ordem: 1, referencia: "Art. 1º", contexto_hierarquico: "Título I", texto: "Art. 1º..." }]
+                    });
+                } else if (msg.tipo === "GERAR_COM_GEMINI") {
+                    if (msg.payload.tipo === "timeout") {
+                        responderAtrasada = responder;
+                        return; // não responde -> força timeout
+                    }
+                    // Simula resposta normal seguida de resposta duplicada
+                    const r1 = responder({ resposta_ia_bruta: "[]", questoes_estruturadas: [] });
+                    const r2 = responder({ resposta_ia_bruta: "[duplicada]", questoes_estruturadas: [] });
+                    assert.equal(r1.ignorada, false);
+                    assert.equal(r2.ignorada, true);
+                }
+            }
+        }
+    });
+
+    const disp = await ponte.verificarDisponibilidade();
+    assert.equal(disp.disponivel, true);
+    assert.equal(disp.versao, "0.3-simulada");
+
+    const ext = await ponte.solicitarExtracao({ url: "https://leismunicipais.com.br/exemplo" });
+    assert.equal(ext.nome, "Lei Orgânica Simulada");
+
+    const ger = await ponte.solicitarGeracao({ idLote: "lote-1", tipo: "geracao", prompt: "teste" });
+    assert.deepEqual(ger.questoes_estruturadas, []);
+
+    // Timeout + resposta atrasada ignorada
+    await assert.rejects(
+        () => ponte.solicitarGeracao({ idLote: "lote-2", tipo: "timeout", prompt: "teste", timeoutMs: 30 }),
+        /Timeout na ponte/
+    );
+    const atrasada = responderAtrasada({ resposta_ia_bruta: "tarde demais" });
+    assert.equal(atrasada.ignorada, true);
+});
+
+test("2. Prompts: configuração, salvamento, restauração e interpolação de variáveis", () => {
+    const ctrl = GeradorFE.criarControladorGerador({ storage: criarStorageMemoria() });
+    const padrao = ctrl.lerPrompts();
+    assert.ok(padrao.inventario.includes("{{nome_lei}}"));
+
+    ctrl.salvarPrompts({ geracao: "Lei: {{nome_lei}} ({{slug}}) - {{chaves_canonicas}}" });
+    assert.equal(
+        ctrl.interpolarPrompt(ctrl.lerPrompts().geracao, {
+            nome_lei: "Lei Teste",
+            slug: "lei-teste",
+            chaves_canonicas: ["k1"]
+        }),
+        'Lei: Lei Teste (lei-teste) - [\n  "k1"\n]'
+    );
+
+    const restaurado = ctrl.restaurarPrompts();
+    assert.equal(restaurado.geracao, GeradorFE.PROMPTS_PADRAO.geracao);
+});
+
+test("3. Integração ponta a ponta: cadastro, retomada em outro navegador, falha de rede, fila local, importação idempotente e desfazimento", async () => {
+    const env = { DB: criarD1Local() };
+    let offline = false;
+    const fetcher = criarFetcherIntegrado(env, { falharRede: () => offline });
+
+    // Navegador A
+    const navA = GeradorFE.criarControladorGerador({ fetcher, storage: criarStorageMemoria() });
+
+    // Cadastra fonte com artigos de numeração repetida em contextos distintos
+    const rFonte = await navA.cadastrarFonte({
+        legislacao: "lei-fe",
+        nome: "Lei Frontend Teste",
+        versao_fonte: "v1",
+        blocos: [
+            { ordem: 1, tipo: "titulo", texto: "TÍTULO I" },
+            { ordem: 2, tipo: "artigo", texto: "Art. 1º Permanente" },
+            { ordem: 3, tipo: "artigo", texto: "Art. 1º Transitório" }
+        ],
+        artigos: [
+            { ordem: 1, referencia: "Art. 1º", contexto_hierarquico: "Permanente", texto: "Art. 1º Permanente" },
+            { ordem: 2, referencia: "Art. 1º", contexto_hierarquico: "ADCT", texto: "Art. 1º Transitório" }
+        ]
+    });
+    const idFonte = rFonte.fonte.id;
+
+    // Navegador B (outro computador, storage vazio) consulta progresso e artigos no D1
+    const navB = GeradorFE.criarControladorGerador({ fetcher, storage: criarStorageMemoria() });
+    const artsB = (await navB.listarArtigos(idFonte)).artigos;
+    assert.equal(artsB.length, 2);
+    assert.notEqual(artsB[0].id, artsB[1].id);
+
+    // Cria lote para o Art. 1º Permanente
+    const lote = (await navB.criarLote({ id_fonte: idFonte, artigos_ids: [artsB[0].id] })).lote;
+    const inv = await navB.registrarInventario(lote.id, [
+        { id_artigo: artsB[0].id, caminho_dispositivo: "caput", dispositivo_rotulo: "Art. 1º, caput", texto_legal: "Art. 1º Permanente", elegibilidade: "elegivel" }
+    ]);
+    const chave = inv.dispositivos[0].chave_canonica;
+
+    // Simula falha de conexão ao persistir resposta -> salva na fila local recuperável
+    offline = true;
+    const payloadResp = {
+        prompt_utilizado: "prompt-teste",
+        questoes_estruturadas: [{
+            chave_canonica: chave,
+            questao: {
+                id: 1,
+                legislacao: "lei-fe",
+                nome_lei: "Lei Frontend Teste",
+                bloco: "Permanente",
+                tema: "Geral",
+                dispositivo: "Art. 1º, caput",
+                afirmativa: "Afirmativa de integração frontend.",
+                gabarito: true,
+                explicacao: "Conforme Art. 1º.",
+                texto_legal: "Art. 1º Permanente"
+            }
+        }]
+    };
+    const rOffline = await navB.persistirRespostaComFallback(lote.id, payloadResp);
+    assert.equal(rOffline.sincronizado, false);
+    assert.equal(rOffline.salvoLocalmente, true);
+    assert.equal(navB.lerFilaRespostasLocais().length, 1);
+
+    // Reconecta e sincroniza fila local
+    offline = false;
+    const rSync = await navB.sincronizarFilaLocal();
+    assert.equal(rSync[0].sincronizado, true);
+    assert.equal(navB.lerFilaRespostasLocais().length, 0);
+
+    // Valida e importa com idempotência
+    const rVal = await navB.validarLote(lote.id);
+    assert.equal(rVal.ok, true);
+
+    const rImp1 = await navB.importarLote(lote.id, { chaveIdempotencia: lote.chave_idempotencia });
+    assert.equal(rImp1.total_inseridas, 1);
+
+    const rImp2 = await navB.importarLote(lote.id, { chaveIdempotencia: lote.chave_idempotencia });
+    assert.equal(rImp2.idempotente, true);
+
+    // Percentual real de conclusão: 1 de 2 artigos = 50%
+    const prog1 = await navB.obterProgresso(idFonte);
+    assert.equal(navB.calcularPercentualConclusao(prog1), 50);
+
+    // Desfaz importação -> progresso volta para 0%
+    await navB.desfazerImportacao(rImp1.id_importacao);
+    const prog2 = await navB.obterProgresso(idFonte);
+    assert.equal(navB.calcularPercentualConclusao(prog2), 0);
+});
+
+test("4. Divisão automática de lotes (>25 dispositivos) e resposta inválida persistida sem descarte", async () => {
+    const env = { DB: criarD1Local() };
+    const ctrl = GeradorFE.criarControladorGerador({
+        fetcher: criarFetcherIntegrado(env),
+        storage: criarStorageMemoria()
+    });
+
+    const disps = Array.from({ length: 30 }, (_, i) => ({ id: `d${i + 1}` }));
+    const fatias = ctrl.dividirEmLotesDeDispositivos(disps);
+    assert.equal(fatias.length, 2);
+    assert.equal(fatias[0].length, 25);
+    assert.equal(fatias[1].length, 5);
+
+    const rFonte = await ctrl.cadastrarFonte({
+        legislacao: "lei-inv",
+        nome: "Lei Inválida",
+        versao_fonte: "v1",
+        artigos: [{ ordem: 1, referencia: "Art. 1º", texto: "Art. 1º" }]
+    });
+    const arts = (await ctrl.listarArtigos(rFonte.fonte.id)).artigos;
+    const lote = (await ctrl.criarLote({ id_fonte: rFonte.fonte.id, artigos_ids: [arts[0].id] })).lote;
+
+    const rInvalida = await ctrl.persistirRespostaComFallback(lote.id, {
+        resposta_ia_bruta: "{ json invalido"
+    });
+    assert.equal(rInvalida.sincronizado, true);
+    assert.equal(rInvalida.invalida, true);
+    const loteSalvo = (await ctrl.obterLote(lote.id)).lote;
+    assert.equal(loteSalvo.resposta_ia_bruta, "{ json invalido");
+});
