@@ -1,1 +1,5 @@
 backups/
+.wrangler/
+__pycache__/
+.ipynb_checkpoints/
+*.bak-*

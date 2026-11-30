@@ -490,7 +490,7 @@ test("7. Pausa, cancelamento, falha no meio do processamento, resposta inválida
 
     // 17 e 18: Compatibilidade com Tampermonkey v1.4 e URLs (lei orgânica, ordinária, complementar)
     const userScript = fs.readFileSync(path.resolve(import.meta.dirname, "../lei-seca-integracao.user.js"), "utf8");
-    assert.match(userScript, /@version\s+1\.[4-9]/);
+    assert.match(userScript, /@version\s+(?:1\.[4-9]|2\.\d+)/);
     const m = userScript.match(/function endpoint\(input\) \{[\s\S]*?\n    \}/);
     const endpointFn = eval("(" + m[0] + ")");
     assert.equal(

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name Lei Seca - Integração
 // @namespace lei-seca-integracao
-// @version 1.8
+// @version 2.0
 // @match https://leiseca.rrferraz-server.com.br/*
 // @match https://gemini.google.com/*
 // @run-at document-idle
@@ -18,7 +18,7 @@
 
     console.log('[LEI SECA] Script iniciado:', location.href);
 const SITE=location.hostname==='leiseca.rrferraz-server.com.br';
-const NS='lei-seca-ponte-v1', PEDIDO='integracao_v1_pedido', RESPOSTA='integracao_v1_resposta', STATUS='integracao_v1_status', CANCELAMENTO='integracao_v1_cancelamento';
+const NS='lei-seca-ponte-v1', PEDIDO='integracao_v1_pedido', RESPOSTA='integracao_v1_resposta', STATUS='integracao_v1_status', CANCELAMENTO='integracao_v1_cancelamento', HEARTBEAT='integracao_v2_gemini_heartbeat', ACK='integracao_v2_pedido_ack';
 const TIMEOUT=15*60*1000, INTERVALO=1000, ESTABILIDADE=3000;
 let pedidoAtual=null, monitor=null, respostasAnteriores=new Set(), ultimoTexto='', ultimaAlteracao=0, elementoResposta=null, iniciouGeracao=false, ultimoStatus='';
 
@@ -1370,6 +1370,15 @@ if(SITE){
                 iniciouGeracao = false;
                 ultimoStatus = '';
 
+                // Protocolo v2.0: ACK imediato de recebimento do pedido na aba do Gemini
+                try {
+                    GM_setValue(ACK, {
+                        id: pedido.id,
+                        ts: Date.now(),
+                        versao: '2.0'
+                    });
+                } catch {}
+
                 visualizar.textContent =
                     pedido.mensagem;
 
@@ -1439,6 +1448,20 @@ if(SITE){
                 );
             }
         );
+
+        // Protocolo v2.0: Heartbeat periódico da aba do Gemini para detecção de disponibilidade
+        const publicarHeartbeatGemini = () => {
+            try {
+                GM_setValue(HEARTBEAT, {
+                    ts: Date.now(),
+                    ocupado: Boolean(pedidoAtual),
+                    pedidoId: pedidoAtual?.id || null,
+                    versao: '2.0'
+                });
+            } catch {}
+        };
+        publicarHeartbeatGemini();
+        setInterval(publicarHeartbeatGemini, 5000);
 
 }
 })();
