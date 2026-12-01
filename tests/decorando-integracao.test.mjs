@@ -13,7 +13,7 @@ const userscriptJs = fs.readFileSync(path.join(ROOT, "lei-seca-decorando-v4.user
 
 test("userscript inicia sem caractere indevido e cobre todas as origens", () => {
     assert.ok(userscriptJs.startsWith("// ==UserScript=="), "Deve iniciar com // ==UserScript==");
-    assert.match(userscriptJs, /@version\s+4\.2\.0/);
+    assert.match(userscriptJs, /@version\s+4\.2\.1/);
     assert.match(userscriptJs, /@match\s+https:\/\/leiseca\.rrferraz-server\.com\.br\/\*/);
     assert.match(userscriptJs, /@match\s+https:\/\/lei-seca\.pages\.dev\/\*/);
     assert.match(userscriptJs, /@match\s+https:\/\/app\.decorandoaleiseca\.app\/\*/);
@@ -205,7 +205,7 @@ test("fluxo completo: PING/PONG, CATALOGO, INVENTARIO (com cache) e fechamento a
     // Etapa A: PING -> PONG
     env.enviarDoSite({ ns: "lei-seca-decorando-v4", origin: "lei-seca", type: "PING" });
     const pong = await env.aguardarMensagem(m => m.type === "PONG");
-    assert.equal(pong.version, "4.2.0");
+    assert.equal(pong.version, "4.2.1");
 
     // Etapa B: CATALOGO
     env.enviarDoSite({ ns: "lei-seca-decorando-v4", origin: "lei-seca", type: "CATALOGO", jobId: "job-cat" });

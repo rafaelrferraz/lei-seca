@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Lei Seca - Decorando Integrado
 // @namespace    lei-seca-decorando
-// @version      4.2.0
+// @version      4.2.1
 // @description  Integração entre Lei Seca e Decorando a Lei Seca (Catálogo, Inventário e Coleta)
 // @match        https://leiseca.rrferraz-server.com.br/*
 // @match        https://lei-seca.pages.dev/*
@@ -18,7 +18,7 @@
 (function () {
     'use strict';
 
-    const VERSION = '4.2.0';
+    const VERSION = '4.2.1';
     const DEC = 'https://app.decorandoaleiseca.app';
     const API = 'https://homerun-api.decorandoaleiseca.app/api/v2';
     const NS_DEFAULT = 'lei-seca-decorando-v4';
@@ -82,10 +82,10 @@
             }
         });
 
-        window.addEventListener('message', e => {
+        page.addEventListener('message', e => {
             const d = e.data;
             if (
-                e.source !== window ||
+                (e.source !== page && e.source !== window) ||
                 e.origin !== location.origin ||
                 !d ||
                 !NS_ACEITOS.includes(d.ns)
@@ -180,6 +180,17 @@
 
             log('Operação iniciada:', tipo, pedido);
         });
+
+        const anunciarPronto = () => enviar('PONG', {
+            version: VERSION,
+            versao: VERSION,
+            catalogo: GM_getValue(K.catalog, [])
+        });
+        if (document.readyState === 'loading') {
+            page.addEventListener('DOMContentLoaded', anunciarPronto, { once: true });
+        } else {
+            setTimeout(anunciarPronto, 100);
+        }
 
         return;
     }
