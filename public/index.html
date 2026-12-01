@@ -712,6 +712,51 @@ th {font-size:12px;color:var(--muted)}
 }
 </style>
 
+
+<style>
+#dls-analise .dls-acoes {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:12px 0;
+}
+#dls-resumo {
+    font-size:13px;
+    margin:12px 0;
+}
+#dls-distribuicao {
+    max-height:460px;
+    overflow:auto;
+}
+.dls-linha {
+    display:grid;
+    grid-template-columns:24px minmax(100px,1.5fr) minmax(60px,1fr) 45px 60px;
+    align-items:center;
+    gap:8px;
+    padding:9px 4px;
+    border-bottom:1px solid rgba(128,128,128,.18);
+    font-size:13px;
+}
+.dls-trilho {
+    height:9px;
+    background:rgba(128,128,128,.18);
+    border-radius:5px;
+    overflow:hidden;
+}
+.dls-barra {
+    height:100%;
+    background:#64748b;
+    border-radius:5px;
+}
+.dls-linha.selecionada .dls-barra {
+    background:#16a34a;
+}
+.dls-linha input {
+    width:16px;
+    height:16px;
+}
+</style>
+
 </head>
 
 <body>
@@ -734,7 +779,11 @@ th {font-size:12px;color:var(--muted)}
             <button id="nav-study" class="active" title="Estudar">
                 <span class="nav-icon">▤</span><span class="nav-label">Estudar</span>
             </button>
-            <button id="stats" title="Desempenho">
+            <button id="nav-decorando" title="Decorando Lei Seca">
+        <span class="nav-icon">§</span>
+        <span class="nav-label">Decorando Lei Seca</span>
+    </button>
+    <button id="stats" title="Desempenho">
                 <span class="nav-icon">▥</span><span class="nav-label">Desempenho</span>
             </button>
         </nav>
@@ -784,7 +833,65 @@ th {font-size:12px;color:var(--muted)}
             <button id="restart">↻ Nova sessão</button>
         </header>
 
-        <div id="view-study">
+        <div id="view-decorando" hidden></div>
+    <div id="view-study">
+        
+
+<section id="decorando-import" class="panel" hidden>
+
+<div id="dls-analise">
+    <details open>
+        <summary>Análise de incidência e seleção</summary>
+
+        <p class="muted" id="dls-status" aria-live="polite">
+            Conecte ao Decorando para carregar automaticamente as estatísticas.
+        </p>
+<div class="filters">
+            <label>Banca
+                <select id="dls-banca"></select>
+            </label>
+            <label>Ano inicial
+                <select id="dls-ano-inicial"></select>
+            </label>
+            <label>Ano final
+                <select id="dls-ano-final"></select>
+            </label>
+            <label>Agrupar por
+                <select id="dls-agrupar">
+                    <option value="artigo">Artigo</option>
+                    <option value="dispositivo">Dispositivo</option>
+                    <option value="banca">Banca</option>
+                    <option value="ano">Ano</option>
+                </select>
+            </label>
+            <label>Ordenação
+                <select id="dls-ordem">
+                    <option value="desc">Maior incidência</option>
+                    <option value="asc">Menor incidência</option>
+                    <option value="legal">Ordem natural</option>
+                </select>
+            </label>
+            <label>Quantidade desejada
+                <input id="dls-limite" type="number" min="1" value="50">
+            </label>
+            <label style="display:flex;align-items:center;gap:6px">
+                <input id="dls-apenas-novas" type="checkbox">
+                <span>Apenas não importadas</span>
+            </label>
+        </div>
+
+        <div class="dls-acoes">
+            <button id="dls-todos">Selecionar todos</button>
+            <button id="dls-nenhum">Desmarcar todos</button>
+        </div>
+
+        <div id="dls-resumo" aria-live="polite"></div>
+        <div id="dls-distribuicao"></div>
+    </details>
+    <hr>
+</div>
+
+        </section>
 
             <section class="panel filter-panel">
                 <div class="section-heading">
@@ -800,6 +907,12 @@ th {font-size:12px;color:var(--muted)}
         <label>Bloco<select id="block"></select></label>
         <label>Tema<select id="topic"></select></label>
         <label>Dispositivo<select id="article"></select></label>
+    <label id="decorando-banca-label" hidden>
+        Banca<select id="decorando-banca"></select>
+    </label>
+    <label id="decorando-ano-label" hidden>
+        Ano<select id="decorando-ano"></select>
+    </label>
         <label>Modo de estudo
             <select id="mode">
                 <option value="all">Todas as questões</option>
@@ -1389,6 +1502,9 @@ th {font-size:12px;color:var(--muted)}
 <script src="sync.js?v=2.3"></script>
 <script src="banco.js?v=2.3"></script>
 <script src="ia.js?v=2.3"></script>
+<script src="decorando.js?v=3"></script>
+<script src="decorando-integracao.js?v=3"></script>
+<script src="decorando-conexao.js?v=3"></script>
 <script src="gerador.js?v=3.1-manual-v3"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -1400,6 +1516,11 @@ try {
 } catch {}
 
 let catalog = [];
+let decorandoCatalog = [];
+let modoDecorando = false;
+const sessoesEstudo = new Map();
+const studyCatalog = () =>
+    modoDecorando ? decorandoCatalog : catalog;
 let questions = [];
 let queue = [];
 let pos = 0;
@@ -1431,6 +1552,7 @@ async function recarregarBanco() {
         performanceCache.clear();
         atualizarSeletorDesempenho();
 
+        if (modoDecorando) return;
         $("law").replaceChildren();
 
         if (!catalog.length) {
@@ -1478,7 +1600,7 @@ async function init() {
             aoAtualizarBanco: recarregarBanco,
             aoImportarProgressivo: atualizarQuestoesSemReiniciarSessao,
             obterCatalogoEstudo: () => ({ catalog, progress }),
-            obterContextoEstudo: () => ({
+            obterContextoEstudo: () => modoDecorando ? ({}) : ({
                 legislacaoId: lawId,
                 nomeLei: catalog.find(l => l.id === lawId)?.nome || lawId,
                 questoesDisponiveis: questions.length,
@@ -1492,7 +1614,7 @@ async function init() {
 
 async function loadLaw() {
     const version = ++loadVersion;
-    const law = catalog.find(l => l.id === $("law").value);
+    const law = studyCatalog().find(l => l.id === $("law").value);
     if (!law) return;
 
     questions = [];
@@ -1502,14 +1624,24 @@ async function loadLaw() {
     $("statement").textContent = "Carregando...";
 
     try {
-        const data = await LeiSecaBanco.carregarQuestoes(law.id, law.versao);
+        const data = modoDecorando
+            ? await LeiSecaDecorando.questoes(law.id)
+            : await LeiSecaBanco.carregarQuestoes(law.id, law.versao);
         if (version !== loadVersion) return;
 
         if (!Array.isArray(data)) throw new Error("Dados inválidos.");
 
         questions = data;
         lawId = law.id;
-        localStorage.setItem("lei-seca-last-law", lawId);
+        localStorage.setItem(
+            modoDecorando ? "decorando-last-law" : "lei-seca-last-law",
+            lawId
+        );
+        fill("decorando-banca",
+             questions.map(q => q.banca), "Todas as bancas");
+        fill("decorando-ano",
+             questions.map(q => q.ano == null ? "" : String(q.ano)),
+             "Todos os anos");
 
         fill("block", questions.map(q => q.bloco), "Todos os blocos");
         updateTopics();
@@ -1522,6 +1654,11 @@ async function loadLaw() {
 }
 
 async function atualizarQuestoesSemReiniciarSessao(info = {}) {
+    sessoesEstudo.delete(false);
+    if (modoDecorando) {
+        catalog = await LeiSecaBanco.carregarCatalogo();
+        return;
+    }
     const legImportada = info.legislacao;
     const qtdImportadas = Number(info.importadas || 0);
     if (!legImportada) return;
@@ -1611,6 +1748,12 @@ function updateArticles() {
 
 function filtered() {
     return questions.filter(q =>
+        (!modoDecorando || (
+            (!$("decorando-banca").value ||
+                q.banca === $("decorando-banca").value) &&
+            (!$("decorando-ano").value ||
+                String(q.ano) === $("decorando-ano").value)
+        )) &&
         (!$("block").value || q.bloco === $("block").value) &&
         (!$("topic").value || q.tema === $("topic").value) &&
         (!$("article").value || q.dispositivo === $("article").value)
@@ -1696,7 +1839,9 @@ function render() {
     $("bar").style.width = ((pos + 1) / queue.length * 100) + "%";
 
     $("questionTopic").textContent =
-        [q.bloco, q.tema].filter(Boolean).join(" · ");
+        [q.bloco, q.tema,
+         ...(modoDecorando ? [q.banca, q.ano] : [])
+        ].filter(Boolean).join(" · ");
 
     $("device").textContent = q.dispositivo || "";
 
@@ -1827,7 +1972,7 @@ function feedback(q, value) {
     $("result").className = correct ? "green" : "red";
     $("explanation").textContent = q.explicacao;
     const nomeLei =
-        catalog.find(l => l.id === lawId)?.nome ||
+        studyCatalog().find(l => l.id === lawId)?.nome ||
         q.nome_lei || lawId;
 
     $("legal-reference").textContent =
@@ -2044,6 +2189,98 @@ async function renderStats() {
 
 $("performance-law").onchange = renderStats;
 
+
+const filtrosSessao = [
+    "law", "block", "topic", "article", "mode",
+    "decorando-banca", "decorando-ano"
+];
+
+function salvarSessaoDecorando() {
+    if (!lawId || !questions.length) return;
+    sessoesEstudo.set(modoDecorando, {
+        questions, queue, pos, lawId, session,
+        filtros: filtrosSessao.map(id => ({
+            id,
+            value: $(id).value,
+            options: Array.from($(id).options).map(
+                o => [o.text, o.value]
+            )
+        }))
+    });
+}
+
+async function carregarModoEstudo(restaurar = true) {
+    const version = ++loadVersion;
+    const decor = modoDecorando;
+
+    try {
+        if (decor) {
+            const c = await LeiSecaDecorando.catalogo();
+            if (version !== loadVersion) return;
+            decorandoCatalog = c;
+        }
+
+        const s = restaurar && sessoesEstudo.get(decor);
+
+        if (s && studyCatalog().some(l => l.id === s.lawId)) {
+            ({questions, queue, pos, lawId, session} = s);
+
+            for (const f of s.filtros) {
+                $(f.id).replaceChildren(
+                    ...f.options.map(o => new Option(...o))
+                );
+                $(f.id).value = f.value;
+            }
+
+            render();
+            return;
+        }
+
+        $("law").replaceChildren();
+
+        for (const l of studyCatalog()) {
+            $("law").add(new Option(l.nome, l.id));
+        }
+
+        const last = localStorage.getItem(
+            decor ? "decorando-last-law" : "lei-seca-last-law"
+        );
+
+        if (studyCatalog().some(l => l.id === last)) {
+            $("law").value = last;
+        }
+
+        if (!studyCatalog().length) {
+            questions = [];
+            queue = [];
+            lawId = "";
+            pos = 0;
+
+            for (const id of [
+                "block", "topic", "article",
+                "decorando-banca", "decorando-ano"
+            ]) {
+                fill(id, [], "Todos");
+            }
+
+            render();
+            $("statement").textContent =
+                "Carregue o catálogo e importe questões do Decorando para começar.";
+            return;
+        }
+
+        await loadLaw();
+
+    } catch (e) {
+        if (version === loadVersion) {
+            $("statement").textContent = e.message;
+        }
+    }
+}
+
+$("decorando-banca").onchange = build;
+$("decorando-ano").onchange = build;
+
 $("law").onchange = loadLaw;
 $("block").onchange = updateTopics;
 $("topic").onchange = updateArticles;
@@ -2082,6 +2319,7 @@ $("law-container").append($("law").closest("label"));
 
 const views = {
     study: ["nav-study", "Estudar legislação"],
+    decorando: ["nav-decorando", "Decorando Lei Seca"],
     performance: ["stats", "Seu desempenho"],
     legislacoes: ["nav-legislacoes", "Legislações"],
     tools: ["nav-tools", "Gerador de questões"],
@@ -2095,11 +2333,39 @@ let activeView = "study";
 function showView(name, opcoes = {}) {
     if (!views[name]) return;
     activeView = name;
+    if (name === "study" || name === "decorando") {
+        const novo = name === "decorando";
+        if (novo !== modoDecorando) {
+            salvarSessaoDecorando();
+            modoDecorando = novo;
+
+            $("law").replaceChildren();
+
+            for (const id of [
+                "block", "topic", "article",
+                "decorando-banca", "decorando-ano"
+            ]) {
+                $(id).replaceChildren();
+            }
+
+            ++loadVersion;
+            LeiSecaIA.selecionar(null, null);
+            questions = [];
+            queue = [];
+            session = new Map();
+            pos = 0;
+            lawId = "";
+            render();
+            void carregarModoEstudo();
+        }
+    }
 
     for (const [view, config] of Object.entries(views)) {
         const elView = $("view-" + view);
         const elBtn = $(config[0]);
-        if (elView) elView.hidden = view !== name;
+        if (elView) elView.hidden = view === "study"
+            ? !["study", "decorando"].includes(name)
+            : view !== name;
         if (elBtn) {
             elBtn.classList.toggle("active", view === name);
             elBtn.setAttribute("aria-current", view === name ? "page" : "false");
@@ -2107,7 +2373,11 @@ function showView(name, opcoes = {}) {
     }
 
     $("page-title").textContent = views[name][1];
-    $("restart").hidden = name !== "study";
+    $("restart").hidden = !["study", "decorando"].includes(name);
+    $("decorando-import").hidden = !modoDecorando;
+    $("decorando-banca-label").hidden = !modoDecorando;
+    $("decorando-ano-label").hidden = !modoDecorando;
+    if (modoDecorando) $("prog-estudo-bar").hidden = true;
     $("dashboard").hidden = name !== "performance";
 
     if (name === "performance") {
@@ -2327,7 +2597,7 @@ $("backup").onchange = async e => {
 };
 
 document.addEventListener("keydown", e => {
-    if (activeView !== "study") return;
+    if (!["study", "decorando"].includes(activeView)) return;
     if (["BUTTON", "SUMMARY", "A"].includes(
         document.activeElement?.tagName
     ) && ["Enter", " "].includes(e.key)) return;

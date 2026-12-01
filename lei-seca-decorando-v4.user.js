@@ -1,0 +1,614 @@
+// ==UserScript==
+// @name         Lei Seca - Decorando Integrado
+// @namespace    lei-seca-decorando
+// @version      4.2.0
+// @description  Integração entre Lei Seca e Decorando a Lei Seca (Catálogo, Inventário e Coleta)
+// @match        https://leiseca.rrferraz-server.com.br/*
+// @match        https://lei-seca.pages.dev/*
+// @match        https://app.decorandoaleiseca.app/*
+// @run-at       document-start
+// @grant        unsafeWindow
+// @grant        GM_openInTab
+// @grant        GM_setValue
+// @grant        GM_getValue
+// @grant        GM_addValueChangeListener
+// @grant        GM_removeValueChangeListener
+// ==/UserScript==
+
+(function () {
+    'use strict';
+
+    const VERSION = '4.2.0';
+    const DEC = 'https://app.decorandoaleiseca.app';
+    const API = 'https://homerun-api.decorandoaleiseca.app/api/v2';
+    const NS_DEFAULT = 'lei-seca-decorando-v4';
+    const NS_ACEITOS = ['lei-seca-decorando-v4', 'lei-seca-decorando-v3'];
+    const MAX_CHAMADAS = 250;
+    const INVENTARIO_TTL_MS = 6 * 60 * 60 * 1000; // 6 horas
+
+    const ORIGINS = [
+        'https://leiseca.rrferraz-server.com.br',
+        'https://lei-seca.pages.dev'
+    ];
+
+    const K = {
+        job: 'dls42_job',
+        result: 'dls42_result',
+        cancel: 'dls42_cancel',
+        catalog: 'dls42_catalog',
+        invPrefix: 'dls42_inv_'
+    };
+
+    const page = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const log = (...args) => console.log('[DECORANDO ' + VERSION + ']', ...args);
+
+    // =========================================================================
+    // LADO 1: LEI SECA (Ponte entre a página e a aba do Decorando)
+    // =========================================================================
+    if (ORIGINS.includes(location.origin)) {
+        let tab = null;
+        let pedido = null;
+        let namespace = NS_DEFAULT;
+
+        function enviar(type, dados = {}) {
+            page.postMessage({
+                ns: namespace,
+                origin: 'decorando',
+                origem: 'ponte',
+                type,
+                tipo: type,
+                ...dados
+            }, location.origin);
+        }
+
+        function fecharAba() {
+            try {
+                if (tab && typeof tab.close === 'function') {
+                    tab.close();
+                }
+            } catch (_) {}
+            tab = null;
+            pedido = null;
+        }
+
+        GM_addValueChangeListener(K.result, (_key, _old, dados) => {
+            if (!dados || !pedido || dados.jobId !== pedido) return;
+
+            enviar(dados.type, dados);
+
+            if (['DONE', 'ERROR'].includes(dados.type)) {
+                fecharAba();
+            }
+        });
+
+        window.addEventListener('message', e => {
+            const d = e.data;
+            if (
+                e.source !== window ||
+                e.origin !== location.origin ||
+                !d ||
+                !NS_ACEITOS.includes(d.ns)
+            ) return;
+
+            if (d.origin !== 'lei-seca' && d.origem !== 'site') return;
+
+            namespace = d.ns;
+            const tipo = d.type || d.tipo;
+            const jobId = d.jobId || d.id || crypto.randomUUID();
+
+            if (tipo === 'PING') {
+                enviar('PONG', {
+                    version: VERSION,
+                    versao: VERSION,
+                    catalogo: GM_getValue(K.catalog, [])
+                });
+                return;
+            }
+
+            if (tipo === 'CANCELAR') {
+                if (pedido) {
+                    GM_setValue(K.cancel, pedido);
+                }
+                return;
+            }
+
+            if (!['CATALOGO', 'INVENTARIO', 'COLETAR'].includes(tipo)) {
+                enviar('ERROR', {
+                    jobId,
+                    message: 'Comando não suportado: ' + tipo
+                });
+                return;
+            }
+
+            if (pedido) {
+                enviar('ERROR', {
+                    jobId,
+                    message: 'Já existe uma operação em andamento.'
+                });
+                return;
+            }
+
+            // Cache de inventário (Etapa C) para evitar consultas desnecessárias
+            if (tipo === 'INVENTARIO' && !d.forcar && d.lei?.id) {
+                const cached = GM_getValue(K.invPrefix + d.lei.id, null);
+                if (
+                    cached &&
+                    Array.isArray(cached.questoes) &&
+                    cached.questoes.length &&
+                    (Date.now() - (cached.updatedAt || 0)) < INVENTARIO_TTL_MS
+                ) {
+                    enviar('INVENTARIO', {
+                        jobId,
+                        leiId: String(d.lei.id),
+                        questoes: cached.questoes,
+                        total: cached.questoes.length,
+                        fromCache: true,
+                        message: `${cached.questoes.length} questões carregadas do cache.`
+                    });
+                    enviar('DONE', {
+                        jobId,
+                        message: 'Inventário carregado do cache.'
+                    });
+                    return;
+                }
+            }
+
+            pedido = jobId;
+            GM_setValue(K.cancel, null);
+            GM_setValue(K.job, {
+                id: pedido,
+                type: tipo,
+                lei: d.lei || null,
+                questoes: Array.isArray(d.questoes) ? d.questoes : [],
+                criado: Date.now()
+            });
+
+            enviar('STATUS', {
+                jobId: pedido,
+                message: 'Abrindo aba do Decorando…'
+            });
+
+            tab = GM_openInTab(
+                DEC + '/vade-mecum-de-questoes?lei-seca-job=' + encodeURIComponent(pedido),
+                {
+                    active: false,
+                    insert: true,
+                    setParent: true
+                }
+            );
+
+            log('Operação iniciada:', tipo, pedido);
+        });
+
+        return;
+    }
+
+    // =========================================================================
+    // LADO 2: DECORANDO A LEI SECA (Execução autenticada na aba)
+    // =========================================================================
+    if (location.origin !== DEC) return;
+
+    const job = GM_getValue(K.job, null);
+    if (!job || !job.id) return;
+
+    const jobURL = new URL(location.href).searchParams.get('lei-seca-job');
+    if (jobURL !== job.id) return;
+
+    let seq = 0;
+
+    function emitir(type, dados = {}) {
+        seq++;
+        GM_setValue(K.result, {
+            jobId: job.id,
+            id: job.id,
+            type,
+            tipo: type,
+            seq,
+            timestamp: Date.now(),
+            ...dados
+        });
+    }
+
+    function cancelado() {
+        return GM_getValue(K.cancel, null) === job.id;
+    }
+
+    function verificarCancelamento() {
+        if (cancelado()) {
+            const err = new Error('Operação cancelada pelo usuário.');
+            err.code = 'CANCELLED';
+            throw err;
+        }
+    }
+
+    function txt(html) {
+        const doc = new DOMParser().parseFromString(String(html ?? ''), 'text/html');
+        return (doc.body.textContent || '')
+            .replace(/\u00a0/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    async function fetchApi(url, options = {}) {
+        verificarCancelamento();
+
+        const resposta = await page.fetch(url, {
+            method: options.method || 'GET',
+            credentials: 'include',
+            cache: 'no-store',
+            headers: {
+                Accept: 'application/json',
+                ...(options.headers || {})
+            },
+            ...(options.body ? { body: options.body } : {})
+        });
+
+        if (resposta.status === 429) {
+            const retry = resposta.headers.get('Retry-After');
+            const err = new Error(
+                'Limite de requisições da API atingido (HTTP 429).' +
+                (retry ? ' Retry-After: ' + retry + 's.' : '') +
+                ' Aguarde antes de retomar.'
+            );
+            err.code = 'RATE_LIMIT';
+            err.retryAfter = retry;
+            throw err;
+        }
+
+        if (resposta.status === 401 || resposta.status === 403) {
+            const err = new Error(
+                'Sessão não autenticada ou sem permissão no Decorando (HTTP ' +
+                resposta.status + '). Faça login na plataforma e tente novamente.'
+            );
+            err.code = 'AUTH';
+            throw err;
+        }
+
+        if (!resposta.ok) {
+            throw new Error('Erro HTTP ' + resposta.status + ' em ' + url);
+        }
+
+        return resposta.json();
+    }
+
+    function extrairCatalogo(raw) {
+        const mapa = new Map();
+
+        function visitar(obj) {
+            if (!obj || typeof obj !== 'object') return;
+            if (Array.isArray(obj)) {
+                obj.forEach(visitar);
+                return;
+            }
+
+            const id = obj.id ?? obj.value;
+            const nome = obj.name ?? obj.nome ?? obj.label ?? obj.title;
+
+            if (
+                /^\d+$/.test(String(id)) &&
+                typeof nome === 'string' &&
+                nome.trim()
+            ) {
+                mapa.set(String(id), {
+                    id: String(id),
+                    nome: nome.trim()
+                });
+            }
+
+            Object.values(obj).forEach(visitar);
+        }
+
+        const base =
+            raw?.disciplines ??
+            raw?.data?.disciplines ??
+            raw?.filters?.disciplines ??
+            raw?.legislations ??
+            (Array.isArray(raw) ? raw : null);
+
+        if (!base) {
+            throw new Error('Estrutura do catálogo não reconhecida.');
+        }
+
+        visitar(base);
+
+        return [...mapa.values()].sort(
+            (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')
+        );
+    }
+
+    async function executarCatalogo() {
+        emitir('STATUS', { message: 'Consultando catálogo de legislações…' });
+
+        const dados = await fetchApi(API + '/filter/general');
+        const catalogo = extrairCatalogo(dados);
+
+        if (!catalogo.length) {
+            throw new Error('Catálogo retornado vazio.');
+        }
+
+        GM_setValue(K.catalog, catalogo);
+
+        emitir('CATALOGO', {
+            catalogo,
+            message: `${catalogo.length} legislações encontradas.`
+        });
+
+        await sleep(250);
+
+        emitir('DONE', {
+            message: `Catálogo atualizado (${catalogo.length} legislações).`
+        });
+    }
+
+    async function executarInventario() {
+        const leiId = String(job.lei?.id || '');
+        if (!/^\d+$/.test(leiId)) {
+            throw new Error('ID de legislação inválido.');
+        }
+
+        const mapa = new Map();
+        const paginas = new Set();
+        let numero = 1;
+        let seed = '';
+        let total = null;
+        let chamadas = 0;
+
+        while (true) {
+            verificarCancelamento();
+
+            if (chamadas >= MAX_CHAMADAS) {
+                throw new Error(
+                    `Teto operacional de ${MAX_CHAMADAS} chamadas atingido no inventário.`
+                );
+            }
+
+            if (paginas.has(numero)) {
+                throw new Error('Paginação repetida detectada na página ' + numero + '.');
+            }
+            paginas.add(numero);
+
+            const params = new URLSearchParams({
+                disciplineIds: leiId,
+                matterIds: '',
+                subMatterIds: '',
+                yearIds: '',
+                positionIds: '',
+                juryIds: '',
+                institutionIds: '',
+                limit: '100',
+                seed
+            });
+
+            chamadas++;
+            const dados = await fetchApi(API + '/question/' + numero + '?' + params);
+
+            const lista = Array.isArray(dados?.questions?.[0])
+                ? dados.questions[0]
+                : dados?.questions;
+
+            if (!Array.isArray(lista)) {
+                throw new Error('Formato de questões inválido na página ' + numero + '.');
+            }
+
+            for (const q of lista) {
+                if (q?.id && q?.description) {
+                    mapa.set(Number(q.id), {
+                        id: Number(q.id),
+                        title: q.title || '',
+                        description: q.description || '',
+                        sub_matter_id: q.sub_matter_id ?? null,
+                        position: q.position ?? null
+                    });
+                }
+            }
+
+            if (dados.questionTotal != null && Number.isFinite(Number(dados.questionTotal))) {
+                total = Number(dados.questionTotal);
+            }
+
+            if (dados.seed) {
+                seed = String(dados.seed);
+            }
+
+            emitir('STATUS', {
+                message: `Inventário: ${mapa.size}/${total ?? '?'} questões · ${chamadas} chamada(s)`
+            });
+
+            if (!dados.nextPage || !lista.length) break;
+
+            const proxima = Number(dados.nextPage);
+            if (!Number.isSafeInteger(proxima) || proxima < 1) {
+                throw new Error('Próxima página inválida: ' + dados.nextPage);
+            }
+            numero = proxima;
+            await sleep(800);
+        }
+
+        if (total !== null && mapa.size !== total) {
+            throw new Error(`Inventário incompleto: ${mapa.size}/${total} questões.`);
+        }
+
+        const questoes = [...mapa.values()];
+        if (!questoes.length) {
+            throw new Error('Nenhuma questão encontrada para esta legislação.');
+        }
+
+        GM_setValue(K.invPrefix + leiId, {
+            updatedAt: Date.now(),
+            questoes
+        });
+
+        emitir('INVENTARIO', {
+            leiId,
+            questoes,
+            total: questoes.length,
+            fromCache: false,
+            message: `${questoes.length} questões carregadas.`
+        });
+
+        await sleep(250);
+
+        emitir('DONE', {
+            message: `Inventário concluído (${questoes.length} questões).`
+        });
+    }
+
+    function extrairGabarito(resp) {
+        const m = txt(resp?.answerHtml).match(/Gabarito\s*:\s*(Verdadeiro|Falso)/i);
+        if (m) return /^Verdadeiro$/i.test(m[1]);
+        if (typeof resp?.isCorrect === 'boolean') {
+            // Enviamos clientResponse: false; se isCorrect === true, gabarito é false
+            return !resp.isCorrect;
+        }
+        throw new Error('Gabarito não identificado na questão ' + resp?.questionId);
+    }
+
+    function mapearQuestaoCompleta(q, resp, lei) {
+        const titulo = txt(q.title || q.titulo_original);
+        const ref = titulo.match(/^\s*\[([^\]]+)\]/);
+        const resto = titulo.replace(/^\s*\[[^\]]+\]\s*/, '');
+        const ym = resto.match(/\b(?:19|20)\d{2}\b/);
+        let banca = ym ? resto.slice(0, ym.index).replace(/[\s–—-]+$/, '').trim() : '';
+        if (/^(CESPE|CEBRASPE)(\s*\/\s*(CESPE|CEBRASPE))?$/i.test(banca)) {
+            banca = 'CESPE/CEBRASPE';
+        }
+
+        const htmlTxt = txt(resp.answerHtml);
+        const explicacao =
+            htmlTxt.replace(/^Gabarito\s*:\s*(Verdadeiro|Falso)\s*/i, '').trim() ||
+            txt(resp.answerResponse);
+
+        if (!explicacao) {
+            throw new Error('Fundamentação vazia na questão ' + q.id);
+        }
+
+        return {
+            id: Number(q.id),
+            legislacao: lei.slug,
+            nome_lei: lei.nome,
+            dispositivo: ref ? ref[1].trim() : (q.dispositivo || 'Sem classificação'),
+            afirmativa: txt(q.description || q.afirmativa),
+            gabarito: extrairGabarito(resp),
+            explicacao,
+            texto_legal: txt(resp.answerResponse || ''),
+            bloco: '',
+            tema: '',
+            banca: banca || q.banca || 'Não identificada',
+            ano: ym ? Number(ym[0]) : (q.ano || null),
+            titulo_original: titulo
+        };
+    }
+
+    async function executarColeta() {
+        const lei = job.lei;
+        const lista = Array.isArray(job.questoes) ? job.questoes : [];
+        if (!lei?.slug || !lista.length) {
+            throw new Error('Nenhuma questão selecionada para coleta.');
+        }
+
+        const coletadas = [];
+        const processadasIds = new Set();
+        let chamadas = 0;
+        let motivoParada = null;
+
+        const enviarParcial = (pendentes) => {
+            if (!coletadas.length) return;
+            const lote = coletadas.splice(0, coletadas.length);
+            emitir('QUESTOES_COLETADAS', {
+                questoes: lote,
+                pendentes
+            });
+        };
+
+        for (let i = 0; i < lista.length; i++) {
+            const q = lista[i];
+            const id = Number(q.id);
+            if (processadasIds.has(id)) continue;
+
+            if (cancelado()) {
+                motivoParada = 'Operação cancelada pelo usuário. Progresso preservado.';
+                break;
+            }
+
+            if (chamadas >= MAX_CHAMADAS) {
+                motivoParada =
+                    `Teto conservador de ${MAX_CHAMADAS} chamadas atingido. ` +
+                    'Use "Retomar" para continuar as questões pendentes.';
+                break;
+            }
+
+            try {
+                chamadas++;
+                const resp = await fetchApi(API + '/question', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ questionId: id, clientResponse: false })
+                });
+
+                if (Number(resp.questionId) !== id) {
+                    throw new Error('ID divergente na resposta da questão ' + id);
+                }
+
+                const completa = mapearQuestaoCompleta(q, resp, lei);
+                coletadas.push(completa);
+                processadasIds.add(id);
+
+                emitir('STATUS', {
+                    message: `Coletando: ${processadasIds.size}/${lista.length} questões · ${chamadas} chamada(s)`
+                });
+
+                if (coletadas.length >= 25) {
+                    const pendentes = lista.slice(i + 1);
+                    enviarParcial(pendentes);
+                    await sleep(400);
+                } else {
+                    await sleep(900);
+                }
+            } catch (err) {
+                const pendentes = lista.slice(i);
+                enviarParcial(pendentes);
+                await sleep(300);
+                emitir('ERROR', {
+                    message: err.message || String(err),
+                    pendentes
+                });
+                return;
+            }
+        }
+
+        const pendentesFinais = lista.filter(q => !processadasIds.has(Number(q.id)));
+        enviarParcial(pendentesFinais);
+        await sleep(300);
+
+        emitir('DONE', {
+            message: motivoParada || `Coleta concluída (${processadasIds.size} questões processadas).`,
+            pendentes: pendentesFinais
+        });
+    }
+
+    async function iniciar() {
+        try {
+            while (document.readyState !== 'complete') {
+                verificarCancelamento();
+                await sleep(400);
+            }
+            await sleep(1200);
+
+            if (job.type === 'CATALOGO') {
+                await executarCatalogo();
+            } else if (job.type === 'INVENTARIO') {
+                await executarInventario();
+            } else if (job.type === 'COLETAR') {
+                await executarColeta();
+            }
+        } catch (err) {
+            log('Erro:', err.message);
+            emitir('ERROR', {
+                message: err.message || String(err)
+            });
+        }
+    }
+
+    iniciar();
+})();
