@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Lei Seca - Decorando Integrado
 // @namespace    lei-seca-decorando
-// @version      4.5.0
+// @version      4.5.1
 // @description  Integração Lei Seca + Decorando (captura passiva v3.1 + inventário, coleta, retomada e lotes equilibrados v4)
 // @match        https://leiseca.rrferraz-server.com.br/*
 // @match        https://lei-seca.pages.dev/*
@@ -18,7 +18,7 @@
 (function () {
     'use strict';
 
-    const VERSION = '4.5.0';
+    const VERSION = '4.5.1';
     const DEC = 'https://app.decorandoaleiseca.app';
     const API_HOST = 'homerun-api.decorandoaleiseca.app';
     const API = 'https://' + API_HOST + '/api/v2';
@@ -304,16 +304,18 @@
             .trim();
     }
 
+    const HEADERS_IGNORADOS = new Set([
+        'accept', 'accept-language', 'content-type', 'content-length',
+        'cache-control', 'pragma', 'origin', 'referer', 'user-agent', 'host'
+    ]);
+
     function registrarHeaderAuth(nome, valor) {
-        const k = String(nome || '').toLowerCase();
-        if (!valor || typeof valor !== 'string') return;
-        if (k === 'authorization' || k === 'x-access-token' || k === 'x-auth-token') {
-            authHeaders[nome] = valor.trim();
-        }
+        const k = String(nome || '').toLowerCase().trim();
+        if (!k || !valor || typeof valor !== 'string' || HEADERS_IGNORADOS.has(k)) return;
+        authHeaders[nome] = valor.trim();
     }
 
-    function extrairHeadersDeInit(init) {
-        const hdrs = init?.headers;
+    function extrairHeadersDeObjeto(hdrs) {
         if (!hdrs) return;
         if (typeof hdrs.forEach === 'function') {
             hdrs.forEach((v, k) => registrarHeaderAuth(k, v));
@@ -322,6 +324,13 @@
         } else if (typeof hdrs === 'object') {
             for (const [k, v] of Object.entries(hdrs)) registrarHeaderAuth(k, v);
         }
+    }
+
+    function extrairHeadersDeInit(input, init) {
+        const url = typeof input === 'string' ? input : (input?.url || '');
+        if (!String(url).includes(API_HOST)) return;
+        extrairHeadersDeObjeto(input?.headers);
+        extrairHeadersDeObjeto(init?.headers);
     }
 
     function extrairCatalogo(raw) {
@@ -396,7 +405,7 @@
         if (typeof fetchOriginal === 'function') {
             page.fetch = async function (input, init) {
                 try {
-                    extrairHeadersDeInit(init);
+                    extrairHeadersDeInit(input, init);
                 } catch (_) {}
 
                 const resposta = await fetchOriginal.apply(this, arguments);
@@ -429,7 +438,10 @@
 
             xhrProto.setRequestHeader = function (name, value) {
                 try {
-                    registrarHeaderAuth(name, value);
+                    const req = reqs.get(this);
+                    if (!req || String(req.url).includes(API_HOST)) {
+                        registrarHeaderAuth(name, value);
+                    }
                 } catch (_) {}
                 return setHdrOrig.apply(this, arguments);
             };
@@ -828,8 +840,8 @@
                 return;
             }
 
-            // Para INVENTARIO e COLETAR, aguarda brevemente os headers de auth do SPA
-            for (let t = 0; t < 16 && !Object.keys(buscarAuthArmazenado()).length && ativo(); t++) {
+            // Para INVENTARIO e COLETAR, aguarda o SPA emitir sua primeira chamada autenticada
+            for (let t = 0; t < 24 && !Object.keys(authHeaders).length && ativo(); t++) {
                 verificarCancelamento();
                 await sleep(250);
             }
