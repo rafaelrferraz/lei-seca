@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Lei Seca - Decorando Integrado
 // @namespace    lei-seca-decorando
-// @version      4.5.1
+// @version      4.5.2
 // @description  Integração Lei Seca + Decorando (captura passiva v3.1 + inventário, coleta, retomada e lotes equilibrados v4)
 // @match        https://leiseca.rrferraz-server.com.br/*
 // @match        https://lei-seca.pages.dev/*
@@ -18,7 +18,7 @@
 (function () {
     'use strict';
 
-    const VERSION = '4.5.1';
+    const VERSION = '4.5.2';
     const DEC = 'https://app.decorandoaleiseca.app';
     const API_HOST = 'homerun-api.decorandoaleiseca.app';
     const API = 'https://' + API_HOST + '/api/v2';
@@ -502,7 +502,7 @@
             credentials: 'include',
             cache: 'no-store',
             headers: {
-                Accept: 'application/json',
+                Accept: 'application/json, text/plain, */*',
                 ...auth,
                 ...(options.headers || {})
             },
@@ -530,7 +530,12 @@
         }
 
         if (!resposta.ok) {
-            throw new Error('Erro HTTP ' + resposta.status + ' em ' + url);
+            let detalhe = '';
+            try {
+                const txtErro = (await resposta.text()).trim().slice(0, 180);
+                if (txtErro) detalhe = ' — ' + txtErro;
+            } catch (_) {}
+            throw new Error('Erro HTTP ' + resposta.status + ' em ' + url + detalhe);
         }
 
         return resposta.json();
