@@ -4,6 +4,7 @@
     const NS = "lei-seca-decorando-v4";
     const $ = id => document.getElementById(id);
     const RESUME_KEY = "dls4_retomada";
+    const LAST_LAW_KEY = "dls4_ultima_lei";
 
     let pedido = null;
     let operacao = null;
@@ -125,7 +126,7 @@
     function renderCatalogo() {
         const sel = $("dls-lei");
         if (!sel) return;
-        const anterior = sel.value;
+        const anterior = sel.value || localStorage.getItem(LAST_LAW_KEY) || "";
         const busca = ($("dls-busca")?.value || "").toLocaleLowerCase("pt-BR");
         sel.replaceChildren(new Option("Selecione a legislação", ""));
         for (const lei of catalogo) {
@@ -135,6 +136,47 @@
             }
         }
         if ([...sel.options].some(o => o.value === anterior)) sel.value = anterior;
+        renderAtalhosD1();
+    }
+
+    function renderAtalhosD1() {
+        const box = $("dls4-atalhos");
+        if (!box) return;
+        box.replaceChildren();
+        if (!catalogoD1.length) {
+            box.hidden = true;
+            return;
+        }
+        box.hidden = false;
+        const lbl = document.createElement("span");
+        lbl.className = "muted";
+        lbl.textContent = "Já importadas no D1: ";
+        box.append(lbl);
+
+        for (const item of catalogoD1) {
+            const slugD1 = String(item.id || "").replace(/^decorando-/, "");
+            const match = catalogo.find(c =>
+                resolverSlugD1(c.nome, c.id) === slugD1 ||
+                slugify(c.nome) === slugify(item.nome)
+            );
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = `${item.nome} (${item.total})`;
+            btn.style.cssText = "padding:4px 10px;font-size:12px";
+            btn.onclick = () => {
+                if (!match) {
+                    status("Atualize o catálogo primeiro para vincular esta legislação.");
+                    return;
+                }
+                if ($("dls-busca")) $("dls-busca").value = "";
+                renderCatalogo();
+                const sel = $("dls-lei");
+                if (sel) sel.value = String(match.id);
+                try { localStorage.setItem(LAST_LAW_KEY, String(match.id)); } catch {}
+                $("dls4-inventario")?.click();
+            };
+            box.append(btn);
+        }
     }
 
     function obterLeiSelecionada() {
@@ -154,6 +196,7 @@
         try {
             if (window.LeiSecaDecorando?.catalogo) {
                 catalogoD1 = await window.LeiSecaDecorando.catalogo();
+                renderAtalhosD1();
             }
         } catch {}
     }
@@ -215,6 +258,7 @@
             <strong>Integração Decorando a Lei Seca</strong>
             <span id="dls4-conexao-estado" class="muted">Verificando Tampermonkey…</span>
           </div>
+          <div id="dls4-atalhos" style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px" hidden></div>
           <div class="filters" style="margin-top:10px">
             <label>Pesquisar legislação
               <input id="dls-busca" placeholder="Digite o nome da lei">
@@ -240,6 +284,11 @@
         host.prepend(painel);
 
         $("dls-busca").oninput = renderCatalogo;
+        $("dls-lei").onchange = () => {
+            try {
+                if ($("dls-lei").value) localStorage.setItem(LAST_LAW_KEY, $("dls-lei").value);
+            } catch {}
+        };
 
         $("dls4-catalogo").onclick = () => {
             pedir("CATALOGO");
