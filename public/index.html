@@ -75,9 +75,85 @@ button:focus-visible,select:focus-visible,summary:focus-visible {
 }
 
 .app-shell {
+    --sidebar-width:235px;
     min-height:100vh;
     display:grid;
-    grid-template-columns:235px minmax(0,1fr);
+    grid-template-columns:var(--sidebar-width) minmax(0,1fr);
+    transition:grid-template-columns .18s ease;
+}
+
+.app-shell.sidebar-collapsed {
+    --sidebar-width:68px;
+}
+
+.app-shell.sidebar-collapsed #app-sidebar {
+    padding:18px 8px;
+    align-items:center;
+}
+
+.app-shell.sidebar-collapsed .brand {
+    flex-direction:column;
+    padding:4px 0 18px;
+    gap:10px;
+}
+
+.app-shell.sidebar-collapsed .brand-text,
+.app-shell.sidebar-collapsed .nav-caption,
+.app-shell.sidebar-collapsed .nav-label,
+.app-shell.sidebar-collapsed #nav-pendencias-badge,
+.app-shell.sidebar-collapsed .sidebar-footer {
+    display:none !important;
+}
+
+.app-shell.sidebar-collapsed .side-nav {
+    width:100%;
+    margin-bottom:10px;
+}
+
+.app-shell.sidebar-collapsed .side-nav button {
+    justify-content:center;
+    padding:12px 0;
+    width:100%;
+    gap:0;
+}
+
+.ger-accordion {
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--panel);
+    margin-bottom:10px;
+}
+
+.ger-accordion > summary {
+    cursor:pointer;
+    padding:12px 14px;
+    font-weight:650;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    user-select:none;
+}
+
+.ger-accordion > summary::-webkit-details-marker {
+    display:none;
+}
+
+.ger-accordion > summary::after {
+    content:"▸";
+    font-size:13px;
+    color:var(--muted);
+    transition:transform .15s ease;
+}
+
+.ger-accordion[open] > summary::after {
+    transform:rotate(90deg);
+}
+
+.ger-accordion-body {
+    padding:0 14px 14px;
+    border-top:1px solid var(--border);
 }
 
 #app-sidebar {
@@ -148,10 +224,18 @@ button:focus-visible,select:focus-visible,summary:focus-visible {
     align-items:center;
 }
 
-.side-nav button span {
+.side-nav button .nav-icon {
     font-size:19px;
     width:20px;
     text-align:center;
+    flex-shrink:0;
+}
+
+.side-nav button .nav-label {
+    font-size:14px;
+    width:auto;
+    text-align:left;
+    white-space:nowrap;
 }
 
 .side-nav button.active {
@@ -596,42 +680,88 @@ th {font-size:12px;color:var(--muted)}
     }
 }
 </style>
+
+<style id="prog-floating-fix">
+#prog-floating-bar[hidden],
+#prog-floating-bar [hidden] {
+    display: none !important;
+}
+
+#prog-pill:not([hidden]) {
+    display: inline-flex !important;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+#prog-expanded:not([hidden]) {
+    display: block !important;
+    pointer-events: auto;
+}
+
+#prog-floating-bar {
+    pointer-events: auto;
+    z-index: 9999 !important;
+}
+
+#prog-console:not([hidden]) {
+    display: block !important;
+    background: #111827 !important;
+    color: #e5e7eb !important;
+    font-family: monospace;
+    max-height: 280px !important;
+}
+</style>
+
 </head>
 
 <body>
 <div class="app-shell">
 
     <aside id="app-sidebar">
-        <div class="brand">
-            <div class="brand-icon">§</div>
-            <div>
-                <strong>Lei Seca</strong>
-                <small>Estudos jurídicos</small>
+        <div class="brand" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <div class="brand-icon">§</div>
+                <div class="brand-text">
+                    <strong>Lei Seca</strong>
+                    <small>Estudos jurídicos</small>
+                </div>
             </div>
+            <button type="button" id="sidebar-toggle" title="Recolher/expandir menu" aria-label="Recolher menu" style="padding:4px 8px;font-size:12px;">☰</button>
         </div>
 
-        <div class="nav-caption">ESPAÇO DE ESTUDO</div>
-
+        <div class="nav-caption">ESTUDO</div>
         <nav class="side-nav">
-            <button id="nav-study" class="active">
-                <span>▤</span> Estudar
+            <button id="nav-study" class="active" title="Estudar">
+                <span class="nav-icon">▤</span><span class="nav-label">Estudar</span>
             </button>
-            <button id="stats">
-                <span>▥</span> Desempenho
+            <button id="stats" title="Desempenho">
+                <span class="nav-icon">▥</span><span class="nav-label">Desempenho</span>
             </button>
         </nav>
 
-        <div class="nav-caption">PREFERÊNCIAS</div>
-
+        <div class="nav-caption">PRODUÇÃO E CONTEÚDO</div>
         <nav class="side-nav">
-            <button id="nav-settings">
-                <span>⚙</span> Configurações
+            <button id="nav-legislacoes" title="Legislações">
+                <span class="nav-icon">§</span><span class="nav-label">Legislações</span>
             </button>
-            <button id="nav-tools">
-                <span>◇</span> Ferramentas
+            <button id="nav-tools" title="Gerador de questões">
+                <span class="nav-icon">✦</span><span class="nav-label">Gerador</span>
             </button>
-            <button id="theme">
-                <span>◐</span> Alternar tema
+            <button id="nav-pendencias" title="Central de Pendências">
+                <span class="nav-icon">!</span><span class="nav-label">Pendências</span><span id="nav-pendencias-badge" class="muted" style="margin-left:auto;font-size:11px;"></span>
+            </button>
+            <button id="nav-banco" title="Banco de questões">
+                <span class="nav-icon">◫</span><span class="nav-label">Banco de questões</span>
+            </button>
+        </nav>
+
+        <div class="nav-caption">SISTEMA</div>
+        <nav class="side-nav">
+            <button id="nav-settings" title="Configurações">
+                <span class="nav-icon">⚙</span><span class="nav-label">Configurações</span>
+            </button>
+            <button id="theme" title="Alternar tema">
+                <span class="nav-icon">◐</span><span class="nav-label">Alternar tema</span>
             </button>
         </nav>
 
@@ -686,6 +816,33 @@ th {font-size:12px;color:var(--muted)}
         </label>
     </section>
                 </details>
+            </section>
+
+            <section id="prog-estudo-bar" class="panel" style="padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px;" hidden>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+                    <strong>Geração Progressiva</strong>
+                    <span id="prog-resumo-artigos" class="muted">Artigos: —</span>
+                    <span id="prog-resumo-questoes" class="muted">Questões: —</span>
+                    <span id="prog-estado-badge" class="muted">Pronto</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                    <label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-size:12px;">
+                        <span>Lote:</span>
+                        <select id="prog-qtd-select" style="width:auto;padding:4px 8px;font-size:12px;">
+                            <option value="5">5 artigos</option>
+                            <option value="10" selected>10 artigos</option>
+                            <option value="15">15 artigos</option>
+                            <option value="20">20 artigos</option>
+                            <option value="custom">Personalizada</option>
+                        </select>
+                        <input id="prog-qtd-custom" type="number" min="1" max="100" value="10" style="width:62px;padding:4px 6px;font-size:12px;" hidden>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-size:12px;" title="No modo progressivo, questões aprovadas na auditoria são importadas automaticamente.">
+                        <input id="prog-auto-import" type="checkbox" checked>
+                        <span>Importar aprovadas</span>
+                    </label>
+                    <button type="button" id="prog-btn-gerar" style="padding:6px 12px;font-size:12px;">Gerar próximo lote</button>
+                </div>
             </section>
 
             <section class="stats">
@@ -899,7 +1056,83 @@ th {font-size:12px;color:var(--muted)}
     </section>
         </div>
 
+        <div id="view-legislacoes" hidden>
+            <section class="panel" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <div>
+                        <h2 style="margin:0;">Legislações cadastradas</h2>
+                        <p class="muted" style="margin:4px 0 0;font-size:13px;">Acompanhe cobertura de artigos, acesse o gerador ou resolva pendências por legislação.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" id="leg-btn-atualizar">↻ Atualizar</button>
+                        <button type="button" id="leg-btn-ir-gerador">✦ Ir para o Gerador</button>
+                    </div>
+                </div>
+                <div id="leg-lista-container" class="muted" style="font-size:13px;">Carregando legislações...</div>
+            </section>
+        </div>
+
+        <div id="view-pendencias" hidden>
+            <section class="panel" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <div>
+                        <h2 style="margin:0;">Central de Pendências</h2>
+                        <p class="muted" style="margin:4px 0 0;font-size:13px;">Visualize motivos reais de reprovação, dispositivos ambíguos, lotes interrompidos e questões aguardando importação.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <select id="pend-fonte-select" style="width:auto;min-width:220px;"></select>
+                        <button type="button" id="pend-btn-atualizar">↻ Atualizar</button>
+                        
+
+
+
+
+<label style="display:inline-flex;align-items:center;gap:8px">
+    <input type="checkbox" id="pend-selecao-unica">
+    Selecionar todas
+</label>
+<span id="pend-contagem-unica">0 selecionadas</span>
+<button type="button" id="pend-btn-resolver-sel">Resolver</button>
+                        
+                        
+                    </div>
+                </div>
+
+                <div id="pend-filtros-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                    <button type="button" class="pend-cat-btn active" data-cat="reprovadas_auditoria">Reprovadas (Auditoria) <span id="pend-cnt-reprovadas_auditoria">0</span></button>
+                    <button type="button" class="pend-cat-btn" data-cat="reprovadas_validacao">Reprovadas (Validação) <span id="pend-cnt-reprovadas_validacao">0</span></button>
+                    <button type="button" class="pend-cat-btn" data-cat="aguardando_auditoria">Aguardando auditoria <span id="pend-cnt-aguardando_auditoria">0</span></button>
+                    <button type="button" class="pend-cat-btn" data-cat="aprovadas_aguardando_importacao">Aprovadas p/ importar <span id="pend-cnt-aprovadas_aguardando_importacao">0</span></button>
+                    <button type="button" class="pend-cat-btn" data-cat="dispositivos_ambiguos">Ambíguos <span id="pend-cnt-dispositivos_ambiguos">0</span></button>
+                    <button type="button" class="pend-cat-btn" data-cat="inventarios_incompletos">Inventários incompletos <span id="pend-cnt-inventarios_incompletos">0</span></button>
+                    <button type="button" class="pend-cat-btn" data-cat="lotes_interrompidos">Lotes interrompidos <span id="pend-cnt-lotes_interrompidos">0</span></button>
+                    <button type="button" class="pend-cat-btn" data-cat="falhas_processamento">Falhas de processamento <span id="pend-cnt-falhas_processamento">0</span></button>
+                    <button type="button" class="pend-cat-btn" data-cat="artigos_pendentes">Artigos pendentes <span id="pend-cnt-artigos_pendentes">0</span></button>
+                </div>
+
+                <div id="pend-status" class="muted" style="font-size:13px;margin-bottom:10px;" aria-live="polite"></div>
+                <div id="pend-lista" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </section>
+        </div>
+
+        <div id="view-banco" hidden>
+            <section class="panel" style="padding:16px;">
+                <h2 style="margin:0 0 6px;">Banco de questões</h2>
+                <p class="muted" style="margin:0 0 12px;font-size:13px;">Consulte, importe e gerencie as questões disponíveis para estudo e o histórico de importações.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                    <button type="button" id="banco-btn-abrir-importacao">Abrir importação e histórico</button>
+                    <button type="button" id="banco-btn-estudar">Ir para Estudar</button>
+                </div>
+                <div id="banco-resumo-catalogo" class="muted" style="font-size:13px;"></div>
+            </section>
+        </div>
+
         <div id="view-tools" hidden>
+            <div id="ger-subtabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;">
+                <button type="button" id="ger-acc-expandir-todos" style="padding:5px 10px;font-size:12px;">▾ Expandir todos</button>
+                <button type="button" id="ger-acc-recolher-todos" style="padding:5px 10px;font-size:12px;">▸ Recolher todos</button>
+                <button type="button" id="ger-ir-pendencias" style="margin-left:auto;padding:5px 10px;font-size:12px;">! Abrir Central de Pendências</button>
+            </div>
             <section class="panel">
                 <h2>Banco de questões (D1)</h2>
                 <p class="muted">
@@ -951,12 +1184,12 @@ th {font-size:12px;color:var(--muted)}
 
             <section class="panel" id="gerador-panel">
                 <div class="row" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">
-                    <h2 style="margin:0">Gerador de questões (Gemini Web + D1)</h2>
+                    <h2 style="margin:0">Gerador de questões (Modo manual + D1)</h2>
                     <span id="ger-ponte-status" class="muted" style="font-size:12px">Verificando ponte...</span>
                 </div>
                 <p class="muted">
                     Extraia e cadastre legislações, acompanhe o progresso real no D1 por artigo e dispositivo,
-                    execute inventário, geração e auditoria via ponte Tampermonkey (Gemini Web) e importe atomicamente após revisão.
+                    copie os prompts de inventário, geração e auditoria, cole as respostas JSON e importe após revisão.
                 </p>
 
                 <div class="tools" style="margin-bottom:12px;flex-wrap:wrap;gap:8px">
@@ -1156,7 +1389,7 @@ th {font-size:12px;color:var(--muted)}
 <script src="sync.js?v=2.3"></script>
 <script src="banco.js?v=2.3"></script>
 <script src="ia.js?v=2.3"></script>
-<script src="gerador.js?v=2.1"></script>
+<script src="gerador.js?v=3.1-manual-v3"></script>
 <script>
 const $ = id => document.getElementById(id);
 const STORAGE = "lei-seca-progress-v1";
@@ -1242,7 +1475,15 @@ async function init() {
     });
     if (window.LeiSecaGerador) {
         LeiSecaGerador.conectar({
-            aoAtualizarBanco: recarregarBanco
+            aoAtualizarBanco: recarregarBanco,
+            aoImportarProgressivo: atualizarQuestoesSemReiniciarSessao,
+            obterCatalogoEstudo: () => ({ catalog, progress }),
+            obterContextoEstudo: () => ({
+                legislacaoId: lawId,
+                nomeLei: catalog.find(l => l.id === lawId)?.nome || lawId,
+                questoesDisponiveis: questions.length,
+                questoesNaoRespondidas: questions.filter(q => !record(q).attempts.length).length
+            })
         });
     }
 
@@ -1272,8 +1513,82 @@ async function loadLaw() {
 
         fill("block", questions.map(q => q.bloco), "Todos os blocos");
         updateTopics();
+        if (window.LeiSecaGerador?.atualizarBarraProgressiva) {
+            LeiSecaGerador.atualizarBarraProgressiva();
+        }
     } catch (e) {
         if (version === loadVersion) $("statement").textContent = e.message;
+    }
+}
+
+async function atualizarQuestoesSemReiniciarSessao(info = {}) {
+    const legImportada = info.legislacao;
+    const qtdImportadas = Number(info.importadas || 0);
+    if (!legImportada) return;
+
+    // Atualiza catálogo silenciosamente para manter versões/totais em dia
+    try {
+        catalog = await LeiSecaBanco.carregarCatalogo();
+        performanceCache.clear();
+    } catch {
+        // Ignora erro transitório de catálogo
+    }
+
+    const toastEl = $("prog-toast");
+    const mostrarToast = (html) => {
+        if (!toastEl) return;
+        toastEl.innerHTML = html;
+        toastEl.hidden = false;
+        clearTimeout(mostrarToast._t);
+        mostrarToast._t = setTimeout(() => { toastEl.hidden = true; }, 7000);
+    };
+
+    // Se o usuário mudou para outra legislação durante o processamento, apenas notifica sem alterar a tela atual
+    if (legImportada !== lawId) {
+        if (qtdImportadas > 0) {
+            mostrarToast(`${qtdImportadas} nova(s) questão(ões) importada(s) em ${info.nomeLei || legImportada}.`);
+        }
+        return;
+    }
+
+    try {
+        const dadosNovos = await LeiSecaBanco.carregarQuestoes(lawId, `prog-${Date.now()}`);
+        if (!Array.isArray(dadosNovos)) return;
+        const blocoAtivo = $("block").value;
+        const temaAtivo = $("topic").value;
+        const dispAtivo = $("article").value;
+        const filtroFn = (q) =>
+            (!blocoAtivo || q.bloco === blocoAtivo) &&
+            (!temaAtivo || q.tema === temaAtivo) &&
+            (!dispAtivo || q.dispositivo === dispAtivo);
+
+        const { questoesAtualizadas, novasAdicionadas, novasNoFiltro } =
+            window.LeiSecaGeradorCore.mesclarQuestoesNaSessao(questions, dadosNovos, { filtroFn });
+
+        if (!novasAdicionadas.length) return;
+
+        questions = questoesAtualizadas;
+        const novasNaFila = novasAdicionadas.filter(filtroFn);
+        if (novasNaFila.length > 0) {
+            queue.push(...novasNaFila);
+        }
+
+        // Atualiza apenas contadores sem reiniciar sessão nem substituir a questão exibida
+        $("total").textContent = queue.length;
+        if (queue.length > 0) {
+            $("position").textContent = `Questão ${pos + 1} de ${queue.length}`;
+        }
+        if (window.LeiSecaGerador?.atualizarBarraProgressiva) {
+            LeiSecaGerador.atualizarBarraProgressiva();
+        }
+
+        if (novasNoFiltro > 0) {
+            mostrarToast(`${novasAdicionadas.length} nova(s) questão(ões) disponível(is) para estudo.`);
+        } else {
+            mostrarToast(`${novasAdicionadas.length} nova(s) questão(ões) importada(s) (fora dos filtros atuais).`);
+        }
+    } catch {
+        // Não interrompe o estudo em caso de falha na atualização silenciosa
     }
 }
 
@@ -1768,21 +2083,27 @@ $("law-container").append($("law").closest("label"));
 const views = {
     study: ["nav-study", "Estudar legislação"],
     performance: ["stats", "Seu desempenho"],
-    settings: ["nav-settings", "Configurações"],
-    tools: ["nav-tools", "Ferramentas"]
+    legislacoes: ["nav-legislacoes", "Legislações"],
+    tools: ["nav-tools", "Gerador de questões"],
+    pendencias: ["nav-pendencias", "Central de Pendências"],
+    banco: ["nav-banco", "Banco de questões"],
+    settings: ["nav-settings", "Configurações"]
 };
 
 let activeView = "study";
 
-function showView(name) {
+function showView(name, opcoes = {}) {
+    if (!views[name]) return;
     activeView = name;
 
     for (const [view, config] of Object.entries(views)) {
-        $("view-" + view).hidden = view !== name;
-        $(config[0]).classList.toggle("active", view === name);
-        $(config[0]).setAttribute(
-            "aria-current", view === name ? "page" : "false"
-        );
+        const elView = $("view-" + view);
+        const elBtn = $(config[0]);
+        if (elView) elView.hidden = view !== name;
+        if (elBtn) {
+            elBtn.classList.toggle("active", view === name);
+            elBtn.setAttribute("aria-current", view === name ? "page" : "false");
+        }
     }
 
     $("page-title").textContent = views[name][1];
@@ -1805,12 +2126,139 @@ function showView(name) {
         LeiSecaBanco.atualizarHistoricoImportacoes();
     }
 
+    if (name === "legislacoes" && window.LeiSecaGerador?.carregarVisaoLegislacoes) {
+        LeiSecaGerador.carregarVisaoLegislacoes();
+    }
+
+    if (name === "pendencias" && window.LeiSecaGerador?.carregarCentralPendencias) {
+        LeiSecaGerador.carregarCentralPendencias(opcoes);
+    }
+
+    if (name === "banco") {
+        const box = $("banco-resumo-catalogo");
+        if (box) {
+            box.innerHTML = catalog.length
+                ? catalog.map(l => `<div style="padding:8px 0;border-bottom:1px solid var(--border,#e5e7eb);display:flex;justify-content:space-between;align-items:center;"><strong>${l.nome}</strong><span class="muted">${l.total || 0} questões</span></div>`).join("")
+                : "Nenhuma legislação no banco.";
+        }
+    }
+
     window.scrollTo(0, 0);
 }
 
 for (const [view, config] of Object.entries(views)) {
-    $(config[0]).onclick = () => showView(view);
+    if ($(config[0])) $(config[0]).onclick = () => showView(view);
 }
+
+const appShellEl = document.querySelector(".app-shell");
+function aplicarEstadoSidebar(recolhido) {
+    if (!appShellEl) return;
+    appShellEl.classList.toggle("sidebar-collapsed", Boolean(recolhido));
+    const btn = $("sidebar-toggle");
+    if (btn) {
+        btn.title = recolhido ? "Expandir menu" : "Recolher menu";
+        btn.setAttribute("aria-expanded", recolhido ? "false" : "true");
+    }
+}
+$("sidebar-toggle")?.addEventListener("click", () => {
+    const col = !appShellEl?.classList.contains("sidebar-collapsed");
+    aplicarEstadoSidebar(col);
+    localStorage.setItem("lei-seca-sidebar-collapsed", col ? "1" : "0");
+});
+aplicarEstadoSidebar(localStorage.getItem("lei-seca-sidebar-collapsed") === "1");
+
+$("leg-btn-ir-gerador")?.addEventListener("click", () => showView("tools"));
+$("ger-ir-pendencias")?.addEventListener("click", () => showView("pendencias"));
+$("banco-btn-abrir-importacao")?.addEventListener("click", () => showView("tools"));
+$("banco-btn-estudar")?.addEventListener("click", () => showView("study"));
+
+function inicializarAccordionsGerador() {
+    const viewTools = $("view-tools");
+    if (!viewTools || viewTools.dataset.accordionsInit === "1") return;
+    viewTools.dataset.accordionsInit = "1";
+
+    const CHAVE_ACC = "lei-seca-gerador-accordions";
+    let salvos = {};
+    try { salvos = JSON.parse(localStorage.getItem(CHAVE_ACC) || "{}"); } catch {}
+    const salvarAcc = () => {
+        try { localStorage.setItem(CHAVE_ACC, JSON.stringify(salvos)); } catch {}
+    };
+
+    const paineis = [...viewTools.children].filter(el =>
+        el.id !== "ger-subtabs" && (el.tagName === "SECTION" || el.classList.contains("panel"))
+    );
+
+    paineis.forEach((sec, idx) => {
+        const heading = sec.querySelector("h2, h3, .section-heading");
+        const titulo = heading ? heading.textContent.trim().slice(0, 80) : `Seção ${idx + 1}`;
+        const chave = sec.id || `acc-${idx}`;
+        const abertoPadrao = idx === 0;
+        const det = document.createElement("details");
+        det.className = "ger-accordion";
+        det.dataset.accKey = chave;
+        det.open = salvos[chave] !== undefined ? Boolean(salvos[chave]) : abertoPadrao;
+
+        const sum = document.createElement("summary");
+        sum.textContent = titulo;
+        const body = document.createElement("div");
+        body.className = "ger-accordion-body";
+
+        sec.parentNode.insertBefore(det, sec);
+        body.appendChild(sec);
+        det.appendChild(sum);
+        det.appendChild(body);
+
+        det.addEventListener("toggle", () => {
+            salvos[chave] = det.open;
+            salvarAcc();
+        });
+    });
+
+    $("ger-acc-expandir-todos")?.addEventListener("click", () => {
+        viewTools.querySelectorAll("details.ger-accordion").forEach(d => { d.open = true; });
+    });
+    $("ger-acc-recolher-todos")?.addEventListener("click", () => {
+        viewTools.querySelectorAll("details.ger-accordion").forEach(d => { d.open = false; });
+    });
+}
+
+function expandirAccordionPorElemento(el) {
+    if (!el) return;
+    const acc = el.closest?.("details.ger-accordion");
+    if (acc) acc.open = true;
+}
+
+inicializarAccordionsGerador();
+
+window.LeiSecaNav = {
+    showView,
+    expandirAccordionPorElemento,
+    estudarLegislacao: async (legislacaoId) => {
+        showView("study");
+        if (legislacaoId && $("law") && [...$("law").options].some(o => o.value === legislacaoId)) {
+            $("law").value = legislacaoId;
+            await loadLaw();
+        }
+    },
+    abrirDesempenho: (legislacaoId) => {
+        showView("performance");
+        if (legislacaoId && $("perf-law") && [...$("perf-law").options].some(o => o.value === legislacaoId)) {
+            $("perf-law").value = legislacaoId;
+            $("perf-law").dispatchEvent(new Event("change"));
+        }
+    },
+    abrirPendencias: async (opcoes = {}) => {
+        showView("pendencias", opcoes);
+    },
+    abrirGerador: async (opcoes = {}) => {
+        showView("tools", opcoes);
+        if (window.LeiSecaGerador?.abrirContextoNoGerador && (opcoes.idFonte || opcoes.idLote || opcoes.idArtigo)) {
+            await window.LeiSecaGerador.abrirContextoNoGerador(opcoes);
+        }
+    },
+    abrirBanco: () => showView("banco"),
+    abrirLegislacoes: () => showView("legislacoes")
+};
 
 
 $("export").onclick = () => {
@@ -1913,5 +2361,165 @@ init().then(async () => {
     }
 });
 </script>
-</body>
+    <div id="prog-floating-bar" hidden style="position:fixed;bottom:12px;right:12px;z-index:900;font-size:12px;">
+        <!-- Nível 1: Cápsula compacta (padrão) -->
+        <div id="prog-pill" style="align-items:center;gap:8px;background:var(--panel,#fff);border:1px solid var(--border,#d1d5db);border-radius:999px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;">
+            <span id="prog-pill-icon">✦</span>
+            <span id="prog-pill-text">Preparando...</span>
+            <button type="button" id="prog-pill-expand" title="Expandir painel" style="padding:2px 6px;font-size:11px;border-radius:999px;">▴</button>
+            <button type="button" id="prog-pill-dismiss" title="Dispensar" hidden style="padding:2px 6px;font-size:11px;border-radius:999px;">✕</button>
+        </div>
+        <!-- Nível 2: Painel expandido (sob demanda) -->
+        <div id="prog-expanded" hidden style="width:380px;max-width:94vw;background:var(--panel,#fff);border:1px solid var(--border,#d1d5db);border-radius:10px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.15);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <strong id="prog-float-titulo">Geração progressiva</strong>
+                <button type="button" id="prog-float-recolher" title="Recolher" style="padding:2px 7px;font-size:11px;">▾</button>
+            </div>
+            <div id="prog-float-etapa" class="muted" style="margin-bottom:6px;">Preparando...</div>
+            <progress id="prog-float-bar" value="0" max="100" style="width:100%;height:6px;margin-bottom:6px;"></progress>
+            <div id="prog-float-metricas" class="muted" style="margin-bottom:8px;line-height:1.45;"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" id="prog-float-pausar" style="padding:4px 8px;font-size:11px;">Pausar</button>
+                <button type="button" id="prog-float-cancelar" style="padding:4px 8px;font-size:11px;">Cancelar</button>
+                <button type="button" id="prog-float-pendencias" hidden style="padding:4px 8px;font-size:11px;">! Resolver pendências</button>
+                <button type="button" id="prog-float-detalhes" style="padding:4px 8px;font-size:11px;">Ver detalhes</button>
+            </div>
+            <!-- Nível 3: Console de debug em tempo real (terminal) -->
+            <div id="prog-console" hidden style="margin-top:10px;border:1px solid #334155;border-radius:8px;background:#0f172a;color:#e2e8f0;overflow:hidden;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:#1e293b;border-bottom:1px solid #334155;font-size:11px;">
+                    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                        <button type="button" class="prog-log-filter active" data-level="todos" style="padding:2px 6px;font-size:10px;">Todos</button>
+                        <button type="button" class="prog-log-filter" data-level="info" style="padding:2px 6px;font-size:10px;">Info</button>
+                        <button type="button" class="prog-log-filter" data-level="gemini" style="padding:2px 6px;font-size:10px;">Gemini</button>
+                        <button type="button" class="prog-log-filter" data-level="aviso" style="padding:2px 6px;font-size:10px;">Avisos</button>
+                        <button type="button" class="prog-log-filter" data-level="erro" style="padding:2px 6px;font-size:10px;">Erros</button>
+                    </div>
+                    <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                        <label style="display:inline-flex;align-items:center;gap:3px;margin:0;color:#cbd5e1;font-size:10px;cursor:pointer;">
+                            <input type="checkbox" id="prog-log-autoscroll" checked style="margin:0;"> Auto-rolar
+                        </label>
+                        <button type="button" id="prog-log-copy" style="padding:2px 6px;font-size:10px;">Copiar</button>
+                        <button type="button" id="prog-log-export" style="padding:2px 6px;font-size:10px;">Exportar</button>
+                        <button type="button" id="prog-console-max" style="padding:2px 6px;font-size:10px;" title="Maximizar/Minimizar">⤢</button>
+                        <button type="button" id="prog-log-clear" style="padding:2px 6px;font-size:10px;">Limpar</button>
+                    </div>
+                </div>
+                <div id="prog-console-lines" style="padding:8px;height:180px;overflow-y:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.45;"></div>
+            </div>
+        </div>
+    </div>
+    <div id="prog-toast" hidden role="status" aria-live="polite" style="position:fixed;bottom:14px;left:14px;z-index:901;max-width:380px;background:#111827;color:#fff;border-radius:8px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:13px;"></div>
+
+<script>
+(() => {
+    function iniciarSelecaoPendencias() {
+        const lista = document.getElementById("pend-lista");
+        const todas = document.getElementById("pend-selecionar-todas");
+        const nenhuma = document.getElementById("pend-desmarcar-todas");
+        const contador = document.getElementById("pend-contador-selecao");
+
+        if (!lista || !todas || !nenhuma || !contador) return;
+
+        const caixas = () => Array.from(
+            lista.querySelectorAll(".pend-sel-chk:not(:disabled)")
+        );
+
+        function atualizar() {
+            const itens = caixas();
+            const n = itens.filter(c => c.checked).length;
+
+            contador.textContent =
+                `${n} de ${itens.length} selecionadas`;
+
+            todas.disabled = !itens.length || n === itens.length;
+            nenhuma.disabled = n === 0;
+        }
+
+        function selecionar(valor) {
+            caixas().forEach(c => {
+                if (c.checked !== valor) {
+                    c.checked = valor;
+                    c.dispatchEvent(
+                        new Event("change", {bubbles: true})
+                    );
+                }
+            });
+            atualizar();
+        }
+
+        todas.addEventListener("click", () => selecionar(true));
+        nenhuma.addEventListener("click", () => selecionar(false));
+
+        lista.addEventListener("change", atualizar);
+
+        new MutationObserver(atualizar).observe(lista, {
+            childList: true,
+            subtree: true
+        });
+
+        atualizar();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            iniciarSelecaoPendencias,
+            {once: true}
+        );
+    } else {
+        iniciarSelecaoPendencias();
+    }
+})();
+</script>
+
+
+<script>
+(() => {
+    const iniciar = () => {
+        const lista = document.getElementById("pend-lista");
+        const geral = document.getElementById("pend-selecao-unica");
+        const botao = document.getElementById("pend-btn-resolver-sel");
+        const contador = document.getElementById("pend-contagem-unica");
+
+        if (!lista || !geral || !botao || !contador) return;
+
+        const caixas = () => [
+            ...lista.querySelectorAll(".pend-sel-chk")
+        ];
+
+        function atualizar() {
+            const itens = caixas();
+            const n = itens.filter(c => c.checked).length;
+
+            geral.checked = itens.length > 0 && n === itens.length;
+            geral.indeterminate = n > 0 && n < itens.length;
+            geral.disabled = !itens.length;
+
+            contador.textContent = `${n} selecionadas`;
+            botao.disabled = !n;
+        }
+
+        geral.addEventListener("change", () => {
+            caixas().forEach(c => c.checked = geral.checked);
+            atualizar();
+        });
+
+        lista.addEventListener("change", atualizar);
+
+        new MutationObserver(atualizar).observe(lista, {
+            childList: true,
+            subtree: true
+        });
+
+        atualizar();
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciar);
+    } else {
+        iniciar();
+    }
+})();
+</script>
+\n</body>
 </html>

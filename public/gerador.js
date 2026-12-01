@@ -119,6 +119,176 @@
     }
 
     /**
+     * Seleciona todos os artigos restantes (não concluídos) a partir do ponto de retomada,
+     * permitindo continuar o processamento da fila inteira e não apenas do próximo artigo.
+     */
+    function selecionarArtigosRestantesParaContinuar(artigos, proximoArtigoPendente = null) {
+        const ordenados = [...(artigos || [])]
+            .sort((a, b) => Number(a.ordem || 0) - Number(b.ordem || 0))
+            .filter(a => !["importado", "concluido_sem_questoes"].includes(a.estado));
+        if (!proximoArtigoPendente) return ordenados;
+        const idx = ordenados.findIndex(a => a.id === proximoArtigoPendente.id);
+        if (idx >= 0) return ordenados.slice(idx);
+        const ordemRef = Number(proximoArtigoPendente.ordem || 0);
+        const aPartir = ordenados.filter(a => Number(a.ordem || 0) >= ordemRef);
+        return aPartir.length > 0 ? aPartir : ordenados;
+    }
+
+    /**
+     * Unifica o catálogo do banco de questões (incluindo leis importadas via JSON)
+     * com as fontes cadastradas no gerador, relacionando exatamente pelo identificador/slug.
+     */
+    function unificarCatalogoLegislacoes(catalogoBanco = [], fontesGerador = [], progressMap = {}) {
+        const mapa = new Map();
+
+        for (const law of (catalogoBanco || [])) {
+            const slug = String(law?.id || "");
+            if (!slug) continue;
+            let respondidas = 0;
+            let acertos = 0;
+            const prefix = `${slug}:`;
+            for (const [k, rec] of Object.entries(progressMap || {})) {
+                if (k.startsWith(prefix) && Array.isArray(rec?.attempts) && rec.attempts.length > 0) {
+                    respondidas++;
+                    if (rec.attempts[rec.attempts.length - 1]?.correct) acertos++;
+                }
+            }
+            mapa.set(slug, {
+                slug,
+                nome: law.nome || slug,
+                totalQuestoes: Number(law.total || 0),
+                respondidas,
+                percentualAcertos: respondidas > 0 ? Math.round((acertos / respondidas) * 100) : null,
+                temNoBanco: true,
+                temNoGerador: false,
+                idFonte: null,
+                versaoFonte: law.versao || null,
+                artigosConcluidos: null,
+                totalArtigos: null,
+                origem: "Banco (JSON)"
+            });
+        }
+
+        for (const f of (fontesGerador || [])) {
+            const slug = String(f?.legislacao || "");
+            if (!slug) continue;
+            const existente = mapa.get(slug);
+            if (existente) {
+                existente.temNoGerador = true;
+                existente.idFonte = f.id;
+                existente.versaoFonte = f.versao_fonte || existente.versaoFonte;
+                existente.artigosConcluidos = Number(f.artigos_concluidos || 0);
+                existente.totalArtigos = Number(f.total_artigos || 0);
+                existente.origem = "Banco + Gerador";
+            } else {
+                mapa.set(slug, {
+                    slug,
+                    nome: f.nome || slug,
+                    totalQuestoes: 0,
+                    respondidas: 0,
+                    percentualAcertos: null,
+                    temNoBanco: false,
+                    temNoGerador: true,
+                    idFonte: f.id,
+                    versaoFonte: f.versao_fonte || null,
+                    artigosConcluidos: Number(f.artigos_concluidos || 0),
+                    totalArtigos: Number(f.total_artigos || 0),
+                    origem: "Gerador (sem questões no banco)"
+                });
+            }
+        }
+
+        return [...mapa.values()].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+    }
+
+    /**
+     * Localiza a fonte cadastrada no gerador correspondente exatamente à legislação informada.
+     * Não associa por semelhança de nome; usa o identificador/slug exato da legislação.
+     */
+    function localizarFonteParaLegislacao(fontes, legislacaoId) {
+        if (!legislacaoId || !Array.isArray(fontes)) return null;
+        const correspondentes = fontes.filter(f => String(f?.legislacao || "") === String(legislacaoId));
+        if (!correspondentes.length) return null;
+        if (correspondentes.length === 1) return correspondentes[0];
+        return [...correspondentes].sort((a, b) =>
+            String(b.atualizado_em || b.criado_em || "").localeCompare(String(a.atualizado_em || a.criado_em || ""))
+        )[0];
+    }
+
+    /**
+     * Seleciona os próximos N artigos não concluídos em ordem legislativa,
+     * respeitando lacunas anteriores e excluindo IDs já visitados nesta execução.
+     */
+    function selecionarProximosArtigosProgressivos(artigos, metaArtigos = 10, { excluirIds = new Set() } = {}) {
+        const limite = Math.max(1, Number(metaArtigos) || 10);
+        const excl = excluirIds instanceof Set ? excluirIds : new Set(excluirIds || []);
+        return [...(artigos || [])]
+            .sort((a, b) => Number(a.ordem || 0) - Number(b.ordem || 0))
+            .filter(a => !["importado", "concluido_sem_questoes"].includes(a.estado) && !excl.has(a.id))
+            .slice(0, limite);
+    }
+
+    /**
+     * Avalia estritamente o resultado da auditoria semântica para importação automática.
+     * Auditoria ausente, não-objeto ou sem array 'achados' é considerada inválida (nunca aprovada).
+     */
+    function avaliarAuditoriaParaImportacao(audDados, questoesEstruturadas = []) {
+        if (!audDados || typeof audDados !== "object" || !Array.isArray(audDados.achados)) {
+            return {
+                valida: false,
+                aprovadas: [],
+                reprovadas: [],
+                motivo: "Resposta de auditoria ausente, incompleta ou inválida."
+            };
+        }
+        const achadosReprov = audDados.achados.filter(a => {
+            const sev = String(a?.severidade || "").toLowerCase();
+            return sev === "alta" || a?.aprovada === false || String(a?.status || "").toLowerCase() === "reprovada";
+        });
+        const aprovadas = [];
+        const reprovadas = [];
+        questoesEstruturadas.forEach((item, idx) => {
+            const chave = String(item?.chave_canonica || "");
+            const disp = String(item?.questao?.dispositivo || "");
+            const achado = achadosReprov.find(a =>
+                (a?.chave_canonica && String(a.chave_canonica) === chave) ||
+                (a?.dispositivo && disp && String(a.dispositivo) === disp) ||
+                (Number.isInteger(a?.indice) && a.indice === idx + 1) ||
+                (Number.isInteger(a?.index) && a.index === idx)
+            );
+            if (achado) {
+                reprovadas.push({
+                    item,
+                    motivo: achado.motivo || achado.detalhe || achado.descricao || achado.problema || "Reprovada na auditoria semântica.",
+                    achado
+                });
+            } else {
+                aprovadas.push(item);
+            }
+        });
+        return { valida: true, aprovadas, reprovadas, achadosReprov };
+    }
+
+    /**
+     * Mescla novas questões importadas na sessão de estudos sem perder ordem, posição ou filtros.
+     */
+    function mesclarQuestoesNaSessao(questoesAtuais = [], novasQuestoes = [], { filtroFn = null } = {}) {
+        const idsExistentes = new Set(questoesAtuais.map(q => q.id));
+        const novasAdicionadas = [];
+        for (const q of (novasQuestoes || [])) {
+            if (!idsExistentes.has(q.id)) {
+                idsExistentes.add(q.id);
+                novasAdicionadas.push(q);
+            }
+        }
+        const questoesAtualizadas = [...questoesAtuais, ...novasAdicionadas];
+        const novasNoFiltro = typeof filtroFn === "function"
+            ? novasAdicionadas.filter(filtroFn).length
+            : novasAdicionadas.length;
+        return { questoesAtualizadas, novasAdicionadas, novasNoFiltro };
+    }
+
+    /**
      * Subdivide um artigo excepcionalmente extenso em partes juridicamente coerentes
      * (por parágrafos/incisos/linhas), preservando o cabeçalho do artigo como contexto.
      */
@@ -299,6 +469,8 @@
             pausado: false,
             cancelado: false,
             lotesCriados: [],
+            artigosConcluidosSemQuestoes: [],
+            artigosComPendenciaRevisao: [],
             auditorias: {}
         };
 
@@ -402,6 +574,7 @@
         }
 
         // 2. Inventário fracionado
+        const artigosComInventarioIncompleto = new Set();
         const lotesInventario = agruparArtigosParaInventario(artigosParaInventariar, cfg);
         for (let i = 0; i < lotesInventario.length; i++) {
             if (deveCancelar()) {
@@ -415,81 +588,153 @@
 
             const grupo = lotesInventario[i];
             const artigosIdsUnicos = [...new Set(grupo.map(a => a.id))];
-            const loteInv = (await ctrl.criarLote({
-                id_fonte: idFonte,
-                artigos_ids: artigosIdsUnicos,
-                permitir_reprocessamento: true
-            })).lote;
+            const refsGrupo = [...new Set(grupo.map(a => a.referencia || a.id))].join(", ");
+            try {
+                const loteInv = (await ctrl.criarLote({
+                    id_fonte: idFonte,
+                    artigos_ids: artigosIdsUnicos,
+                    permitir_reprocessamento: true
+                })).lote;
 
-            emitir({
-                etapa: `Inventário ${i + 1}/${lotesInventario.length}`,
-                loteAtual: loteInv.id.slice(0, 8),
-                ultimaAtividade: `Enviando ${grupo.length} bloco(s) de artigo para inventário no Gemini...`,
-                percentual: Math.round(((i) / Math.max(1, lotesInventario.length + 1)) * 40)
-            });
+                emitir({
+                    etapa: `Inventário ${i + 1}/${lotesInventario.length}`,
+                    loteAtual: loteInv.id.slice(0, 8),
+                    ultimaAtividade: `Enviando ${grupo.length} bloco(s) de artigo para inventário no Gemini...`,
+                    percentual: Math.round(((i) / Math.max(1, lotesInventario.length + 1)) * 40)
+                });
 
-            const contextoHier = [...new Set(grupo.map(a => a.contexto_hierarquico).filter(Boolean))].join(" | ");
-            const promptInv = montarPromptComContrato("inventario", prompts.inventario, {
-                nome_lei: nomeLei || slugLei,
-                slug: slugLei,
-                contexto_hierarquico: contextoHier,
-                artigos_selecionados: grupo.map(a => ({
-                    id_artigo: a.id,
-                    ordem: a.ordem,
-                    referencia: a.referencia,
-                    parte: a._parte || undefined,
-                    contexto_hierarquico: a.contexto_hierarquico
-                })),
-                texto_legal: grupo.map(a =>
-                    `[id_artigo: ${a.id}] ${a.referencia}${a._parte ? ` (Parte ${a._parte})` : ""}\n${a._texto_parte || a.texto_estruturado?.texto || ""}`
-                ).join("\n\n")
-            });
+                const contextoHier = [...new Set(grupo.map(a => a.contexto_hierarquico).filter(Boolean))].join(" | ");
+                const promptInv = montarPromptComContrato("inventario", prompts.inventario, {
+                    nome_lei: nomeLei || slugLei,
+                    slug: slugLei,
+                    contexto_hierarquico: contextoHier,
+                    artigos_selecionados: grupo.map(a => ({
+                        id_artigo: a.id,
+                        ordem: a.ordem,
+                        referencia: a.referencia,
+                        parte: a._parte || undefined,
+                        contexto_hierarquico: a.contexto_hierarquico
+                    })),
+                    texto_legal: grupo.map(a =>
+                        `[id_artigo: ${a.id}] ${a.referencia}${a._parte ? ` (Parte ${a._parte})` : ""}\n${a._texto_parte || a.texto_estruturado?.texto || ""}`
+                    ).join("\n\n")
+                });
 
-            const resGem = await enviarComRetentativa({ idLote: loteInv.id, tipo: "inventario", prompt: promptInv });
-            const parsed = extrairJsonSeguro(resGem.json ?? resGem.textoOriginal ?? resGem.resposta_ia_bruta);
-            if (!parsed.ok) {
-                const msg = `Inventário lote ${loteInv.id.slice(0, 8)}: JSON inválido (${parsed.erro})`;
+                const resGem = await enviarComRetentativa({ idLote: loteInv.id, tipo: "inventario", prompt: promptInv });
+                const parsed = extrairJsonSeguro(resGem.json ?? resGem.textoOriginal ?? resGem.resposta_ia_bruta);
+                if (!parsed.ok) {
+                    throw new Error(`Inventário lote ${loteInv.id.slice(0, 8)}: JSON inválido (${parsed.erro})`);
+                }
+                const disps = Array.isArray(parsed.dados)
+                    ? parsed.dados
+                    : (Array.isArray(parsed.dados?.dispositivos) ? parsed.dados.dispositivos : null);
+                if (!disps || !disps.length) {
+                    throw new Error(`Inventário lote ${loteInv.id.slice(0, 8)}: lista 'dispositivos' ausente ou vazia.`);
+                }
+
+                // Verificação determinística: não permitir id_artigo inventado fora do lote
+                const setIdsLote = new Set(artigosIdsUnicos);
+                const invalidos = disps.filter(d => !setIdsLote.has(String(d?.id_artigo || "")));
+                if (invalidos.length > 0) {
+                    throw new Error(`Inventário lote ${loteInv.id.slice(0, 8)}: IA retornou ${invalidos.length} dispositivo(s) com id_artigo inexistente no lote.`);
+                }
+
+                const reg = await ctrl.registrarInventario(loteInv.id, disps);
+                const idsRecebidos = new Set(disps.map(d => String(d.id_artigo || "")));
+                for (const idArt of artigosIdsUnicos) {
+                    if (!idsRecebidos.has(idArt)) {
+                        artigosComInventarioIncompleto.add(idArt);
+                    }
+                }
+                estado.dispositivosIdentificados += (reg.dispositivos || []).length;
+                estado.artigosInventariados = Math.min(estado.artigosTotais, estado.artigosInventariados + artigosIdsUnicos.length);
+                emitir({ ultimaAtividade: `Inventário ${i + 1}/${lotesInventario.length} persistido (${disps.length} dispositivos).` });
+            } catch (err) {
+                if (devePausar()) {
+                    emitir({ pausado: true, etapa: "Pausado", ultimaAtividade: "Pausado com segurança durante o inventário." });
+                    return estado;
+                }
+                if (estaCancelado() || /cancelad/i.test(String(err?.message || ""))) {
+                    emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado durante inventário." });
+                    return estado;
+                }
+                const msg = err?.message || `Falha no inventário (${refsGrupo})`;
                 estado.erros.push(msg);
-                emitir({ etapa: "Interrompido por erro", ultimaAtividade: msg });
-                throw new Error(msg);
+                for (const artG of grupo) {
+                    artigosComInventarioIncompleto.add(artG.id);
+                    if (!estado.artigosComPendenciaRevisao.some(p => p.id === artG.id)) {
+                        estado.artigosComPendenciaRevisao.push({
+                            id: artG.id,
+                            referencia: artG.referencia,
+                            motivo: `Falha recuperável no inventário: ${msg}`
+                        });
+                    }
+                }
+                emitir({ ultimaAtividade: `Falha recuperável no inventário (${refsGrupo}): ${msg}. Prosseguindo com a fila...` });
             }
-            const disps = Array.isArray(parsed.dados)
-                ? parsed.dados
-                : (Array.isArray(parsed.dados?.dispositivos) ? parsed.dados.dispositivos : null);
-            if (!disps || !disps.length) {
-                const msg = `Inventário lote ${loteInv.id.slice(0, 8)}: lista 'dispositivos' ausente ou vazia.`;
-                estado.erros.push(msg);
-                emitir({ etapa: "Interrompido por erro", ultimaAtividade: msg });
-                throw new Error(msg);
-            }
-
-            // Verificação determinística: não permitir id_artigo inventado fora do lote
-            const setIdsLote = new Set(artigosIdsUnicos);
-            const invalidos = disps.filter(d => !setIdsLote.has(String(d?.id_artigo || "")));
-            if (invalidos.length > 0) {
-                const msg = `Inventário lote ${loteInv.id.slice(0, 8)}: IA retornou ${invalidos.length} dispositivo(s) com id_artigo inexistente no lote.`;
-                estado.erros.push(msg);
-                emitir({ etapa: "Interrompido por erro", ultimaAtividade: msg });
-                throw new Error(msg);
-            }
-
-            const reg = await ctrl.registrarInventario(loteInv.id, disps);
-            estado.dispositivosIdentificados += (reg.dispositivos || []).length;
-            estado.artigosInventariados = Math.min(estado.artigosTotais, estado.artigosInventariados + artigosIdsUnicos.length);
-            emitir({ ultimaAtividade: `Inventário ${i + 1}/${lotesInventario.length} persistido (${disps.length} dispositivos).` });
 
             if (cfg.intervaloMs > 0 && i < lotesInventario.length - 1) {
                 await aguardar(cfg.intervaloMs, signal);
             }
         }
 
-        // 3. Coletar dispositivos elegíveis restantes (ignorando já importados/excluídos/ambíguos)
+        // 3. Coletar dispositivos elegíveis restantes por ID único do artigo
+        //    - Artigo com todos os dispositivos excluídos -> concluir automaticamente como 'concluido_sem_questoes' e prosseguir
+        //    - Artigo com dispositivos ambíguos -> registrar pendência de revisão e prosseguir
+        //    - Artigo sem dispositivos inventariados -> não concluir automaticamente
+        //    - Preservar questões já geradas, aprovadas e importadas
         const elegiveis = [];
         for (const art of filaArtigos) {
+            if (estaCancelado()) {
+                emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado antes da coleta de dispositivos." });
+                return estado;
+            }
             const resD = await ctrl.listarDispositivos(art.id);
-            for (const d of (resD.dispositivos || [])) {
+            const disps = resD.dispositivos || [];
+
+            if (disps.length === 0) {
+                continue;
+            }
+
+            const ambiguos = disps.filter(d => d.elegibilidade === "ambiguo" || d.estado_revisao === "ambiguo");
+            if (ambiguos.length > 0) {
+                estado.artigosComPendenciaRevisao.push({
+                    id: art.id,
+                    referencia: art.referencia,
+                    motivo: `${ambiguos.length} dispositivo(s) ambíguo(s) aguardando revisão manual.`
+                });
+                emitir({ ultimaAtividade: `${art.referencia}: ${ambiguos.length} dispositivo(s) ambíguo(s) — marcado para revisão; prosseguindo.` });
+            }
+
+            const todosExcluidos = disps.every(d => (d.elegibilidade === "excluido" || d.estado_revisao === "excluido") && !d.ativo_no_banco);
+            if (todosExcluidos && ambiguos.length === 0 && !artigosComInventarioIncompleto.has(art.id)) {
+                if (typeof ctrl.marcarArtigoSemQuestoes === "function" && art.estado !== "concluido_sem_questoes") {
+                    try {
+                        await ctrl.marcarArtigoSemQuestoes(
+                            art.id,
+                            "Todos os dispositivos inventariados foram excluídos (sem dispositivos elegíveis)."
+                        );
+                        estado.artigosConcluidosSemQuestoes.push({
+                            id: art.id,
+                            referencia: art.referencia
+                        });
+                        emitir({ ultimaAtividade: `${art.referencia} concluído sem questões (${disps.length} dispositivo(s) excluído(s)). Prosseguindo...` });
+                    } catch (err) {
+                        estado.artigosComPendenciaRevisao.push({
+                            id: art.id,
+                            referencia: art.referencia,
+                            motivo: `Não foi possível concluir sem questões: ${err.message}`
+                        });
+                    }
+                }
+                continue;
+            }
+
+            for (const d of disps) {
                 if (d.ativo_no_banco) continue;
                 if (d.elegibilidade !== "elegivel") continue;
+                if (["aprovado", "importado", "excluido", "ambiguo"].includes(d.estado_revisao)) continue;
+                if (d.questao_gerada && d.estado_revisao === "gerado") continue;
                 elegiveis.push(d);
             }
         }
@@ -507,106 +752,124 @@
 
             const fatia = lotesGeracao[i];
             const artigosFatia = [...new Set(fatia.map(d => d.id_artigo))];
-            const loteGer = (await ctrl.criarLote({
-                id_fonte: idFonte,
-                artigos_ids: artigosFatia,
-                dispositivos_ids: fatia.map(d => d.id),
-                permitir_reprocessamento: true
-            })).lote;
-            estado.lotesCriados.push(loteGer.id);
-
-            const pctBase = 40 + Math.round((i / Math.max(1, lotesGeracao.length)) * 55);
-            emitir({
-                etapa: `Geração ${i + 1}/${lotesGeracao.length}`,
-                loteAtual: loteGer.id.slice(0, 8),
-                percentual: pctBase,
-                ultimaAtividade: `Gerando questões para ${fatia.length} dispositivo(s) no Gemini...`
-            });
-
-            const chavesEsperadas = fatia.map(d => d.chave_canonica);
-            const promptGer = montarPromptComContrato("geracao", prompts.geracao, {
-                nome_lei: nomeLei || slugLei,
-                slug: slugLei,
-                dispositivos_inventariados: fatia.map(d => ({
-                    chave_canonica: d.chave_canonica,
-                    dispositivo_rotulo: d.dispositivo_rotulo,
-                    referencia_hierarquica: d.referencia_hierarquica,
-                    texto_legal: d.texto_legal
-                })),
-                chaves_canonicas: chavesEsperadas,
-                questoes_anteriores: "[]"
-            });
-
-            const resGem = await enviarComRetentativa({ idLote: loteGer.id, tipo: "geracao", prompt: promptGer });
-            const parsed = extrairJsonSeguro(resGem.json ?? resGem.textoOriginal ?? resGem.resposta_ia_bruta);
-            const questoesEstruturadas = parsed.ok
-                ? (Array.isArray(parsed.dados) ? parsed.dados : (Array.isArray(parsed.dados?.questoes) ? parsed.dados.questoes : null))
-                : null;
-
-            const persist = await ctrl.persistirRespostaComFallback(loteGer.id, {
-                prompt_utilizado: promptGer,
-                resposta_ia_bruta: resGem.textoOriginal || resGem.resposta_ia_bruta || JSON.stringify(resGem.json || ""),
-                ...(questoesEstruturadas ? { questoes_estruturadas: questoesEstruturadas } : {})
-            });
-
-            if (!persist.sincronizado || persist.invalida) {
-                const msg = `Lote ${loteGer.id.slice(0, 8)}: falha na resposta da IA (${persist.erro || "JSON inválido"}).`;
-                estado.erros.push(msg);
-                emitir({ etapa: "Interrompido por erro", ultimaAtividade: msg });
-                throw new Error(msg);
-            }
-
-            // Verificar correspondência de chaves enviadas vs recebidas
-            const chavesRecebidas = new Set((questoesEstruturadas || []).map(q => q?.chave_canonica));
-            const ausentes = chavesEsperadas.filter(c => !chavesRecebidas.has(c));
-            if (ausentes.length > 0) {
-                estado.erros.push(`Lote ${loteGer.id.slice(0, 8)}: ${ausentes.length} dispositivo(s) ausente(s) na resposta.`);
-            }
-
-            // Validação estrutural no D1
-            emitir({
-                etapa: `Validação ${i + 1}/${lotesGeracao.length}`,
-                ultimaAtividade: `Validando estruturalmente lote ${loteGer.id.slice(0, 8)}...`
-            });
             try {
-                await ctrl.validarLote(loteGer.id);
-            } catch (errVal) {
-                const msg = `Lote ${loteGer.id.slice(0, 8)}: erro de validação estrutural (${errVal.message}).`;
-                estado.erros.push(msg);
-                emitir({ etapa: "Interrompido por erro", ultimaAtividade: msg });
-                throw new Error(msg);
-            }
+                const loteGer = (await ctrl.criarLote({
+                    id_fonte: idFonte,
+                    artigos_ids: artigosFatia,
+                    dispositivos_ids: fatia.map(d => d.id),
+                    permitir_reprocessamento: true
+                })).lote;
+                estado.lotesCriados.push(loteGer.id);
 
-            estado.dispositivosProcessados += fatia.length;
-            estado.questoesGeradas += (questoesEstruturadas || []).length;
-
-            // Auditoria semântica fracionada do lote
-            if (cfg.auditoriaAutomatica && Array.isArray(questoesEstruturadas) && questoesEstruturadas.length > 0) {
-                if (cfg.intervaloMs > 0) await aguardar(cfg.intervaloMs, signal);
-                if (estaCancelado()) {
-                    emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado antes da auditoria." });
-                    return estado;
-                }
+                const pctBase = 40 + Math.round((i / Math.max(1, lotesGeracao.length)) * 55);
                 emitir({
-                    etapa: `Auditoria ${i + 1}/${lotesGeracao.length}`,
-                    ultimaAtividade: `Auditando semanticamente ${questoesEstruturadas.length} questão(ões) do lote ${loteGer.id.slice(0, 8)}...`
+                    etapa: `Geração ${i + 1}/${lotesGeracao.length}`,
+                    loteAtual: loteGer.id.slice(0, 8),
+                    percentual: pctBase,
+                    ultimaAtividade: `Gerando questões para ${fatia.length} dispositivo(s) no Gemini...`
                 });
-                const promptAud = montarPromptComContrato("auditoria", prompts.auditoria, {
+
+                const chavesEsperadas = fatia.map(d => d.chave_canonica);
+                const promptGer = montarPromptComContrato("geracao", prompts.geracao, {
                     nome_lei: nomeLei || slugLei,
                     slug: slugLei,
-                    texto_legal: fatia.map(d => `[${d.dispositivo_rotulo}] ${d.texto_legal}`).join("\n\n"),
-                    questoes_anteriores: questoesEstruturadas
+                    dispositivos_inventariados: fatia.map(d => ({
+                        chave_canonica: d.chave_canonica,
+                        dispositivo_rotulo: d.dispositivo_rotulo,
+                        referencia_hierarquica: d.referencia_hierarquica,
+                        texto_legal: d.texto_legal
+                    })),
+                    chaves_canonicas: chavesEsperadas,
+                    questoes_anteriores: "[]"
                 });
-                const resAud = await enviarComRetentativa({ idLote: loteGer.id, tipo: "auditoria", prompt: promptAud });
-                const parsedAud = extrairJsonSeguro(resAud.json ?? resAud.textoOriginal ?? resAud.resposta_ia_bruta);
-                const audDados = parsedAud.ok ? parsedAud.dados : { resumo: "Resposta de auditoria não-JSON", achados: [] };
-                const aval = avaliarResultadoAuditoria(audDados, questoesEstruturadas.length);
-                estado.auditorias[loteGer.id] = { ...audDados, _avaliacao: aval };
-                if (typeof ctrl.salvarAuditoriaLocal === "function") {
-                    ctrl.salvarAuditoriaLocal(loteGer.id, estado.auditorias[loteGer.id]);
+
+                const resGem = await enviarComRetentativa({ idLote: loteGer.id, tipo: "geracao", prompt: promptGer });
+                const parsed = extrairJsonSeguro(resGem.json ?? resGem.textoOriginal ?? resGem.resposta_ia_bruta);
+                const questoesEstruturadas = parsed.ok
+                    ? (Array.isArray(parsed.dados) ? parsed.dados : (Array.isArray(parsed.dados?.questoes) ? parsed.dados.questoes : null))
+                    : null;
+
+                const persist = await ctrl.persistirRespostaComFallback(loteGer.id, {
+                    prompt_utilizado: promptGer,
+                    resposta_ia_bruta: resGem.textoOriginal || resGem.resposta_ia_bruta || JSON.stringify(resGem.json || ""),
+                    ...(questoesEstruturadas ? { questoes_estruturadas: questoesEstruturadas } : {})
+                });
+
+                if (!persist.sincronizado || persist.invalida) {
+                    throw new Error(`Lote ${loteGer.id.slice(0, 8)}: falha na resposta da IA (${persist.erro || "JSON inválido"}).`);
                 }
-                estado.questoesAprovadas += aval.aprovadas;
-                estado.questoesReprovadas += aval.reprovadas;
+
+                // Verificar correspondência de chaves enviadas vs recebidas
+                const chavesRecebidas = new Set((questoesEstruturadas || []).map(q => q?.chave_canonica));
+                const ausentes = chavesEsperadas.filter(c => !chavesRecebidas.has(c));
+                if (ausentes.length > 0) {
+                    estado.erros.push(`Lote ${loteGer.id.slice(0, 8)}: ${ausentes.length} dispositivo(s) ausente(s) na resposta.`);
+                }
+
+                // Validação estrutural no D1
+                emitir({
+                    etapa: `Validação ${i + 1}/${lotesGeracao.length}`,
+                    ultimaAtividade: `Validando estruturalmente lote ${loteGer.id.slice(0, 8)}...`
+                });
+                try {
+                    await ctrl.validarLote(loteGer.id);
+                } catch (errVal) {
+                    throw new Error(`Lote ${loteGer.id.slice(0, 8)}: erro de validação estrutural (${errVal.message}).`);
+                }
+
+                estado.dispositivosProcessados += fatia.length;
+                estado.questoesGeradas += (questoesEstruturadas || []).length;
+
+                // Auditoria semântica fracionada do lote
+                if (cfg.auditoriaAutomatica && Array.isArray(questoesEstruturadas) && questoesEstruturadas.length > 0) {
+                    if (cfg.intervaloMs > 0) await aguardar(cfg.intervaloMs, signal);
+                    if (estaCancelado()) {
+                        emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado antes da auditoria." });
+                        return estado;
+                    }
+                    emitir({
+                        etapa: `Auditoria ${i + 1}/${lotesGeracao.length}`,
+                        ultimaAtividade: `Auditando semanticamente ${questoesEstruturadas.length} questão(ões) do lote ${loteGer.id.slice(0, 8)}...`
+                    });
+                    const promptAud = montarPromptComContrato("auditoria", prompts.auditoria, {
+                        nome_lei: nomeLei || slugLei,
+                        slug: slugLei,
+                        texto_legal: fatia.map(d => `[${d.dispositivo_rotulo}] ${d.texto_legal}`).join("\n\n"),
+                        questoes_anteriores: questoesEstruturadas
+                    });
+                    const resAud = await enviarComRetentativa({ idLote: loteGer.id, tipo: "auditoria", prompt: promptAud });
+                    const parsedAud = extrairJsonSeguro(resAud.json ?? resAud.textoOriginal ?? resAud.resposta_ia_bruta);
+                    const audDados = parsedAud.ok ? parsedAud.dados : { resumo: "Resposta de auditoria não-JSON", achados: [] };
+                    const aval = avaliarResultadoAuditoria(audDados, questoesEstruturadas.length);
+                    estado.auditorias[loteGer.id] = { ...audDados, _avaliacao: aval };
+                    if (typeof ctrl.salvarAuditoriaLocal === "function") {
+                        ctrl.salvarAuditoriaLocal(loteGer.id, estado.auditorias[loteGer.id]);
+                    }
+                    estado.questoesAprovadas += aval.aprovadas;
+                    estado.questoesReprovadas += aval.reprovadas;
+                }
+            } catch (err) {
+                if (devePausar()) {
+                    emitir({ pausado: true, etapa: "Pausado", ultimaAtividade: "Pausado com segurança durante a geração." });
+                    return estado;
+                }
+                if (estaCancelado() || /cancelad/i.test(String(err?.message || ""))) {
+                    emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado durante a geração." });
+                    return estado;
+                }
+                const msg = err?.message || `Falha recuperável na geração do lote ${i + 1}/${lotesGeracao.length}.`;
+                estado.erros.push(msg);
+                for (const idArt of artigosFatia) {
+                    const artObj = filaArtigos.find(a => a.id === idArt);
+                    if (!estado.artigosComPendenciaRevisao.some(p => p.id === idArt)) {
+                        estado.artigosComPendenciaRevisao.push({
+                            id: idArt,
+                            referencia: artObj?.referencia || idArt,
+                            motivo: `Falha recuperável na geração: ${msg}`
+                        });
+                    }
+                }
+                emitir({ ultimaAtividade: `Falha recuperável na geração (${i + 1}/${lotesGeracao.length}): ${msg}. Prosseguindo com a fila...` });
             }
 
             if (cfg.intervaloMs > 0 && i < lotesGeracao.length - 1) {
@@ -615,10 +878,40 @@
         }
 
         estado.artigosRestantes = Math.max(0, estado.artigosTotais - estado.artigosInventariados);
+        if (
+            estado.erros.length > 0 &&
+            estado.lotesCriados.length === 0 &&
+            estado.artigosConcluidosSemQuestoes.length === 0 &&
+            estado.questoesGeradas === 0 &&
+            estado.dispositivosIdentificados === 0
+        ) {
+            emitir({ etapa: "Interrompido por erro", ultimaAtividade: estado.erros[0] });
+            throw new Error(estado.erros[0]);
+        }
+        const qtdSemQuestoes = estado.artigosConcluidosSemQuestoes.length;
+        const qtdPendencias = estado.artigosComPendenciaRevisao.length;
+        let etapaFinal = "Aguardando revisão e confirmação manual";
+        let resumoFinal = `Concluído: ${estado.lotesCriados.length} lote(s) preparado(s). Nenhuma questão foi importada automaticamente.`;
+
+        if (estado.lotesCriados.length === 0) {
+            if (qtdPendencias > 0) {
+                etapaFinal = "Execução concluída com pendências de revisão";
+                resumoFinal = `${qtdPendencias} artigo(s) com pendência de revisão manual${qtdSemQuestoes ? ` e ${qtdSemQuestoes} concluído(s) sem questões` : ""}.`;
+            } else if (qtdSemQuestoes > 0) {
+                etapaFinal = "Artigo(s) concluído(s) sem questões";
+                resumoFinal = `${qtdSemQuestoes} artigo(s) concluído(s) sem questões (todos os dispositivos excluídos). Nenhuma chamada desnecessária ao Gemini.`;
+            } else {
+                etapaFinal = "Execução concluída";
+                resumoFinal = "Nenhum dispositivo elegível pendente na seleção atual.";
+            }
+        } else if (qtdSemQuestoes > 0 || qtdPendencias > 0) {
+            resumoFinal += `${qtdSemQuestoes ? ` ${qtdSemQuestoes} artigo(s) concluído(s) sem questões.` : ""}${qtdPendencias ? ` ${qtdPendencias} artigo(s) com pendência de revisão.` : ""}`;
+        }
+
         emitir({
-            etapa: "Aguardando revisão e confirmação manual",
+            etapa: etapaFinal,
             percentual: 100,
-            ultimaAtividade: `Concluído: ${estado.lotesCriados.length} lote(s) preparado(s). Nenhuma questão foi importada automaticamente.`
+            ultimaAtividade: resumoFinal
         });
         return estado;
         } finally {
@@ -631,6 +924,759 @@
                     await ctrl.encerrarExecucao(idFonte, { id_execucao: idExecucao, reconciliar: true });
                 } catch {
                     // Em caso de falha de rede no encerramento, a trava expirará por TTL no D1
+                }
+            }
+        }
+    }
+
+    /**
+     * Motor de Geração Progressiva durante o Estudo.
+     * Reutiliza toda a infraestrutura existente (travas D1, inventário fracionado, geração em lotes,
+     * validação estrutural, auditoria semântica, importação individual idempotente e reconciliação).
+     */
+    async function executarGeracaoProgressiva(ctrl, opcoes = {}) {
+        const {
+            idFonte,
+            nomeLei = "",
+            metaArtigos = 10,
+            selecionadosIds = null,
+            importarAutomaticamente = true,
+            maxTentativasCorrecao = 2,
+            config = {},
+            onProgresso = () => {},
+            onLoteImportado = () => {},
+            onRequestId = () => {},
+            devePausar = () => false,
+            deveCancelar = () => false,
+            signal = null
+        } = opcoes;
+
+        const cfg = validarConfigFluxo(config);
+        const meta = Math.max(1, Math.min(200, Math.round(Number(metaArtigos) || 10)));
+        const maxCorrecoes = Math.max(0, Math.min(5, Math.round(Number(maxTentativasCorrecao ?? 2))));
+        const estaCancelado = () => Boolean(deveCancelar() || signal?.aborted);
+        const aguardar = (ms, sig) => aguardarAbortavel(ms, sig);
+
+        const idExecucao = typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `prog-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+        const estado = {
+            modoProgressivo: true,
+            idExecucao,
+            idFonte,
+            nomeLei,
+            metaArtigos: meta,
+            artigosProcessados: 0,
+            artigosVisitadosCount: 0,
+            artigosTentados: 0,
+            artigosConcluidosComQuestoes: 0,
+            artigosTotais: 0,
+            artigosInventariados: 0,
+            artigosRestantes: 0,
+            dispositivosIdentificados: 0,
+            dispositivosProcessados: 0,
+            questoesGeradas: 0,
+            questoesAprovadas: 0,
+            questoesReprovadas: 0,
+            questoesImportadas: 0,
+            etapa: "Preparando fila",
+            estadoFinal: null,
+            loteAtual: null,
+            percentual: 0,
+            ultimaAtividade: "Preparando fila progressiva...",
+            erros: [],
+            logs: [],
+            pausado: false,
+            cancelado: false,
+            lotesCriados: [],
+            artigosConcluidosSemQuestoes: [],
+            artigosComFalha: [],
+            artigosComPendenciaRevisao: [],
+            questoesReprovadasPendencia: [],
+            auditorias: {}
+        };
+
+        const emitir = (parcial = {}) => {
+            Object.assign(estado, parcial);
+            if (parcial.ultimaAtividade) {
+                const nivel = parcial.etapa === "Falhou" || /erro|falha/i.test(parcial.ultimaAtividade)
+                    ? "erro"
+                    : (/gemini|enviando|solicitando|auditando/i.test(parcial.ultimaAtividade) ? "gemini"
+                        : (/retentativa|transitória|reprovad/i.test(parcial.ultimaAtividade) ? "aviso" : "info"));
+                const ev = {
+                    ts: new Date().toISOString(),
+                    hora: new Date().toTimeString().slice(0, 8),
+                    nivel,
+                    etapa: estado.etapa || "execucao",
+                    mensagem: parcial.ultimaAtividade,
+                    idExecucao: estado.idExecucao
+                };
+                estado.logs.push(ev);
+                if (typeof opcoes.onLog === "function") {
+                    try { opcoes.onLog(ev); } catch {}
+                }
+            }
+            onProgresso({ ...estado });
+        };
+
+        const erroTransitorio = (err) => {
+            const msg = String(err?.message || err || "");
+            if (/cancelad/i.test(msg)) return false;
+            return /timeout|tempo limite|failed to fetch|conexão|network|502|503|504|429/i.test(msg);
+        };
+
+        const erroInfraGlobal = (err) => {
+            const msg = String(err?.message || err || "");
+            return /gemini.*(?:processando|ocupado)|já existe uma geração|várias respostas novas|envio não confirmado|tempo limite|timeout|ponte.*indispon|tampermonkey.*indispon|não conectad|desconectad|401|403|unauthorized|forbidden|banco.*indispon|d1.*erro/i.test(msg);
+        };
+
+        const enviarComRetentativa = async ({ idLote, tipo, prompt }) => {
+            let ultimoErro = null;
+            for (let tentativa = 0; tentativa <= cfg.maxTentativas; tentativa++) {
+                if (estaCancelado()) throw new Error("Execução cancelada pelo usuário.");
+                const requestId = typeof crypto !== "undefined" && crypto.randomUUID
+                    ? crypto.randomUUID()
+                    : `req-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+                onRequestId(requestId);
+                try {
+                    return await ctrl.ponte.solicitarGeracao({
+                        idLote,
+                        tipo,
+                        prompt,
+                        requestId,
+                        timeoutMs: TIMEOUT_GERACAO_PADRAO,
+                        signal
+                    });
+                } catch (err) {
+                    ultimoErro = err;
+                    if (estaCancelado() || erroInfraGlobal(err) || !erroTransitorio(err) || tentativa >= cfg.maxTentativas) {
+                        throw err;
+                    }
+                    emitir({ ultimaAtividade: `Falha transitória (${err.message}). Tentativa ${tentativa + 2}/${cfg.maxTentativas + 1}...` });
+                    if (cfg.intervaloMs > 0) await aguardar(cfg.intervaloMs, signal);
+                }
+            }
+            throw ultimoErro;
+        };
+
+        emitir();
+
+        if (!ctrl.ponte || typeof ctrl.ponte.solicitarGeracao !== "function") {
+            const msg = "Ponte Tampermonkey/Gemini indisponível.";
+            estado.erros.push(msg);
+            emitir({ etapa: "Interrompido por erro", ultimaAtividade: msg });
+            throw new Error(msg);
+        }
+
+        let timerHeartbeat = null;
+        let travaAdquirida = false;
+
+        if (typeof ctrl.iniciarExecucao === "function") {
+            await ctrl.iniciarExecucao(idFonte, { id_execucao: idExecucao });
+            travaAdquirida = true;
+            if (typeof ctrl.heartbeatExecucao === "function") {
+                timerHeartbeat = setInterval(() => {
+                    ctrl.heartbeatExecucao(idFonte, { id_execucao: idExecucao }).catch(() => {});
+                }, 25000);
+                if (typeof timerHeartbeat.unref === "function") timerHeartbeat.unref();
+            }
+        }
+
+        try {
+            const prompts = ctrl.lerPrompts();
+            const artigosVisitados = new Set();
+            const artigosElegiveisProcessados = new Set();
+            const artigosComInventarioIncompleto = new Set();
+            let iteracao = 0;
+            const maxIteracoes = 50;
+
+            while (artigosElegiveisProcessados.size < meta && iteracao < maxIteracoes) {
+                iteracao++;
+                if (estaCancelado()) {
+                    emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Geração progressiva cancelada." });
+                    return estado;
+                }
+                if (devePausar()) {
+                    emitir({ pausado: true, etapa: "Pausado", ultimaAtividade: "Geração progressiva pausada com segurança." });
+                    return estado;
+                }
+
+                const resArt = await ctrl.listarArtigos(idFonte);
+                const todosArtigos = (resArt.artigos || []).filter(a => !Array.isArray(selecionadosIds) || selecionadosIds.includes(a.id));
+                const faltam = meta - artigosElegiveisProcessados.size;
+                const filaRodada = selecionarProximosArtigosProgressivos(todosArtigos, faltam, { excluirIds: artigosVisitados });
+
+                if (!filaRodada.length) {
+                    break;
+                }
+
+                filaRodada.forEach(a => artigosVisitados.add(a.id));
+                estado.artigosTotais = artigosVisitados.size;
+                const slugLei = filaRodada[0].legislacao;
+
+                // 1. Separar artigos sem inventário
+                const artigosParaInventariar = [];
+                for (const art of filaRodada) {
+                    if (estaCancelado()) {
+                        emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado antes do inventário." });
+                        return estado;
+                    }
+                    if (devePausar()) {
+                        emitir({ pausado: true, etapa: "Pausado", ultimaAtividade: "Pausado antes do inventário." });
+                        return estado;
+                    }
+                    if (art.total_dispositivos !== undefined && Number(art.total_dispositivos) === 0) {
+                        artigosParaInventariar.push(art);
+                        continue;
+                    }
+                    const resD = await ctrl.listarDispositivos(art.id);
+                    const disps = resD.dispositivos || [];
+                    if (disps.length === 0) {
+                        artigosParaInventariar.push(art);
+                    } else {
+                        estado.artigosInventariados++;
+                        estado.dispositivosIdentificados += disps.length;
+                    }
+                }
+
+                // 2. Inventário fracionado da rodada
+                const lotesInventario = agruparArtigosParaInventario(artigosParaInventariar, cfg);
+                for (let i = 0; i < lotesInventario.length; i++) {
+                    if (estaCancelado()) {
+                        emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado durante inventário." });
+                        return estado;
+                    }
+                    if (devePausar()) {
+                        emitir({ pausado: true, etapa: "Pausado", ultimaAtividade: `Pausado antes do inventário ${i + 1}/${lotesInventario.length}.` });
+                        return estado;
+                    }
+                    const grupo = lotesInventario[i];
+                    const artigosIdsUnicos = [...new Set(grupo.map(a => a.id))];
+                    const refsGrupo = [...new Set(grupo.map(a => a.referencia || a.id))].join(", ");
+                    try {
+                        const loteInv = (await ctrl.criarLote({
+                            id_fonte: idFonte,
+                            artigos_ids: artigosIdsUnicos,
+                            permitir_reprocessamento: true
+                        })).lote;
+
+                        emitir({
+                            etapa: `Inventariando (${i + 1}/${lotesInventario.length})`,
+                            loteAtual: loteInv.id.slice(0, 8),
+                            ultimaAtividade: `Inventariando ${refsGrupo} no Gemini...`,
+                            percentual: Math.min(95, Math.round((artigosElegiveisProcessados.size / meta) * 80) + 5)
+                        });
+
+                        const contextoHier = [...new Set(grupo.map(a => a.contexto_hierarquico).filter(Boolean))].join(" | ");
+                        const promptInv = montarPromptComContrato("inventario", prompts.inventario, {
+                            nome_lei: nomeLei || slugLei,
+                            slug: slugLei,
+                            contexto_hierarquico: contextoHier,
+                            artigos_selecionados: grupo.map(a => ({
+                                id_artigo: a.id,
+                                ordem: a.ordem,
+                                referencia: a.referencia,
+                                parte: a._parte || undefined,
+                                contexto_hierarquico: a.contexto_hierarquico
+                            })),
+                            texto_legal: grupo.map(a =>
+                                `[id_artigo: ${a.id}] ${a.referencia}${a._parte ? ` (Parte ${a._parte})` : ""}\n${a._texto_parte || a.texto_estruturado?.texto || ""}`
+                            ).join("\n\n")
+                        });
+
+                        const resGem = await enviarComRetentativa({ idLote: loteInv.id, tipo: "inventario", prompt: promptInv });
+                        const parsed = extrairJsonSeguro(resGem.json ?? resGem.textoOriginal ?? resGem.resposta_ia_bruta);
+                        if (!parsed.ok) {
+                            throw new Error(`Inventário lote ${loteInv.id.slice(0, 8)}: JSON inválido (${parsed.erro})`);
+                        }
+                        const disps = Array.isArray(parsed.dados)
+                            ? parsed.dados
+                            : (Array.isArray(parsed.dados?.dispositivos) ? parsed.dados.dispositivos : null);
+                        if (!disps || !disps.length) {
+                            throw new Error(`Inventário lote ${loteInv.id.slice(0, 8)}: lista 'dispositivos' ausente ou vazia.`);
+                        }
+                        const setIdsLote = new Set(artigosIdsUnicos);
+                        const invalidos = disps.filter(d => !setIdsLote.has(String(d?.id_artigo || "")));
+                        if (invalidos.length > 0) {
+                            throw new Error(`Inventário lote ${loteInv.id.slice(0, 8)}: IA retornou ${invalidos.length} dispositivo(s) com id_artigo inexistente no lote.`);
+                        }
+                        const reg = await ctrl.registrarInventario(loteInv.id, disps);
+                        const idsRecebidos = new Set(disps.map(d => String(d.id_artigo || "")));
+                        for (const idArt of artigosIdsUnicos) {
+                            if (!idsRecebidos.has(idArt)) artigosComInventarioIncompleto.add(idArt);
+                        }
+                        estado.dispositivosIdentificados += (reg.dispositivos || []).length;
+                        estado.artigosInventariados += artigosIdsUnicos.length;
+                    } catch (err) {
+                        if (devePausar()) {
+                            emitir({ pausado: true, etapa: "Pausado", ultimaAtividade: "Pausado com segurança durante o inventário." });
+                            return estado;
+                        }
+                        if (estaCancelado() || /cancelad/i.test(String(err?.message || ""))) {
+                            emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado durante inventário." });
+                            return estado;
+                        }
+                        if (erroInfraGlobal(err)) {
+                            estado.erros.push(err.message);
+                            emitir({ etapa: "Interrompido por erro", ultimaAtividade: err.message });
+                            throw err;
+                        }
+                        const msg = err?.message || `Falha recuperável no inventário (${refsGrupo})`;
+                        estado.erros.push(msg);
+                        for (const artG of grupo) {
+                            artigosComInventarioIncompleto.add(artG.id);
+                            if (!estado.artigosComFalha.some(f => f.id === artG.id)) {
+                                estado.artigosComFalha.push({ id: artG.id, referencia: artG.referencia, etapa: "inventario", motivo: msg });
+                            }
+                            if (!estado.artigosComPendenciaRevisao.some(p => p.id === artG.id)) {
+                                estado.artigosComPendenciaRevisao.push({
+                                    id: artG.id,
+                                    referencia: artG.referencia,
+                                    motivo: `Falha recuperável no inventário: ${msg}`
+                                });
+                            }
+                            if (typeof ctrl.registrarFalhaArtigo === "function") {
+                                try {
+                                    await ctrl.registrarFalhaArtigo(artG.id, {
+                                        id_execucao: idExecucao,
+                                        etapa: "inventario",
+                                        erro_original: msg,
+                                        motivo: `Falha no inventário: ${msg}`,
+                                        tentativas: 1,
+                                        proxima_acao: "Completar inventário e gerar questões do artigo."
+                                    });
+                                } catch {}
+                            }
+                        }
+                        emitir({ ultimaAtividade: `Falha recuperável no inventário (${refsGrupo}): ${msg}. Prosseguindo...` });
+                    }
+                    if (cfg.intervaloMs > 0 && i < lotesInventario.length - 1) {
+                        await aguardar(cfg.intervaloMs, signal);
+                    }
+                }
+
+                // 3. Coletar dispositivos elegíveis e concluir artigos integralmente riscados
+                const elegiveisRodada = [];
+                const dispositivosJaAprovadosParaImportar = [];
+                for (const art of filaRodada) {
+                    if (estaCancelado()) {
+                        emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado antes da coleta de dispositivos." });
+                        return estado;
+                    }
+                    const resD = await ctrl.listarDispositivos(art.id);
+                    const disps = resD.dispositivos || [];
+                    if (disps.length === 0) continue;
+
+                    const ambiguos = disps.filter(d => d.elegibilidade === "ambiguo" || d.estado_revisao === "ambiguo");
+                    if (ambiguos.length > 0 && !estado.artigosComPendenciaRevisao.some(p => p.id === art.id)) {
+                        estado.artigosComPendenciaRevisao.push({
+                            id: art.id,
+                            referencia: art.referencia,
+                            motivo: `${ambiguos.length} dispositivo(s) ambíguo(s) aguardando revisão manual.`
+                        });
+                    }
+
+                    const todosExcluidos = disps.every(d => (d.elegibilidade === "excluido" || d.estado_revisao === "excluido") && !d.ativo_no_banco);
+                    if (todosExcluidos && ambiguos.length === 0 && !artigosComInventarioIncompleto.has(art.id)) {
+                        if (typeof ctrl.marcarArtigoSemQuestoes === "function" && art.estado !== "concluido_sem_questoes") {
+                            try {
+                                await ctrl.marcarArtigoSemQuestoes(
+                                    art.id,
+                                    "Todos os dispositivos inventariados foram excluídos (sem dispositivos elegíveis)."
+                                );
+                                estado.artigosConcluidosSemQuestoes.push({ id: art.id, referencia: art.referencia });
+                                emitir({ ultimaAtividade: `${art.referencia} concluído sem questões. Complementando meta...` });
+                            } catch (err) {
+                                estado.artigosComPendenciaRevisao.push({
+                                    id: art.id,
+                                    referencia: art.referencia,
+                                    motivo: `Não foi possível concluir sem questões: ${err.message}`
+                                });
+                            }
+                        }
+                        continue;
+                    }
+
+                    let temElegivelNoArtigo = false;
+                    for (const d of disps) {
+                        if (d.ativo_no_banco || d.estado_revisao === "importado") continue;
+                        if (d.elegibilidade !== "elegivel") continue;
+                        if (["excluido", "ambiguo"].includes(d.estado_revisao)) continue;
+                        temElegivelNoArtigo = true;
+                        if (d.estado_revisao === "aprovado" && d.questao_gerada) {
+                            dispositivosJaAprovadosParaImportar.push(d);
+                            continue;
+                        }
+                        if (d.questao_gerada && d.estado_revisao === "gerado") continue;
+                        elegiveisRodada.push(d);
+                    }
+                    if (temElegivelNoArtigo) {
+                        estado.artigosTentados++;
+                    }
+                }
+
+                // 4. Geração, validação, auditoria obrigatória, correção de reprovadas e importação automática
+                const lotesGeracao = agruparDispositivosParaGeracao(elegiveisRodada, cfg);
+                for (let i = 0; i < lotesGeracao.length; i++) {
+                    if (estaCancelado()) {
+                        emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado antes da geração." });
+                        return estado;
+                    }
+                    if (devePausar()) {
+                        emitir({ pausado: true, etapa: "Pausado", ultimaAtividade: `Pausado antes da geração ${i + 1}/${lotesGeracao.length}.` });
+                        return estado;
+                    }
+
+                    const fatia = lotesGeracao[i];
+                    const artigosFatia = [...new Set(fatia.map(d => d.id_artigo))];
+                    const mapaDispPorChave = new Map(fatia.map(d => [d.chave_canonica, d]));
+
+                    try {
+                        const loteGer = (await ctrl.criarLote({
+                            id_fonte: idFonte,
+                            artigos_ids: artigosFatia,
+                            dispositivos_ids: fatia.map(d => d.id),
+                            permitir_reprocessamento: true
+                        })).lote;
+                        estado.lotesCriados.push(loteGer.id);
+
+                        emitir({
+                            etapa: `Gerando questões (lote ${estado.lotesCriados.length})`,
+                            loteAtual: loteGer.id.slice(0, 8),
+                            percentual: Math.min(95, Math.round((artigosElegiveisProcessados.size / meta) * 85)),
+                            ultimaAtividade: `Gerando questões para ${fatia.length} dispositivo(s)...`
+                        });
+
+                        const chavesEsperadas = fatia.map(d => d.chave_canonica);
+                        const promptGer = montarPromptComContrato("geracao", prompts.geracao, {
+                            nome_lei: nomeLei || slugLei,
+                            slug: slugLei,
+                            dispositivos_inventariados: fatia.map(d => ({
+                                chave_canonica: d.chave_canonica,
+                                dispositivo_rotulo: d.dispositivo_rotulo,
+                                referencia_hierarquica: d.referencia_hierarquica,
+                                texto_legal: d.texto_legal
+                            })),
+                            chaves_canonicas: chavesEsperadas,
+                            questoes_anteriores: "[]"
+                        });
+
+                        const resGem = await enviarComRetentativa({ idLote: loteGer.id, tipo: "geracao", prompt: promptGer });
+                        const parsed = extrairJsonSeguro(resGem.json ?? resGem.textoOriginal ?? resGem.resposta_ia_bruta);
+                        const questoesEstruturadas = parsed.ok
+                            ? (Array.isArray(parsed.dados) ? parsed.dados : (Array.isArray(parsed.dados?.questoes) ? parsed.dados.questoes : null))
+                            : null;
+
+                        const persist = await ctrl.persistirRespostaComFallback(loteGer.id, {
+                            prompt_utilizado: promptGer,
+                            resposta_ia_bruta: resGem.textoOriginal || resGem.resposta_ia_bruta || JSON.stringify(resGem.json || ""),
+                            ...(questoesEstruturadas ? { questoes_estruturadas: questoesEstruturadas } : {})
+                        });
+
+                        if (!persist.sincronizado || persist.invalida) {
+                            throw new Error(`Lote ${loteGer.id.slice(0, 8)}: falha na resposta da IA (${persist.erro || "JSON inválido"}).`);
+                        }
+
+                        emitir({
+                            etapa: `Validando (lote ${estado.lotesCriados.length})`,
+                            ultimaAtividade: `Validando estruturalmente lote ${loteGer.id.slice(0, 8)}...`
+                        });
+                        await ctrl.validarLote(loteGer.id);
+
+                        estado.dispositivosProcessados += fatia.length;
+                        estado.questoesGeradas += (questoesEstruturadas || []).length;
+
+                        // Auditoria semântica obrigatória no modo progressivo
+                        const auditarQuestoes = async (listaQuestoes, fatiaAlvo, rotuloEtapa) => {
+                            let ultimaAud = null;
+                            const maxTentAud = Math.max(1, cfg.maxTentativas + 1);
+                            for (let t = 0; t < maxTentAud; t++) {
+                                if (estaCancelado()) throw new Error("Execução cancelada pelo usuário.");
+                                emitir({
+                                    etapa: rotuloEtapa,
+                                    ultimaAtividade: `Auditando semanticamente ${listaQuestoes.length} questão(ões)...`
+                                });
+                                const promptAud = montarPromptComContrato("auditoria", prompts.auditoria, {
+                                    nome_lei: nomeLei || slugLei,
+                                    slug: slugLei,
+                                    texto_legal: fatiaAlvo.map(d => `[${d.dispositivo_rotulo}] ${d.texto_legal}`).join("\n\n"),
+                                    questoes_anteriores: listaQuestoes
+                                });
+                                const resAud = await enviarComRetentativa({ idLote: loteGer.id, tipo: "auditoria", prompt: promptAud });
+                                const parsedAud = extrairJsonSeguro(resAud.json ?? resAud.textoOriginal ?? resAud.resposta_ia_bruta);
+                                const audDados = parsedAud.ok ? parsedAud.dados : null;
+                                const aval = avaliarAuditoriaParaImportacao(audDados, listaQuestoes);
+                                ultimaAud = { audDados, aval };
+                                if (aval.valida) return ultimaAud;
+                                if (cfg.intervaloMs > 0 && t < maxTentAud - 1) await aguardar(cfg.intervaloMs, signal);
+                            }
+                            return ultimaAud;
+                        };
+
+                        const { audDados, aval } = await auditarQuestoes(
+                            questoesEstruturadas || [],
+                            fatia,
+                            `Auditando (lote ${estado.lotesCriados.length})`
+                        );
+
+                        if (!aval.valida) {
+                            const msgAud = `Lote ${loteGer.id.slice(0, 8)}: ${aval.motivo} Nenhuma questão importada automaticamente.`;
+                            estado.erros.push(msgAud);
+                            estado.auditorias[loteGer.id] = { resumo: aval.motivo, achados: [], _invalida: true };
+                            for (const qItem of (questoesEstruturadas || [])) {
+                                const disp = mapaDispPorChave.get(qItem.chave_canonica);
+                                estado.questoesReprovadasPendencia.push({
+                                    id_dispositivo: disp?.id || null,
+                                    chave_canonica: qItem.chave_canonica,
+                                    dispositivo: qItem?.questao?.dispositivo || disp?.dispositivo_rotulo || "",
+                                    motivo: aval.motivo,
+                                    tentativas: 0
+                                });
+                            }
+                            continue;
+                        }
+
+                        estado.auditorias[loteGer.id] = { ...audDados, _avaliacao: aval };
+                        if (typeof ctrl.salvarAuditoriaLocal === "function") {
+                            ctrl.salvarAuditoriaLocal(loteGer.id, estado.auditorias[loteGer.id]);
+                        }
+
+                        let aprovadasFinais = [...aval.aprovadas];
+                        let reprovadasAtuais = [...aval.reprovadas];
+
+                        // Tentativas automáticas de correção apenas para questões reprovadas (máx. maxCorrecoes)
+                        if (importarAutomaticamente && reprovadasAtuais.length > 0 && maxCorrecoes > 0) {
+                            for (let tent = 1; tent <= maxCorrecoes && reprovadasAtuais.length > 0; tent++) {
+                                if (estaCancelado() || devePausar()) break;
+                                const dispsReprov = reprovadasAtuais
+                                    .map(r => mapaDispPorChave.get(r.item.chave_canonica))
+                                    .filter(Boolean);
+                                if (!dispsReprov.length) break;
+
+                                emitir({
+                                    etapa: `Corrigindo reprovações (${tent}/${maxCorrecoes})`,
+                                    ultimaAtividade: `Solicitando correção de ${reprovadasAtuais.length} questão(ões) reprovada(s)...`
+                                });
+
+                                const promptCorr = montarPromptComContrato("geracao", prompts.geracao, {
+                                    nome_lei: nomeLei || slugLei,
+                                    slug: slugLei,
+                                    dispositivos_inventariados: dispsReprov.map(d => ({
+                                        chave_canonica: d.chave_canonica,
+                                        dispositivo_rotulo: d.dispositivo_rotulo,
+                                        referencia_hierarquica: d.referencia_hierarquica,
+                                        texto_legal: d.texto_legal
+                                    })),
+                                    chaves_canonicas: dispsReprov.map(d => d.chave_canonica),
+                                    questoes_anteriores: JSON.stringify(reprovadasAtuais.map(r => ({
+                                        chave_canonica: r.item.chave_canonica,
+                                        questao_reprovada: r.item.questao,
+                                        motivo_reprovacao: r.motivo
+                                    })))
+                                });
+
+                                try {
+                                    const resCorr = await enviarComRetentativa({ idLote: loteGer.id, tipo: "geracao", prompt: promptCorr });
+                                    const parsedCorr = extrairJsonSeguro(resCorr.json ?? resCorr.textoOriginal ?? resCorr.resposta_ia_bruta);
+                                    const qCorrigidas = parsedCorr.ok
+                                        ? (Array.isArray(parsedCorr.dados) ? parsedCorr.dados : (Array.isArray(parsedCorr.dados?.questoes) ? parsedCorr.dados.questoes : null))
+                                        : null;
+                                    if (!qCorrigidas || !qCorrigidas.length) continue;
+
+                                    // Cria lote específico de correção apenas para os dispositivos reprovados (preserva os já aprovados)
+                                    const loteCorr = (await ctrl.criarLote({
+                                        id_fonte: idFonte,
+                                        artigos_ids: [...new Set(dispsReprov.map(d => d.id_artigo))],
+                                        dispositivos_ids: dispsReprov.map(d => d.id),
+                                        permitir_reprocessamento: true
+                                    })).lote;
+                                    await ctrl.persistirRespostaComFallback(loteCorr.id, {
+                                        prompt_utilizado: promptCorr,
+                                        resposta_ia_bruta: resCorr.textoOriginal || JSON.stringify(qCorrigidas),
+                                        questoes_estruturadas: qCorrigidas
+                                    });
+                                    await ctrl.validarLote(loteCorr.id);
+
+                                    const { aval: avalCorr } = await auditarQuestoes(
+                                        qCorrigidas,
+                                        dispsReprov,
+                                        `Reauditando correção (${tent}/${maxCorrecoes})`
+                                    );
+                                    if (!avalCorr.valida) continue;
+
+                                    aprovadasFinais.push(...avalCorr.aprovadas);
+                                    reprovadasAtuais = avalCorr.reprovadas.map(r => ({ ...r, tentativas: tent }));
+                                } catch {
+                                    // Mantém reprovadasAtuais para próxima tentativa ou revisão manual
+                                }
+                            }
+                        }
+
+                        estado.questoesAprovadas += aprovadasFinais.length;
+                        estado.questoesReprovadas += reprovadasAtuais.length;
+
+                        for (const rep of reprovadasAtuais) {
+                            const disp = mapaDispPorChave.get(rep.item.chave_canonica);
+                            const tentReprov = rep.tentativas || maxCorrecoes;
+                            estado.questoesReprovadasPendencia.push({
+                                id_dispositivo: disp?.id || null,
+                                chave_canonica: rep.item.chave_canonica,
+                                dispositivo: rep.item?.questao?.dispositivo || disp?.dispositivo_rotulo || "",
+                                motivo: rep.motivo,
+                                tentativas: tentReprov
+                            });
+                            if (disp?.id && typeof ctrl.registrarReprovacaoDispositivo === "function") {
+                                try {
+                                    await ctrl.registrarReprovacaoDispositivo(disp.id, {
+                                        etapa: "auditoria_semantica",
+                                        motivo: rep.motivo,
+                                        tentativas: tentReprov
+                                    });
+                                } catch {
+                                    // Não interrompe a fila se persistência da reprovação falhar
+                                }
+                            }
+                        }
+
+                        // Importação automática segura (parcial por dispositivo aprovado)
+                        if (importarAutomaticamente && aprovadasFinais.length > 0 && typeof ctrl.importarDispositivo === "function") {
+                            emitir({
+                                etapa: `Importando (lote ${estado.lotesCriados.length})`,
+                                ultimaAtividade: `Importando ${aprovadasFinais.length} questão(ões) aprovada(s)...`
+                            });
+                            let importadasNesteLote = 0;
+                            for (const itemApr of aprovadasFinais) {
+                                const disp = mapaDispPorChave.get(itemApr.chave_canonica);
+                                if (!disp?.id) continue;
+                                try {
+                                    const rImp = await ctrl.importarDispositivo(disp.id, {
+                                        novasLegislacoesAprovadas: [slugLei],
+                                        chaveIdempotencia: `gerador-prog-${disp.id}`
+                                    });
+                                    if (!rImp.idempotente) {
+                                        importadasNesteLote += Number(rImp.total_inseridas ?? 1);
+                                    }
+                                } catch (errImp) {
+                                    estado.erros.push(`Falha ao importar ${disp.dispositivo_rotulo}: ${errImp.message}`);
+                                }
+                            }
+                            if (importadasNesteLote > 0) {
+                                estado.questoesImportadas += importadasNesteLote;
+                                for (const itemApr of aprovadasFinais) {
+                                    const disp = mapaDispPorChave.get(itemApr.chave_canonica);
+                                    if (disp?.id_artigo) artigosElegiveisProcessados.add(disp.id_artigo);
+                                }
+                                try {
+                                    await onLoteImportado({
+                                        idFonte,
+                                        legislacao: slugLei,
+                                        nomeLei: nomeLei || slugLei,
+                                        importadas: importadasNesteLote,
+                                        totalImportadas: estado.questoesImportadas
+                                    });
+                                } catch {
+                                    // Callback de UI não deve interromper o motor
+                                }
+                            }
+                        } else if (!importarAutomaticamente && aprovadasFinais.length > 0) {
+                            for (const itemApr of aprovadasFinais) {
+                                const disp = mapaDispPorChave.get(itemApr.chave_canonica);
+                                if (disp?.id_artigo) artigosElegiveisProcessados.add(disp.id_artigo);
+                            }
+                        }
+                    } catch (err) {
+                        if (devePausar()) {
+                            emitir({ pausado: true, etapa: "Pausado", ultimaAtividade: "Pausado com segurança durante a geração." });
+                            return estado;
+                        }
+                        if (estaCancelado() || /cancelad/i.test(String(err?.message || ""))) {
+                            emitir({ cancelado: true, etapa: "Cancelado", ultimaAtividade: "Cancelado durante a geração." });
+                            return estado;
+                        }
+                        if (erroInfraGlobal(err)) {
+                            estado.erros.push(err.message);
+                            emitir({ etapa: "Interrompido por erro", ultimaAtividade: err.message });
+                            throw err;
+                        }
+                        const msg = err?.message || `Falha recuperável na geração do lote ${i + 1}/${lotesGeracao.length}.`;
+                        estado.erros.push(msg);
+                        for (const idArt of artigosFatia) {
+                            const artObj = filaRodada.find(a => a.id === idArt);
+                            if (!estado.artigosComFalha.some(f => f.id === idArt)) {
+                                estado.artigosComFalha.push({ id: idArt, referencia: artObj?.referencia || idArt, etapa: "geracao", motivo: msg });
+                            }
+                            if (!estado.artigosComPendenciaRevisao.some(p => p.id === idArt)) {
+                                estado.artigosComPendenciaRevisao.push({
+                                    id: idArt,
+                                    referencia: artObj?.referencia || idArt,
+                                    motivo: `Falha recuperável na geração: ${msg}`
+                                });
+                            }
+                            if (typeof ctrl.registrarFalhaArtigo === "function") {
+                                try {
+                                    await ctrl.registrarFalhaArtigo(idArt, {
+                                        id_execucao: idExecucao,
+                                        etapa: "geracao",
+                                        erro_original: msg,
+                                        motivo: `Falha na geração: ${msg}`,
+                                        tentativas: 1,
+                                        proxima_acao: "Tentar novamente a geração do artigo."
+                                    });
+                                } catch {}
+                            }
+                        }
+                        emitir({ ultimaAtividade: `Falha recuperável na geração: ${msg}. Prosseguindo...` });
+                    }
+                }
+
+                // Atualiza progresso de artigos efetivamente concluídos com questões na rodada
+                estado.artigosVisitadosCount = artigosVisitados.size;
+                estado.artigosConcluidosComQuestoes = artigosElegiveisProcessados.size;
+                estado.artigosProcessados = artigosElegiveisProcessados.size;
+                emitir({
+                    percentual: Math.min(98, Math.round((estado.artigosProcessados / meta) * 100))
+                });
+            }
+
+            const totalPendencias = estado.artigosComFalha.length + estado.questoesReprovadasPendencia.length;
+            const houveAlgumSucesso = estado.artigosProcessados > 0 || estado.artigosConcluidosSemQuestoes.length > 0 || estado.questoesImportadas > 0;
+            let etapaFinal = "Concluído com sucesso";
+            if (artigosVisitados.size === 0) {
+                etapaFinal = "Sem trabalho restante";
+            } else if (!houveAlgumSucesso && (estado.erros.length > 0 || totalPendencias > 0)) {
+                etapaFinal = "Falhou";
+            } else if (houveAlgumSucesso && (estado.erros.length > 0 || totalPendencias > 0)) {
+                etapaFinal = "Concluído parcialmente";
+            } else if (!importarAutomaticamente && estado.questoesGeradas > 0) {
+                etapaFinal = "Aguardando importação";
+            } else if (estado.questoesReprovadasPendencia.length > 0 && estado.questoesImportadas === 0) {
+                etapaFinal = "Aguardando revisão";
+            }
+
+            const resumoFinal = etapaFinal === "Falhou"
+                ? `Falhou: nenhum artigo concluído (${totalPendencias || estado.erros.length} pendência(s) registrada(s)).`
+                : etapaFinal === "Sem trabalho restante"
+                    ? "Sem trabalho restante: nenhum artigo elegível pendente."
+                    : `${etapaFinal}: ${estado.artigosProcessados} artigo(s) concluído(s), ${estado.questoesImportadas} questão(ões) importada(s)${estado.artigosConcluidosSemQuestoes.length ? `, ${estado.artigosConcluidosSemQuestoes.length} sem questões` : ""}${totalPendencias ? `, ${totalPendencias} pendência(s)` : ""}.`;
+
+            emitir({
+                etapa: etapaFinal,
+                estadoFinal: etapaFinal,
+                percentual: 100,
+                ultimaAtividade: resumoFinal
+            });
+            return estado;
+        } finally {
+            if (timerHeartbeat !== null) {
+                clearInterval(timerHeartbeat);
+                timerHeartbeat = null;
+            }
+            if (travaAdquirida && typeof ctrl.encerrarExecucao === "function") {
+                try {
+                    await ctrl.encerrarExecucao(idFonte, { id_execucao: idExecucao, reconciliar: true });
+                } catch {
+                    // Trava expirará por TTL no D1
                 }
             }
         }
@@ -689,7 +1735,8 @@
             progressoAtual = null;
             transicionar("executando", "Iniciando fluxo automático...");
 
-            promessaAtiva = executarFluxoAutomatico(ctrl, {
+            const executor = params?.modoProgressivo ? executarGeracaoProgressiva : executarFluxoAutomatico;
+            promessaAtiva = executor(ctrl, {
                 ...params,
                 signal: abortController.signal,
                 devePausar: () => estadoMaquina === "pausando",
@@ -712,7 +1759,12 @@
                 } else if (resultado.pausado || estadoMaquina === "pausando") {
                     transicionar("pausado", "Fluxo pausado com segurança.");
                 } else {
-                    transicionar("concluido", "Fluxo concluído. Aguardando revisão e confirmação manual.");
+                    transicionar(
+                        "concluido",
+                        params?.modoProgressivo
+                            ? (resultado.ultimaAtividade || "Geração progressiva concluída.")
+                            : "Fluxo concluído. Aguardando revisão e confirmação manual."
+                    );
                 }
                 return resultado;
             }).catch((err) => {
@@ -995,6 +2047,138 @@
      * Protocolo: window.postMessage com namespace "lei-seca-ponte-v1".
      * Suporta injeção de adaptador simulado para testes automatizados.
      */
+
+    // GERACAO_MANUAL_V3
+    function solicitarGeracaoManual({ tipo, prompt, signal }) {
+        return new Promise((resolve, reject) => {
+            if (signal?.aborted) {
+                reject(new Error("Execução cancelada."));
+                return;
+            }
+
+            const modal = document.createElement("dialog");
+
+            modal.id = "geracao-manual-v3";
+
+            modal.style.cssText = `
+                width:min(920px,94vw);
+                max-height:90vh;
+                overflow:auto;
+                padding:20px;
+                border-radius:12px;
+                background:Canvas;
+                color:CanvasText;
+                border:1px solid GrayText;
+            `;
+
+            modal.innerHTML = `
+                <h2 id="gm-titulo"></h2>
+                <p>Copie o prompt e execute manualmente na IA.</p>
+
+                <button type="button" id="gm-copiar">
+                    Copiar prompt
+                </button>
+
+                <textarea id="gm-prompt" readonly
+                    style="width:100%;height:230px;
+                    box-sizing:border-box;margin:10px 0">
+                </textarea>
+
+                <strong>Resposta da IA</strong>
+
+                <textarea id="gm-resposta"
+                    placeholder="Cole aqui o JSON..."
+                    style="width:100%;height:220px;
+                    box-sizing:border-box;margin:10px 0">
+                </textarea>
+
+                <p id="gm-status"></p>
+
+                <button type="button" id="gm-cancelar">
+                    Cancelar
+                </button>
+
+                <button type="button" id="gm-continuar">
+                    Validar e continuar
+                </button>
+            `;
+
+            const el = id =>
+                modal.querySelector("#" + id);
+
+            el("gm-titulo").textContent =
+                "Modo manual — " + tipo;
+
+            el("gm-prompt").value = prompt;
+
+            let encerrado = false;
+
+            function limpar() {
+                if (encerrado) return false;
+                encerrado = true;
+                signal?.removeEventListener("abort", cancelar);
+                modal.remove();
+                return true;
+            }
+
+            function cancelar() {
+                if (limpar()) {
+                    reject(new Error("Execução cancelada."));
+                }
+            }
+
+            el("gm-cancelar").onclick = cancelar;
+
+            modal.addEventListener("cancel", e => {
+                e.preventDefault();
+                cancelar();
+            });
+
+            signal?.addEventListener(
+                "abort", cancelar, { once: true }
+            );
+
+            el("gm-copiar").onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(prompt);
+                    el("gm-status").textContent =
+                        "Prompt copiado.";
+                } catch {
+                    el("gm-prompt").focus();
+                    el("gm-prompt").select();
+                    el("gm-status").textContent =
+                        "Pressione Ctrl+C.";
+                }
+            };
+
+            el("gm-continuar").onclick = () => {
+                const texto = el("gm-resposta").value;
+                const parsed = extrairJsonSeguro(texto);
+
+                if (!parsed.ok) {
+                    el("gm-status").textContent =
+                        "JSON inválido: " + parsed.erro;
+                    return;
+                }
+
+                if (limpar()) {
+                    resolve({
+                        json: parsed.dados,
+                        textoOriginal: texto
+                    });
+                }
+            };
+
+            try {
+                document.body.appendChild(modal);
+                modal.showModal();
+            } catch (err) {
+                limpar();
+                reject(err);
+            }
+        });
+    }
+
     function criarPonteTampermonkey(opcoes = {}) {
         const canal = opcoes.canal || (typeof window !== "undefined" ? window : null);
         const adaptador = opcoes.adaptadorSimulado || null;
@@ -1073,6 +2257,16 @@
         }
 
         function enviar(tipo, payload, timeoutMs = 180000, signal = null) {
+            if (
+                tipo === "GERAR_COM_GEMINI" &&
+                typeof document !== "undefined" &&
+                !adaptador
+            ) {
+                return Promise.reject(
+                    new Error("Envio automático desativado.")
+                );
+            }
+
             const requestId = payload.requestId || (
                 typeof crypto !== "undefined" && crypto.randomUUID
                     ? crypto.randomUUID()
@@ -1082,6 +2276,15 @@
             if (signal?.aborted) {
                 concluidas.add(requestId);
                 return Promise.reject(new Error("Solicitação cancelada pelo usuário."));
+            }
+
+            if (
+                tipo === "GERAR_COM_GEMINI" &&
+                [...pendentes.values()].some(e => e.tipo === tipo)
+            ) {
+                return Promise.reject(
+                    new Error("Já existe uma geração em andamento na ponte Gemini.")
+                );
             }
 
             return new Promise((resolve, reject) => {
@@ -1112,7 +2315,7 @@
                         reject(new Error(`Timeout na ponte Tampermonkey (${timeoutMs}ms) para ${tipo}.`));
                     }
                 }, timeoutMs + (
-                    tipo === "GERAR_COM_GEMINI" ? 60000 : 0
+                    tipo === "GERAR_COM_GEMINI" && !adaptador ? 60000 : 0
                 ));
 
                 if (signal) {
@@ -1120,6 +2323,7 @@
                 }
 
                 pendentes.set(requestId, {
+                    tipo,
                     resolve: (val) => { limparSignal(); resolve(val); },
                     reject: (err) => { limparSignal(); reject(err); },
                     timer,
@@ -1190,8 +2394,25 @@
                     .catch(() => ({ disponivel: false, versao: null, extrator: false })),
             solicitarExtracao: ({ url, requestId, timeoutMs = 60000, signal = null }) =>
                 enviar("EXTRAIR_LEGISLACAO", { url, requestId }, timeoutMs, signal),
-            solicitarGeracao: ({ idLote, tipo, prompt, requestId, timeoutMs = TIMEOUT_GERACAO_PADRAO, signal = null }) =>
-                enviar("GERAR_COM_GEMINI", { idLote, tipo, prompt, requestId, timeoutMs }, timeoutMs, signal),
+            solicitarGeracao: (args) => {
+                if (typeof document !== "undefined" && !adaptador) {
+                    console.info("[LEI SECA] Geração MANUAL V3", args.tipo);
+                    return solicitarGeracaoManual(args);
+                }
+
+                const {
+                    idLote, tipo, prompt, requestId,
+                    timeoutMs = TIMEOUT_GERACAO_PADRAO,
+                    signal = null
+                } = args;
+
+                return enviar(
+                    "GERAR_COM_GEMINI",
+                    { idLote, tipo, prompt, requestId, timeoutMs },
+                    timeoutMs,
+                    signal
+                );
+            },
             cancelar,
             _receberRespostaExterna: finalizarSolicitacao
         };
@@ -1393,6 +2614,8 @@
                 req(`/gerador/fontes/${idFonte}/importacao-global/resumo`),
             marcarArtigoSemQuestoes: (idArtigo, justificativa) =>
                 req(`/gerador/artigos/${idArtigo}/sem-questoes`, "POST", { justificativa }),
+            registrarFalhaArtigo: (idArtigo, payload) =>
+                req(`/gerador/artigos/${idArtigo}/registrar-falha`, "POST", payload || {}),
             listarDispositivos: (idArtigo) => req(`/gerador/artigos/${idArtigo}/dispositivos`),
             classificarDispositivo: (idDispositivo, elegibilidade, justificativa = null) =>
                 req(`/gerador/dispositivos/${idDispositivo}/classificar`, "POST", { elegibilidade, justificativa }),
@@ -1403,6 +2626,9 @@
                     novas_legislacoes_aprovadas: novasLegislacoesAprovadas,
                     chave_idempotencia: chaveIdempotencia
                 }, chaveIdempotencia ? { "Idempotency-Key": chaveIdempotencia } : {}),
+            obterPendencias: (idFonte) => req(`/gerador/fontes/${idFonte}/pendencias`),
+            registrarReprovacaoDispositivo: (idDispositivo, { etapa = "auditoria_semantica", motivo = "", tentativas = 0 } = {}) =>
+                req(`/gerador/dispositivos/${idDispositivo}/registrar-reprovacao`, "POST", { etapa, motivo, tentativas }),
             criarLote: (payload) => req("/gerador/lotes", "POST", payload),
             listarLotes: (idFonte, pendentes = false) => {
                 const qs = new URLSearchParams();
@@ -1495,6 +2721,9 @@
     function criarUIGerador() {
         const ctrl = criarControladorGerador();
         let aoAtualizarBanco = async () => {};
+        let aoImportarProgressivo = async () => {};
+        let obterCatalogoEstudo = () => ({ catalog: [], progress: {} });
+        let obterContextoEstudo = () => ({ legislacaoId: "", nomeLei: "", questoesDisponiveis: 0, questoesNaoRespondidas: 0 });
         let fonteAtualId = "";
         let fonteAtualObj = null;
         let fontesCache = [];
@@ -1598,18 +2827,22 @@
 
         let fluxoCtrl = null;
 
-        function sincronizarPainelExecucaoComProgresso(prog, { forcarExibir = false, parcial = false, falhas = [] } = {}) {
+        function sincronizarPainelExecucaoComProgresso(prog, { forcarExibir = false, aposImportacao = false, parcial = false, falhas = [] } = {}) {
             const box = $("ger-execucao-box");
             if (!box || !prog) return;
             const estadoMaq = fluxoCtrl?.obterEstado?.()?.estado || "ocioso";
-            if (["executando", "pausando", "pausado", "cancelando"].includes(estadoMaq)) return;
+            if (["executando", "pausando", "pausado", "cancelando", "erro"].includes(estadoMaq)) return;
 
             const cd = prog.contadores_dispositivos || {};
+            const ra = prog.resumo_artigos || {};
             const aguardando = Number(cd.aguardando_importacao || 0);
             const importados = Number(cd.importados || 0);
+            const totalArtigos = Number(prog.fonte?.total_artigos || ra.total || 0);
+            const artigosConcluidos = Number(ra.importado || 0) + Number(ra.concluido_sem_questoes || 0);
+            const legislacaoConcluida = totalArtigos > 0 && artigosConcluidos >= totalArtigos && aguardando === 0;
             const nomeLei = prog.fonte?.nome || fonteAtualObj?.nome || fonteAtualId;
 
-            if (!forcarExibir && box.hidden) return;
+            if (!forcarExibir && !aposImportacao) return;
 
             if (parcial || falhas.length > 0) {
                 atualizarPainelExecucao({
@@ -1618,16 +2851,20 @@
                     etapa: `${nomeLei} — Importação parcial (${aguardando} pendente(s))`,
                     percentual: 100,
                     gemini: falhas.length ? `${falhas.length} falha(s) parcial(is) durante a importação.` : "",
-                    progresso: `Importadas no D1: ${importados} | Aguardando importação: ${aguardando}.`
+                    progresso: `Progresso global: ${artigosConcluidos}/${totalArtigos} artigos | Importadas no D1: ${importados} | Aguardando importação: ${aguardando}.`
                 });
-            } else if (aguardando === 0 && importados > 0) {
+            } else if (aposImportacao && aguardando === 0) {
                 atualizarPainelExecucao({
                     visivel: true,
                     estadoVisual: "importacao_concluida",
-                    etapa: `${nomeLei} — Importação concluída com sucesso`,
+                    etapa: legislacaoConcluida
+                        ? `${nomeLei} — Legislação integralmente concluída`
+                        : `${nomeLei} — Importação concluída com sucesso`,
                     percentual: 100,
-                    gemini: "Nenhuma questão aprovada aguardando importação.",
-                    progresso: `Total importado no D1: ${importados} questão(ões).`
+                    gemini: legislacaoConcluida
+                        ? "Todos os artigos da legislação foram concluídos."
+                        : `Nenhuma questão aprovada aguardando importação (${Math.max(0, totalArtigos - artigosConcluidos)} artigo(s) restante(s) na legislação).`,
+                    progresso: `Progresso global: ${artigosConcluidos}/${totalArtigos} artigos | Total importado no D1: ${importados} questão(ões).`
                 });
             } else if (aguardando > 0) {
                 atualizarPainelExecucao({
@@ -1636,7 +2873,7 @@
                     etapa: `${nomeLei} — Aguardando importação`,
                     percentual: 100,
                     gemini: `${aguardando} questão(ões) aprovada(s) pronta(s) para confirmação manual.`,
-                    progresso: `Importadas no D1: ${importados} | Aguardando importação: ${aguardando}.`
+                    progresso: `Progresso global: ${artigosConcluidos}/${totalArtigos} artigos | Importadas no D1: ${importados} | Aguardando importação: ${aguardando}.`
                 });
             }
         }
@@ -1682,8 +2919,8 @@
             el.textContent = "Verificando ponte Tampermonkey...";
             const info = await ctrl.ponte.verificarDisponibilidade(1500);
             el.textContent = info.disponivel
-                ? `Ponte conectada (v${info.versao})`
-                : "Ponte Tampermonkey não detectada (modo manual disponível)";
+                ? `Modo manual · Extrator conectado (v${info.versao})`
+                : "Modo manual ativo · Extrator não conectado";
         }
 
         function renderizarPreviaExtracao() {
@@ -1979,7 +3216,7 @@
                         const r = await ctrl.importarDispositivo(btn.dataset.id, {});
                         await abrirDispositivosArtigo(idArtigo, refLabel);
                         const [prog] = await Promise.all([carregarProgresso(), carregarArtigos(), carregarLotesPendentes(), aoAtualizarBanco()]);
-                        sincronizarPainelExecucaoComProgresso(prog, { forcarExibir: true });
+                        sincronizarPainelExecucaoComProgresso(prog, { forcarExibir: true, aposImportacao: true });
                         setStatus(`Questão importada com sucesso (${r.total_inseridas ?? 1} inserida).`);
                     } catch (err) {
                         atualizarPainelExecucao({ visivel: true, estadoVisual: "erro", etapa: "Erro na importação", gemini: err.message });
@@ -2102,7 +3339,7 @@
             atualizarPainelExecucao({
                 visivel: true,
                 etapa: `Inventário (Lote ${lote.id.slice(0, 8)})`,
-                gemini: "Enviando prompt de inventário ao Gemini...",
+                gemini: "Aguardando resposta manual do inventário...",
                 progresso: `Artigos no lote: ${artigosLote.length}`
             });
 
@@ -2179,7 +3416,7 @@
                 atualizarPainelExecucao({
                     visivel: true,
                     etapa: `Geração de questões (Lote ${i + 1}/${fatias.length})`,
-                    gemini: "Enviando prompt de geração ao Gemini...",
+                    gemini: "Aguardando resposta manual da geração...",
                     progresso: `Dispositivos neste lote: ${fatia.length} (total elegíveis: ${elegiveis.length})`
                 });
 
@@ -2241,7 +3478,7 @@
             atualizarPainelExecucao({
                 visivel: true,
                 etapa: `Auditoria semântica (Lote ${lote.id.slice(0, 8)})`,
-                gemini: "Enviando questões para auditoria no Gemini...",
+                gemini: "Aguardando resposta manual da auditoria...",
                 progresso: `Questões enviadas: ${lote.questoes_estruturadas.length}`
             });
 
@@ -2432,7 +3669,7 @@
                     await carregarArtigos();
                     await carregarLotesPendentes();
                     await aoAtualizarBanco();
-                    sincronizarPainelExecucaoComProgresso(prog, { forcarExibir: true });
+                    sincronizarPainelExecucaoComProgresso(prog, { forcarExibir: true, aposImportacao: true });
                     setStatus(`Importação concluída (${r.total_inseridas} questões inseridas).`);
                 } catch (err) {
                     atualizarPainelExecucao({ visivel: true, estadoVisual: "erro", etapa: "Erro ao importar lote", gemini: err.message });
@@ -2502,6 +3739,15 @@
             if (typeof opcoes.aoAtualizarBanco === "function") {
                 aoAtualizarBanco = opcoes.aoAtualizarBanco;
             }
+            if (typeof opcoes.aoImportarProgressivo === "function") {
+                aoImportarProgressivo = opcoes.aoImportarProgressivo;
+            }
+            if (typeof opcoes.obterCatalogoEstudo === "function") {
+                obterCatalogoEstudo = opcoes.obterCatalogoEstudo;
+            }
+            if (typeof opcoes.obterContextoEstudo === "function") {
+                obterContextoEstudo = opcoes.obterContextoEstudo;
+            }
 
             $("ger-ponte-verificar")?.addEventListener("click", atualizarStatusPonte);
             $("ger-atualizar-fontes")?.addEventListener("click", () => carregarFontes());
@@ -2553,6 +3799,9 @@
 
             fluxoCtrl = criarControladorFluxoAutomatico(ctrl, {
                 onEstado: (snap) => {
+                    if (typeof renderizarBarraFlutuanteProgressiva === "function") {
+                        renderizarBarraFlutuanteProgressiva(snap);
+                    }
                     const ativo = ["executando", "pausando", "cancelando"].includes(snap.estado);
                     const btnPausar = $("ger-btn-pausar-execucao");
                     const btnRetomar = $("ger-btn-retomar-execucao");
@@ -2680,11 +3929,15 @@
             $("ger-sel-continuar")?.addEventListener("click", async () => {
                 if (!fonteAtualId) return;
                 const prog = await ctrl.obterProgresso(fonteAtualId);
-                if (prog.proximo_artigo_pendente) {
-                    selecionados.clear();
-                    selecionados.add(prog.proximo_artigo_pendente.id);
-                    renderizarArtigos();
-                    setStatus(`Selecionado próximo pendente: ${prog.proximo_artigo_pendente.referencia}`);
+                const restantes = selecionarArtigosRestantesParaContinuar(artigosAtuais, prog.proximo_artigo_pendente);
+                selecionados.clear();
+                restantes.forEach(a => selecionados.add(a.id));
+                renderizarArtigos();
+                if (restantes.length > 0) {
+                    const primeiro = prog.proximo_artigo_pendente?.referencia || restantes[0].referencia;
+                    setStatus(`Selecionados ${restantes.length} artigo(s) restante(s) a partir de ${primeiro}.`);
+                } else {
+                    setStatus("Nenhum artigo restante pendente nesta legislação.");
                 }
             });
 
@@ -2917,7 +4170,7 @@
                                 }
                             });
                             const [prog] = await Promise.all([carregarProgresso(), carregarArtigos(), carregarLotesPendentes(), aoAtualizarBanco()]);
-                            sincronizarPainelExecucaoComProgresso(prog, { forcarExibir: true, parcial: res.parcial, falhas: res.falhas });
+                            sincronizarPainelExecucaoComProgresso(prog, { forcarExibir: true, aposImportacao: true, parcial: res.parcial, falhas: res.falhas });
                             box.innerHTML = `
                                 <h4 style="margin:0 0 6px">${res.parcial ? "Importação global concluída com falhas parciais" : "Importação global concluída"}</h4>
                                 <p style="font-size:13px;margin:0 0 8px">
@@ -2941,15 +4194,1126 @@
                 }
             });
 
+            // --- Geração Progressiva na tela de estudos ---
+            const CHAVE_CFG_PROG = "lei-seca-gerador-progressivo-cfg";
+            function lerCfgProg() {
+                try {
+                    const raw = localStorage.getItem(CHAVE_CFG_PROG);
+                    const p = raw ? JSON.parse(raw) : {};
+                    return {
+                        quantidadeArtigos: Math.max(1, Math.min(200, Number(p.quantidadeArtigos) || 10)),
+                        importarAutomaticamente: p.importarAutomaticamente !== undefined ? Boolean(p.importarAutomaticamente) : true
+                    };
+                } catch {
+                    return { quantidadeArtigos: 10, importarAutomaticamente: true };
+                }
+            }
+            function salvarCfgProg(parcial = {}) {
+                const atual = { ...lerCfgProg(), ...parcial };
+                try { localStorage.setItem(CHAVE_CFG_PROG, JSON.stringify(atual)); } catch {}
+                return atual;
+            }
+
+            const cfgProgInicial = lerCfgProg();
+            const selQtd = $("prog-qtd-select");
+            const inpCustom = $("prog-qtd-custom");
+            const chkAutoImp = $("prog-auto-import");
+            if (selQtd) {
+                const padroes = ["5", "10", "15", "20"];
+                if (padroes.includes(String(cfgProgInicial.quantidadeArtigos))) {
+                    selQtd.value = String(cfgProgInicial.quantidadeArtigos);
+                    if (inpCustom) inpCustom.hidden = true;
+                } else {
+                    selQtd.value = "custom";
+                    if (inpCustom) {
+                        inpCustom.hidden = false;
+                        inpCustom.value = String(cfgProgInicial.quantidadeArtigos);
+                    }
+                }
+                selQtd.addEventListener("change", () => {
+                    if (selQtd.value === "custom") {
+                        if (inpCustom) inpCustom.hidden = false;
+                        salvarCfgProg({ quantidadeArtigos: Number(inpCustom?.value) || 10 });
+                    } else {
+                        if (inpCustom) inpCustom.hidden = true;
+                        salvarCfgProg({ quantidadeArtigos: Number(selQtd.value) || 10 });
+                    }
+                });
+            }
+            inpCustom?.addEventListener("change", () => {
+                salvarCfgProg({ quantidadeArtigos: Math.max(1, Math.min(200, Number(inpCustom.value) || 10)) });
+            });
+            if (chkAutoImp) {
+                chkAutoImp.checked = cfgProgInicial.importarAutomaticamente;
+                chkAutoImp.addEventListener("change", () => {
+                    salvarCfgProg({ importarAutomaticamente: Boolean(chkAutoImp.checked) });
+                });
+            }
+
+            let progPainelNivel = 1; // 1 = cápsula compacta (padrão), 2 = expandido, 3 = console
+            let progUltimoEstado = null;
+            let progConsoleMaximizado = false;
+            let progLogFiltro = "todos";
+            const CHAVE_LOGS_CONSOLE = "lei-seca-console-logs-v1";
+            let progLogsHistorico = (() => {
+                try {
+                    const raw = localStorage.getItem(CHAVE_LOGS_CONSOLE);
+                    const arr = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(arr) ? arr : [];
+                } catch { return []; }
+            })();
+
+            function salvarLogsConsole() {
+                try {
+                    localStorage.setItem(CHAVE_LOGS_CONSOLE, JSON.stringify(progLogsHistorico.slice(-500)));
+                } catch {}
+            }
+
+            function renderizarLinhasConsole() {
+                const box = $("prog-console-lines");
+                if (!box) return;
+                const filtrados = progLogFiltro === "todos"
+                    ? progLogsHistorico
+                    : progLogsHistorico.filter(e => e.nivel === progLogFiltro);
+                if (!filtrados.length) {
+                    box.innerHTML = `<div style="color:#94a3b8;">Nenhum evento registrado${progLogFiltro !== "todos" ? ` para o filtro '${esc(progLogFiltro)}'` : ""}.</div>`;
+                    return;
+                }
+                const cores = { info: "#93c5fd", gemini: "#c4b5fd", aviso: "#fcd34d", erro: "#fca5a5", sucesso: "#86efac" };
+                box.innerHTML = filtrados.map(ev => {
+                    const cor = cores[ev.nivel] || "#e2e8f0";
+                    return `<div class="prog-log-line" data-level="${esc(ev.nivel)}"><span style="color:#64748b;">[${esc(ev.hora || "")}]</span> <span style="color:${cor};font-weight:600;">[${esc(String(ev.nivel || "info").toUpperCase())}]</span> <span style="color:#94a3b8;">(${esc(ev.etapa || "sistema")})</span> ${esc(ev.mensagem || "")}</div>`;
+                }).join("");
+                if ($("prog-log-autoscroll")?.checked) {
+                    box.scrollTop = box.scrollHeight;
+                }
+            }
+
+            function registrarEventoConsole(ev) {
+                if (!ev || !ev.mensagem) return;
+                const item = {
+                    ts: ev.ts || new Date().toISOString(),
+                    hora: ev.hora || new Date().toTimeString().slice(0, 8),
+                    nivel: ev.nivel || "info",
+                    etapa: ev.etapa || "sistema",
+                    mensagem: String(ev.mensagem),
+                    idExecucao: ev.idExecucao || progUltimoEstado?.idExecucao || null
+                };
+                const ultimo = progLogsHistorico[progLogsHistorico.length - 1];
+                if (progLogsHistorico.some(x => x.ts === item.ts && x.idExecucao === item.idExecucao && x.mensagem === item.mensagem && x.etapa === item.etapa)) {
+                    return;
+                }
+                progLogsHistorico.push(item);
+                if (progLogsHistorico.length > 500) progLogsHistorico = progLogsHistorico.slice(-500);
+                salvarLogsConsole();
+                renderizarLinhasConsole();
+            }
+
+            function formatarLogsTexto() {
+                return progLogsHistorico.map(e => `[${e.ts}] [${String(e.nivel).toUpperCase()}] (${e.etapa}) ${e.mensagem}`).join("\n");
+            }
+
+            function aplicarNivelFlutuante() {
+                const pill = $("prog-pill");
+                const exp = $("prog-expanded");
+                const cons = $("prog-console");
+                if (pill) {
+                    pill.hidden = progPainelNivel !== 1;
+                    pill.style.display = progPainelNivel === 1 ? "inline-flex" : "none";
+                }
+                if (exp) {
+                    exp.hidden = progPainelNivel < 2;
+                    exp.style.display = progPainelNivel >= 2 ? "block" : "none";
+                    exp.style.width = progConsoleMaximizado && progPainelNivel === 3 ? "min(760px, 94vw)" : "380px";
+                }
+                if (cons) {
+                    cons.hidden = progPainelNivel < 3;
+                    cons.style.display = progPainelNivel >= 3 ? "block" : "none";
+                }
+                if ($("prog-console-lines")) {
+                    $("prog-console-lines").style.height = progConsoleMaximizado ? "52vh" : "180px";
+                }
+                if ($("prog-console-max")) {
+                    $("prog-console-max").textContent = progConsoleMaximizado ? "⤡" : "⤢";
+                }
+                if (progPainelNivel >= 3) renderizarLinhasConsole();
+            }
+
+            document.addEventListener("click", (ev) => {
+                const alvo = ev.target;
+                if (!(alvo instanceof Element)) return;
+
+                if (alvo.closest("#prog-pill-dismiss")) {
+                    ev.stopPropagation();
+                    const fl = $("prog-floating-bar");
+                    if (fl) fl.hidden = true;
+                    return;
+                }
+
+                if (alvo.closest("#prog-pill")) {
+                    progPainelNivel = 2;
+                    aplicarNivelFlutuante();
+                    return;
+                }
+
+                if (alvo.closest("#prog-float-recolher")) {
+                    progPainelNivel = 1;
+                    aplicarNivelFlutuante();
+                    return;
+                }
+
+                if (alvo.closest("#prog-float-detalhes")) {
+                    progPainelNivel = progPainelNivel === 3 ? 2 : 3;
+                    aplicarNivelFlutuante();
+                    return;
+                }
+
+                if (alvo.closest("#prog-console-max")) {
+                    progConsoleMaximizado = !progConsoleMaximizado;
+                    aplicarNivelFlutuante();
+                    return;
+                }
+
+                const btnFiltro = alvo.closest(".prog-log-filter");
+                if (btnFiltro) {
+                    progLogFiltro = btnFiltro.dataset.level || "todos";
+                    document.querySelectorAll(".prog-log-filter").forEach(b => b.classList.toggle("active", b === btnFiltro));
+                    renderizarLinhasConsole();
+                    return;
+                }
+
+                if (alvo.closest("#prog-log-copy")) {
+                    const txt = formatarLogsTexto();
+                    if (typeof window !== "undefined") window.__ultimoLogCopiado = txt;
+                    try { navigator.clipboard?.writeText?.(txt)?.catch?.(() => {}); } catch {}
+                    const b = $("prog-log-copy");
+                    if (b) { b.textContent = "Copiado!"; setTimeout(() => { b.textContent = "Copiar"; }, 1500); }
+                    return;
+                }
+
+                if (alvo.closest("#prog-log-export")) {
+                    const txt = formatarLogsTexto();
+                    if (typeof window !== "undefined") window.__ultimoLogExportado = txt;
+                    const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `lei-seca-console-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.txt`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    return;
+                }
+
+                if (alvo.closest("#prog-log-clear")) {
+                    progLogsHistorico = [];
+                    salvarLogsConsole();
+                    renderizarLinhasConsole();
+                }
+            });
+
+            let resolvendoPainel = false;
+            document.addEventListener("click", async (ev) => {
+                if (!ev.target.closest?.("#prog-float-pendencias")) return;
+                if (resolvendoPainel || pendOperacaoAtiva || fluxoCtrl.estaAtivo()) {
+                    $("prog-float-etapa").textContent =
+                        "Outra operação está em andamento.";
+                    return;
+                }
+                const st = progUltimoEstado;
+                if (!st?.idFonte || !st.idExecucao) return;
+                const btn = $("prog-float-pendencias");
+                const ids = new Set([...(st.artigosComFalha || []), ...(st.artigosComPendenciaRevisao || [])].map(x => x.id).filter(Boolean));
+                const dispositivos = new Set((st.questoesReprovadasPendencia || []).map(x => x.id_dispositivo).filter(Boolean));
+                const lotes = new Set(st.lotesCriados || []);
+                const log = (mensagem, nivel = "info") => {
+                    $("prog-float-etapa").textContent = mensagem;
+                    registrarEventoConsole({ mensagem, nivel, etapa: "Resolução de pendências", idExecucao: st.idExecucao });
+                };
+                const pertence = item => dispositivos.has(item.id_dispositivo) || ids.has(item.id_artigo) || lotes.has(item.id_lote) || item.id_execucao === st.idExecucao;
+                resolvendoPainel = true;
+                btn.disabled = true;
+                if ($("prog-btn-gerar")) $("prog-btn-gerar").disabled = true;
+                try {
+                    log("Consultando pendências desta execução...");
+                    let dados = await ctrl.obterPendencias(st.idFonte);
+                    const contexto = dados.fonte;
+                    if (contexto?.id !== st.idFonte) throw Error("Fonte da execução não confirmada.");
+                    const categorias = ["aguardando_auditoria", "reprovadas_auditoria", "reprovadas_validacao", "aprovadas_aguardando_importacao"];
+                    const vistos = new Set();
+                    let importadas = 0;
+                    const processar = async () => {
+                        for (const categoria of categorias) {
+                            for (const item of (dados.categorias?.[categoria] || []).filter(pertence)) {
+                                if (!item.id_dispositivo || vistos.has(item.id_dispositivo)) continue;
+                                vistos.add(item.id_dispositivo);
+                                // Mesmo uma aprovação estrutural precisa de auditoria semântica.
+                                const etapa = categoria;
+                                log(`${item.dispositivo_rotulo || item.id_dispositivo}: ${etapa}`);
+                                const ok = await executarResolucaoPendencia(etapa, item, log, contexto);
+                                if (!ok) { log("Questão continua pendente de revisão.", "aviso"); continue; }
+                                if (etapa !== "aprovadas_aguardando_importacao") {
+                                    if (!await executarResolucaoPendencia(
+                                        "aprovadas_aguardando_importacao",
+                                        item, log, contexto
+                                    )) continue;
+                                }
+                                importadas++;
+                                await aoImportarProgressivo({ idFonte: st.idFonte, legislacao: contexto.legislacao, nomeLei: contexto.nome, importadas: 1 });
+                                await aguardarAbortavel(3000);
+                            }
+                        }
+                    };
+                    await processar();
+                    dados = await ctrl.obterPendencias(st.idFonte);
+                    const artigos = (await ctrl.listarArtigos(st.idFonte)).artigos || [];
+                    const restantes = artigos.filter(x => ids.has(x.id) && !["importado", "concluido_sem_questoes"].includes(x.estado));
+                    // Não reinicia a lei inteira: somente artigos identificados no painel.
+                    if (restantes.length) {
+                        log(`Retomando ${restantes.length} artigo(s) desta execução...`);
+                        await fluxoCtrl.iniciar({ modoProgressivo: true, idFonte: st.idFonte, nomeLei: contexto.nome, metaArtigos: restantes.length, selecionadosIds: restantes.map(x => x.id), importarAutomaticamente: true, config: ctrl.lerConfigFluxo(), onLoteImportado: aoImportarProgressivo });
+                    }
+                    dados = await ctrl.obterPendencias(st.idFonte);
+                    const pend = Object.entries(dados.categorias || {}).flatMap(([cat, itens]) => Array.isArray(itens) ? itens.filter(pertence).map(item => ({cat,item})) : []);
+                    log(`Retomada encerrada: ${importadas} importação(ões) diretas; ${pend.length} registro(s) ainda pendente(s) no escopo.`, pend.length ? "aviso" : "info");
+                } catch (err) {
+                    log(`Resolução interrompida: ${err.message}`, "erro");
+                } finally {
+                    resolvendoPainel = false;
+                    btn.disabled = false;
+                    await atualizarBarraProgressiva();
+                }
+            });
+
+            if (progLogsHistorico.length > 0 && $("prog-floating-bar")) {
+                renderizarLinhasConsole();
+            }
+
+            function renderizarBarraFlutuanteProgressiva(snap) {
+                const fl = $("prog-floating-bar");
+                if (!fl) return;
+                const st = snap?.progresso;
+                if (!st?.modoProgressivo) return;
+                progUltimoEstado = st;
+                const ativo = ["executando", "pausando", "pausado", "cancelando"].includes(snap.estado);
+                fl.hidden = !ativo && !st.ultimaAtividade;
+
+                if (Array.isArray(st.logs) && st.logs.length > 0) {
+                    for (const ev of st.logs) registrarEventoConsole(ev);
+                } else if (st.ultimaAtividade) {
+                    registrarEventoConsole({ etapa: st.etapa || snap.estado, mensagem: st.ultimaAtividade, idExecucao: st.idExecucao });
+                }
+
+                const totalPend = (st.artigosComFalha?.length || 0) + (st.questoesReprovadasPendencia?.length || 0);
+                const falhou = st.estadoFinal === "Falhou" || snap.estado === "erro";
+
+                // Nível 1: cápsula compacta
+                if ($("prog-pill-icon")) $("prog-pill-icon").textContent = falhou ? "⚠" : (ativo ? "✦" : "✓");
+                if ($("prog-pill-text")) {
+                    if (falhou) {
+                        $("prog-pill-text").textContent = `Falhou · ${totalPend || st.erros?.length || 1} pendência(s)`;
+                    } else if (!ativo && st.questoesImportadas > 0) {
+                        $("prog-pill-text").textContent = `${st.estadoFinal || "Concluído"} · ${st.questoesImportadas} importada(s)`;
+                    } else {
+                        $("prog-pill-text").textContent = `${st.etapa || snap.estado} · ${st.artigosProcessados}/${st.metaArtigos} artigos`;
+                    }
+                }
+                if ($("prog-pill-dismiss")) $("prog-pill-dismiss").hidden = ativo;
+
+                // Nível 2: painel expandido
+                if ($("prog-float-titulo")) $("prog-float-titulo").textContent = `Geração progressiva — ${st.nomeLei || "Legislação"}`;
+                if ($("prog-float-etapa")) $("prog-float-etapa").textContent = st.etapa || snap.estado;
+                if ($("prog-float-bar")) $("prog-float-bar").value = Number(st.percentual || 0);
+                if ($("prog-float-metricas")) {
+                    $("prog-float-metricas").textContent =
+                        `Concluídos: ${st.artigosProcessados}/${st.metaArtigos} | Sem questões: ${st.artigosConcluidosSemQuestoes?.length || 0} | Geradas: ${st.questoesGeradas} | Importadas: ${st.questoesImportadas}${totalPend ? ` | Pendências: ${totalPend}` : ""}`;
+                }
+                if ($("prog-float-pausar")) $("prog-float-pausar").disabled = snap.estado !== "executando";
+                if ($("prog-float-cancelar")) $("prog-float-cancelar").disabled = !["executando", "pausado"].includes(snap.estado);
+                if ($("prog-float-pendencias")) $("prog-float-pendencias").hidden = totalPend === 0 && !falhou;
+
+                aplicarNivelFlutuante();
+                if ($("prog-estado-badge")) $("prog-estado-badge").textContent = st.etapa || snap.estado;
+                if ($("prog-btn-gerar")) $("prog-btn-gerar").disabled = ativo;
+            }
+
+            async function atualizarBarraProgressiva() {
+                const bar = $("prog-estudo-bar");
+                if (!bar) return;
+                const ctx = obterContextoEstudo();
+                if (!ctx?.legislacaoId) {
+                    bar.hidden = true;
+                    return;
+                }
+                bar.hidden = false;
+                if ($("prog-resumo-questoes")) {
+                    $("prog-resumo-questoes").textContent = `Questões: ${ctx.questoesDisponiveis} (${ctx.questoesNaoRespondidas} não respondidas)`;
+                }
+                try {
+                    if (!fontesCache.length) {
+                        const rF = await ctrl.listarFontes();
+                        fontesCache = rF.fontes || [];
+                    }
+                    const fonte = localizarFonteParaLegislacao(fontesCache, ctx.legislacaoId);
+                    if (!fonte) {
+                        if ($("prog-resumo-artigos")) $("prog-resumo-artigos").textContent = "Sem fonte cadastrada no gerador";
+                        if ($("prog-estado-badge")) $("prog-estado-badge").textContent = "Cadastre a fonte em Ferramentas → Gerador";
+                        if ($("prog-btn-gerar")) $("prog-btn-gerar").disabled = true;
+                        return;
+                    }
+                    const prog = await ctrl.obterProgresso(fonte.id);
+                    const total = Number(prog.fonte?.total_artigos || prog.resumo_artigos?.total || prog.total_artigos || fonte.total_artigos || 0);
+                    const concl = Number(prog.resumo_artigos?.importado || 0) + Number(prog.resumo_artigos?.concluido_sem_questoes || 0);
+                    const totalValido = Number.isFinite(total) && total > 0 && total >= concl;
+                    const pend = totalValido ? Math.max(0, total - concl) : null;
+                    if ($("prog-resumo-artigos")) {
+                        $("prog-resumo-artigos").textContent = totalValido ? `Artigos: ${concl}/${total} concluídos (${pend} pendentes)` : `Artigos: ${concl} concluídos (total indisponível)`;
+                    }
+                    if ($("prog-btn-gerar")) {
+                        $("prog-btn-gerar").disabled = !totalValido || pend === 0 || (fluxoCtrl?.estaAtivo?.() ?? false);
+                    }
+                    if ($("prog-estado-badge") && !(fluxoCtrl?.estaAtivo?.())) {
+                        $("prog-estado-badge").textContent = !totalValido ? "Progresso indisponível — atualize a página" : pend === 0 ? "Legislação integralmente concluída" : "Pronto";
+                    }
+                } catch {
+                    // Mantém UI responsiva mesmo com erro transitório
+                }
+            }
+
+            $("prog-btn-gerar")?.addEventListener("click", async () => {
+                if (pendOperacaoAtiva || resolvendoPainel || fluxoCtrl?.estaAtivo?.()) {
+                    if ($("prog-estado-badge")) $("prog-estado-badge").textContent = "Já existe uma geração em andamento.";
+                    return;
+                }
+                const ctx = obterContextoEstudo();
+                if (!ctx?.legislacaoId) return;
+                const rF = await ctrl.listarFontes();
+                fontesCache = rF.fontes || [];
+                const fonte = localizarFonteParaLegislacao(fontesCache, ctx.legislacaoId);
+                if (!fonte) {
+                    if ($("prog-estado-badge")) $("prog-estado-badge").textContent = "Cadastre esta legislação no Gerador antes de usar a geração progressiva.";
+                    return;
+                }
+                const cfgProg = lerCfgProg();
+                const btn = $("prog-btn-gerar");
+                if (btn) btn.disabled = true;
+                try {
+                    const res = await fluxoCtrl.iniciar({
+                        modoProgressivo: true,
+                        idFonte: fonte.id,
+                        nomeLei: fonte.nome || ctx.nomeLei,
+                        metaArtigos: cfgProg.quantidadeArtigos,
+                        importarAutomaticamente: cfgProg.importarAutomaticamente,
+                        config: ctrl.lerConfigFluxo(),
+                        onLoteImportado: async (info) => {
+                            await aoImportarProgressivo(info);
+                        }
+                    });
+                    renderizarBarraFlutuanteProgressiva(fluxoCtrl.obterEstado());
+                    if (res?.questoesReprovadasPendencia?.length > 0 && $("prog-toast")) {
+                        const toast = $("prog-toast");
+                        toast.innerHTML = `${res.questoesReprovadasPendencia.length} questão(ões) aguardando revisão manual no Gerador.`;
+                        toast.hidden = false;
+                    }
+                } catch (err) {
+                    if ($("prog-estado-badge")) $("prog-estado-badge").textContent = `Erro: ${err.message}`;
+                } finally {
+                    await atualizarBarraProgressiva();
+                }
+            });
+
+            document.addEventListener("click", ev => {
+                if (ev.target.closest?.("#prog-float-pausar"))
+                    fluxoCtrl.pausar();
+                if (ev.target.closest?.("#prog-float-cancelar"))
+                    fluxoCtrl.cancelar();
+            });
+
+            // --- Navegação contextual real para o Gerador (assíncrona, sem temporizadores arbitrários) ---
+            async function abrirContextoNoGerador(opcoes = {}) {
+                const { idFonte, idLote, idArtigo } = opcoes;
+                if (idFonte && idFonte !== fonteAtualId) {
+                    fonteAtualId = idFonte;
+                    fonteAtualObj = fontesCache.find(f => f.id === idFonte) || null;
+                    if ($("ger-fonte-select")) $("ger-fonte-select").value = idFonte;
+                    await Promise.all([carregarProgresso(), carregarArtigos(), carregarLotesPendentes()]);
+                }
+                if (idLote) {
+                    try {
+                        const rL = await ctrl.obterLote(idLote);
+                        if (rL?.lote) {
+                            loteAtual = rL.lote;
+                            renderizarLoteAtual();
+                            const elLote = $("ger-lote-atual") || $("ger-lotes-lista");
+                            window.LeiSecaNav?.expandirAccordionPorElemento?.(elLote);
+                            elLote?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+                        }
+                    } catch (err) {
+                        setStatus("Erro ao abrir lote: " + err.message, true);
+                    }
+                    return;
+                }
+                if (idArtigo) {
+                    const art = artigosAtuais.find(a => a.id === idArtigo);
+                    const elArt = $("ger-artigos-lista") || $("ger-dispositivos-box");
+                    window.LeiSecaNav?.expandirAccordionPorElemento?.(elArt);
+                    if (art && typeof abrirDispositivosArtigo === "function") {
+                        await abrirDispositivosArtigo(art.id, art.referencia);
+                    }
+                    const elDisp = $("ger-dispositivos-box") || elArt;
+                    window.LeiSecaNav?.expandirAccordionPorElemento?.(elDisp);
+                    elDisp?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+                }
+            }
+
+            // --- Visão Legislações (catálogo unificado: Banco JSON + Gerador) ---
+            async function carregarVisaoLegislacoes() {
+                const box = $("leg-lista-container");
+                if (!box) return;
+                box.textContent = "Carregando legislações...";
+                try {
+                    let { catalog: catBanco = [], progress: progEstudo = {} } = obterCatalogoEstudo() || {};
+                    if (!catBanco.length && typeof window !== "undefined" && typeof window.LeiSecaBanco?.carregarCatalogo === "function") {
+                        try { catBanco = await window.LeiSecaBanco.carregarCatalogo(); } catch {}
+                    }
+                    let fontes = [];
+                    try {
+                        const r = await ctrl.listarFontes();
+                        fontes = r.fontes || [];
+                        fontesCache = fontes;
+                    } catch {
+                        fontes = fontesCache || [];
+                    }
+                    const unificadas = unificarCatalogoLegislacoes(catBanco, fontes, progEstudo);
+                    if (!unificadas.length) {
+                        box.textContent = "Nenhuma legislação disponível no banco ou no gerador.";
+                        return;
+                    }
+                    box.innerHTML = unificadas.map(item => {
+                        const coberturaTxt = item.temNoGerador
+                            ? `Cobertura: ${item.artigosConcluidos}/${item.totalArtigos} artigos`
+                            : "Sem fonte vinculada ao gerador";
+                        const acertosTxt = item.percentualAcertos !== null
+                            ? ` · Respondidas: ${item.respondidas} (${item.percentualAcertos}% acertos)`
+                            : "";
+                        return `
+                        <div style="padding:12px 14px;border:1px solid var(--border,#e5e7eb);border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                            <div>
+                                <strong>${esc(item.nome)}</strong>
+                                <div class="muted" style="font-size:12px;">
+                                    Slug: ${esc(item.slug)} · Origem: ${esc(item.origem)} · Questões: ${item.totalQuestoes}${acertosTxt} · ${coberturaTxt}
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                ${item.temNoBanco ? `<button type="button" class="leg-btn-estudar" data-slug="${esc(item.slug)}">▤ Estudar</button>` : ""}
+                                ${item.temNoBanco ? `<button type="button" class="leg-btn-desempenho" data-slug="${esc(item.slug)}">▥ Desempenho</button>` : ""}
+                                ${item.idFonte ? `<button type="button" class="leg-abrir-gerador" data-id="${esc(item.idFonte)}">✦ Gerador</button>` : ""}
+                                ${item.idFonte ? `<button type="button" class="leg-abrir-pendencias" data-id="${esc(item.idFonte)}">! Pendências</button>` : ""}
+                            </div>
+                        </div>`;
+                    }).join("");
+
+                    box.querySelectorAll(".leg-btn-estudar").forEach(btn => {
+                        btn.addEventListener("click", () => window.LeiSecaNav?.estudarLegislacao?.(btn.dataset.slug));
+                    });
+                    box.querySelectorAll(".leg-btn-desempenho").forEach(btn => {
+                        btn.addEventListener("click", () => window.LeiSecaNav?.abrirDesempenho?.(btn.dataset.slug));
+                    });
+                    box.querySelectorAll(".leg-abrir-gerador").forEach(btn => {
+                        btn.addEventListener("click", () => window.LeiSecaNav?.abrirGerador?.({ idFonte: btn.dataset.id }));
+                    });
+                    box.querySelectorAll(".leg-abrir-pendencias").forEach(btn => {
+                        btn.addEventListener("click", () => window.LeiSecaNav?.abrirPendencias?.({ idFonte: btn.dataset.id }));
+                    });
+                } catch (err) {
+                    box.textContent = "Erro ao carregar legislações: " + err.message;
+                }
+            }
+            $("leg-btn-atualizar")?.addEventListener("click", () => carregarVisaoLegislacoes());
+
+            // --- Central de Pendências Operacional (resolução direta sem sair da tela) ---
+            let pendCategoriaAtiva = "reprovadas_auditoria";
+            let pendDadosAtuais = null;
+            let pendOperacaoAtiva = false;
+
+            async function comOperacaoPendencia(btn, tarefa) {
+                const status = $("pend-status");
+
+                if (
+                    pendOperacaoAtiva ||
+                    resolvendoPainel ||
+                    fluxoCtrl.estaAtivo()
+                ) {
+                    if (status) status.textContent =
+                        "Outra operação está em andamento.";
+                    return;
+                }
+
+                pendOperacaoAtiva = true;
+                const texto = btn.textContent;
+                btn.disabled = true;
+                btn.textContent = "Processando…";
+
+                if (status) status.textContent =
+                    "Iniciando operação…";
+
+                try {
+                    await tarefa();
+                } catch (err) {
+                    if (status) status.textContent =
+                        `Erro: ${err.message}`;
+                    console.error(err);
+                } finally {
+                    pendOperacaoAtiva = false;
+                    btn.disabled = false;
+                    btn.textContent = texto;
+                }
+            }
+
+            const META_CATEGORIA_PEND = {
+                reprovadas_auditoria: { problema: "Questão reprovada na auditoria semântica", proximaAcao: "Corrigir a questão com o Gemini e executar nova auditoria", rotuloBotao: "Corrigir e reauditar", acao: "corrigir_auditoria" },
+                reprovadas_validacao: { problema: "Questão reprovada na validação estrutural", proximaAcao: "Corrigir a estrutura da questão e validar novamente", rotuloBotao: "Corrigir e validar", acao: "corrigir_validacao" },
+                aguardando_auditoria: { problema: "Questão gerada aguardando auditoria", proximaAcao: "Executar auditoria semântica agora", rotuloBotao: "Auditar agora", acao: "auditar" },
+                aprovadas_aguardando_importacao: { problema: "Questão aprovada aguardando importação", proximaAcao: "Importar questão individualmente no banco", rotuloBotao: "Importar", acao: "importar" },
+                dispositivos_ambiguos: { problema: "Dispositivo ambíguo aguardando decisão", proximaAcao: "Classificar como elegível ou excluído", rotuloBotao: "Resolver ambiguidade", acao: "ambiguidade" },
+                inventarios_incompletos: { problema: "Inventário incompleto do artigo", proximaAcao: "Completar inventário preservando dispositivos válidos", rotuloBotao: "Completar inventário", acao: "completar_inventario" },
+                lotes_interrompidos: { problema: "Lote interrompido com trabalho restante", proximaAcao: "Diagnosticar e retomar a próxima etapa necessária", rotuloBotao: "Recuperar e continuar", acao: "recuperar_lote" },
+                falhas_processamento: { problema: "Falha no processamento do artigo", proximaAcao: "Tentar novamente somente este artigo sem duplicar questões", rotuloBotao: "Tentar novamente", acao: "tentar_novamente" },
+                artigos_pendentes: { problema: "Artigo aguardando geração de questões", proximaAcao: "Executar inventário, geração e validação do artigo", rotuloBotao: "Gerar questões", acao: "gerar_artigo" }
+            };
+
+            async function executarResolucaoPendencia(categoria, item, setCardStatus, contexto = null) {
+                const idFonteAlvo = contexto?.id || pendDadosAtuais?.fonte?.id || $("pend-fonte-select")?.value;
+                const slugLei = contexto?.legislacao || pendDadosAtuais?.fonte?.legislacao || item.legislacao || "";
+                const nomeLei = contexto?.nome || pendDadosAtuais?.fonte?.nome || item.nome_lei || slugLei;
+                const prompts = ctrl.lerPrompts();
+
+                if (categoria === "aprovadas_aguardando_importacao") {
+                    setCardStatus("Importando questão...");
+                    await ctrl.importarDispositivo(item.id_dispositivo, {
+                        novasLegislacoesAprovadas: slugLei ? [slugLei] : undefined,
+                        chaveIdempotencia: `pend-imp-${item.id_dispositivo}`
+                    });
+                    await aoImportarProgressivo({
+                        legislacao: slugLei,
+                        nomeLei,
+                        importadas: 1
+                    });
+                    setCardStatus("Resolvido — questão importada no banco.");
+                    return true;
+                }
+
+                if (categoria === "aguardando_auditoria") {
+                    setCardStatus("Executando auditoria semântica...");
+                    if (!ctrl.ponte || typeof ctrl.ponte.solicitarGeracao !== "function") {
+                        throw new Error("Ponte Tampermonkey/Gemini indisponível.");
+                    }
+                    const promptAud = montarPromptComContrato("auditoria", prompts.auditoria, {
+                        nome_lei: nomeLei,
+                        slug: slugLei,
+                        texto_legal: `[${item.dispositivo_rotulo}] ${item.texto_legal}`,
+                        questoes_anteriores: [{ chave_canonica: item.chave_canonica, questao: item.questao }]
+                    });
+                    const resAud = await ctrl.ponte.solicitarGeracao({ idLote: item.id_lote || item.id_dispositivo, tipo: "auditoria", prompt: promptAud });
+                    const parsedAud = extrairJsonSeguro(resAud.json ?? resAud.textoOriginal ?? resAud.resposta_ia_bruta);
+                    const aval = avaliarAuditoriaParaImportacao(parsedAud.ok ? parsedAud.dados : null, [{ chave_canonica: item.chave_canonica, questao: item.questao }]);
+                    if (!aval.valida) {
+                        throw new Error(aval.motivo);
+                    }
+                    if (aval.reprovadas.length > 0) {
+                        await ctrl.registrarReprovacaoDispositivo(item.id_dispositivo, {
+                            etapa: "auditoria_semantica",
+                            motivo: aval.reprovadas[0].motivo,
+                            tentativas: 1
+                        });
+                        setCardStatus(`Necessita revisão manual: ${aval.reprovadas[0].motivo}`);
+                        return false;
+                    }
+                    if (item.id_lote) {
+                        await ctrl.validarLote(item.id_lote);
+                    }
+                    setCardStatus("Resolvido — questão aprovada na auditoria.");
+                    return true;
+                }
+
+                if (categoria === "reprovadas_auditoria" || categoria === "reprovadas_validacao") {
+                    setCardStatus("Aguardando resposta manual da correção...");
+                    if (!ctrl.ponte || typeof ctrl.ponte.solicitarGeracao !== "function") {
+                        throw new Error("Ponte Tampermonkey/Gemini indisponível.");
+                    }
+                    const promptCorr = montarPromptComContrato("geracao", prompts.geracao, {
+                        nome_lei: nomeLei,
+                        slug: slugLei,
+                        dispositivos_inventariados: [{
+                            chave_canonica: item.chave_canonica,
+                            dispositivo_rotulo: item.dispositivo_rotulo,
+                            referencia_hierarquica: item.dispositivo_rotulo,
+                            texto_legal: item.texto_legal
+                        }],
+                        chaves_canonicas: [item.chave_canonica],
+                        questoes_anteriores: JSON.stringify([{
+                            chave_canonica: item.chave_canonica,
+                            questao_reprovada: item.questao,
+                            motivo_reprovacao: item.motivo
+                        }])
+                    });
+                    const resCorr = await ctrl.ponte.solicitarGeracao({ idLote: item.id_lote || item.id_dispositivo, tipo: "geracao", prompt: promptCorr });
+                    const parsedCorr = extrairJsonSeguro(resCorr.json ?? resCorr.textoOriginal ?? resCorr.resposta_ia_bruta);
+                    const qCorrigidas = parsedCorr.ok
+                        ? (Array.isArray(parsedCorr.dados) ? parsedCorr.dados : (Array.isArray(parsedCorr.dados?.questoes) ? parsedCorr.dados.questoes : null))
+                        : null;
+                    if (!qCorrigidas || qCorrigidas.length !== 1 || qCorrigidas[0]?.chave_canonica !== item.chave_canonica) {
+                        throw new Error("Resposta de correção do Gemini inválida.");
+                    }
+
+                    setCardStatus("Validando questão corrigida...");
+                    const loteCorr = (await ctrl.criarLote({
+                        id_fonte: idFonteAlvo,
+                        artigos_ids: [item.id_artigo],
+                        dispositivos_ids: [item.id_dispositivo],
+                        permitir_reprocessamento: true
+                    })).lote;
+                    await ctrl.persistirRespostaComFallback(loteCorr.id, {
+                        prompt_utilizado: promptCorr,
+                        resposta_ia_bruta: resCorr.textoOriginal || JSON.stringify(qCorrigidas),
+                        questoes_estruturadas: qCorrigidas
+                    });
+                    await ctrl.validarLote(loteCorr.id);
+
+                    setCardStatus("Executando nova auditoria semântica...");
+                    const promptAud = montarPromptComContrato("auditoria", prompts.auditoria, {
+                        nome_lei: nomeLei,
+                        slug: slugLei,
+                        texto_legal: `[${item.dispositivo_rotulo}] ${item.texto_legal}`,
+                        questoes_anteriores: qCorrigidas
+                    });
+                    const resAud = await ctrl.ponte.solicitarGeracao({ idLote: loteCorr.id, tipo: "auditoria", prompt: promptAud });
+                    const parsedAud = extrairJsonSeguro(resAud.json ?? resAud.textoOriginal ?? resAud.resposta_ia_bruta);
+                    const aval = avaliarAuditoriaParaImportacao(parsedAud.ok ? parsedAud.dados : null, qCorrigidas);
+                    if (!aval.valida || aval.reprovadas.length > 0) {
+                        const mot = aval.reprovadas[0]?.motivo || aval.motivo || "Reprovada na reauditoria.";
+                        await ctrl.registrarReprovacaoDispositivo(item.id_dispositivo, {
+                            etapa: "auditoria_semantica",
+                            motivo: mot,
+                            tentativas: (item.tentativas || 0) + 1
+                        });
+                        setCardStatus(`Necessita revisão manual: ${mot}`);
+                        return false;
+                    }
+                    setCardStatus("Resolvido — corrigida, validada e aprovada na auditoria.");
+                    return true;
+                }
+
+                if (categoria === "lotes_interrompidos") {
+                    setCardStatus("Diagnosticando e recuperando lote...");
+                    await ctrl.recuperarLote(item.id_lote);
+                    if (item.tem_resposta_salva) {
+                        setCardStatus("Validando resposta salva do lote...");
+                        await ctrl.validarLote(item.id_lote);
+                        setCardStatus("Resolvido — resposta validada.");
+                        return true;
+                    }
+                    if (Array.isArray(item.artigos_ids) && item.artigos_ids.length > 0) {
+                        setCardStatus("Retomando processamento dos artigos restantes...");
+                        await fluxoCtrl.iniciar({
+                            idFonte: idFonteAlvo,
+                            nomeLei,
+                            selecionadosIds: item.artigos_ids,
+                            config: ctrl.lerConfigFluxo()
+                        });
+                    }
+                    setCardStatus("Resolvido — lote recuperado.");
+                    return true;
+                }
+
+                if (categoria === "inventarios_incompletos" || categoria === "artigos_pendentes" || categoria === "falhas_processamento") {
+                    setCardStatus(categoria === "inventarios_incompletos" ? "Completando inventário..." : "Reprocessando artigo...");
+                    await fluxoCtrl.iniciar({
+                        idFonte: idFonteAlvo,
+                        nomeLei,
+                        selecionadosIds: [item.id_artigo],
+                        config: ctrl.lerConfigFluxo()
+                    });
+                    setCardStatus("Resolvido — artigo reprocessado.");
+                    return true;
+                }
+                return false;
+            }
+
+            function renderizarListaPendencias() {
+                const lista = $("pend-lista");
+                const statusEl = $("pend-status");
+                if (!lista || !pendDadosAtuais) return;
+
+                const resumo = pendDadosAtuais.resumo || {};
+                for (const [k, v] of Object.entries(resumo)) {
+                    const cnt = $(`pend-cnt-${k}`);
+                    if (cnt) cnt.textContent = String(v);
+                }
+                const badgeNav = $("nav-pendencias-badge");
+                if (badgeNav) {
+                    const totalCrit = Number(resumo.total_reprovadas || 0) + Number(resumo.dispositivos_ambiguos || 0) + Number(resumo.lotes_interrompidos || 0);
+                    badgeNav.textContent = totalCrit > 0 ? String(totalCrit) : "";
+                }
+
+                document.querySelectorAll(".pend-cat-btn").forEach(b => {
+                    b.classList.toggle("active", b.dataset.cat === pendCategoriaAtiva);
+                });
+
+                const itens = pendDadosAtuais.categorias?.[pendCategoriaAtiva] || [];
+                const meta = META_CATEGORIA_PEND[pendCategoriaAtiva] || { problema: "Pendência", proximaAcao: "Resolver", rotuloBotao: "Resolver", acao: "resolver" };
+
+                if (statusEl) {
+                    statusEl.textContent = `${itens.length} registro(s) nesta categoria (${pendDadosAtuais.fonte?.nome || ""}).`;
+                }
+                if (!itens.length) {
+                    lista.innerHTML = `<div class="muted" style="padding:14px;border:1px dashed var(--border,#d1d5db);border-radius:8px;">Nenhuma pendência ativa nesta categoria.</div>`;
+                    return;
+                }
+
+                lista.innerHTML = itens.map((it, idx) => {
+                    const q = it.questao?.questao || it.questao;
+                    const titulo = it.dispositivo_rotulo
+                        || it.referencia
+                        || (Array.isArray(it.artigos_referencias) && it.artigos_referencias.length ? it.artigos_referencias.join(", ") : null)
+                        || (it.id_lote ? `Lote ${it.id_lote.slice(0, 8)}` : "Registro");
+                    const proximaAcaoTxt = it.proxima_acao || meta.proximaAcao;
+                    return `
+                        <article class="pend-card" data-idx="${idx}" style="padding:12px 14px;border:1px solid var(--border,#e5e7eb);border-radius:8px;background:var(--panel,#fff);">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                                <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+                                    <input type="checkbox" class="pend-sel-chk" data-idx="${idx}">
+                                    <div>
+                                        <strong>${esc(titulo)}</strong>
+                                        <div class="muted" style="font-size:12px;">${esc([it.artigo_referencia, it.etapa, it.estado_revisao || it.estado].filter(Boolean).join(" · "))}</div>
+                                    </div>
+                                </label>
+                                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                    <button type="button" class="pend-acao-principal" data-idx="${idx}" data-acao="${esc(meta.acao)}">${esc(meta.rotuloBotao)}</button>
+                                </div>
+                            </div>
+                            <div style="margin:8px 0 6px;font-size:13px;line-height:1.45;">
+                                <div><strong>Problema:</strong> ${esc(meta.problema)}</div>
+                                <div><strong>Motivo:</strong> ${esc(it.motivo || "Motivo não registrado na execução original.")}</div>
+                                <div><strong>Próxima ação:</strong> ${esc(proximaAcaoTxt)}</div>
+                            </div>
+                            <div class="pend-item-status muted" data-status-idx="${idx}" style="font-size:12px;margin-bottom:6px;"></div>
+                            ${pendCategoriaAtiva === "dispositivos_ambiguos" ? `
+                                <div class="pend-ambig-box" data-ambig-idx="${idx}" hidden style="padding:10px;border:1px solid var(--border,#d1d5db);border-radius:6px;margin-bottom:8px;font-size:12px;">
+                                    <p style="margin:0 0 8px;"><strong>Texto legal:</strong> ${esc(it.texto_legal || "")}</p>
+                                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                        <button type="button" class="pend-ambig-elegivel" data-idx="${idx}">✓ Manter elegível</button>
+                                        <button type="button" class="pend-ambig-excluir" data-idx="${idx}">✕ Excluir dispositivo</button>
+                                    </div>
+                                </div>
+                            ` : ""}
+                            <details style="font-size:12px;">
+                                <summary>Ver detalhes</summary>
+                                <div style="margin-top:6px;">
+                                    ${it.texto_legal ? `<p style="margin:0 0 6px;"><strong>Texto legal:</strong> ${esc(it.texto_legal)}</p>` : ""}
+                                    ${q ? `<p style="margin:0 0 4px;"><strong>Afirmativa (${q.gabarito ? "Certo" : "Errado"}):</strong> ${esc(q.afirmativa || "")}</p><p style="margin:0 0 6px;"><strong>Explicação:</strong> ${esc(q.explicacao || "")}</p>` : ""}
+                                    ${it.id_lote ? `<div class="muted">ID do lote: ${esc(it.id_lote)}</div>` : ""}
+                                    <div>Artigo: ${esc(it.artigo_referencia || it.referencia || "Não informado")}</div>
+                                    <div>Estado: ${esc(it.estado_revisao || it.estado || "Não informado")}</div>
+                                    <div>Erro original: ${esc(it.erro_original || it.motivo || "Não registrado")}</div>
+                                    <div>Tentativas: ${esc(String(it.tentativas ?? "Não registrado"))}</div>
+                                    ${it.id_execucao ? `<div>Execução: ${esc(it.id_execucao)}</div>` : ""}
+                                    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;">${esc(JSON.stringify(it, null, 2))}</pre>
+                                </div>
+                            </details>
+                        </article>
+                    `;
+                }).join("");
+
+                lista.querySelectorAll(".pend-acao-principal").forEach(btn => {
+                    btn.addEventListener("click", async () => {
+                        const idx = Number(btn.dataset.idx);
+                        const item = itens[idx];
+                        const stEl = lista.querySelector(`[data-status-idx="${idx}"]`);
+                        const setCardStatus = (m) => { if (stEl) stEl.textContent = m; };
+
+                        if (pendCategoriaAtiva === "dispositivos_ambiguos") {
+                            const ambBox = lista.querySelector(`[data-ambig-idx="${idx}"]`);
+                            if (ambBox) ambBox.hidden = !ambBox.hidden;
+                            return;
+                        }
+
+                        if (
+                            pendOperacaoAtiva ||
+                            resolvendoPainel ||
+                            fluxoCtrl.estaAtivo()
+                        ) {
+                            setCardStatus("Outra operação está em andamento.");
+                            return;
+                        }
+
+                        pendOperacaoAtiva = true;
+                        btn.disabled = true;
+                        const rotulo = btn.textContent;
+                        btn.textContent = "Processando…";
+                        setCardStatus("Iniciando operação…");
+
+                        try {
+                            const categoria = pendCategoriaAtiva;
+                            const contexto = pendDadosAtuais.fonte;
+                            const ok = await executarResolucaoPendencia(
+                                categoria, item, setCardStatus, contexto
+                            );
+                            const mensagem = stEl?.textContent ||
+                                (ok ? "Operação encerrada." : "Ainda pendente.");
+
+                            await carregarCentralPendencias({
+                                idFonte: contexto.id,
+                                categoria
+                            });
+
+                            if ($("pend-status"))
+                                $("pend-status").textContent = mensagem;
+
+                        } catch (err) {
+                            setCardStatus(`Erro: ${err.message}`);
+                            btn.disabled = false;
+                            btn.textContent = rotulo;
+                        } finally {
+                            pendOperacaoAtiva = false;
+                        }
+                    });
+                });
+
+                lista.querySelectorAll(".pend-ambig-elegivel").forEach(btn => {
+                    btn.addEventListener("click", async () => {
+                        const idx = Number(btn.dataset.idx);
+                        const item = itens[idx];
+                        const stEl = lista.querySelector(`[data-status-idx="${idx}"]`);
+                        btn.disabled = true;
+                        try {
+                            if (stEl) stEl.textContent = "Classificando como elegível...";
+                            await ctrl.classificarDispositivo(item.id_dispositivo, "elegivel", "Resolvido na Central de Pendências.");
+                            await carregarCentralPendencias({ idFonte: $("pend-fonte-select")?.value, categoria: pendCategoriaAtiva });
+                        } catch (err) {
+                            if (stEl) stEl.textContent = `Erro: ${err.message}`;
+                            btn.disabled = false;
+                        }
+                    });
+                });
+
+                lista.querySelectorAll(".pend-ambig-excluir").forEach(btn => {
+                    btn.addEventListener("click", async () => {
+                        const idx = Number(btn.dataset.idx);
+                        const item = itens[idx];
+                        const stEl = lista.querySelector(`[data-status-idx="${idx}"]`);
+                        btn.disabled = true;
+                        try {
+                            if (stEl) stEl.textContent = "Excluindo dispositivo...";
+                            await ctrl.classificarDispositivo(item.id_dispositivo, "excluido", "Excluído na Central de Pendências.");
+                            await carregarCentralPendencias({ idFonte: $("pend-fonte-select")?.value, categoria: pendCategoriaAtiva });
+                        } catch (err) {
+                            if (stEl) stEl.textContent = `Erro: ${err.message}`;
+                            btn.disabled = false;
+                        }
+                    });
+                });
+            }
+
+            async function executarResolucaoEmMassa(indices = null) {
+                const itens = pendDadosAtuais?.categorias?.[pendCategoriaAtiva] || [];
+                if (!itens.length) return;
+                const statusEl = $("pend-status");
+                if (pendCategoriaAtiva === "dispositivos_ambiguos") {
+                    if (statusEl) statusEl.textContent = "Dispositivos ambíguos exigem decisão individual.";
+                    return;
+                }
+                const alvos = Array.isArray(indices) ? indices.map(i => itens[i]).filter(Boolean) : itens;
+                if (!alvos.length) {
+                    if (statusEl) statusEl.textContent = "Selecione ao menos uma pendência.";
+                    return;
+                }
+                const categoria = pendCategoriaAtiva;
+                const contexto = pendDadosAtuais.fonte;
+                let ultimoErro = "";
+                let ok = 0;
+                let falhas = 0;
+                for (let k = 0; k < alvos.length; k++) {
+                    if (statusEl) statusEl.textContent = `Resolvendo ${k + 1}/${alvos.length}...`;
+                    try {
+                        const resOk = await executarResolucaoPendencia(categoria, alvos[k], (m) => {
+                            if (statusEl) statusEl.textContent = `[${k + 1}/${alvos.length}] ${m}`;
+                        }, contexto);
+                        if (resOk) ok++; else falhas++;
+                    } catch (err) {
+                        falhas++;
+                        ultimoErro = err.message;
+                        if (/gemini|ponte|timeout|tempo limite/i.test(ultimoErro))
+                            break;
+                    }
+                }
+                await carregarCentralPendencias({ idFonte: contexto.id, categoria });
+                if (statusEl) statusEl.textContent = `Resolução em massa concluída: ${ok} resolvida(s), ${falhas} falha(s). ${ultimoErro}`;
+            }
+
+            $("pend-btn-resolver-sel")?.addEventListener("click", () => {
+                const chks = [...document.querySelectorAll(".pend-sel-chk:checked")].map(c => Number(c.dataset.idx));
+                comOperacaoPendencia(
+                    $("pend-btn-resolver-sel"),
+                    () => executarResolucaoEmMassa(chks)
+                );
+            });
+            $("pend-btn-resolver-auto")?.addEventListener("click", () =>
+                comOperacaoPendencia(
+                    $("pend-btn-resolver-auto"),
+                    () => executarResolucaoEmMassa(null)
+                )
+            );
+
+            async function carregarCentralPendencias(opcoes = {}) {
+                const sel = $("pend-fonte-select");
+                const statusEl = $("pend-status");
+                if (opcoes.categoria) pendCategoriaAtiva = opcoes.categoria;
+                try {
+                    const rF = await ctrl.listarFontes();
+                    fontesCache = rF.fontes || [];
+                    if (sel) {
+                        const prev = opcoes.idFonte || sel.value || fonteAtualId || fontesCache[0]?.id || "";
+                        sel.innerHTML = fontesCache.map(f => `<option value="${esc(f.id)}">${esc(f.nome || f.legislacao)}</option>`).join("");
+                        if (prev) sel.value = prev;
+                    }
+                    const alvoId = opcoes.idFonte || sel?.value || fonteAtualId || fontesCache[0]?.id;
+                    if (!alvoId) {
+                        if (statusEl) statusEl.textContent = "Nenhuma legislação cadastrada no gerador.";
+                        return;
+                    }
+                    if (statusEl) statusEl.textContent = "Consultando pendências no D1...";
+                    pendDadosAtuais = await ctrl.obterPendencias(alvoId);
+                    renderizarListaPendencias();
+                } catch (err) {
+                    if (statusEl) statusEl.textContent = "Erro ao carregar pendências: " + err.message;
+                }
+            }
+
+            document.querySelectorAll(".pend-cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    pendCategoriaAtiva = btn.dataset.cat;
+                    renderizarListaPendencias();
+                });
+            });
+            $("pend-fonte-select")?.addEventListener("change", () => carregarCentralPendencias({ idFonte: $("pend-fonte-select").value }));
+            $("pend-btn-atualizar")?.addEventListener("click", () => carregarCentralPendencias({ idFonte: $("pend-fonte-select")?.value }));
+            let importandoAprovadas = false;
+
+            document.addEventListener("click", async (ev) => {
+                const btn = ev.target.closest("#pend-btn-importar-aprovadas");
+                if (!btn) return;
+                if (
+                    importandoAprovadas ||
+                    pendOperacaoAtiva ||
+                    resolvendoPainel ||
+                    fluxoCtrl.estaAtivo()
+                ) {
+                    $("pend-status").textContent =
+                        "Outra operação está em andamento.";
+                    return;
+                }
+
+                const statusEl = $("pend-status");
+                const idFonte = $("pend-fonte-select")?.value;
+
+                const informar = msg => {
+                    if (statusEl) statusEl.textContent = msg;
+                    console.log("[IMPORTAÇÃO]", msg);
+                };
+
+                importandoAprovadas = true;
+                pendOperacaoAtiva = true;
+                const rotuloImportacao = btn.textContent;
+                btn.textContent = "Importando…";
+                btn.disabled = true;
+
+                let ok = 0;
+                let falhas = 0;
+                const erros = [];
+
+                try {
+                    const fontes = await ctrl.listarFontes();
+                    const fonte = (fontes.fontes || [])
+                        .find(f => f.id === idFonte);
+
+                    if (!fonte?.legislacao) {
+                        throw new Error("Legislação não identificada.");
+                    }
+
+                    const dados = await ctrl.obterPendencias(idFonte);
+                    const itens = dados.categorias
+                        ?.aprovadas_aguardando_importacao || [];
+
+                    for (let i = 0; i < itens.length; i++) {
+                        const item = itens[i];
+                        informar(`Importando ${i + 1}/${itens.length}...`);
+
+                        try {
+                            const res = await ctrl.importarDispositivo(
+                                item.id_dispositivo,
+                                {
+                                    novasLegislacoesAprovadas: [fonte.legislacao],
+                                    chaveIdempotencia: `pend-imp-${item.id_dispositivo}`
+                                }
+                            );
+
+                            if (!res?.ok) {
+                                throw new Error(JSON.stringify(res));
+                            }
+
+                            ok += Number(res.total_inseridas || 0);
+                        } catch (err) {
+                            falhas++;
+                            erros.push(err.message);
+                            console.error("[IMPORTAÇÃO]", item, err);
+                        }
+                    }
+
+                    await aoImportarProgressivo({
+                        legislacao: fonte.legislacao,
+                        nomeLei: fonte.nome,
+                        importadas: ok
+                    });
+
+                    await carregarCentralPendencias({
+                        idFonte,
+                        categoria: pendCategoriaAtiva
+                    });
+
+                    informar(
+                        `${ok} inserida(s), ${falhas} falha(s).` +
+                        (erros.length ? ` Erros: ${erros.join(" | ")}` : "")
+                    );
+
+                } catch (err) {
+                    informar(`Erro: ${err.message}`);
+                    console.error(err);
+                } finally {
+                    importandoAprovadas = false;
+                    pendOperacaoAtiva = false;
+                    btn.textContent = rotuloImportacao;
+                    btn.disabled = false;
+                }
+            });
+
             carregarPromptsUI();
             atualizarStatusPonte();
             carregarFontes();
+            atualizarBarraProgressiva();
+            return { atualizarBarraProgressiva, carregarVisaoLegislacoes, carregarCentralPendencias, abrirContextoNoGerador };
         }
 
+        let apiUI = null;
         return {
-            conectar,
+            conectar: (opcoes) => { apiUI = conectar(opcoes); },
             ctrl,
-            carregarFontes
+            carregarFontes,
+            atualizarBarraProgressiva: () => apiUI?.atualizarBarraProgressiva?.(),
+            carregarVisaoLegislacoes: () => apiUI?.carregarVisaoLegislacoes?.(),
+            carregarCentralPendencias: (opts) => apiUI?.carregarCentralPendencias?.(opts),
+            abrirContextoNoGerador: (opts) => apiUI?.abrirContextoNoGerador?.(opts)
         };
     }
 
@@ -2964,12 +5328,19 @@
         calcularPercentualConclusao,
         dividirEmLotesDeDispositivos,
         selecionarArtigosParaFila,
+        selecionarArtigosRestantesParaContinuar,
+        localizarFonteParaLegislacao,
+        unificarCatalogoLegislacoes,
+        selecionarProximosArtigosProgressivos,
+        avaliarAuditoriaParaImportacao,
+        mesclarQuestoesNaSessao,
         subdividirTextoArtigoExtenso,
         agruparArtigosParaInventario,
         agruparDispositivosParaGeracao,
         avaliarResultadoAuditoria,
         aguardarAbortavel,
         executarFluxoAutomatico,
+        executarGeracaoProgressiva,
         criarControladorFluxoAutomatico,
         extrairJsonSeguro,
         adaptarExtracaoParaFonte,
@@ -2986,3 +5357,5 @@
         root.LeiSecaGerador = criarUIGerador();
     }
 })(typeof globalThis !== "undefined" ? globalThis : window);
+
+console.info("[LEI SECA] GERACAO_MANUAL_V3 carregada");
