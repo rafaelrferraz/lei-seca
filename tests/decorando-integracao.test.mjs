@@ -92,7 +92,8 @@ function criarAmbienteGM(fetchImpl) {
             URLSearchParams,
             DOMParser: FakeDOMParser,
             console: { log() {} },
-            setTimeout: fn => setTimeout(fn, 1),
+            setTimeout: (fn, ms) => setTimeout(fn, ms > 5000 ? ms : 1),
+        clearTimeout,
             clearTimeout,
             setInterval: (fn, ms) => setInterval(fn, ms),
             clearInterval,
@@ -117,7 +118,8 @@ function criarAmbienteGM(fetchImpl) {
         URL,
         URLSearchParams,
         console: { log() {} },
-        setTimeout: fn => setTimeout(fn, 1),
+        setTimeout: (fn, ms) => setTimeout(fn, ms > 5000 ? ms : 1),
+        clearTimeout,
         addEventListener(ev, fn) {
             if (ev === "message") siteListeners.push(fn);
         },
