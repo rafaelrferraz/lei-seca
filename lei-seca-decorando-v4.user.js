@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Lei Seca - Decorando Integrado
 // @namespace    lei-seca-decorando
-// @version      4.2.2
-// @description  Integração entre Lei Seca e Decorando a Lei Seca (Catálogo, Inventário e Coleta)
+// @version      4.5.0
+// @description  Integração Lei Seca + Decorando (captura passiva v3.1 + inventário, coleta, retomada e lotes equilibrados v4)
 // @match        https://leiseca.rrferraz-server.com.br/*
 // @match        https://lei-seca.pages.dev/*
 // @match        https://app.decorandoaleiseca.app/*
@@ -18,13 +18,15 @@
 (function () {
     'use strict';
 
-    const VERSION = '4.2.2';
+    const VERSION = '4.5.0';
     const DEC = 'https://app.decorandoaleiseca.app';
-    const API = 'https://homerun-api.decorandoaleiseca.app/api/v2';
+    const API_HOST = 'homerun-api.decorandoaleiseca.app';
+    const API = 'https://' + API_HOST + '/api/v2';
     const NS_DEFAULT = 'lei-seca-decorando-v4';
     const NS_ACEITOS = ['lei-seca-decorando-v4', 'lei-seca-decorando-v3'];
     const MAX_CHAMADAS = 250;
     const INVENTARIO_TTL_MS = 6 * 60 * 60 * 1000; // 6 horas
+    const TIMEOUT_MS = 90000;
 
     const ORIGINS = [
         'https://leiseca.rrferraz-server.com.br',
@@ -32,11 +34,11 @@
     ];
 
     const K = {
-        job: 'dls42_job',
-        result: 'dls42_result',
-        cancel: 'dls42_cancel',
-        catalog: 'dls42_catalog',
-        invPrefix: 'dls42_inv_'
+        job: 'dls45_job',
+        result: 'dls45_result',
+        cancel: 'dls45_cancel',
+        catalog: 'dls45_catalog',
+        invPrefix: 'dls45_inv_'
     };
 
     const page = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
@@ -49,6 +51,7 @@
     if (ORIGINS.includes(location.origin)) {
         let tab = null;
         let pedido = null;
+        let timeoutId = null;
         let namespace = NS_DEFAULT;
 
         function enviar(type, dados = {}) {
@@ -62,7 +65,18 @@
             }, location.origin);
         }
 
+        function limparTimeout() {
+            if (timeoutId !== null) {
+                clearTimeout(timeoutId);
+                timeoutId = null;
+            }
+        }
+
         function fecharAba() {
+            limparTimeout();
+            if (pedido && GM_getValue(K.job, null)?.id === pedido) {
+                GM_setValue(K.job, null);
+            }
             try {
                 if (tab && typeof tab.close === 'function') {
                     tab.close();
@@ -72,14 +86,46 @@
             pedido = null;
         }
 
+        function iniciarTimeout() {
+            limparTimeout();
+            timeoutId = setTimeout(() => {
+                if (!pedido) return;
+                enviar('ERROR', {
+                    jobId: pedido,
+                    message: 'Tempo de espera esgotado. Verifique a aba do Decorando.'
+                });
+                fecharAba();
+            }, TIMEOUT_MS);
+        }
+
+        function pong() {
+            enviar('PONG', {
+                version: VERSION,
+                versao: VERSION,
+                catalogo: GM_getValue(K.catalog, [])
+            });
+        }
+
         GM_addValueChangeListener(K.result, (_key, _old, dados) => {
             if (!dados || !pedido || dados.jobId !== pedido) return;
 
             enviar(dados.type, dados);
 
+            // Se exigir login (mecanismo da v3.1), pausa timeout e foca a aba
+            if (String(dados.message || '').includes('Faça login')) {
+                limparTimeout();
+                try {
+                    tab?.focus?.();
+                } catch (_) {}
+                return;
+            }
+
             if (['DONE', 'ERROR'].includes(dados.type)) {
                 fecharAba();
+                return;
             }
+
+            iniciarTimeout();
         });
 
         page.addEventListener('message', e => {
@@ -98,11 +144,7 @@
             const jobId = d.jobId || d.id || crypto.randomUUID();
 
             if (tipo === 'PING') {
-                enviar('PONG', {
-                    version: VERSION,
-                    versao: VERSION,
-                    catalogo: GM_getValue(K.catalog, [])
-                });
+                pong();
                 return;
             }
 
@@ -154,6 +196,12 @@
                 }
             }
 
+            const leiParam = tipo === 'CATALOGO' ? '43' : String(d.lei?.id || '43');
+            const targetUrl =
+                DEC +
+                '/vade-mecum-de-questoes?lei=' + encodeURIComponent(leiParam) +
+                '&lei-seca-job=' + encodeURIComponent(jobId);
+
             pedido = jobId;
             GM_setValue(K.cancel, null);
             GM_setValue(K.job, {
@@ -161,6 +209,7 @@
                 type: tipo,
                 lei: d.lei || null,
                 questoes: Array.isArray(d.questoes) ? d.questoes : [],
+                url: targetUrl,
                 criado: Date.now()
             });
 
@@ -169,106 +218,60 @@
                 message: 'Abrindo aba do Decorando…'
             });
 
-            tab = GM_openInTab(
-                DEC + '/vade-mecum-de-questoes?lei-seca-job=' + encodeURIComponent(pedido),
-                {
-                    active: false,
-                    insert: true,
-                    setParent: true
-                }
-            );
+            tab = GM_openInTab(targetUrl, {
+                active: false,
+                insert: true,
+                setParent: true
+            });
 
+            iniciarTimeout();
             log('Operação iniciada:', tipo, pedido);
         });
 
-        const anunciarPronto = () => enviar('PONG', {
-            version: VERSION,
-            versao: VERSION,
-            catalogo: GM_getValue(K.catalog, [])
-        });
+        function anunciar() {
+            pong();
+            setTimeout(pong, 1000);
+            setTimeout(pong, 3000);
+            setTimeout(pong, 5000);
+        }
+
         if (document.readyState === 'loading') {
-            page.addEventListener('DOMContentLoaded', anunciarPronto, { once: true });
+            page.addEventListener('DOMContentLoaded', anunciar, { once: true });
         } else {
-            setTimeout(anunciarPronto, 100);
+            anunciar();
         }
 
         return;
     }
 
     // =========================================================================
-    // LADO 2: DECORANDO A LEI SECA (Execução autenticada na aba)
+    // LADO 2: DECORANDO A LEI SECA (Captura passiva v3.1 + Coleta autenticada v4)
     // =========================================================================
     if (location.origin !== DEC) return;
 
     const job = GM_getValue(K.job, null);
     if (!job || !job.id) return;
 
-    const jobURL = new URL(location.href).searchParams.get('lei-seca-job');
-    if (jobURL !== job.id) return;
-
     let seq = 0;
-    let authHeader = null;
+    let encerrado = false;
+    let catalogoResolvido = false;
+    let authHeaders = {};
+    let loginTimer = null;
 
-    // Captura passiva do cabeçalho Authorization da própria sessão autenticada do SPA
-    try {
-        const origFetch = page.fetch;
-        if (typeof origFetch === 'function') {
-            page.fetch = function (input, init) {
-                try {
-                    const hdrs = init?.headers;
-                    if (hdrs) {
-                        const auth = typeof hdrs.get === 'function'
-                            ? hdrs.get('authorization') || hdrs.get('Authorization')
-                            : (hdrs.Authorization || hdrs.authorization);
-                        if (typeof auth === 'string' && auth.trim()) {
-                            authHeader = auth.trim();
-                        }
-                    }
-                } catch (_) {}
-                return origFetch.apply(this, arguments);
-            };
-        }
-        const origSetHeader = page.XMLHttpRequest?.prototype?.setRequestHeader;
-        if (typeof origSetHeader === 'function') {
-            page.XMLHttpRequest.prototype.setRequestHeader = function (name, value) {
-                try {
-                    if (String(name).toLowerCase() === 'authorization' && typeof value === 'string' && value.trim()) {
-                        authHeader = value.trim();
-                    }
-                } catch (_) {}
-                return origSetHeader.apply(this, arguments);
-            };
-        }
-    } catch (_) {}
+    function ativo() {
+        return !encerrado && GM_getValue(K.job, null)?.id === job.id;
+    }
 
-    function buscarAuthArmazenado() {
-        if (authHeader) return authHeader;
-        const jwtRe = /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
-        for (const storage of [page.localStorage, page.sessionStorage]) {
-            if (!storage) continue;
-            try {
-                for (let i = 0; i < storage.length; i++) {
-                    const val = storage.getItem(storage.key(i));
-                    if (!val) continue;
-                    const limpo = val.replace(/^"|"$/g, '').trim();
-                    if (jwtRe.test(limpo)) return 'Bearer ' + limpo;
-                    if (limpo.startsWith('Bearer eyJ')) return limpo;
-                    if (limpo.startsWith('{')) {
-                        try {
-                            const obj = JSON.parse(limpo);
-                            const cand = obj?.token || obj?.accessToken || obj?.access_token || obj?.state?.token;
-                            if (typeof cand === 'string' && jwtRe.test(cand.trim())) {
-                                return 'Bearer ' + cand.trim();
-                            }
-                        } catch (_) {}
-                    }
-                }
-            } catch (_) {}
+    function encerrar() {
+        encerrado = true;
+        if (loginTimer !== null) {
+            clearInterval(loginTimer);
+            loginTimer = null;
         }
-        return null;
     }
 
     function emitir(type, dados = {}) {
+        if (!ativo() && !['DONE', 'ERROR'].includes(type)) return;
         seq++;
         GM_setValue(K.result, {
             jobId: job.id,
@@ -301,17 +304,194 @@
             .trim();
     }
 
+    function registrarHeaderAuth(nome, valor) {
+        const k = String(nome || '').toLowerCase();
+        if (!valor || typeof valor !== 'string') return;
+        if (k === 'authorization' || k === 'x-access-token' || k === 'x-auth-token') {
+            authHeaders[nome] = valor.trim();
+        }
+    }
+
+    function extrairHeadersDeInit(init) {
+        const hdrs = init?.headers;
+        if (!hdrs) return;
+        if (typeof hdrs.forEach === 'function') {
+            hdrs.forEach((v, k) => registrarHeaderAuth(k, v));
+        } else if (Array.isArray(hdrs)) {
+            for (const [k, v] of hdrs) registrarHeaderAuth(k, v);
+        } else if (typeof hdrs === 'object') {
+            for (const [k, v] of Object.entries(hdrs)) registrarHeaderAuth(k, v);
+        }
+    }
+
+    function extrairCatalogo(raw) {
+        const mapa = new Map();
+
+        function visitar(obj) {
+            if (!obj || typeof obj !== 'object') return;
+            if (Array.isArray(obj)) {
+                obj.forEach(visitar);
+                return;
+            }
+            const id = obj.id ?? obj.value;
+            const nome = obj.name ?? obj.nome ?? obj.label ?? obj.title;
+            if (/^\d+$/.test(String(id)) && typeof nome === 'string' && nome.trim()) {
+                mapa.set(String(id), { id: String(id), nome: nome.trim() });
+            }
+            Object.values(obj).forEach(visitar);
+        }
+
+        const base =
+            raw?.disciplines ??
+            raw?.data?.disciplines ??
+            raw?.filters?.disciplines ??
+            raw?.legislations ??
+            (Array.isArray(raw) ? raw : null);
+
+        if (!base) return [];
+        visitar(base);
+
+        return [...mapa.values()].sort(
+            (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')
+        );
+    }
+
+    // Processamento passivo (mecanismo funcional da v3.1)
+    function processarPassivo(url, dados) {
+        if (!ativo() || !dados) return;
+        let u;
+        try {
+            u = new URL(url, location.href);
+        } catch {
+            return;
+        }
+        if (u.hostname !== API_HOST) return;
+
+        if (u.pathname === '/api/v2/filter/general') {
+            const catalogo = extrairCatalogo(dados);
+            if (catalogo.length) {
+                GM_setValue(K.catalog, catalogo);
+                if (job.type === 'CATALOGO' && !catalogoResolvido) {
+                    catalogoResolvido = true;
+                    emitir('CATALOGO', {
+                        catalogo,
+                        message: `${catalogo.length} legislações encontradas.`
+                    });
+                    setTimeout(() => {
+                        emitir('DONE', {
+                            message: `Catálogo atualizado (${catalogo.length} legislações).`
+                        });
+                        encerrar();
+                    }, 250);
+                }
+            }
+        }
+    }
+
+    // =========================================================================
+    // MONITORAMENTO PASSIVO FETCH + XHR (baseado na v3.1, instalado em document-start)
+    // =========================================================================
+    const fetchOriginal = page.fetch;
+    try {
+        if (typeof fetchOriginal === 'function') {
+            page.fetch = async function (input, init) {
+                try {
+                    extrairHeadersDeInit(init);
+                } catch (_) {}
+
+                const resposta = await fetchOriginal.apply(this, arguments);
+
+                try {
+                    if (resposta.ok && ativo() && String(resposta.url || '').includes(API_HOST)) {
+                        resposta.clone().json()
+                            .then(dados => processarPassivo(resposta.url, dados))
+                            .catch(() => {});
+                    }
+                } catch (_) {}
+
+                return resposta;
+            };
+        }
+    } catch (_) {}
+
+    try {
+        const xhrProto = page.XMLHttpRequest?.prototype;
+        if (xhrProto) {
+            const openOrig = xhrProto.open;
+            const setHdrOrig = xhrProto.setRequestHeader;
+            const sendOrig = xhrProto.send;
+            const reqs = new WeakMap();
+
+            xhrProto.open = function (metodo, url) {
+                reqs.set(this, { metodo: String(metodo).toUpperCase(), url: String(url) });
+                return openOrig.apply(this, arguments);
+            };
+
+            xhrProto.setRequestHeader = function (name, value) {
+                try {
+                    registrarHeaderAuth(name, value);
+                } catch (_) {}
+                return setHdrOrig.apply(this, arguments);
+            };
+
+            xhrProto.send = function () {
+                const req = reqs.get(this);
+                if (req?.metodo === 'GET') {
+                    this.addEventListener('loadend', () => {
+                        if (this.status !== 200 || !ativo()) return;
+                        const respUrl = this.responseURL || req.url;
+                        if (!String(respUrl).includes(API_HOST)) return;
+                        try {
+                            const dados = this.responseType === 'json'
+                                ? this.response
+                                : JSON.parse(this.responseText);
+                            processarPassivo(respUrl, dados);
+                        } catch (_) {}
+                    }, { once: true });
+                }
+                return sendOrig.apply(this, arguments);
+            };
+        }
+    } catch (_) {}
+
+    function buscarAuthArmazenado() {
+        if (Object.keys(authHeaders).length) return authHeaders;
+        const jwtRe = /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+        for (const storage of [page.localStorage, page.sessionStorage]) {
+            if (!storage) continue;
+            try {
+                for (let i = 0; i < storage.length; i++) {
+                    const val = storage.getItem(storage.key(i));
+                    if (!val) continue;
+                    const limpo = val.replace(/^"|"$/g, '').trim();
+                    if (jwtRe.test(limpo)) return { Authorization: 'Bearer ' + limpo };
+                    if (limpo.startsWith('Bearer eyJ')) return { Authorization: limpo };
+                    if (limpo.startsWith('{')) {
+                        try {
+                            const obj = JSON.parse(limpo);
+                            const cand = obj?.token || obj?.accessToken || obj?.access_token || obj?.state?.token;
+                            if (typeof cand === 'string' && jwtRe.test(cand.trim())) {
+                                return { Authorization: 'Bearer ' + cand.trim() };
+                            }
+                        } catch (_) {}
+                    }
+                }
+            } catch (_) {}
+        }
+        return {};
+    }
+
     async function fetchApi(url, options = {}) {
         verificarCancelamento();
 
-        const auth = authHeader || buscarAuthArmazenado();
-        const resposta = await page.fetch(url, {
+        const auth = buscarAuthArmazenado();
+        const resposta = await fetchOriginal.call(page, url, {
             method: options.method || 'GET',
             credentials: 'include',
             cache: 'no-store',
             headers: {
                 Accept: 'application/json',
-                ...(auth ? { Authorization: auth } : {}),
+                ...auth,
                 ...(options.headers || {})
             },
             ...(options.body ? { body: options.body } : {})
@@ -325,14 +505,13 @@
                 ' Aguarde antes de retomar.'
             );
             err.code = 'RATE_LIMIT';
-            err.retryAfter = retry;
             throw err;
         }
 
         if (resposta.status === 401 || resposta.status === 403) {
             const err = new Error(
                 'Sessão não autenticada ou sem permissão no Decorando (HTTP ' +
-                resposta.status + '). Faça login na plataforma e tente novamente.'
+                resposta.status + '). Faça login na aba do Decorando e tente novamente.'
             );
             err.code = 'AUTH';
             throw err;
@@ -345,73 +524,23 @@
         return resposta.json();
     }
 
-    function extrairCatalogo(raw) {
-        const mapa = new Map();
-
-        function visitar(obj) {
-            if (!obj || typeof obj !== 'object') return;
-            if (Array.isArray(obj)) {
-                obj.forEach(visitar);
-                return;
-            }
-
-            const id = obj.id ?? obj.value;
-            const nome = obj.name ?? obj.nome ?? obj.label ?? obj.title;
-
-            if (
-                /^\d+$/.test(String(id)) &&
-                typeof nome === 'string' &&
-                nome.trim()
-            ) {
-                mapa.set(String(id), {
-                    id: String(id),
-                    nome: nome.trim()
-                });
-            }
-
-            Object.values(obj).forEach(visitar);
-        }
-
-        const base =
-            raw?.disciplines ??
-            raw?.data?.disciplines ??
-            raw?.filters?.disciplines ??
-            raw?.legislations ??
-            (Array.isArray(raw) ? raw : null);
-
-        if (!base) {
-            throw new Error('Estrutura do catálogo não reconhecida.');
-        }
-
-        visitar(base);
-
-        return [...mapa.values()].sort(
-            (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')
-        );
-    }
-
-    async function executarCatalogo() {
+    async function executarCatalogoFallback() {
         emitir('STATUS', { message: 'Consultando catálogo de legislações…' });
-
         const dados = await fetchApi(API + '/filter/general');
         const catalogo = extrairCatalogo(dados);
-
         if (!catalogo.length) {
             throw new Error('Catálogo retornado vazio.');
         }
-
         GM_setValue(K.catalog, catalogo);
-
         emitir('CATALOGO', {
             catalogo,
             message: `${catalogo.length} legislações encontradas.`
         });
-
         await sleep(250);
-
         emitir('DONE', {
             message: `Catálogo atualizado (${catalogo.length} legislações).`
         });
+        encerrar();
     }
 
     async function executarInventario() {
@@ -479,7 +608,6 @@
             if (dados.questionTotal != null && Number.isFinite(Number(dados.questionTotal))) {
                 total = Number(dados.questionTotal);
             }
-
             if (dados.seed) {
                 seed = String(dados.seed);
             }
@@ -521,17 +649,16 @@
         });
 
         await sleep(250);
-
         emitir('DONE', {
             message: `Inventário concluído (${questoes.length} questões).`
         });
+        encerrar();
     }
 
     function extrairGabarito(resp) {
         const m = txt(resp?.answerHtml).match(/Gabarito\s*:\s*(Verdadeiro|Falso)/i);
         if (m) return /^Verdadeiro$/i.test(m[1]);
         if (typeof resp?.isCorrect === 'boolean') {
-            // Enviamos clientResponse: false; se isCorrect === true, gabarito é false
             return !resp.isCorrect;
         }
         throw new Error('Gabarito não identificado na questão ' + resp?.questionId);
@@ -588,10 +715,7 @@
         const enviarParcial = (pendentes) => {
             if (!coletadas.length) return;
             const lote = coletadas.splice(0, coletadas.length);
-            emitir('QUESTOES_COLETADAS', {
-                questoes: lote,
-                pendentes
-            });
+            emitir('QUESTOES_COLETADAS', { questoes: lote, pendentes });
         };
 
         for (let i = 0; i < lista.length; i++) {
@@ -632,8 +756,7 @@
                 });
 
                 if (coletadas.length >= 25) {
-                    const pendentes = lista.slice(i + 1);
-                    enviarParcial(pendentes);
+                    enviarParcial(lista.slice(i + 1));
                     await sleep(400);
                 } else {
                     await sleep(900);
@@ -646,6 +769,7 @@
                     message: err.message || String(err),
                     pendentes
                 });
+                encerrar();
                 return;
             }
         }
@@ -658,7 +782,26 @@
             message: motivoParada || `Coleta concluída (${processadasIds.size} questões processadas).`,
             pendentes: pendentesFinais
         });
+        encerrar();
     }
+
+    // Monitor de tela de login (v3.1)
+    function estaNaTelaDeLogin() {
+        return (
+            /login|signin|entrar|auth/i.test(location.pathname) ||
+            Boolean(document.querySelector?.('input[type="password"]'))
+        );
+    }
+
+    loginTimer = setInterval(() => {
+        if (!ativo()) {
+            encerrar();
+            return;
+        }
+        if (estaNaTelaDeLogin()) {
+            emitir('STATUS', { message: 'Faça login na aba do Decorando.' });
+        }
+    }, 1000);
 
     async function iniciar() {
         try {
@@ -666,24 +809,40 @@
                 verificarCancelamento();
                 await sleep(400);
             }
-            // Aguarda brevemente o SPA emitir sua primeira chamada autenticada
-            for (let t = 0; t < 16 && !authHeader && !buscarAuthArmazenado(); t++) {
+
+            // Aguarda login se o usuário foi redirecionado para tela de login
+            while (estaNaTelaDeLogin()) {
+                verificarCancelamento();
+                await sleep(1000);
+            }
+
+            if (job.type === 'CATALOGO') {
+                // Dá prioridade à captura passiva do próprio SPA (como na v3.1)
+                for (let t = 0; t < 20 && !catalogoResolvido && ativo(); t++) {
+                    verificarCancelamento();
+                    await sleep(300);
+                }
+                if (!catalogoResolvido && ativo()) {
+                    await executarCatalogoFallback();
+                }
+                return;
+            }
+
+            // Para INVENTARIO e COLETAR, aguarda brevemente os headers de auth do SPA
+            for (let t = 0; t < 16 && !Object.keys(buscarAuthArmazenado()).length && ativo(); t++) {
                 verificarCancelamento();
                 await sleep(250);
             }
 
-            if (job.type === 'CATALOGO') {
-                await executarCatalogo();
-            } else if (job.type === 'INVENTARIO') {
+            if (job.type === 'INVENTARIO') {
                 await executarInventario();
             } else if (job.type === 'COLETAR') {
                 await executarColeta();
             }
         } catch (err) {
             log('Erro:', err.message);
-            emitir('ERROR', {
-                message: err.message || String(err)
-            });
+            emitir('ERROR', { message: err.message || String(err) });
+            encerrar();
         }
     }
 
