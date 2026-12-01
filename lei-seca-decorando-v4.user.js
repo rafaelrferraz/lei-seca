@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Lei Seca - Decorando Integrado
 // @namespace    lei-seca-decorando
-// @version      4.2.1
+// @version      4.2.2
 // @description  Integração entre Lei Seca e Decorando a Lei Seca (Catálogo, Inventário e Coleta)
 // @match        https://leiseca.rrferraz-server.com.br/*
 // @match        https://lei-seca.pages.dev/*
@@ -18,7 +18,7 @@
 (function () {
     'use strict';
 
-    const VERSION = '4.2.1';
+    const VERSION = '4.2.2';
     const DEC = 'https://app.decorandoaleiseca.app';
     const API = 'https://homerun-api.decorandoaleiseca.app/api/v2';
     const NS_DEFAULT = 'lei-seca-decorando-v4';
@@ -207,6 +207,66 @@
     if (jobURL !== job.id) return;
 
     let seq = 0;
+    let authHeader = null;
+
+    // Captura passiva do cabeçalho Authorization da própria sessão autenticada do SPA
+    try {
+        const origFetch = page.fetch;
+        if (typeof origFetch === 'function') {
+            page.fetch = function (input, init) {
+                try {
+                    const hdrs = init?.headers;
+                    if (hdrs) {
+                        const auth = typeof hdrs.get === 'function'
+                            ? hdrs.get('authorization') || hdrs.get('Authorization')
+                            : (hdrs.Authorization || hdrs.authorization);
+                        if (typeof auth === 'string' && auth.trim()) {
+                            authHeader = auth.trim();
+                        }
+                    }
+                } catch (_) {}
+                return origFetch.apply(this, arguments);
+            };
+        }
+        const origSetHeader = page.XMLHttpRequest?.prototype?.setRequestHeader;
+        if (typeof origSetHeader === 'function') {
+            page.XMLHttpRequest.prototype.setRequestHeader = function (name, value) {
+                try {
+                    if (String(name).toLowerCase() === 'authorization' && typeof value === 'string' && value.trim()) {
+                        authHeader = value.trim();
+                    }
+                } catch (_) {}
+                return origSetHeader.apply(this, arguments);
+            };
+        }
+    } catch (_) {}
+
+    function buscarAuthArmazenado() {
+        if (authHeader) return authHeader;
+        const jwtRe = /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+        for (const storage of [page.localStorage, page.sessionStorage]) {
+            if (!storage) continue;
+            try {
+                for (let i = 0; i < storage.length; i++) {
+                    const val = storage.getItem(storage.key(i));
+                    if (!val) continue;
+                    const limpo = val.replace(/^"|"$/g, '').trim();
+                    if (jwtRe.test(limpo)) return 'Bearer ' + limpo;
+                    if (limpo.startsWith('Bearer eyJ')) return limpo;
+                    if (limpo.startsWith('{')) {
+                        try {
+                            const obj = JSON.parse(limpo);
+                            const cand = obj?.token || obj?.accessToken || obj?.access_token || obj?.state?.token;
+                            if (typeof cand === 'string' && jwtRe.test(cand.trim())) {
+                                return 'Bearer ' + cand.trim();
+                            }
+                        } catch (_) {}
+                    }
+                }
+            } catch (_) {}
+        }
+        return null;
+    }
 
     function emitir(type, dados = {}) {
         seq++;
@@ -244,12 +304,14 @@
     async function fetchApi(url, options = {}) {
         verificarCancelamento();
 
+        const auth = authHeader || buscarAuthArmazenado();
         const resposta = await page.fetch(url, {
             method: options.method || 'GET',
             credentials: 'include',
             cache: 'no-store',
             headers: {
                 Accept: 'application/json',
+                ...(auth ? { Authorization: auth } : {}),
                 ...(options.headers || {})
             },
             ...(options.body ? { body: options.body } : {})
@@ -604,7 +666,11 @@
                 verificarCancelamento();
                 await sleep(400);
             }
-            await sleep(1200);
+            // Aguarda brevemente o SPA emitir sua primeira chamada autenticada
+            for (let t = 0; t < 16 && !authHeader && !buscarAuthArmazenado(); t++) {
+                verificarCancelamento();
+                await sleep(250);
+            }
 
             if (job.type === 'CATALOGO') {
                 await executarCatalogo();
