@@ -176,6 +176,17 @@ button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visi
     font-size:13px;
 }
 
+/* Simplificação visual de Conteúdo Decorando (sem caixas aninhadas) */
+#view-decorando-gestao #decorando-import {
+    background:transparent;
+    border:0;
+    box-shadow:none;
+    padding:0;
+}
+#view-decorando-gestao #dls-analise > hr {
+    display:none;
+}
+
 /* Separação Preparação vs Resolução limpa na área de estudo */
 #view-study #prog-estudo-bar {
     display:none!important;
@@ -3099,11 +3110,11 @@ function inicializarAccordionsGerador() {
         const heading = sec.querySelector("h2, h3, .section-heading");
         const titulo = heading ? heading.textContent.trim().slice(0, 80) : `Seção ${idx + 1}`;
         const chave = sec.id || `acc-${idx}`;
-        const abertoPadrao = idx === 0;
+        const ehGerador = sec.id === "gerador-panel";
         const det = document.createElement("details");
         det.className = "ger-accordion";
         det.dataset.accKey = chave;
-        det.open = salvos[chave] !== undefined ? Boolean(salvos[chave]) : abertoPadrao;
+        det.open = salvos[chave] !== undefined ? Boolean(salvos[chave]) : ehGerador;
 
         const sum = document.createElement("summary");
         sum.textContent = titulo;
@@ -3114,6 +3125,10 @@ function inicializarAccordionsGerador() {
         body.appendChild(sec);
         det.appendChild(sum);
         det.appendChild(body);
+
+        if (ehGerador) {
+            viewTools.prepend(det);
+        }
 
         det.addEventListener("toggle", () => {
             salvos[chave] = det.open;
