@@ -110,12 +110,43 @@ window.LeiSecaGestaoConteudo = (() => {
                 }
             },
             async iniciarAutomatico(item, cfg) {
-                const selecionadas = window.LeiSecaDecorandoIntegracao?.questoesSelecionadas?.(true) || [];
+                let selecionadas = window.LeiSecaDecorandoIntegracao?.questoesSelecionadas?.(true) || [];
+                if (!selecionadas.length) {
+                    $("dls-todos")?.click();
+                    selecionadas = window.LeiSecaDecorandoIntegracao?.questoesSelecionadas?.(true) || [];
+                }
+                if (!selecionadas.length) {
+                    // Carrega o inventário da lei selecionada automaticamente em segundo plano
+                    const selDls = $("dls-lei");
+                    if (selDls && selDls.options.length <= 1) {
+                        $("dls4-catalogo")?.click();
+                        for (let t = 0; t < 20 && selDls.options.length <= 1; t++) {
+                            await new Promise(r => setTimeout(r, 300));
+                        }
+                    }
+                    if (selDls) {
+                        const alvoSlug = slugify(item.id || item.nome);
+                        const matchOpt = [...selDls.options].find(o =>
+                            o.value && (slugify(o.textContent.replace(/\s*\(\d+\)\s*$/, "")) === alvoSlug || o.value === String(item.id))
+                        );
+                        if (matchOpt) {
+                            selDls.value = matchOpt.value;
+                            selDls.dispatchEvent(new Event("change"));
+                            $("dls4-inventario")?.click();
+                            for (let t = 0; t < 40; t++) {
+                                await new Promise(r => setTimeout(r, 350));
+                                $("dls-todos")?.click();
+                                selecionadas = window.LeiSecaDecorandoIntegracao?.questoesSelecionadas?.(true) || [];
+                                if (selecionadas.length) break;
+                            }
+                        }
+                    }
+                }
                 const alvo = selecionadas.length
                     ? (cfg.quantidade > 0 ? selecionadas.slice(0, cfg.quantidade) : selecionadas)
                     : [];
                 if (!alvo.length) {
-                    throw new Error("Abra '+ Adicionar legislação ou caderno' para carregar o inventário do Decorando antes de gerar automaticamente.");
+                    throw new Error("Não há questões novas disponíveis no inventário do Decorando para esta legislação (verifique se o Tampermonkey do Decorando está ativo).");
                 }
                 const slug = slugify(item.id || item.nome);
                 await api("/gerador/jobs", {
