@@ -155,12 +155,11 @@ window.LeiSecaExecutorFedora = (() => {
             if (avisoArt) avisoArt.hidden = escopoVal !== "selecionados";
 
             if (!ctx || !ctx.valido) {
-                if (tituloEl) tituloEl.textContent = "Nenhuma legislação selecionada";
-                if (subEl) subEl.textContent = ctx?.dica || "Selecione uma legislação acima para liberar o processamento.";
-                if (resumoEl) resumoEl.textContent = "Selecione uma legislação acima para continuar.";
+                box.hidden = true;
                 if (btn) btn.disabled = true;
                 return;
             }
+            box.hidden = false;
 
             if (tituloEl) tituloEl.textContent = `Legislação selecionada: ${ctx.nome}`;
             if (subEl) subEl.textContent = ctx.resumoConteudo || "";
@@ -400,7 +399,34 @@ window.LeiSecaExecutorFedora = (() => {
             }
         });
 
-        $("ger-fonte-select")?.addEventListener("change", () => instLS?.atualizarResumo());
+        // Injeta "+ Adicionar legislação" como última opção de #ger-fonte-select e abre o modal
+        const selFonte = $("ger-fonte-select");
+        const modalLS = $("modal-add-legislacao-ls");
+        const garantirOpcaoAdd = () => {
+            if (!selFonte) return;
+            if (!selFonte.querySelector('option[value="__ADD_LEGISLACAO__"]')) {
+                selFonte.add(new Option("+ Adicionar legislação", "__ADD_LEGISLACAO__"));
+            }
+        };
+        if (selFonte) {
+            garantirOpcaoAdd();
+            new MutationObserver(garantirOpcaoAdd).observe(selFonte, { childList: true });
+            selFonte.addEventListener("change", () => {
+                if (selFonte.value === "__ADD_LEGISLACAO__") {
+                    selFonte.value = "";
+                    if (modalLS && typeof modalLS.showModal === "function") {
+                        modalLS.showModal();
+                        $("ger-url-extracao")?.focus();
+                    }
+                }
+                instLS?.atualizarResumo();
+            });
+        }
+        $("modal-add-ls-fechar")?.addEventListener("click", () => modalLS?.close());
+        $("ger-btn-cadastrar-fonte")?.addEventListener("click", () => {
+            setTimeout(() => modalLS?.close(), 800);
+        });
+
         $("ger-fonte")?.addEventListener("change", () => instLS?.atualizarResumo());
         $("dls-lei")?.addEventListener("change", () => instDec?.atualizarResumo());
         $("dls-analise")?.addEventListener("change", () => setTimeout(() => instDec?.atualizarResumo(), 60));

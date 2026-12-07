@@ -1593,57 +1593,59 @@ th {font-size:12px;color:var(--muted)}
             </section>
 
             <section class="panel" id="gerador-panel">
-                <div class="row" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
                     <h2 style="margin:0">Gerador de questões</h2>
-                    <span id="ger-ponte-status" class="muted" style="font-size:12px">Verificando ponte...</span>
-                </div>
-                <p class="muted">
-                    Extraia e cadastre legislações, acompanhe o progresso real no D1 por artigo e dispositivo,
-                    copie os prompts de inventário, geração e auditoria, cole as respostas JSON e importe após revisão.
-                </p>
-
-                <div class="tools" style="margin-bottom:12px;flex-wrap:wrap;gap:8px">
-                    <button type="button" id="ger-ponte-verificar">Verificar ponte</button>
-                    <button type="button" id="ger-atualizar-fontes">↻ Atualizar fontes</button>
-                    <button type="button" id="ger-sincronizar-fila">Sincronizar respostas locais</button>
-                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">
-                        <input type="checkbox" id="ger-incluir-incompletas"> Mostrar cadastros incompletos
-                    </label>
-                </div>
-
-                <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--soft)">
-                    <h3 style="margin:0 0 8px">1. Extrair e cadastrar legislação</h3>
-                    <div class="row" style="flex-wrap:wrap;gap:8px">
-                        <input type="url" id="ger-url-extracao" placeholder="Cole a URL da legislação (leis.org ou leismunicipais.com.br)..." style="flex:1;min-width:260px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--text)">
-                        <button type="button" id="ger-btn-extrair">Extrair pelo Tampermonkey</button>
-                    </div>
-                    <div id="ger-extracao-previa" hidden style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px">
-                        <div id="ger-extracao-resumo" class="muted" style="margin-bottom:10px;font-size:13px"></div>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px">
-                            <label>Nome da legislação
-                                <input type="text" id="ger-cad-nome" style="width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)">
-                            </label>
-                            <label>Slug (identificador único)
-                                <input type="text" id="ger-cad-slug" style="width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)">
-                            </label>
-                            <label>Versão da fonte
-                                <input type="text" id="ger-cad-versao" style="width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)">
+                    <details style="font-size:12.5px;">
+                        <summary style="cursor:pointer;color:var(--muted);">Opções avançadas</summary>
+                        <div class="tools" style="margin-top:8px;flex-wrap:wrap;gap:8px;padding:10px;background:var(--soft);border-radius:9px;">
+                            <span id="ger-ponte-status" class="muted" style="font-size:12px">Verificando conexão...</span>
+                            <button type="button" id="ger-ponte-verificar" style="padding:5px 10px;font-size:12px;">Verificar conexão</button>
+                            <button type="button" id="ger-atualizar-fontes" style="padding:5px 10px;font-size:12px;">↻ Atualizar lista</button>
+                            <button type="button" id="ger-sincronizar-fila" style="padding:5px 10px;font-size:12px;">Sincronizar pendentes</button>
+                            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;margin:0;">
+                                <input type="checkbox" id="ger-incluir-incompletas"> Mostrar cadastros incompletos
                             </label>
                         </div>
-                        <div class="tools">
-                            <button type="button" id="ger-btn-cadastrar-fonte">Cadastrar fonte no D1</button>
-                            <button type="button" id="ger-btn-limpar-extracao">Descartar prévia</button>
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
                 <div style="margin-bottom:12px">
-                    <label for="ger-fonte-select">Legislação cadastrada (D1)</label>
+                    <label for="ger-fonte-select">Legislação</label>
                     <select id="ger-fonte-select" style="width:100%;margin-top:4px"></select>
                 </div>
 
+                <dialog id="modal-add-legislacao-ls" style="max-width:560px;width:calc(100% - 24px);border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--panel);color:var(--text);box-shadow:0 18px 48px rgba(0,0,0,.28);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                        <h3 style="margin:0">Adicionar nova legislação</h3>
+                        <button type="button" id="modal-add-ls-fechar" class="btn-ghost" style="padding:4px 8px;">✕</button>
+                    </div>
+                    <p class="muted" style="margin:0 0 10px;font-size:13px;">Cole o link da legislação (leis.org ou leismunicipais.com.br) para extrair e cadastrar.</p>
+                    <div class="row" style="flex-wrap:wrap;gap:8px">
+                        <input type="url" id="ger-url-extracao" placeholder="https://www.leis.org/... ou https://leismunicipais.com.br/..." style="flex:1;min-width:240px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text)">
+                        <button type="button" id="ger-btn-extrair" class="btn-primary">Extrair legislação</button>
+                    </div>
+                    <div id="ger-extracao-previa" hidden style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px">
+                        <div id="ger-extracao-resumo" class="muted" style="margin-bottom:10px;font-size:13px"></div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px">
+                            <label>Nome da legislação
+                                <input type="text" id="ger-cad-nome" style="width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)">
+                            </label>
+                            <label>Identificador
+                                <input type="text" id="ger-cad-slug" style="width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)">
+                            </label>
+                            <label>Versão
+                                <input type="text" id="ger-cad-versao" style="width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)">
+                            </label>
+                        </div>
+                        <div class="tools" style="display:flex;gap:8px;justify-content:flex-end;">
+                            <button type="button" id="ger-btn-limpar-extracao">Descartar</button>
+                            <button type="button" id="ger-btn-cadastrar-fonte" class="btn-primary">Cadastrar legislação</button>
+                        </div>
+                    </div>
+                </dialog>
+
                 <div id="ger-progresso-box" style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--soft)">
-                    <span class="muted">Selecione uma legislação para visualizar o progresso real persistido no D1.</span>
+                    <span class="muted">Selecione uma legislação acima para ver o progresso e liberar a geração.</span>
                 </div>
 
                 <div id="ger-banner-interrompido" hidden style="border:1px solid var(--orange, #d97706);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--soft)">
@@ -1805,7 +1807,7 @@ th {font-size:12px;color:var(--muted)}
 <script src="decorando-conexao.js?v=4"></script>
 <script src="gerador.js?v=3.1-manual-v3"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-<script src="executor-fedora.js?v=6"></script>
+<script src="executor-fedora.js?v=7"></script>
 <script src="desempenho.js?v=1"></script>
 <script>
 const $ = id => document.getElementById(id);
