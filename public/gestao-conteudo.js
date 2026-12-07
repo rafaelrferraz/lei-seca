@@ -622,7 +622,16 @@ window.LeiSecaGestaoConteudo = (() => {
             $(`${pfx}-relatorio`).hidden = true;
         });
 
-        const inst = { origem, pfx, dispKey, recarregarLista };
+        const inst = { origem, pfx, dispKey, recarregarLista, selecionar: (id) => {
+            if (!id) return;
+            const s = String(id);
+            if ([...sel.options].some(o => o.value === s)) {
+                sel.value = s;
+                atualizarResumo();
+            } else {
+                void recarregarLista(s);
+            }
+        } };
         instancias.push(inst);
         void recarregarLista();
         return inst;
@@ -717,5 +726,10 @@ window.LeiSecaGestaoConteudo = (() => {
         }
     }
 
-    return { iniciar, atualizarJobsGlobal };
+    function selecionar(origem, id) {
+        const inst = instancias.find(i => i.origem === origem);
+        if (inst) inst.selecionar(id);
+    }
+
+    return { iniciar, atualizarJobsGlobal, selecionar };
 })();

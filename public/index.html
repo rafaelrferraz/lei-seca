@@ -1808,7 +1808,7 @@ th {font-size:12px;color:var(--muted)}
 <script src="decorando-conexao.js?v=4"></script>
 <script src="gerador.js?v=3.1-manual-v3"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-<script src="gestao-conteudo.js?v=11"></script>
+<script src="gestao-conteudo.js?v=12"></script>
 <script src="desempenho.js?v=1"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -2809,6 +2809,10 @@ function showView(name, opcoes = {}) {
 
     if (name === "tools") {
         LeiSecaBanco.atualizarHistoricoImportacoes();
+        const fonteSelecionada = opcoes?.fonteId || $("ger-fonte-select")?.value;
+        if (fonteSelecionada) {
+            window.LeiSecaGestaoConteudo?.selecionar?.("leiseca", fonteSelecionada);
+        }
     }
 
     if (name === "legislacoes") {
@@ -2906,7 +2910,13 @@ async function carregarLegislacoesDecorando() {
             btnGerenciar.type = "button";
             btnGerenciar.style.cssText = "padding:5px 12px;font-size:12px;";
             btnGerenciar.textContent = "⇣ Importar mais";
-            btnGerenciar.onclick = () => showView("decorando-gestao");
+            btnGerenciar.onclick = () => {
+                showView("decorando-gestao");
+                const slug = String(item.id || "").replace(/^decorando-/, "");
+                if (slug) {
+                    setTimeout(() => window.LeiSecaGestaoConteudo?.selecionar?.("decorando", slug), 80);
+                }
+            };
 
             acoes.append(btnEstudar, btnGerenciar);
             row.append(info, acoes);
