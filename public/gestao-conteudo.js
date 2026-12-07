@@ -98,9 +98,15 @@ window.LeiSecaGestaoConteudo = (() => {
             abrirModalAdicionar(aoConcluir) {
                 const modal = $("modal-add-legislacao-dec");
                 if (modal && typeof modal.showModal === "function") {
+                    modal.dataset.ultimaSelecionada = "";
                     modal.showModal();
-                    $("dls-busca")?.focus();
-                    modal.addEventListener("close", () => aoConcluir(), { once: true });
+                    modal.dispatchEvent(new CustomEvent("open-sync"));
+                    $("modal-dec-busca")?.focus();
+                    modal.addEventListener("close", () => {
+                        let recem = null;
+                        try { recem = modal.dataset.ultimaSelecionada ? JSON.parse(modal.dataset.ultimaSelecionada) : null; } catch {}
+                        aoConcluir(recem);
+                    }, { once: true });
                 }
             },
             async iniciarAutomatico(item, cfg) {
@@ -161,25 +167,81 @@ window.LeiSecaGestaoConteudo = (() => {
             });
         }
 
-        // No Decorando, move o modal de catálogo para um <dialog> limpo em document.body
+        // No Decorando, cria um modal LIMPO contendo SOMENTE pesquisa no catálogo + Adicionar + Cancelar
         if (origem === "decorando" && !$("modal-add-legislacao-dec")) {
             const dlg = document.createElement("dialog");
             dlg.id = "modal-add-legislacao-dec";
-            dlg.style.cssText = "max-width:680px;width:calc(100% - 24px);border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--panel);color:var(--text);box-shadow:0 18px 48px rgba(0,0,0,.28);";
+            dlg.style.cssText = "max-width:540px;width:calc(100% - 24px);border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--panel);color:var(--text);box-shadow:0 18px 48px rgba(0,0,0,.28);";
             dlg.innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <h3 style="margin:0">Adicionar legislação ou caderno (Decorando)</h3>
+                    <h3 style="margin:0">Adicionar legislação ou caderno</h3>
                     <button type="button" id="modal-add-dec-fechar" class="btn-ghost" style="padding:4px 8px;">✕</button>
                 </div>
-                <div id="modal-add-dec-slot"></div>
+                <p class="muted" style="margin:0 0 10px;font-size:13px;">Pesquise e selecione uma legislação ou caderno do catálogo do Decorando.</p>
+                <input type="search" id="modal-dec-busca" placeholder="Pesquisar legislação ou caderno..." style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);margin-bottom:10px;">
+                <select id="modal-dec-select" size="7" style="width:100%;padding:6px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);margin-bottom:12px;"></select>
+                <div id="modal-dec-status" class="muted" style="font-size:12px;margin-bottom:10px;"></div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                    <button type="button" id="modal-dec-cancelar">Cancelar</button>
+                    <button type="button" id="modal-dec-adicionar" class="btn-primary">Adicionar</button>
+                </div>
             `;
             document.body.appendChild(dlg);
-            const decImport = $("decorando-import");
-            if (decImport) {
-                decImport.hidden = false;
-                $("modal-add-dec-slot").appendChild(decImport);
+
+            const sincronizarOpcoesModalDec = () => {
+                const src = $("dls-lei");
+                const dst = $("modal-dec-select");
+                const q = ($("modal-dec-busca")?.value || "").toLocaleLowerCase("pt-BR");
+                if (!src || !dst) return;
+                dst.replaceChildren();
+                let count = 0;
+                for (const opt of src.options) {
+                    if (!opt.value) continue;
+                    if (!q || opt.textContent.toLocaleLowerCase("pt-BR").includes(q)) {
+                        dst.add(new Option(opt.textContent, opt.value));
+                        count++;
+                    }
+                }
+                if ($("modal-dec-status")) {
+                    $("modal-dec-status").textContent = count
+                        ? `${count} item(ns) disponível(is) no catálogo.`
+                        : "Carregando catálogo do Decorando…";
+                }
+            };
+
+            $("modal-dec-busca")?.addEventListener("input", sincronizarOpcoesModalDec);
+            const srcLei = $("dls-lei");
+            if (srcLei) {
+                new MutationObserver(sincronizarOpcoesModalDec).observe(srcLei, { childList: true });
             }
-            $("modal-add-dec-fechar")?.addEventListener("click", () => dlg.close());
+
+            const fechar = () => dlg.close();
+            $("modal-add-dec-fechar")?.addEventListener("click", fechar);
+            $("modal-dec-cancelar")?.addEventListener("click", fechar);
+
+            dlg.addEventListener("open-sync", () => {
+                sincronizarOpcoesModalDec();
+                // Se o catálogo ainda estiver vazio, dispara atualização automática em segundo plano
+                if ($("dls-lei") && $("dls-lei").options.length <= 1) {
+                    $("dls4-catalogo")?.click();
+                }
+            });
+
+            $("modal-dec-adicionar")?.addEventListener("click", () => {
+                const dst = $("modal-dec-select");
+                const val = dst?.value;
+                if (!val) return;
+                const nome = dst.selectedOptions?.[0]?.textContent?.replace(/\s*\(\d+\)\s*$/, "").trim() || "Legislação";
+                const slug = slugify(nome);
+                if ($("dls-lei")) {
+                    $("dls-lei").value = val;
+                    $("dls-lei").dispatchEvent(new Event("change"));
+                }
+                // Carrega inventário automaticamente em segundo plano
+                $("dls4-inventario")?.click();
+                dlg.dataset.ultimaSelecionada = JSON.stringify({ id: slug, nome, total: 0 });
+                dlg.close();
+            });
         }
 
         let itens = [];
@@ -322,9 +384,12 @@ window.LeiSecaGestaoConteudo = (() => {
             $(`${pfx}-resumo-op`).textContent = `Processar ${qtdTxt} (${escTxt}) de "${it.nome}" em modo automático.`;
         }
 
-        async function recarregarLista(selecionarId = null) {
-            const prev = selecionarId || sel.value;
+        async function recarregarLista(selecionarItem = null) {
+            const prev = (selecionarItem && typeof selecionarItem === "object") ? selecionarItem.id : (selecionarItem || sel.value);
             itens = await adapt.listarLegislacoes();
+            if (selecionarItem && typeof selecionarItem === "object" && !itens.some(i => String(i.id) === String(selecionarItem.id))) {
+                itens.unshift(selecionarItem);
+            }
             sel.replaceChildren(new Option("Selecione uma legislação ou caderno...", ""));
             for (const it of itens) {
                 sel.add(new Option(`${it.nome} (${it.total})`, String(it.id)));
@@ -340,7 +405,7 @@ window.LeiSecaGestaoConteudo = (() => {
             if (sel.value === "__ADD__") {
                 sel.value = "";
                 atualizarResumo();
-                adapt.abrirModalAdicionar(() => void recarregarLista());
+                adapt.abrirModalAdicionar((recem) => void recarregarLista(recem || null));
                 return;
             }
             atualizarResumo();
