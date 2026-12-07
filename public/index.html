@@ -1418,10 +1418,15 @@ th {font-size:12px;color:var(--muted)}
         </div>
 
         <div id="view-legislacoes" hidden>
-            <section class="panel" style="padding:16px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <button type="button" id="leg-tab-leiseca" class="btn-primary">Lei Seca (banco próprio)</button>
+                <button type="button" id="leg-tab-decorando">Decorando (importadas)</button>
+            </div>
+
+            <section class="panel" id="leg-sec-leiseca" style="padding:16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
                     <div>
-                        <h2 style="margin:0;">Legislações cadastradas</h2>
+                        <h2 style="margin:0;">Legislações — Lei Seca</h2>
                         <p class="muted" style="margin:4px 0 0;font-size:13px;">Acompanhe cobertura de artigos, acesse o gerador ou resolva pendências por legislação.</p>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1430,6 +1435,20 @@ th {font-size:12px;color:var(--muted)}
                     </div>
                 </div>
                 <div id="leg-lista-container" class="muted" style="font-size:13px;">Carregando legislações...</div>
+            </section>
+
+            <section class="panel" id="leg-sec-decorando" style="padding:16px;" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <div>
+                        <h2 style="margin:0;">Legislações — Decorando</h2>
+                        <p class="muted" style="margin:4px 0 0;font-size:13px;">Leis já importadas do Decorando para estudo local, com acesso rápido para estudar ou importar novas questões.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" id="leg-dec-atualizar">↻ Atualizar</button>
+                        <button type="button" id="leg-dec-ir-gestao">⇣ Importar do Decorando</button>
+                    </div>
+                </div>
+                <div id="leg-decorando-container" class="muted" style="font-size:13px;">Carregando legislações do Decorando...</div>
             </section>
         </div>
 
@@ -2756,8 +2775,13 @@ function showView(name, opcoes = {}) {
         LeiSecaBanco.atualizarHistoricoImportacoes();
     }
 
-    if (name === "legislacoes" && window.LeiSecaGerador?.carregarVisaoLegislacoes) {
-        LeiSecaGerador.carregarVisaoLegislacoes();
+    if (name === "legislacoes") {
+        if (window.LeiSecaGerador?.carregarVisaoLegislacoes) {
+            LeiSecaGerador.carregarVisaoLegislacoes();
+        }
+        if (typeof carregarLegislacoesDecorando === "function") {
+            void carregarLegislacoesDecorando();
+        }
     }
 
     if (name === "pendencias" && window.LeiSecaGerador?.carregarCentralPendencias) {
@@ -2798,6 +2822,72 @@ $("sidebar-toggle")?.addEventListener("click", () => {
 aplicarEstadoSidebar(localStorage.getItem("lei-seca-sidebar-collapsed") === "1");
 
 $("leg-btn-ir-gerador")?.addEventListener("click", () => showView("tools"));
+$("leg-dec-ir-gestao")?.addEventListener("click", () => showView("decorando-gestao"));
+
+async function carregarLegislacoesDecorando() {
+    const box = $("leg-decorando-container");
+    if (!box) return;
+    box.textContent = "Carregando legislações do Decorando...";
+    try {
+        const lista = window.LeiSecaDecorando?.catalogo
+            ? await window.LeiSecaDecorando.catalogo()
+            : [];
+        if (!lista.length) {
+            box.textContent = "Nenhuma legislação importada do Decorando ainda.";
+            return;
+        }
+        box.replaceChildren();
+        for (const item of lista) {
+            const row = document.createElement("div");
+            row.style.cssText = "padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;";
+            const info = document.createElement("div");
+            info.innerHTML = `<strong>${item.nome}</strong> <span class="muted">· ${item.total || 0} questões</span>`;
+            const acoes = document.createElement("div");
+            acoes.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
+
+            const btnEstudar = document.createElement("button");
+            btnEstudar.type = "button";
+            btnEstudar.className = "btn-primary";
+            btnEstudar.style.cssText = "padding:5px 12px;font-size:12px;";
+            btnEstudar.textContent = "▶ Estudar";
+            btnEstudar.onclick = () => {
+                showView("decorando");
+                setTimeout(() => {
+                    const sel = $("law");
+                    if (sel && [...sel.options].some(o => o.value === item.id)) {
+                        sel.value = item.id;
+                        sel.dispatchEvent(new Event("change"));
+                    }
+                }, 300);
+            };
+
+            const btnGerenciar = document.createElement("button");
+            btnGerenciar.type = "button";
+            btnGerenciar.style.cssText = "padding:5px 12px;font-size:12px;";
+            btnGerenciar.textContent = "⇣ Importar mais";
+            btnGerenciar.onclick = () => showView("decorando-gestao");
+
+            acoes.append(btnEstudar, btnGerenciar);
+            row.append(info, acoes);
+            box.append(row);
+        }
+    } catch (err) {
+        box.textContent = "Erro ao carregar legislações do Decorando: " + err.message;
+    }
+}
+
+function alternarAbaLegislacoes(aba) {
+    const ehDec = aba === "decorando";
+    if ($("leg-sec-leiseca")) $("leg-sec-leiseca").hidden = ehDec;
+    if ($("leg-sec-decorando")) $("leg-sec-decorando").hidden = !ehDec;
+    $("leg-tab-leiseca")?.classList.toggle("btn-primary", !ehDec);
+    $("leg-tab-decorando")?.classList.toggle("btn-primary", ehDec);
+    if (ehDec) void carregarLegislacoesDecorando();
+}
+
+$("leg-tab-leiseca")?.addEventListener("click", () => alternarAbaLegislacoes("leiseca"));
+$("leg-tab-decorando")?.addEventListener("click", () => alternarAbaLegislacoes("decorando"));
+$("leg-dec-atualizar")?.addEventListener("click", () => void carregarLegislacoesDecorando());
 $("ger-ir-pendencias")?.addEventListener("click", () => showView("pendencias"));
 $("banco-btn-abrir-importacao")?.addEventListener("click", () => showView("tools"));
 $("banco-btn-estudar")?.addEventListener("click", () => showView("study"));
