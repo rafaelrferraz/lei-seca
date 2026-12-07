@@ -19,8 +19,8 @@ window.LeiSecaExecutorFedora = (() => {
     }
 
     function montarUI() {
-        const panel = $("gerador-panel");
-        if (!panel || $("fedora-auto-box")) return;
+        const host = $("view-tools") || $("gerador-panel");
+        if (!host || $("fedora-auto-box")) return;
 
         const box = document.createElement("section");
         box.id = "fedora-auto-box";
@@ -85,12 +85,7 @@ window.LeiSecaExecutorFedora = (() => {
             </details>
         `;
 
-        const h2 = panel.querySelector("h2, .section-heading");
-        if (h2?.parentElement) {
-            h2.parentElement.insertAdjacentElement("afterend", box);
-        } else {
-            panel.prepend(box);
-        }
+        host.prepend(box);
 
         box.querySelectorAll("#fedora-qtd-pills button").forEach(btn => {
             btn.addEventListener("click", () => {
