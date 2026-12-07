@@ -149,7 +149,19 @@ window.LeiSecaGestaoConteudo = (() => {
         }
         container.appendChild(legadoWrap);
 
-        // No Decorando, move o modal de catálogo para um <dialog> limpo
+        // Move o modal do Lei Seca para document.body (nunca dentro de um ancestral hidden!)
+        if (origem === "leiseca") {
+            const modalLS = $("modal-add-legislacao-ls");
+            if (modalLS && modalLS.parentElement !== document.body) {
+                document.body.appendChild(modalLS);
+            }
+            $("modal-add-ls-fechar")?.addEventListener("click", () => modalLS?.close());
+            $("ger-btn-cadastrar-fonte")?.addEventListener("click", () => {
+                setTimeout(() => modalLS?.close(), 800);
+            });
+        }
+
+        // No Decorando, move o modal de catálogo para um <dialog> limpo em document.body
         if (origem === "decorando" && !$("modal-add-legislacao-dec")) {
             const dlg = document.createElement("dialog");
             dlg.id = "modal-add-legislacao-dec";
