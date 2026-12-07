@@ -479,7 +479,10 @@ window.LeiSecaGestaoConteudo = (() => {
                         <button type="button" id="${pfx}-rel-dispensar" class="btn-ghost" style="padding:3px 8px;font-size:12px;">Dispensar ✕</button>
                     </div>
                     <div id="${pfx}-rel-metricas" style="font-size:13px;margin-bottom:8px;"></div>
-                    <div id="${pfx}-rel-atividades" class="muted" style="font-size:12px;margin-bottom:10px;white-space:pre-line;"></div>
+                    <details style="margin-bottom:10px;">
+                        <summary style="cursor:pointer;font-size:12px;color:var(--muted);">Ver detalhes e debug da execução</summary>
+                        <div id="${pfx}-rel-atividades" class="muted" style="font-size:12px;margin-top:6px;white-space:pre-line;"></div>
+                    </details>
                     <button type="button" id="${pfx}-rel-estudar" class="btn-primary" style="padding:6px 12px;font-size:12.5px;">▶ Estudar questões disponíveis</button>
                 </div>
             </section>
