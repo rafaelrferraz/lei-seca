@@ -166,12 +166,34 @@ window.LeiSecaGestaoConteudo = (() => {
             $("modal-add-ls-cancelar")?.addEventListener("click", fecharModalLS);
             let extracaoTimer = null;
             let extracaoInicio = 0;
+            const logDebugExtracao = (tag, info) => {
+                const pre = $("gc-leiseca-extracao-debug");
+                if (!pre) return;
+                const ts = new Date().toLocaleTimeString("pt-BR");
+                const linha = `[${ts}] [${tag}] ${typeof info === "string" ? info : JSON.stringify(info).slice(0, 320)}`;
+                pre.textContent = (pre.textContent ? pre.textContent + "\n" : "") + linha;
+                pre.scrollTop = pre.scrollHeight;
+            };
+
+            window.addEventListener("message", ev => {
+                if (ev.origin !== location.origin || !ev.data || typeof ev.data !== "object") return;
+                if ($("gc-leiseca-extracao-bar") && !$("gc-leiseca-extracao-bar").hidden) {
+                    logDebugExtracao("postMessage", {
+                        ns: ev.data.ns || ev.data.namespace || "",
+                        origem: ev.data.origem || ev.data.origin || "",
+                        tipo: ev.data.tipo || ev.data.type || "",
+                        erro: ev.data.erro || ev.data.error || ev.data.message || ""
+                    });
+                }
+            });
 
             $("ger-btn-extrair")?.addEventListener("click", () => {
                 const url = ($("ger-url-extracao")?.value || "").trim();
                 modalLS?.close();
                 const bar = $("gc-leiseca-extracao-bar");
                 if ($("gc-leiseca-hist-details")) $("gc-leiseca-hist-details").open = true;
+                if ($("gc-leiseca-extracao-debug")) $("gc-leiseca-extracao-debug").textContent = "";
+                logDebugExtracao("CLICK", `Extrair clicado | URL=${url || "(vazia)"} | ponte=${($("ger-ponte-status")?.textContent || "").trim()}`);
                 if (bar) {
                     bar.hidden = false;
                     $("gc-leiseca-extracao-titulo").textContent = "Extraindo legislação em segundo plano…";
@@ -221,6 +243,7 @@ window.LeiSecaGestaoConteudo = (() => {
                     const txt = (ponteSt.textContent || "").trim();
                     if (txt && $("gc-leiseca-extracao-msg") && $("gc-leiseca-extracao-bar") && !$("gc-leiseca-extracao-bar").hidden) {
                         $("gc-leiseca-extracao-msg").textContent = txt;
+                        logDebugExtracao("PONTE", txt);
                     }
                 }).observe(ponteSt, { childList: true, characterData: true, subtree: true });
             }
@@ -427,6 +450,10 @@ window.LeiSecaGestaoConteudo = (() => {
                         <button type="button" id="${pfx}-extracao-confirmar" class="btn-primary" style="padding:4px 10px;font-size:12px;">Confirmar e cadastrar</button>
                         <button type="button" id="${pfx}-extracao-fechar" class="btn-ghost" style="padding:4px 8px;font-size:11.5px;">Dispensar</button>
                     </div>
+                    <details style="margin-top:6px;">
+                        <summary style="cursor:pointer;font-size:11.5px;color:var(--muted);">Debugador (eventos por baixo dos panos)</summary>
+                        <pre id="${pfx}-extracao-debug" style="max-height:160px;overflow:auto;font-size:11px;background:var(--panel);border:1px solid var(--border);padding:6px 8px;border-radius:6px;margin-top:4px;white-space:pre-wrap;"></pre>
+                    </details>
                 </div>
                 <div id="${pfx}-historico" class="muted" style="font-size:12.5px;margin-top:6px;">Nenhuma execução registrada.</div>
             </details>
