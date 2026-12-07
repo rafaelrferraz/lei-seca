@@ -1072,7 +1072,7 @@ th {font-size:12px;color:var(--muted)}
 <section id="decorando-import" class="panel">
 
 <div id="dls-analise">
-    <details open>
+    <details>
         <summary>Análise de incidência e seleção</summary>
 
         <p class="muted" id="dls-status" aria-live="polite">
@@ -1453,7 +1453,12 @@ th {font-size:12px;color:var(--muted)}
         </div>
 
         <div id="view-pendencias" hidden>
-            <section class="panel" style="padding:16px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <button type="button" id="pend-tab-leiseca" class="btn-primary">Lei Seca</button>
+                <button type="button" id="pend-tab-decorando">Decorando</button>
+            </div>
+
+            <section class="panel" id="pend-sec-leiseca" style="padding:16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
                     <div>
                         <h2 style="margin:0;">Central de Pendências</h2>
@@ -1492,6 +1497,20 @@ th {font-size:12px;color:var(--muted)}
 
                 <div id="pend-status" class="muted" style="font-size:13px;margin-bottom:10px;" aria-live="polite"></div>
                 <div id="pend-lista" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </section>
+
+            <section class="panel" id="pend-sec-decorando" style="padding:16px;" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <div>
+                        <h2 style="margin:0;">Pendências — Decorando</h2>
+                        <p class="muted" style="margin:4px 0 0;font-size:13px;">Coletas interrompidas ou questões pendentes de retomada no Decorando.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" id="pend-dec-atualizar">↻ Atualizar</button>
+                        <button type="button" id="pend-dec-ir-gestao" class="btn-primary">⇣ Abrir Conteúdo Decorando</button>
+                    </div>
+                </div>
+                <div id="pend-decorando-container" class="muted" style="font-size:13px;">Verificando pendências do Decorando...</div>
             </section>
         </div>
 
@@ -2784,8 +2803,13 @@ function showView(name, opcoes = {}) {
         }
     }
 
-    if (name === "pendencias" && window.LeiSecaGerador?.carregarCentralPendencias) {
-        LeiSecaGerador.carregarCentralPendencias(opcoes);
+    if (name === "pendencias") {
+        if (window.LeiSecaGerador?.carregarCentralPendencias) {
+            LeiSecaGerador.carregarCentralPendencias(opcoes);
+        }
+        if (typeof carregarPendenciasDecorando === "function") {
+            carregarPendenciasDecorando();
+        }
     }
 
     if (name === "banco") {
@@ -2888,6 +2912,66 @@ function alternarAbaLegislacoes(aba) {
 $("leg-tab-leiseca")?.addEventListener("click", () => alternarAbaLegislacoes("leiseca"));
 $("leg-tab-decorando")?.addEventListener("click", () => alternarAbaLegislacoes("decorando"));
 $("leg-dec-atualizar")?.addEventListener("click", () => void carregarLegislacoesDecorando());
+
+function carregarPendenciasDecorando() {
+    const box = $("pend-decorando-container");
+    if (!box) return;
+    let retomada = null;
+    try {
+        const raw = localStorage.getItem("dls4_retomada");
+        retomada = raw ? JSON.parse(raw) : null;
+    } catch {}
+
+    if (!retomada || !Array.isArray(retomada.questoes) || !retomada.questoes.length) {
+        box.textContent = "Nenhuma pendência de coleta/importação no Decorando.";
+        return;
+    }
+
+    const nomeLei = retomada.lei?.nome || retomada.lei?.slug || "Legislação do Decorando";
+    const qtd = retomada.questoes.length;
+    box.replaceChildren();
+
+    const row = document.createElement("div");
+    row.style.cssText = "padding:12px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;";
+
+    const info = document.createElement("div");
+    info.innerHTML = `<strong>${nomeLei}</strong><div class="muted">${qtd} questão(ões) pendente(s) de coleta/importação.</div>`;
+
+    const acoes = document.createElement("div");
+    acoes.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
+
+    const btnIr = document.createElement("button");
+    btnIr.type = "button";
+    btnIr.className = "btn-primary";
+    btnIr.textContent = "▶ Retomar em Conteúdo Decorando";
+    btnIr.onclick = () => showView("decorando-gestao");
+
+    const btnLimpar = document.createElement("button");
+    btnLimpar.type = "button";
+    btnLimpar.textContent = "Descartar pendência";
+    btnLimpar.onclick = () => {
+        try { localStorage.removeItem("dls4_retomada"); } catch {}
+        carregarPendenciasDecorando();
+    };
+
+    acoes.append(btnIr, btnLimpar);
+    row.append(info, acoes);
+    box.append(row);
+}
+
+function alternarAbaPendencias(aba) {
+    const ehDec = aba === "decorando";
+    if ($("pend-sec-leiseca")) $("pend-sec-leiseca").hidden = ehDec;
+    if ($("pend-sec-decorando")) $("pend-sec-decorando").hidden = !ehDec;
+    $("pend-tab-leiseca")?.classList.toggle("btn-primary", !ehDec);
+    $("pend-tab-decorando")?.classList.toggle("btn-primary", ehDec);
+    if (ehDec) carregarPendenciasDecorando();
+}
+
+$("pend-tab-leiseca")?.addEventListener("click", () => alternarAbaPendencias("leiseca"));
+$("pend-tab-decorando")?.addEventListener("click", () => alternarAbaPendencias("decorando"));
+$("pend-dec-atualizar")?.addEventListener("click", () => carregarPendenciasDecorando());
+$("pend-dec-ir-gestao")?.addEventListener("click", () => showView("decorando-gestao"));
 $("ger-ir-pendencias")?.addEventListener("click", () => showView("pendencias"));
 $("banco-btn-abrir-importacao")?.addEventListener("click", () => showView("tools"));
 $("banco-btn-estudar")?.addEventListener("click", () => showView("study"));
