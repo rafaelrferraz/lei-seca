@@ -1837,6 +1837,19 @@
         if (typeof entrada !== "string" || !entrada.trim()) {
             return { ok: false, dados: null, erro: "Resposta vazia." };
         }
+        if (typeof window !== "undefined" && window.LeiSecaJsonIA?.parseJsonSeguro) {
+            const res = window.LeiSecaJsonIA.parseJsonSeguro(entrada);
+            if (!res.ok) {
+                return { ok: false, dados: null, erro: res.erro };
+            }
+            return {
+                ok: true,
+                dados: res.dados,
+                normalizado: res.normalizado,
+                formatado: res.formatado,
+                erro: null
+            };
+        }
         const limpo = entrada.trim()
             .replace(/^```(?:json)?\s*/i, "")
             .replace(/\s*```$/, "")

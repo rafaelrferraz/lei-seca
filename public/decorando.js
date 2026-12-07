@@ -137,7 +137,15 @@ window.LeiSecaDecorando = (() => {
     }
 
     async function importar(file, leg, nome, status) {
-        const raw = JSON.parse(await file.text());
+        const textoArquivo = await file.text();
+        let raw;
+        if (window.LeiSecaJsonIA?.parseJsonSeguro) {
+            const res = window.LeiSecaJsonIA.parseJsonSeguro(textoArquivo);
+            if (!res.ok) throw Error("JSON inválido: " + res.erro);
+            raw = res.dados;
+        } else {
+            raw = JSON.parse(textoArquivo);
+        }
         const arr = Array.isArray(raw) ? raw : raw.questoes;
 
         if (!Array.isArray(arr) || !arr.length) {

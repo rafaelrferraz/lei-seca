@@ -140,10 +140,18 @@ window.LeiSecaBanco = (() => {
 
     function extrairItensDeJSON(texto, nomeOrigem) {
         let parsed;
-        try {
-            parsed = JSON.parse(texto);
-        } catch {
-            throw new Error(`JSON inválido em "${nomeOrigem}".`);
+        if (window.LeiSecaJsonIA?.parseJsonSeguro) {
+            const res = window.LeiSecaJsonIA.parseJsonSeguro(texto);
+            if (!res.ok) {
+                throw new Error(`JSON inválido em "${nomeOrigem}": ${res.erro}`);
+            }
+            parsed = res.dados;
+        } else {
+            try {
+                parsed = JSON.parse(texto);
+            } catch {
+                throw new Error(`JSON inválido em "${nomeOrigem}".`);
+            }
         }
 
         if (Array.isArray(parsed)) {
