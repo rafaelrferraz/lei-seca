@@ -213,10 +213,12 @@ window.LeiSecaGestaoConteudo = (() => {
             $("gc-leiseca-extracao-confirmar")?.addEventListener("click", () => {
                 if (modalLS && typeof modalLS.showModal === "function") modalLS.showModal();
             });
-            $("gc-leiseca-extracao-fechar")?.addEventListener("click", () => {
+            const cancelarExtracaoUI = () => {
                 clearInterval(extracaoTimer);
                 if ($("gc-leiseca-extracao-bar")) $("gc-leiseca-extracao-bar").hidden = true;
-            });
+            };
+            $("gc-leiseca-extracao-fechar")?.addEventListener("click", cancelarExtracaoUI);
+            $("gc-leiseca-extracao-x")?.addEventListener("click", cancelarExtracaoUI);
             $("ger-btn-cadastrar-fonte")?.addEventListener("click", () => {
                 clearInterval(extracaoTimer);
                 if ($("gc-leiseca-extracao-bar")) $("gc-leiseca-extracao-bar").hidden = true;
@@ -442,7 +444,10 @@ window.LeiSecaGestaoConteudo = (() => {
                 <div id="${pfx}-extracao-bar" style="margin:8px 0;padding:10px 12px;border:1px solid var(--blue);border-radius:9px;background:var(--soft);" hidden>
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                         <strong id="${pfx}-extracao-titulo" style="font-size:12.5px;">Extraindo legislação…</strong>
-                        <span id="${pfx}-extracao-tempo" class="muted" style="font-size:11.5px;">0s</span>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <span id="${pfx}-extracao-tempo" class="muted" style="font-size:11.5px;">0s</span>
+                            <button type="button" id="${pfx}-extracao-x" class="btn-ghost" style="padding:2px 6px;font-size:12px;" title="Cancelar e fechar">✕</button>
+                        </div>
                     </div>
                     <div class="track" style="margin:6px 0;"><div id="${pfx}-extracao-prog" style="width:20%;height:100%;background:var(--blue);transition:width .4s;"></div></div>
                     <div id="${pfx}-extracao-msg" class="muted" style="font-size:12px;">Aguardando resposta do extrator…</div>
