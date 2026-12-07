@@ -113,9 +113,21 @@ window.LeiSecaExecutorFedora = (() => {
                 <div class="track" style="margin:8px 0;"><div id="${pfx}-bar" style="width:0%;height:100%;background:var(--blue);transition:width .25s;"></div></div>
                 <div id="${pfx}-metricas" class="muted" style="font-size:12.5px;"></div>
                 <details style="margin-top:8px;">
-                    <summary style="cursor:pointer;font-size:12px;color:var(--muted);">Ver detalhes técnicos e logs</summary>
+                    <summary style="cursor:pointer;font-size:12px;color:var(--muted);">Ver histórico de atividades e logs</summary>
                     <pre id="${pfx}-logs" style="max-height:180px;overflow:auto;font-size:11.5px;background:var(--soft);padding:8px;border-radius:8px;margin-top:6px;white-space:pre-wrap;"></pre>
                 </details>
+            </div>
+
+            <div id="${pfx}-relatorio" style="margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--soft);" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    <strong id="${pfx}-rel-titulo" style="font-size:14px;">Relatório da operação</strong>
+                    <button type="button" id="${pfx}-rel-dispensar" class="btn-ghost" style="padding:3px 8px;font-size:12px;">Dispensar ✕</button>
+                </div>
+                <div id="${pfx}-rel-metricas" style="font-size:13px;margin-bottom:8px;"></div>
+                <div id="${pfx}-rel-atividades" class="muted" style="font-size:12px;margin-bottom:10px;white-space:pre-line;"></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" id="${pfx}-rel-estudar" class="btn-primary" style="padding:6px 12px;font-size:12.5px;">▶ Estudar questões disponíveis</button>
+                </div>
             </div>
 
             <details style="margin-top:10px;">
@@ -225,7 +237,23 @@ window.LeiSecaExecutorFedora = (() => {
         $(`${pfx}-btn-retomar`)?.addEventListener("click", () => acaoJob("retomar"));
         $(`${pfx}-btn-cancelar`)?.addEventListener("click", () => acaoJob("cancelar"));
 
-        const inst = { origem, pfx, atualizarResumo };
+        const dispKey = `lei-seca-rel-dispensado-${origem}`;
+        $(`${pfx}-rel-dispensar`)?.addEventListener("click", () => {
+            const ultimo = jobsDaOrigem(origem).find(j => ["concluido", "erro", "cancelado"].includes(j.status));
+            if (ultimo) {
+                try { localStorage.setItem(dispKey, ultimo.id); } catch {}
+            }
+            if ($(`${pfx}-relatorio`)) $(`${pfx}-relatorio`).hidden = true;
+        });
+        $(`${pfx}-rel-estudar`)?.addEventListener("click", () => {
+            if (typeof showView === "function") {
+                showView(origem === "decorando" ? "decorando" : "study");
+            } else {
+                $(origem === "decorando" ? "nav-decorando" : "nav-study")?.click();
+            }
+        });
+
+        const inst = { origem, pfx, dispKey, atualizarResumo };
         instancias.push(inst);
         atualizarResumo();
         return inst;
@@ -285,6 +313,41 @@ window.LeiSecaExecutorFedora = (() => {
                     } else {
                         boxAtivo.hidden = true;
                     }
+                }
+
+                // Relatório final persistente (nunca desaparece sozinho ao terminar)
+                const boxRel = $(`${pfx}-relatorio`);
+                if (boxRel && !ativo) {
+                    const ultimo = meusJobs.find(j => ["concluido", "erro", "cancelado"].includes(j.status));
+                    let dispensadoId = "";
+                    try { dispensadoId = localStorage.getItem(inst.dispKey) || ""; } catch {}
+                    if (ultimo && ultimo.id !== dispensadoId) {
+                        boxRel.hidden = false;
+                        const tituloStatus = ultimo.status === "erro"
+                            ? "Falha na geração"
+                            : ultimo.status === "cancelado"
+                                ? "Geração cancelada"
+                                : (ultimo.questoes_reprovadas > 0 ? "Geração concluída com pendências" : "Geração concluída");
+                        if ($(`${pfx}-rel-titulo`)) $(`${pfx}-rel-titulo`).textContent = `${tituloStatus} — ${ultimo.etapa_atual}`;
+                        if ($(`${pfx}-rel-metricas`)) {
+                            $(`${pfx}-rel-metricas`).innerHTML =
+                                `Processados: <strong>${ultimo.dispositivos_processados}</strong> · ` +
+                                `Geradas: <strong>${ultimo.questoes_geradas}</strong> · ` +
+                                `Aprovadas: <strong>${ultimo.questoes_aprovadas}</strong> · ` +
+                                `Importadas: <strong>${ultimo.questoes_importadas}</strong>` +
+                                (ultimo.erro ? `<div style="color:var(--red);margin-top:4px;">Causa: ${ultimo.erro}</div>` : "");
+                        }
+                        if ($(`${pfx}-rel-atividades`)) {
+                            $(`${pfx}-rel-atividades`).textContent = (ultimo.logs || [])
+                                .slice(-6)
+                                .map(l => `• ${l.msg}`)
+                                .join("\n");
+                        }
+                    } else {
+                        boxRel.hidden = true;
+                    }
+                } else if (boxRel && ativo) {
+                    boxRel.hidden = true;
                 }
 
                 const lista = $(`${pfx}-lista`);
