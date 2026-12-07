@@ -228,9 +228,11 @@ window.LeiSecaGestaoConteudo = (() => {
             const cancelarExtracaoUI = () => {
                 clearInterval(extracaoTimer);
                 if ($("gc-leiseca-extracao-bar")) $("gc-leiseca-extracao-bar").hidden = true;
+                $("ger-btn-limpar-extracao")?.click();
             };
-            $("gc-leiseca-extracao-fechar")?.addEventListener("click", cancelarExtracaoUI);
-            $("gc-leiseca-extracao-x")?.addEventListener("click", cancelarExtracaoUI);
+            // Listeners de #gc-leiseca-extracao-* são vinculados após root entrar no DOM (abaixo)
+            container.dataset.temCancelarExtracao = "1";
+            window.__leiSecaCancelarExtracaoUI = cancelarExtracaoUI;
             $("ger-btn-cadastrar-fonte")?.addEventListener("click", () => {
                 clearInterval(extracaoTimer);
                 if ($("gc-leiseca-extracao-bar")) $("gc-leiseca-extracao-bar").hidden = true;
@@ -477,6 +479,19 @@ window.LeiSecaGestaoConteudo = (() => {
         `;
 
         container.prepend(root);
+
+        if (origem === "leiseca") {
+            const modalLS = $("modal-add-legislacao-ls");
+            root.querySelector("#gc-leiseca-extracao-x")?.addEventListener("click", () => {
+                window.__leiSecaCancelarExtracaoUI?.();
+            });
+            root.querySelector("#gc-leiseca-extracao-fechar")?.addEventListener("click", () => {
+                window.__leiSecaCancelarExtracaoUI?.();
+            });
+            root.querySelector("#gc-leiseca-extracao-confirmar")?.addEventListener("click", () => {
+                if (modalLS && typeof modalLS.showModal === "function") modalLS.showModal();
+            });
+        }
 
         const sel = $(`${pfx}-select`);
         const workspace = $(`${pfx}-workspace`);
