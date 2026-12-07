@@ -137,6 +137,89 @@ window.LeiSecaExecutorFedora = (() => {
         $("fedora-modelo-auditoria")?.addEventListener("change", e => {
             try { localStorage.setItem("fedora-modelo-auditoria", e.target.value); } catch {}
         });
+
+        // Monta painel idêntico e padronizado também em Conteúdo Decorando
+        const hostDec = $("view-decorando-gestao");
+        if (hostDec && !$("fedora-decorando-box")) {
+            const boxDec = document.createElement("section");
+            boxDec.id = "fedora-decorando-box";
+            boxDec.className = "panel";
+            boxDec.style.cssText = "padding:16px;margin:0 0 14px;border-left:3px solid var(--blue);";
+            boxDec.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                    <div>
+                        <strong style="font-size:15px;">Geração automática · Executor Fedora (Decorando)</strong>
+                        <div class="muted" style="font-size:12.5px;">Responde, audita e importa questões do inventário do Decorando sem limite de 20/dia.</div>
+                    </div>
+                    <span id="fedora-dec-status-pill" style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);">Verificando servidor…</span>
+                </div>
+                <div class="filters" style="margin-bottom:10px;">
+                    <label>Modelo de geração
+                        <select id="fedora-dec-modelo-geracao">
+                            <option value="gemini-4-neon-low">Gemini 4 Neon (Low)</option>
+                            <option value="gemini-4-neon-medium">Gemini 4 Neon (Medium)</option>
+                            <option value="gemini-4-hydrogen-low">Gemini 4 Hydrogen (Low)</option>
+                            <option value="claude-sonnet-5-5-low">Claude Sonnet 5.5 (Low)</option>
+                        </select>
+                    </label>
+                    <label>Modelo de auditoria
+                        <select id="fedora-dec-modelo-auditoria">
+                            <option value="claude-sonnet-5-5-low">Claude Sonnet 5.5 (Low)</option>
+                            <option value="claude-sonnet-5-5-medium">Claude Sonnet 5.5 (Medium)</option>
+                            <option value="gemini-4-neon-low">Gemini 4 Neon (Low)</option>
+                            <option value="gemini-4-neon-medium">Gemini 4 Neon (Medium)</option>
+                        </select>
+                    </label>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <span class="muted" style="font-size:12.5px;">Usa as questões selecionadas no inventário do Decorando (grava em <code>decorando_questoes</code>).</span>
+                    <button type="button" id="fedora-dec-btn-iniciar" class="btn-primary">▶ Responder e auditar no Fedora</button>
+                </div>
+            `;
+            hostDec.prepend(boxDec);
+
+            try {
+                const mg = localStorage.getItem("fedora-modelo-geracao");
+                const ma = localStorage.getItem("fedora-modelo-auditoria");
+                if (mg && $("fedora-dec-modelo-geracao")) $("fedora-dec-modelo-geracao").value = mg;
+                if (ma && $("fedora-dec-modelo-auditoria")) $("fedora-dec-modelo-auditoria").value = ma;
+            } catch {}
+
+            $("fedora-dec-btn-iniciar")?.addEventListener("click", async () => {
+                const sel = $("dls-lei");
+                const leiId = sel?.value;
+                const leiNome = sel?.selectedOptions?.[0]?.textContent?.replace(/\s*\(\d+\)\s*$/, "") || "Decorando";
+                const slug = leiNome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 85) || "decorando";
+                const selecionadas = window.LeiSecaDecorandoIntegracao?.questoesSelecionadas?.(true) || [];
+                if (!leiId || !selecionadas.length) {
+                    alert("Carregue o inventário de uma lei do Decorando e selecione ao menos um grupo com questões novas.");
+                    return;
+                }
+                const btn = $("fedora-dec-btn-iniciar");
+                if (btn) btn.disabled = true;
+                try {
+                    await api("/gerador/jobs", {
+                        method: "POST",
+                        body: {
+                            fonte_id: slug,
+                            escopo: "decorando",
+                            quantidade_dispositivos: selecionadas.length,
+                            lei_decorando: { id: leiId, slug, nome: leiNome },
+                            questoes_decorando: selecionadas,
+                            modelo_geracao: $("fedora-dec-modelo-geracao")?.value || "gemini-4-neon-low",
+                            modelo_auditoria: $("fedora-dec-modelo-auditoria")?.value || "claude-sonnet-5-5-low",
+                            auto_importar: true
+                        }
+                    });
+                    alert(`Trabalho enfileirado no Fedora com ${selecionadas.length} questões do Decorando!`);
+                    await atualizarEstado();
+                } catch (err) {
+                    alert("Erro ao enfileirar Decorando no Fedora: " + err.message);
+                } finally {
+                    if (btn) btn.disabled = false;
+                }
+            });
+        }
     }
 
     async function iniciarJob() {
@@ -187,8 +270,8 @@ window.LeiSecaExecutorFedora = (() => {
                 api("/gerador/jobs?limite=10").catch(() => ({ jobs: [] }))
             ]);
 
-            const pill = $("fedora-status-pill");
-            if (pill) {
+            for (const pill of [$("fedora-status-pill"), $("fedora-dec-status-pill")]) {
+                if (!pill) continue;
                 if (stExec.online) {
                     pill.textContent = `● Servidor online (${stExec.executor?.hostname || "Fedora"})`;
                     pill.style.color = "var(--green)";

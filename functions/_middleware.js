@@ -13,7 +13,8 @@ export async function onRequest(context) {
         temBearer &&
         (url.pathname === "/api/health" ||
             url.pathname.startsWith("/api/gerador/") ||
-            url.pathname === "/api/banco/importar")
+            url.pathname === "/api/banco/importar" ||
+            url.pathname === "/api/decorando/importar")
     ) {
         return context.next();
     }
