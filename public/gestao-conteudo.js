@@ -161,10 +161,40 @@ window.LeiSecaGestaoConteudo = (() => {
             if (modalLS && modalLS.parentElement !== document.body) {
                 document.body.appendChild(modalLS);
             }
-            $("modal-add-ls-fechar")?.addEventListener("click", () => modalLS?.close());
+            const fecharModalLS = () => modalLS?.close();
+            $("modal-add-ls-fechar")?.addEventListener("click", fecharModalLS);
+            $("modal-add-ls-cancelar")?.addEventListener("click", fecharModalLS);
+            $("ger-btn-extrair")?.addEventListener("click", () => {
+                const st = $("modal-add-ls-status");
+                if (st) {
+                    st.textContent = "⏳ Enviado para o extrator Tampermonkey… Você pode fechar esta janela e continuar usando o site; avisaremos quando concluir.";
+                }
+            });
             $("ger-btn-cadastrar-fonte")?.addEventListener("click", () => {
+                const st = $("modal-add-ls-status");
+                if (st) st.textContent = "⏳ Cadastrando legislação…";
                 setTimeout(() => modalLS?.close(), 800);
             });
+            // Espelha status do gerador e reabre modal automaticamente se a prévia ficar pronta em segundo plano
+            const previa = $("ger-extracao-previa");
+            if (previa) {
+                new MutationObserver(() => {
+                    if (!previa.hidden) {
+                        const st = $("modal-add-ls-status");
+                        if (st) st.textContent = "✓ Extração concluída! Confira os dados abaixo e clique em Cadastrar legislação.";
+                        if (modalLS && !modalLS.open && typeof modalLS.showModal === "function") {
+                            modalLS.showModal();
+                        }
+                    }
+                }).observe(previa, { attributes: true, attributeFilter: ["hidden"] });
+            }
+            const ponteSt = $("ger-ponte-status");
+            if (ponteSt) {
+                new MutationObserver(() => {
+                    const st = $("modal-add-ls-status");
+                    if (st && ponteSt.textContent) st.textContent = ponteSt.textContent;
+                }).observe(ponteSt, { childList: true, characterData: true, subtree: true });
+            }
         }
 
         // No Decorando, cria um modal LIMPO contendo SOMENTE pesquisa no catálogo + Adicionar + Cancelar
