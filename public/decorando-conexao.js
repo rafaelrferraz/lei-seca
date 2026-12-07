@@ -308,7 +308,10 @@
             <span>Autorizo registrar respostas na minha conta do Decorando durante a etapa de importação para obter gabaritos e fundamentações.</span>
           </label>
           <p id="dls4-status" class="muted" aria-live="polite">Verificando conexão com o Tampermonkey…</p>
-          <p id="dls4-resultado" aria-live="polite" hidden></p>`;
+          <p id="dls4-resultado" aria-live="polite" hidden></p>
+          <div id="dls4-pos-import" style="margin-top:8px" hidden>
+            <button type="button" id="dls4-estudar-agora" class="btn-primary">▶ Estudar questões importadas agora</button>
+          </div>`;
 
         host.prepend(painel);
 
@@ -581,6 +584,7 @@
                 resultado(
                     `Importação IA (auditada) finalizada: ${r.novas} novas · ${r.duplicadas} duplicadas · ${r.lotes} lote(s) enviados ao D1.`
                 );
+                if ($("dls4-pos-import")) $("dls4-pos-import").hidden = false;
             } catch (err) {
                 status("Erro ao importar respostas auditadas: " + err.message);
             } finally {
@@ -597,6 +601,14 @@
             resumoImportacao = {novas: 0, duplicadas: 0, lotes: 0};
             pedir("COLETAR", {lei: retomada.lei, questoes: retomada.questoes});
         };
+
+        $("dls4-estudar-agora")?.addEventListener("click", () => {
+            if (typeof showView === "function") {
+                showView("decorando");
+            } else {
+                $("nav-decorando")?.click();
+            }
+        });
 
         $("dls4-cancelar").onclick = () => {
             if (pedido) enviar("CANCELAR", {jobId: pedido});
@@ -693,6 +705,7 @@
                         `${resumoImportacao.duplicadas} duplicadas · ` +
                         `${resumoImportacao.lotes} lote(s) enviados ao D1.`
                     );
+                    if ($("dls4-pos-import")) $("dls4-pos-import").hidden = false;
                     await carregarCatalogoD1();
                 }
                 return;

@@ -176,6 +176,63 @@ button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visi
     font-size:13px;
 }
 
+/* Separação Preparação vs Resolução limpa na área de estudo */
+#view-study #prog-estudo-bar {
+    display:none!important;
+}
+#view-study.resolving .filter-panel,
+#view-study.resolving .stats {
+    display:none!important;
+}
+#study-active-bar {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 14px;
+    margin-bottom:14px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:11px;
+    font-size:13px;
+}
+#view-study:not(.resolving) #study-active-bar {
+    display:none!important;
+}
+#view-study.resolving .question-card {
+    max-width:820px;
+    margin:0 auto;
+}
+#view-study #feedback[hidden] ~ .assistant {
+    display:none!important;
+}
+
+/* Indicador global discreto de processamentos em andamento */
+#global-proc-indicator {
+    position:fixed;
+    right:16px;
+    bottom:16px;
+    z-index:1200;
+    background:var(--panel);
+    border:1px solid var(--blue);
+    border-radius:12px;
+    padding:10px 14px;
+    box-shadow:0 8px 24px rgba(15,23,42,.14);
+    font-size:12.5px;
+    max-width:340px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+#global-proc-indicator .proc-dot {
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--blue);
+    flex-shrink:0;
+}
+
 /* Modo de estudo focado: elimina distrações e centraliza a questão */
 body.focus-mode .app-shell {
     grid-template-columns:minmax(0,1fr);
@@ -1072,9 +1129,21 @@ th {font-size:12px;color:var(--muted)}
         <div id="view-decorando" hidden></div>
     <div id="view-study" hidden>
 
+            <div id="study-active-bar" hidden>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <strong id="study-active-law">—</strong>
+                    <span id="study-active-progress" class="muted"></span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <button type="button" id="study-btn-filtros" class="btn-ghost" style="padding:5px 10px;font-size:12.5px;">Alterar filtros</button>
+                    <button type="button" id="study-btn-encerrar" class="btn-ghost" style="padding:5px 10px;font-size:12.5px;">Encerrar</button>
+                </div>
+            </div>
+
             <section class="panel filter-panel">
-                <div class="section-heading">
-                    <strong>Seleção de questões</strong>
+                <div class="section-heading" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <strong>Preparar sessão de estudo</strong>
+                    <button type="button" id="study-btn-iniciar" class="btn-primary" style="padding:7px 14px;font-size:13px;">▶ Iniciar resolução</button>
                 </div>
 
                 <div id="law-container"></div>
@@ -2763,6 +2832,75 @@ document.getElementById("view-study")?.addEventListener("click", () => {
 });
 
 showView("home");
+
+// Fase 2: alternância limpa entre Preparação e Resolução na área de estudo
+function entrarModoResolucao() {
+    const vs = $("view-study");
+    if (!vs) return;
+    vs.classList.add("resolving");
+    if ($("study-active-bar")) $("study-active-bar").hidden = false;
+    const opt = $("law")?.selectedOptions?.[0];
+    if ($("study-active-law")) {
+        $("study-active-law").textContent = opt?.textContent?.trim() || "Sessão de estudo";
+    }
+    if ($("study-active-progress")) {
+        const tot = Array.isArray(queue) ? queue.length : 0;
+        const cur = tot > 0 ? Math.min(pos + 1, tot) : 0;
+        const acc = $("accuracy")?.textContent || "";
+        $("study-active-progress").textContent = tot > 0
+            ? `${cur}/${tot}${acc && acc !== "—" ? " · " + acc : ""}`
+            : "";
+    }
+}
+
+function sairModoResolucao() {
+    const vs = $("view-study");
+    if (!vs) return;
+    vs.classList.remove("resolving");
+    if ($("study-active-bar")) $("study-active-bar").hidden = true;
+}
+
+$("study-btn-iniciar")?.addEventListener("click", () => entrarModoResolucao());
+$("study-btn-filtros")?.addEventListener("click", () => sairModoResolucao());
+$("study-btn-encerrar")?.addEventListener("click", () => {
+    sairModoResolucao();
+    showView("home");
+});
+["yes", "no"].forEach(id => {
+    $(id)?.addEventListener("click", () => {
+        if ($("view-study") && !$("view-study").classList.contains("resolving")) {
+            entrarModoResolucao();
+        }
+    });
+});
+
+// Indicador global discreto de processamentos em andamento
+(() => {
+    const ind = document.createElement("div");
+    ind.id = "global-proc-indicator";
+    ind.hidden = true;
+    ind.innerHTML = `<span class="proc-dot"></span><span id="global-proc-text">Processando…</span><button type="button" id="global-proc-close" class="btn-ghost" style="padding:2px 6px;font-size:11px;" title="Ocultar aviso">✕</button>`;
+    document.body.appendChild(ind);
+    let ocultadoManual = false;
+    $("global-proc-close")?.addEventListener("click", () => {
+        ocultadoManual = true;
+        ind.hidden = true;
+    });
+    const checar = () => {
+        const sDls = ($("dls4-status")?.textContent || "").trim();
+        const sProg = ($("prog-estado-badge")?.textContent || "").trim();
+        const ativoDls = /coletando|importando|aguardando|processando/i.test(sDls);
+        const ativoProg = /gerando|auditando|processando|enviando/i.test(sProg);
+        if ((ativoDls || ativoProg) && !ocultadoManual) {
+            $("global-proc-text").textContent = ativoDls ? sDls : sProg;
+            ind.hidden = false;
+        } else if (!ativoDls && !ativoProg) {
+            ocultadoManual = false;
+            ind.hidden = true;
+        }
+    };
+    setInterval(checar, 1500);
+})();
 
 function inicializarAccordionsGerador() {
     const viewTools = $("view-tools");
