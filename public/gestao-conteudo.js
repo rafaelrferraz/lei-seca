@@ -1,0 +1,509 @@
+window.LeiSecaGestaoConteudo = (() => {
+    "use strict";
+    const $ = id => document.getElementById(id);
+
+    const MODELOS = [
+        { id: "gemini-4-neon-low", nome: "Rápido (Gemini 4 Neon · Low)" },
+        { id: "gemini-4-neon-medium", nome: "Equilibrado (Gemini 4 Neon · Medium)" },
+        { id: "gemini-4-neon-high", nome: "Profundo (Gemini 4 Neon · High)" },
+        { id: "gemini-4-hydrogen-low", nome: "Econômico (Gemini 4 Hydrogen · Low)" },
+        { id: "claude-sonnet-5-5-low", nome: "Auditoria padrão (Claude Sonnet 5.5 · Low)" },
+        { id: "claude-sonnet-5-5-medium", nome: "Auditoria rigorosa (Claude Sonnet 5.5 · Medium)" }
+    ];
+
+    let jobsCache = [];
+    let servidorOnline = false;
+    let pollTimer = null;
+    const instancias = [];
+
+    async function api(path, opts = {}) {
+        const resp = await fetch("/api" + path, {
+            credentials: "same-origin",
+            cache: "no-store",
+            method: opts.method || "GET",
+            headers: opts.body ? { "Content-Type": "application/json" } : undefined,
+            body: opts.body ? JSON.stringify(opts.body) : undefined
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.erro || `HTTP ${resp.status}`);
+        return data;
+    }
+
+    function opcoesModelos(padrao) {
+        return MODELOS.map(m => `<option value="${m.id}"${m.id === padrao ? " selected" : ""}>${m.nome}</option>`).join("");
+    }
+
+    function slugify(s) {
+        return String(s || "legislacao")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 85) || "legislacao";
+    }
+
+    // Adaptadores de origem: única diferença entre Lei Seca e Decorando
+    const ADAPTADORES = {
+        leiseca: {
+            titulo: "Conteúdo Lei Seca",
+            rotuloOrigem: "Lei Seca",
+            tabelaDestino: "questoes",
+            async listarLegislacoes() {
+                const res = await api("/gerador/fontes").catch(() => ({ fontes: [] }));
+                return (res.fontes || []).map(f => ({
+                    id: f.id,
+                    nome: f.nome || f.legislacao || f.id,
+                    total: Number(f.total_questoes || f.total_artigos || 0),
+                    meta: f
+                }));
+            },
+            abrirModalAdicionar(aoConcluir) {
+                const modal = $("modal-add-legislacao-ls");
+                if (modal && typeof modal.showModal === "function") {
+                    modal.showModal();
+                    $("ger-url-extracao")?.focus();
+                    modal.addEventListener("close", () => aoConcluir(), { once: true });
+                }
+            },
+            async iniciarAutomatico(item, cfg) {
+                await api("/gerador/jobs", {
+                    method: "POST",
+                    body: {
+                        fonte_id: item.id,
+                        escopo: cfg.escopo,
+                        quantidade_dispositivos: cfg.quantidade,
+                        modelo_geracao: cfg.modeloGeracao,
+                        modelo_auditoria: cfg.modeloAuditoria,
+                        auto_importar: cfg.autoImportar
+                    }
+                });
+            },
+            irParaEstudo() {
+                if (typeof showView === "function") showView("study");
+                else $("nav-study")?.click();
+            }
+        },
+        decorando: {
+            titulo: "Conteúdo Decorando",
+            rotuloOrigem: "Decorando",
+            tabelaDestino: "decorando_questoes",
+            async listarLegislacoes() {
+                const lista = window.LeiSecaDecorando?.catalogo
+                    ? await window.LeiSecaDecorando.catalogo().catch(() => [])
+                    : [];
+                return (lista || []).map(l => ({
+                    id: String(l.id || "").replace(/^decorando-/, ""),
+                    nome: l.nome || l.id,
+                    total: Number(l.total || 0),
+                    meta: l
+                }));
+            },
+            abrirModalAdicionar(aoConcluir) {
+                const modal = $("modal-add-legislacao-dec");
+                if (modal && typeof modal.showModal === "function") {
+                    modal.showModal();
+                    $("dls-busca")?.focus();
+                    modal.addEventListener("close", () => aoConcluir(), { once: true });
+                }
+            },
+            async iniciarAutomatico(item, cfg) {
+                const selecionadas = window.LeiSecaDecorandoIntegracao?.questoesSelecionadas?.(true) || [];
+                const alvo = selecionadas.length
+                    ? (cfg.quantidade > 0 ? selecionadas.slice(0, cfg.quantidade) : selecionadas)
+                    : [];
+                if (!alvo.length) {
+                    throw new Error("Abra '+ Adicionar legislação ou caderno' para carregar o inventário do Decorando antes de gerar automaticamente.");
+                }
+                const slug = slugify(item.id || item.nome);
+                await api("/gerador/jobs", {
+                    method: "POST",
+                    body: {
+                        fonte_id: slug,
+                        escopo: "decorando",
+                        quantidade_dispositivos: alvo.length,
+                        lei_decorando: { id: item.id, slug, nome: item.nome },
+                        questoes_decorando: alvo,
+                        modelo_geracao: cfg.modeloGeracao,
+                        modelo_auditoria: cfg.modeloAuditoria,
+                        auto_importar: cfg.autoImportar
+                    }
+                });
+            },
+            irParaEstudo() {
+                if (typeof showView === "function") showView("decorando");
+                else $("nav-decorando")?.click();
+            }
+        }
+    };
+
+    function montarComponente(container, origem) {
+        const adapt = ADAPTADORES[origem];
+        if (!container || !adapt) return null;
+
+        const pfx = `gc-${origem}`;
+        if ($(`${pfx}-root`)) return null;
+
+        // Oculta o HTML legado dentro do container (mantendo os IDs no DOM para adaptadores/Tampermonkey)
+        const legadoWrap = document.createElement("div");
+        legadoWrap.id = `${pfx}-legado-bridge`;
+        legadoWrap.hidden = true;
+        while (container.firstChild) {
+            legadoWrap.appendChild(container.firstChild);
+        }
+        container.appendChild(legadoWrap);
+
+        // No Decorando, move o modal de catálogo para um <dialog> limpo
+        if (origem === "decorando" && !$("modal-add-legislacao-dec")) {
+            const dlg = document.createElement("dialog");
+            dlg.id = "modal-add-legislacao-dec";
+            dlg.style.cssText = "max-width:680px;width:calc(100% - 24px);border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--panel);color:var(--text);box-shadow:0 18px 48px rgba(0,0,0,.28);";
+            dlg.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <h3 style="margin:0">Adicionar legislação ou caderno (Decorando)</h3>
+                    <button type="button" id="modal-add-dec-fechar" class="btn-ghost" style="padding:4px 8px;">✕</button>
+                </div>
+                <div id="modal-add-dec-slot"></div>
+            `;
+            document.body.appendChild(dlg);
+            const decImport = $("decorando-import");
+            if (decImport) {
+                decImport.hidden = false;
+                $("modal-add-dec-slot").appendChild(decImport);
+            }
+            $("modal-add-dec-fechar")?.addEventListener("click", () => dlg.close());
+        }
+
+        let itens = [];
+        let qtdSelecionada = 50;
+        let modo = "automatico";
+
+        const root = document.createElement("div");
+        root.id = `${pfx}-root`;
+        root.dataset.gestorUnificado = origem;
+        root.innerHTML = `
+            <section class="panel" style="padding:18px;margin-bottom:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                    <div>
+                        <h2 style="margin:0;font-size:18px;">${adapt.titulo}</h2>
+                        <div class="muted" style="font-size:12.5px;">Selecione uma legislação ou caderno para gerenciar e gerar questões.</div>
+                    </div>
+                    <span id="${pfx}-srv-status" style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);">Verificando servidor…</span>
+                </div>
+
+                <label style="display:block;margin:0;">
+                    <span style="font-size:13px;font-weight:600;">Legislação ou caderno</span>
+                    <select id="${pfx}-select" style="width:100%;margin-top:6px;"></select>
+                </label>
+            </section>
+
+            <section class="panel" id="${pfx}-workspace" style="padding:18px;margin-bottom:14px;" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border);">
+                    <div>
+                        <strong id="${pfx}-sel-nome" style="font-size:16px;">—</strong>
+                        <div id="${pfx}-sel-resumo" class="muted" style="font-size:12.5px;margin-top:2px;">—</div>
+                    </div>
+                    <button type="button" id="${pfx}-btn-estudar-topo" style="padding:6px 12px;font-size:12.5px;">▶ Estudar disponíveis</button>
+                </div>
+
+                <div class="filters" style="margin-bottom:14px;">
+                    <label>O que deseja processar?
+                        <select id="${pfx}-escopo">
+                            <option value="nao_processados">Conteúdo ainda não processado</option>
+                            <option value="selecionados">Artigos ou tópicos específicos</option>
+                            <option value="pendencias">Reprocessar pendências</option>
+                        </select>
+                    </label>
+                    <label>Quantidade de itens
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;" id="${pfx}-qtd-pills">
+                            <button type="button" data-qtd="25" style="padding:5px 10px;font-size:12px;">25</button>
+                            <button type="button" data-qtd="50" class="btn-primary" style="padding:5px 10px;font-size:12px;">50</button>
+                            <button type="button" data-qtd="100" style="padding:5px 10px;font-size:12px;">100</button>
+                            <button type="button" data-qtd="0" style="padding:5px 10px;font-size:12px;">Todos</button>
+                            <input id="${pfx}-qtd-custom" type="number" min="1" max="5000" placeholder="Outra" style="width:76px;padding:4px 8px;font-size:12px;">
+                        </div>
+                    </label>
+                    <label>Modo de processamento
+                        <div style="display:flex;gap:6px;margin-top:4px;" id="${pfx}-modo-pills">
+                            <button type="button" data-modo="automatico" class="btn-primary" style="padding:5px 12px;font-size:12px;">Automático</button>
+                            <button type="button" data-modo="manual" style="padding:5px 12px;font-size:12px;">Manual</button>
+                        </div>
+                    </label>
+                </div>
+
+                <details style="margin-bottom:14px;">
+                    <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);">Configurações avançadas</summary>
+                    <div class="filters" style="margin-top:10px;">
+                        <label>Modelo de geração
+                            <select id="${pfx}-mod-ger">${opcoesModelos("gemini-4-neon-low")}</select>
+                        </label>
+                        <label>Modelo de auditoria
+                            <select id="${pfx}-mod-aud">${opcoesModelos("claude-sonnet-5-5-low")}</select>
+                        </label>
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;margin-top:6px;">
+                        <input id="${pfx}-auto-import" type="checkbox" checked>
+                        <span>Importar automaticamente cada lote aprovado</span>
+                    </label>
+                </details>
+
+                <div id="${pfx}-modo-auto-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+                    <div id="${pfx}-resumo-op" class="muted" style="font-size:13px;">—</div>
+                    <button type="button" id="${pfx}-btn-iniciar" class="btn-primary">▶ Iniciar geração automática</button>
+                </div>
+
+                <div id="${pfx}-modo-manual-box" style="padding-top:12px;border-top:1px solid var(--border);" hidden>
+                    <p class="muted" style="margin:0 0 8px;font-size:13px;">Fluxo manual com prompt, auditoria e normalização automática de JSON.</p>
+                    <button type="button" id="${pfx}-btn-abrir-manual" class="btn-primary">Abrir fluxo manual desta legislação</button>
+                </div>
+
+                <div id="${pfx}-ativo" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);" hidden>
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                        <strong id="${pfx}-etapa" style="font-size:13px;">—</strong>
+                        <div style="display:flex;gap:6px;">
+                            <button type="button" id="${pfx}-btn-pausar" style="padding:4px 10px;font-size:12px;">Pausar</button>
+                            <button type="button" id="${pfx}-btn-retomar" style="padding:4px 10px;font-size:12px;" hidden>Retomar</button>
+                            <button type="button" id="${pfx}-btn-cancelar" style="padding:4px 10px;font-size:12px;">Cancelar</button>
+                        </div>
+                    </div>
+                    <div class="track" style="margin:8px 0;"><div id="${pfx}-bar" style="width:0%;height:100%;background:var(--blue);transition:width .25s;"></div></div>
+                    <div id="${pfx}-metricas" class="muted" style="font-size:12.5px;"></div>
+                    <details style="margin-top:8px;">
+                        <summary style="cursor:pointer;font-size:12px;color:var(--muted);">Histórico de atividades</summary>
+                        <pre id="${pfx}-logs" style="max-height:180px;overflow:auto;font-size:11.5px;background:var(--soft);padding:8px;border-radius:8px;margin-top:6px;white-space:pre-wrap;"></pre>
+                    </details>
+                </div>
+
+                <div id="${pfx}-relatorio" style="margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--soft);" hidden>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                        <strong id="${pfx}-rel-titulo" style="font-size:14px;">Relatório da operação</strong>
+                        <button type="button" id="${pfx}-rel-dispensar" class="btn-ghost" style="padding:3px 8px;font-size:12px;">Dispensar ✕</button>
+                    </div>
+                    <div id="${pfx}-rel-metricas" style="font-size:13px;margin-bottom:8px;"></div>
+                    <div id="${pfx}-rel-atividades" class="muted" style="font-size:12px;margin-bottom:10px;white-space:pre-line;"></div>
+                    <button type="button" id="${pfx}-rel-estudar" class="btn-primary" style="padding:6px 12px;font-size:12.5px;">▶ Estudar questões disponíveis</button>
+                </div>
+            </section>
+
+            <details style="margin-top:6px;">
+                <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);">Histórico de execuções (${adapt.rotuloOrigem})</summary>
+                <div id="${pfx}-historico" class="muted" style="font-size:12.5px;margin-top:6px;">Nenhuma execução registrada.</div>
+            </details>
+        `;
+
+        container.prepend(root);
+
+        const sel = $(`${pfx}-select`);
+        const workspace = $(`${pfx}-workspace`);
+
+        function itemAtual() {
+            return itens.find(i => String(i.id) === String(sel?.value)) || null;
+        }
+
+        function atualizarResumo() {
+            const it = itemAtual();
+            if (!it) {
+                workspace.hidden = true;
+                return;
+            }
+            workspace.hidden = false;
+            $(`${pfx}-sel-nome`).textContent = it.nome;
+            $(`${pfx}-sel-resumo`).textContent = `${it.total} questão(ões) disponíveis para estudo · Origem: ${adapt.rotuloOrigem}`;
+            const qtdTxt = qtdSelecionada === 0 ? "todos os itens elegíveis" : `até ${qtdSelecionada} itens`;
+            const escTxt = $(`${pfx}-escopo`)?.selectedOptions?.[0]?.textContent?.toLowerCase() || "";
+            $(`${pfx}-resumo-op`).textContent = `Processar ${qtdTxt} (${escTxt}) de "${it.nome}" em modo automático.`;
+        }
+
+        async function recarregarLista(selecionarId = null) {
+            const prev = selecionarId || sel.value;
+            itens = await adapt.listarLegislacoes();
+            sel.replaceChildren(new Option("Selecione uma legislação ou caderno...", ""));
+            for (const it of itens) {
+                sel.add(new Option(`${it.nome} (${it.total})`, String(it.id)));
+            }
+            sel.add(new Option("+ Adicionar legislação ou caderno", "__ADD__"));
+            if (prev && prev !== "__ADD__" && itens.some(i => String(i.id) === String(prev))) {
+                sel.value = String(prev);
+            }
+            atualizarResumo();
+        }
+
+        sel.addEventListener("change", () => {
+            if (sel.value === "__ADD__") {
+                sel.value = "";
+                atualizarResumo();
+                adapt.abrirModalAdicionar(() => void recarregarLista());
+                return;
+            }
+            atualizarResumo();
+        });
+
+        $(`${pfx}-escopo`)?.addEventListener("change", atualizarResumo);
+        root.querySelectorAll(`#${pfx}-qtd-pills button`).forEach(b => {
+            b.addEventListener("click", () => {
+                qtdSelecionada = Number(b.dataset.qtd);
+                if ($(`${pfx}-qtd-custom`)) $(`${pfx}-qtd-custom`).value = "";
+                root.querySelectorAll(`#${pfx}-qtd-pills button`).forEach(x => x.classList.remove("btn-primary"));
+                b.classList.add("btn-primary");
+                atualizarResumo();
+            });
+        });
+        $(`${pfx}-qtd-custom`)?.addEventListener("input", e => {
+            const v = Number(e.target.value);
+            if (v > 0) {
+                qtdSelecionada = v;
+                root.querySelectorAll(`#${pfx}-qtd-pills button`).forEach(x => x.classList.remove("btn-primary"));
+                atualizarResumo();
+            }
+        });
+        root.querySelectorAll(`#${pfx}-modo-pills button`).forEach(b => {
+            b.addEventListener("click", () => {
+                modo = b.dataset.modo;
+                root.querySelectorAll(`#${pfx}-modo-pills button`).forEach(x => x.classList.toggle("btn-primary", x === b));
+                $(`${pfx}-modo-auto-box`).hidden = modo !== "automatico";
+                $(`${pfx}-modo-manual-box`).hidden = modo !== "manual";
+            });
+        });
+
+        $(`${pfx}-btn-abrir-manual`)?.addEventListener("click", () => {
+            if (origem === "decorando") {
+                adapt.abrirModalAdicionar(() => void recarregarLista());
+            } else {
+                legadoWrap.hidden = !legadoWrap.hidden;
+            }
+        });
+
+        $(`${pfx}-btn-estudar-topo`)?.addEventListener("click", () => adapt.irParaEstudo());
+        $(`${pfx}-rel-estudar`)?.addEventListener("click", () => adapt.irParaEstudo());
+
+        $(`${pfx}-btn-iniciar`)?.addEventListener("click", async () => {
+            const it = itemAtual();
+            if (!it) return;
+            const btn = $(`${pfx}-btn-iniciar`);
+            btn.disabled = true;
+            try {
+                await adapt.iniciarAutomatico(it, {
+                    escopo: $(`${pfx}-escopo`)?.value || "nao_processados",
+                    quantidade: qtdSelecionada,
+                    modeloGeracao: $(`${pfx}-mod-ger`)?.value || "gemini-4-neon-low",
+                    modeloAuditoria: $(`${pfx}-mod-aud`)?.value || "claude-sonnet-5-5-low",
+                    autoImportar: Boolean($(`${pfx}-auto-import`)?.checked)
+                });
+                await atualizarJobsGlobal();
+            } catch (err) {
+                alert(err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        const acaoJob = async (acao) => {
+            const ativo = jobsDaOrigem(origem).find(j => ["pendente", "executando", "pausado"].includes(j.status));
+            if (!ativo) return;
+            await api(`/gerador/jobs/${ativo.id}/${acao}`, { method: "POST" }).catch(e => alert(e.message));
+            await atualizarJobsGlobal();
+        };
+        $(`${pfx}-btn-pausar`)?.addEventListener("click", () => acaoJob("pausar"));
+        $(`${pfx}-btn-retomar`)?.addEventListener("click", () => acaoJob("retomar"));
+        $(`${pfx}-btn-cancelar`)?.addEventListener("click", () => acaoJob("cancelar"));
+
+        const dispKey = `gc-rel-disp-${origem}`;
+        $(`${pfx}-rel-dispensar`)?.addEventListener("click", () => {
+            const ultimo = jobsDaOrigem(origem).find(j => ["concluido", "erro", "cancelado"].includes(j.status));
+            if (ultimo) { try { localStorage.setItem(dispKey, ultimo.id); } catch {} }
+            $(`${pfx}-relatorio`).hidden = true;
+        });
+
+        const inst = { origem, pfx, dispKey, recarregarLista };
+        instancias.push(inst);
+        void recarregarLista();
+        return inst;
+    }
+
+    function jobsDaOrigem(origem) {
+        return jobsCache.filter(j => origem === "decorando" ? j.escopo === "decorando" : j.escopo !== "decorando");
+    }
+
+    async function atualizarJobsGlobal() {
+        try {
+            const [stExec, stJobs] = await Promise.all([
+                api("/gerador/executor/status").catch(() => ({ online: false })),
+                api("/gerador/jobs?limite=20").catch(() => ({ jobs: [] }))
+            ]);
+            servidorOnline = Boolean(stExec.online);
+            jobsCache = Array.isArray(stJobs.jobs) ? stJobs.jobs : [];
+
+            for (const inst of instancias) {
+                const { origem, pfx, dispKey } = inst;
+                const pill = $(`${pfx}-srv-status`);
+                if (pill) {
+                    pill.textContent = servidorOnline ? "● Servidor disponível" : "○ Servidor indisponível";
+                    pill.style.color = servidorOnline ? "var(--green)" : "var(--muted)";
+                }
+
+                const meus = jobsDaOrigem(origem);
+                const ativo = meus.find(j => ["pendente", "executando", "pausado"].includes(j.status));
+                const boxAtivo = $(`${pfx}-ativo`);
+                if (boxAtivo) {
+                    if (ativo) {
+                        boxAtivo.hidden = false;
+                        const pct = ativo.dispositivos_total > 0
+                            ? Math.round((ativo.dispositivos_processados / ativo.dispositivos_total) * 100)
+                            : 10;
+                        $(`${pfx}-etapa`).textContent = ativo.etapa_atual;
+                        $(`${pfx}-bar`).style.width = pct + "%";
+                        $(`${pfx}-metricas`).textContent =
+                            `Processados: ${ativo.dispositivos_processados}/${ativo.dispositivos_total || "?"} · ` +
+                            `Geradas: ${ativo.questoes_geradas} · Aprovadas: ${ativo.questoes_aprovadas} · Importadas: ${ativo.questoes_importadas}`;
+                        $(`${pfx}-logs`).textContent = (ativo.logs || []).map(l => `• ${l.msg}`).join("\n");
+                        $(`${pfx}-btn-pausar`).hidden = ativo.status === "pausado";
+                        $(`${pfx}-btn-retomar`).hidden = ativo.status !== "pausado";
+                    } else {
+                        boxAtivo.hidden = true;
+                    }
+                }
+
+                const boxRel = $(`${pfx}-relatorio`);
+                if (boxRel && !ativo) {
+                    const ultimo = meus.find(j => ["concluido", "erro", "cancelado"].includes(j.status));
+                    let disp = "";
+                    try { disp = localStorage.getItem(dispKey) || ""; } catch {}
+                    if (ultimo && ultimo.id !== disp) {
+                        boxRel.hidden = false;
+                        $(`${pfx}-rel-titulo`).textContent = `${ultimo.status === "erro" ? "Falha" : "Concluído"} — ${ultimo.etapa_atual}`;
+                        $(`${pfx}-rel-metricas`).innerHTML =
+                            `Processados: <strong>${ultimo.dispositivos_processados}</strong> · ` +
+                            `Geradas: <strong>${ultimo.questoes_geradas}</strong> · ` +
+                            `Aprovadas: <strong>${ultimo.questoes_aprovadas}</strong> · ` +
+                            `Importadas: <strong>${ultimo.questoes_importadas}</strong>`;
+                        $(`${pfx}-rel-atividades`).textContent = (ultimo.logs || []).slice(-6).map(l => `• ${l.msg}`).join("\n");
+                    } else {
+                        boxRel.hidden = true;
+                    }
+                } else if (boxRel) {
+                    boxRel.hidden = true;
+                }
+
+                const hist = $(`${pfx}-historico`);
+                if (hist) {
+                    hist.innerHTML = meus.length
+                        ? meus.slice(0, 10).map(j => `<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;"><span><strong>${j.status.toUpperCase()}</strong> · ${j.etapa_atual}</span><span class="muted">${j.questoes_importadas} importadas</span></div>`).join("")
+                        : "Nenhuma execução registrada.";
+                }
+            }
+        } catch {}
+    }
+
+    function iniciar() {
+        montarComponente($("view-tools"), "leiseca");
+        montarComponente($("view-decorando-gestao"), "decorando");
+        void atualizarJobsGlobal();
+        if (!pollTimer) pollTimer = setInterval(atualizarJobsGlobal, 6000);
+    }
+
+    if (typeof document !== "undefined") {
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", iniciar);
+        } else {
+            iniciar();
+        }
+    }
+
+    return { iniciar, atualizarJobsGlobal };
+})();
