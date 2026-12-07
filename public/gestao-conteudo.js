@@ -171,6 +171,7 @@ window.LeiSecaGestaoConteudo = (() => {
                 const url = ($("ger-url-extracao")?.value || "").trim();
                 modalLS?.close();
                 const bar = $("gc-leiseca-extracao-bar");
+                if ($("gc-leiseca-hist-details")) $("gc-leiseca-hist-details").open = true;
                 if (bar) {
                     bar.hidden = false;
                     $("gc-leiseca-extracao-titulo").textContent = "Extraindo legislação em segundo plano…";
@@ -323,19 +324,6 @@ window.LeiSecaGestaoConteudo = (() => {
                     <span style="font-size:13px;font-weight:600;">Legislação ou caderno</span>
                     <select id="${pfx}-select" style="width:100%;margin-top:6px;"></select>
                 </label>
-
-                <div id="${pfx}-extracao-bar" style="margin-top:12px;padding:12px;border:1px solid var(--blue);border-radius:10px;background:var(--soft);" hidden>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <strong id="${pfx}-extracao-titulo" style="font-size:13px;">Extraindo legislação…</strong>
-                        <span id="${pfx}-extracao-tempo" class="muted" style="font-size:12px;">0s</span>
-                    </div>
-                    <div class="track" style="margin:8px 0;"><div id="${pfx}-extracao-prog" style="width:20%;height:100%;background:var(--blue);transition:width .4s;"></div></div>
-                    <div id="${pfx}-extracao-msg" class="muted" style="font-size:12.5px;">Aguardando resposta do extrator…</div>
-                    <div id="${pfx}-extracao-acoes" style="margin-top:8px;display:flex;gap:8px;" hidden>
-                        <button type="button" id="${pfx}-extracao-confirmar" class="btn-primary" style="padding:5px 12px;font-size:12.5px;">Confirmar e cadastrar</button>
-                        <button type="button" id="${pfx}-extracao-fechar" class="btn-ghost" style="padding:5px 10px;font-size:12px;">Dispensar</button>
-                    </div>
-                </div>
             </section>
 
             <section class="panel" id="${pfx}-workspace" style="padding:18px;margin-bottom:14px;" hidden>
@@ -426,8 +414,20 @@ window.LeiSecaGestaoConteudo = (() => {
                 </div>
             </section>
 
-            <details style="margin-top:6px;">
+            <details id="${pfx}-hist-details" style="margin-top:6px;">
                 <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);">Histórico de execuções (${adapt.rotuloOrigem})</summary>
+                <div id="${pfx}-extracao-bar" style="margin:8px 0;padding:10px 12px;border:1px solid var(--blue);border-radius:9px;background:var(--soft);" hidden>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong id="${pfx}-extracao-titulo" style="font-size:12.5px;">Extraindo legislação…</strong>
+                        <span id="${pfx}-extracao-tempo" class="muted" style="font-size:11.5px;">0s</span>
+                    </div>
+                    <div class="track" style="margin:6px 0;"><div id="${pfx}-extracao-prog" style="width:20%;height:100%;background:var(--blue);transition:width .4s;"></div></div>
+                    <div id="${pfx}-extracao-msg" class="muted" style="font-size:12px;">Aguardando resposta do extrator…</div>
+                    <div id="${pfx}-extracao-acoes" style="margin-top:6px;display:flex;gap:8px;" hidden>
+                        <button type="button" id="${pfx}-extracao-confirmar" class="btn-primary" style="padding:4px 10px;font-size:12px;">Confirmar e cadastrar</button>
+                        <button type="button" id="${pfx}-extracao-fechar" class="btn-ghost" style="padding:4px 8px;font-size:11.5px;">Dispensar</button>
+                    </div>
+                </div>
                 <div id="${pfx}-historico" class="muted" style="font-size:12.5px;margin-top:6px;">Nenhuma execução registrada.</div>
             </details>
         `;
