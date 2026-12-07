@@ -43,6 +43,22 @@ window.LeiSecaExecutorFedora = (() => {
                         <option value="pendencias">Reprocessar pendências</option>
                     </select>
                 </label>
+                <label>Modelo de geração
+                    <select id="fedora-modelo-geracao">
+                        <option value="gemini-4-neon-low">Gemini 4 Neon (Low)</option>
+                        <option value="gemini-4-neon-medium">Gemini 4 Neon (Medium)</option>
+                        <option value="gemini-4-hydrogen-low">Gemini 4 Hydrogen (Low)</option>
+                        <option value="claude-sonnet-5-5-low">Claude Sonnet 5.5 (Low)</option>
+                    </select>
+                </label>
+                <label>Modelo de auditoria
+                    <select id="fedora-modelo-auditoria">
+                        <option value="claude-sonnet-5-5-low">Claude Sonnet 5.5 (Low)</option>
+                        <option value="claude-sonnet-5-5-medium">Claude Sonnet 5.5 (Medium)</option>
+                        <option value="gemini-4-neon-low">Gemini 4 Neon (Low)</option>
+                        <option value="gemini-4-neon-medium">Gemini 4 Neon (Medium)</option>
+                    </select>
+                </label>
                 <label>Quantidade de dispositivos
                     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;" id="fedora-qtd-pills">
                         <button type="button" data-qtd="25" style="padding:5px 10px;font-size:12px;">25</button>
@@ -108,6 +124,19 @@ window.LeiSecaExecutorFedora = (() => {
         $("fedora-btn-pausar")?.addEventListener("click", () => acaoJobAtivo("pausar"));
         $("fedora-btn-retomar")?.addEventListener("click", () => acaoJobAtivo("retomar"));
         $("fedora-btn-cancelar")?.addEventListener("click", () => acaoJobAtivo("cancelar"));
+
+        try {
+            const mg = localStorage.getItem("fedora-modelo-geracao");
+            const ma = localStorage.getItem("fedora-modelo-auditoria");
+            if (mg && $("fedora-modelo-geracao")) $("fedora-modelo-geracao").value = mg;
+            if (ma && $("fedora-modelo-auditoria")) $("fedora-modelo-auditoria").value = ma;
+        } catch {}
+        $("fedora-modelo-geracao")?.addEventListener("change", e => {
+            try { localStorage.setItem("fedora-modelo-geracao", e.target.value); } catch {}
+        });
+        $("fedora-modelo-auditoria")?.addEventListener("change", e => {
+            try { localStorage.setItem("fedora-modelo-auditoria", e.target.value); } catch {}
+        });
     }
 
     async function iniciarJob() {
@@ -127,6 +156,8 @@ window.LeiSecaExecutorFedora = (() => {
                     fonte_id: fonteId,
                     escopo,
                     quantidade_dispositivos: qtdSelecionada,
+                    modelo_geracao: $("fedora-modelo-geracao")?.value || "gemini-4-neon-low",
+                    modelo_auditoria: $("fedora-modelo-auditoria")?.value || "claude-sonnet-5-5-low",
                     auto_importar: autoImportar
                 }
             });
