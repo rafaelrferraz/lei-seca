@@ -6,6 +6,18 @@ export async function onRequest(context) {
     const url = new URL(request.url);
     const host = (env.ACCESS_HOST || "").trim();
 
+    // Permite que o executor Fedora autenticado por Bearer token acesse as rotas de API via pages.dev
+    // (a validação real do EXECUTOR_TOKEN é feita pelo Worker lei-seca-api via Service Binding)
+    const temBearer = (request.headers.get("Authorization") || "").startsWith("Bearer ");
+    if (
+        temBearer &&
+        (url.pathname === "/api/health" ||
+            url.pathname.startsWith("/api/gerador/") ||
+            url.pathname === "/api/banco/importar")
+    ) {
+        return context.next();
+    }
+
     if (!host || url.hostname !== host) {
         if (
             host &&
