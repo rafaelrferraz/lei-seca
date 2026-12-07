@@ -1526,13 +1526,23 @@ th {font-size:12px;color:var(--muted)}
         </div>
 
         <div id="view-banco" hidden>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <button type="button" id="banco-tab-leiseca" class="btn-primary">Lei Seca</button>
+                <button type="button" id="banco-tab-decorando">Decorando</button>
+            </div>
             <section class="panel" style="padding:16px;">
-                <h2 style="margin:0 0 6px;">Banco de questões</h2>
-                <p class="muted" style="margin:0 0 12px;font-size:13px;">Consulte, importe e gerencie as questões disponíveis para estudo e o histórico de importações.</p>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                    <button type="button" id="banco-btn-abrir-importacao">Abrir importação e histórico</button>
-                    <button type="button" id="banco-btn-estudar">Ir para Estudar</button>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <div>
+                        <h2 id="banco-titulo-origem" style="margin:0 0 4px;">Banco de questões — Lei Seca</h2>
+                        <p class="muted" style="margin:0;font-size:13px;">Gerencie ou exclua legislações e questões armazenadas nesta origem.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" id="banco-btn-atualizar">↻ Atualizar</button>
+                        <button type="button" id="banco-btn-abrir-importacao">Abrir gerenciamento</button>
+                        <button type="button" id="banco-btn-estudar">▶ Estudar</button>
+                    </div>
                 </div>
+                <div id="banco-status-acao" class="muted" style="font-size:12.5px;margin-bottom:10px;" aria-live="polite"></div>
                 <div id="banco-resumo-catalogo" class="muted" style="font-size:13px;"></div>
             </section>
         </div>
@@ -2834,11 +2844,8 @@ function showView(name, opcoes = {}) {
     }
 
     if (name === "banco") {
-        const box = $("banco-resumo-catalogo");
-        if (box) {
-            box.innerHTML = catalog.length
-                ? catalog.map(l => `<div style="padding:8px 0;border-bottom:1px solid var(--border,#e5e7eb);display:flex;justify-content:space-between;align-items:center;"><strong>${l.nome}</strong><span class="muted">${l.total || 0} questões</span></div>`).join("")
-                : "Nenhuma legislação no banco.";
+        if (typeof renderizarBancoCompartilhado === "function") {
+            void renderizarBancoCompartilhado();
         }
     }
 
@@ -3001,7 +3008,96 @@ $("pend-dec-atualizar")?.addEventListener("click", () => carregarPendenciasDecor
 $("pend-dec-ir-gestao")?.addEventListener("click", () => showView("decorando-gestao"));
 $("ger-ir-pendencias")?.addEventListener("click", () => showView("pendencias"));
 $("banco-btn-abrir-importacao")?.addEventListener("click", () => showView("tools"));
-$("banco-btn-estudar")?.addEventListener("click", () => showView("study"));
+$("banco-btn-estudar")?.addEventListener("click", () => showView(bancoOrigemAtiva === "decorando" ? "decorando" : "study"));
+
+let bancoOrigemAtiva = "leiseca";
+
+async function renderizarBancoCompartilhado(origem = bancoOrigemAtiva) {
+    bancoOrigemAtiva = origem;
+    const ehDec = origem === "decorando";
+    $("banco-tab-leiseca")?.classList.toggle("btn-primary", !ehDec);
+    $("banco-tab-decorando")?.classList.toggle("btn-primary", ehDec);
+    if ($("banco-titulo-origem")) {
+        $("banco-titulo-origem").textContent = ehDec ? "Banco de questões — Decorando" : "Banco de questões — Lei Seca";
+    }
+    const box = $("banco-resumo-catalogo");
+    if (!box) return;
+    box.textContent = "Carregando...";
+
+    try {
+        let lista = [];
+        if (ehDec) {
+            lista = window.LeiSecaDecorando?.catalogo ? await window.LeiSecaDecorando.catalogo() : [];
+        } else {
+            const r = await fetch("/api/banco/catalogo", { credentials: "same-origin", cache: "no-store" });
+            const d = await r.json();
+            lista = Array.isArray(d.legislacoes) ? d.legislacoes : (Array.isArray(catalog) ? catalog : []);
+        }
+
+        if (!lista.length) {
+            box.textContent = ehDec ? "Nenhuma legislação no banco do Decorando." : "Nenhuma legislação no banco do Lei Seca.";
+            return;
+        }
+
+        box.replaceChildren();
+        for (const l of lista) {
+            const slug = String(l.id || "").replace(/^decorando-/, "");
+            const row = document.createElement("div");
+            row.style.cssText = "padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;";
+
+            const info = document.createElement("div");
+            info.innerHTML = `<strong>${l.nome}</strong> <span class="muted">· ${l.total || 0} questões</span>`;
+
+            const acoes = document.createElement("div");
+            acoes.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
+
+            const btnEst = document.createElement("button");
+            btnEst.type = "button";
+            btnEst.style.cssText = "padding:5px 10px;font-size:12px;";
+            btnEst.textContent = "▶ Estudar";
+            btnEst.onclick = () => showView(ehDec ? "decorando" : "study");
+
+            const btnDel = document.createElement("button");
+            btnDel.type = "button";
+            btnDel.style.cssText = "padding:5px 10px;font-size:12px;color:var(--red);border-color:var(--red);";
+            btnDel.textContent = "🗑 Excluir";
+            btnDel.onclick = async () => {
+                const ok = confirm(`Excluir "${l.nome}" (${l.total || 0} questões) do banco ${ehDec ? "Decorando" : "Lei Seca"}? Esta ação não pode ser desfeita.`);
+                if (!ok) return;
+                btnDel.disabled = true;
+                if ($("banco-status-acao")) $("banco-status-acao").textContent = `Excluindo "${l.nome}"…`;
+                try {
+                    const endpoint = ehDec ? "/api/decorando/excluir-legislacao" : "/api/banco/excluir-legislacao";
+                    const resp = await fetch(endpoint, {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ legislacao: slug })
+                    });
+                    const res = await resp.json();
+                    if (!resp.ok || !res.ok) throw new Error(res.erro || `HTTP ${resp.status}`);
+                    if ($("banco-status-acao")) {
+                        $("banco-status-acao").textContent = `✓ "${l.nome}" excluída (${res.removidas || 0} questões removidas).`;
+                    }
+                    await renderizarBancoCompartilhado(origem);
+                } catch (err) {
+                    if ($("banco-status-acao")) $("banco-status-acao").textContent = "Erro ao excluir: " + err.message;
+                    btnDel.disabled = false;
+                }
+            };
+
+            acoes.append(btnEst, btnDel);
+            row.append(info, acoes);
+            box.append(row);
+        }
+    } catch (err) {
+        box.textContent = "Erro ao carregar banco: " + err.message;
+    }
+}
+
+$("banco-tab-leiseca")?.addEventListener("click", () => void renderizarBancoCompartilhado("leiseca"));
+$("banco-tab-decorando")?.addEventListener("click", () => void renderizarBancoCompartilhado("decorando"));
+$("banco-btn-atualizar")?.addEventListener("click", () => void renderizarBancoCompartilhado(bancoOrigemAtiva));
 
 $("home-btn-continuar")?.addEventListener("click", () => restaurarUltimaSessao());
 $("home-btn-leiseca")?.addEventListener("click", () => showView("study"));
