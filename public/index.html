@@ -1526,9 +1526,15 @@ th {font-size:12px;color:var(--muted)}
         </div>
 
         <div id="view-banco" hidden>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-                <button type="button" id="banco-tab-leiseca" class="btn-primary">Lei Seca</button>
-                <button type="button" id="banco-tab-decorando">Decorando</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" id="banco-tab-leiseca" class="btn-primary">Lei Seca</button>
+                    <button type="button" id="banco-tab-decorando">Decorando</button>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" id="banco-sub-ativas" class="btn-primary" style="padding:5px 10px;font-size:12px;">Ativas</button>
+                    <button type="button" id="banco-sub-lixeira" style="padding:5px 10px;font-size:12px;">🗑 Lixeira</button>
+                </div>
             </div>
             <section class="panel" style="padding:16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -3011,20 +3017,81 @@ $("banco-btn-abrir-importacao")?.addEventListener("click", () => showView("tools
 $("banco-btn-estudar")?.addEventListener("click", () => showView(bancoOrigemAtiva === "decorando" ? "decorando" : "study"));
 
 let bancoOrigemAtiva = "leiseca";
+let bancoSubAba = "ativas";
 
-async function renderizarBancoCompartilhado(origem = bancoOrigemAtiva) {
+async function renderizarBancoCompartilhado(origem = bancoOrigemAtiva, sub = bancoSubAba) {
     bancoOrigemAtiva = origem;
+    bancoSubAba = sub;
     const ehDec = origem === "decorando";
+    const ehLix = sub === "lixeira";
     $("banco-tab-leiseca")?.classList.toggle("btn-primary", !ehDec);
     $("banco-tab-decorando")?.classList.toggle("btn-primary", ehDec);
+    $("banco-sub-ativas")?.classList.toggle("btn-primary", !ehLix);
+    $("banco-sub-lixeira")?.classList.toggle("btn-primary", ehLix);
     if ($("banco-titulo-origem")) {
-        $("banco-titulo-origem").textContent = ehDec ? "Banco de questões — Decorando" : "Banco de questões — Lei Seca";
+        $("banco-titulo-origem").textContent =
+            `${ehLix ? "Lixeira" : "Banco de questões"} — ${ehDec ? "Decorando" : "Lei Seca"}`;
     }
     const box = $("banco-resumo-catalogo");
     if (!box) return;
     box.textContent = "Carregando...";
 
     try {
+        if (ehLix) {
+            const r = await fetch(`/api/lixeira?origem=${origem}`, { credentials: "same-origin", cache: "no-store" });
+            const d = await r.json();
+            const itens = Array.isArray(d.itens) ? d.itens : [];
+            if (!itens.length) {
+                box.textContent = `Lixeira do ${ehDec ? "Decorando" : "Lei Seca"} vazia.`;
+                return;
+            }
+            box.replaceChildren();
+            for (const it of itens) {
+                const row = document.createElement("div");
+                row.style.cssText = "padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;";
+                const info = document.createElement("div");
+                info.innerHTML = `<strong>${it.nome_lei || it.legislacao}</strong> <span class="muted">· ${it.resumo || ""}</span>`;
+                const acoes = document.createElement("div");
+                acoes.style.cssText = "display:flex;gap:6px;";
+
+                const btnRest = document.createElement("button");
+                btnRest.type = "button";
+                btnRest.className = "btn-primary";
+                btnRest.style.cssText = "padding:5px 10px;font-size:12px;";
+                btnRest.textContent = "↺ Restaurar";
+                btnRest.onclick = async () => {
+                    btnRest.disabled = true;
+                    const rr = await fetch("/api/lixeira/restaurar", {
+                        method: "POST", credentials: "same-origin",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ id: it.id, origem })
+                    });
+                    const res = await rr.json();
+                    if ($("banco-status-acao")) $("banco-status-acao").textContent = `✓ Restauradas ${res.restauradas || 0} questões para ${ehDec ? "Decorando" : "Lei Seca"}.`;
+                    await renderizarBancoCompartilhado(origem, "lixeira");
+                };
+
+                const btnPerm = document.createElement("button");
+                btnPerm.type = "button";
+                btnPerm.style.cssText = "padding:5px 10px;font-size:12px;color:var(--red);border-color:var(--red);";
+                btnPerm.textContent = "Excluir definitivo";
+                btnPerm.onclick = async () => {
+                    if (!confirm(`Remover definitivamente "${it.nome_lei}" da lixeira?`)) return;
+                    await fetch("/api/lixeira/esvaziar", {
+                        method: "POST", credentials: "same-origin",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ id: it.id, origem })
+                    });
+                    await renderizarBancoCompartilhado(origem, "lixeira");
+                };
+
+                acoes.append(btnRest, btnPerm);
+                row.append(info, acoes);
+                box.append(row);
+            }
+            return;
+        }
+
         let lista = [];
         if (ehDec) {
             lista = window.LeiSecaDecorando?.catalogo ? await window.LeiSecaDecorando.catalogo() : [];
@@ -3060,26 +3127,25 @@ async function renderizarBancoCompartilhado(origem = bancoOrigemAtiva) {
             const btnDel = document.createElement("button");
             btnDel.type = "button";
             btnDel.style.cssText = "padding:5px 10px;font-size:12px;color:var(--red);border-color:var(--red);";
-            btnDel.textContent = "🗑 Excluir";
+            btnDel.textContent = "🗑 Mover p/ lixeira";
             btnDel.onclick = async () => {
-                const ok = confirm(`Excluir "${l.nome}" (${l.total || 0} questões) do banco ${ehDec ? "Decorando" : "Lei Seca"}? Esta ação não pode ser desfeita.`);
+                const ok = confirm(`Mover "${l.nome}" (${l.total || 0} questões) para a lixeira do ${ehDec ? "Decorando" : "Lei Seca"}? Você poderá restaurar depois.`);
                 if (!ok) return;
                 btnDel.disabled = true;
-                if ($("banco-status-acao")) $("banco-status-acao").textContent = `Excluindo "${l.nome}"…`;
+                if ($("banco-status-acao")) $("banco-status-acao").textContent = `Movendo "${l.nome}" para a lixeira…`;
                 try {
-                    const endpoint = ehDec ? "/api/decorando/excluir-legislacao" : "/api/banco/excluir-legislacao";
-                    const resp = await fetch(endpoint, {
+                    const resp = await fetch("/api/lixeira/excluir", {
                         method: "POST",
                         credentials: "same-origin",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ legislacao: slug })
+                        body: JSON.stringify({ origem, tipo: "legislacao", legislacao: slug, nome_lei: l.nome })
                     });
                     const res = await resp.json();
                     if (!resp.ok || !res.ok) throw new Error(res.erro || `HTTP ${resp.status}`);
                     if ($("banco-status-acao")) {
-                        $("banco-status-acao").textContent = `✓ "${l.nome}" excluída (${res.removidas || 0} questões removidas).`;
+                        $("banco-status-acao").textContent = `✓ "${l.nome}" movida para a lixeira (${res.removidas || 0} questões).`;
                     }
-                    await renderizarBancoCompartilhado(origem);
+                    await renderizarBancoCompartilhado(origem, "ativas");
                 } catch (err) {
                     if ($("banco-status-acao")) $("banco-status-acao").textContent = "Erro ao excluir: " + err.message;
                     btnDel.disabled = false;
@@ -3095,9 +3161,11 @@ async function renderizarBancoCompartilhado(origem = bancoOrigemAtiva) {
     }
 }
 
-$("banco-tab-leiseca")?.addEventListener("click", () => void renderizarBancoCompartilhado("leiseca"));
-$("banco-tab-decorando")?.addEventListener("click", () => void renderizarBancoCompartilhado("decorando"));
-$("banco-btn-atualizar")?.addEventListener("click", () => void renderizarBancoCompartilhado(bancoOrigemAtiva));
+$("banco-tab-leiseca")?.addEventListener("click", () => void renderizarBancoCompartilhado("leiseca", bancoSubAba));
+$("banco-tab-decorando")?.addEventListener("click", () => void renderizarBancoCompartilhado("decorando", bancoSubAba));
+$("banco-sub-ativas")?.addEventListener("click", () => void renderizarBancoCompartilhado(bancoOrigemAtiva, "ativas"));
+$("banco-sub-lixeira")?.addEventListener("click", () => void renderizarBancoCompartilhado(bancoOrigemAtiva, "lixeira"));
+$("banco-btn-atualizar")?.addEventListener("click", () => void renderizarBancoCompartilhado(bancoOrigemAtiva, bancoSubAba));
 
 $("home-btn-continuar")?.addEventListener("click", () => restaurarUltimaSessao());
 $("home-btn-leiseca")?.addEventListener("click", () => showView("study"));
