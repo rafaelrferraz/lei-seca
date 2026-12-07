@@ -475,6 +475,14 @@ window.LeiSecaGestaoConteudo = (() => {
                     </details>
                 </div>
                 <div id="${pfx}-historico" class="muted" style="font-size:12.5px;margin-top:6px;">Nenhuma execução registrada.</div>
+                <details style="margin-top:8px;">
+                    <summary style="cursor:pointer;font-size:11.5px;color:var(--muted);">Debugador geral (todos os processos: automático, manual, extração e API)</summary>
+                    <div style="display:flex;gap:6px;margin:4px 0;">
+                        <button type="button" id="${pfx}-debug-copiar" style="padding:2px 8px;font-size:11px;">Copiar log</button>
+                        <button type="button" id="${pfx}-debug-limpar" style="padding:2px 8px;font-size:11px;">Limpar</button>
+                    </div>
+                    <pre id="${pfx}-debug-geral" style="max-height:200px;overflow:auto;font-size:11px;background:var(--panel);border:1px solid var(--border);padding:6px 8px;border-radius:6px;white-space:pre-wrap;"></pre>
+                </details>
             </details>
         `;
 
@@ -573,7 +581,36 @@ window.LeiSecaGestaoConteudo = (() => {
             });
         });
 
+        const logDebugGeral = (tag, info) => {
+            const pre = $(`${pfx}-debug-geral`);
+            if (!pre) return;
+            const ts = new Date().toLocaleTimeString("pt-BR");
+            const txt = typeof info === "string" ? info : JSON.stringify(info).slice(0, 360);
+            pre.textContent = (pre.textContent ? pre.textContent + "\n" : "") + `[${ts}] [${tag}] ${txt}`;
+            pre.scrollTop = pre.scrollHeight;
+        };
+
+        $(`${pfx}-debug-limpar`)?.addEventListener("click", () => {
+            if ($(`${pfx}-debug-geral`)) $(`${pfx}-debug-geral`).textContent = "";
+        });
+        $(`${pfx}-debug-copiar`)?.addEventListener("click", () => {
+            const txt = $(`${pfx}-debug-geral`)?.textContent || "";
+            if (txt) navigator.clipboard?.writeText(txt).catch(() => {});
+        });
+
+        window.addEventListener("message", ev => {
+            if (ev.origin !== location.origin || !ev.data || typeof ev.data !== "object") return;
+            const tipo = ev.data.tipo || ev.data.type || "";
+            if (!tipo) return;
+            logDebugGeral("POSTMSG", {
+                ns: ev.data.ns || ev.data.namespace || "",
+                tipo,
+                erro: ev.data.erro || ev.data.error || ev.data.payload?.erro || ev.data.message || ""
+            });
+        });
+
         $(`${pfx}-btn-abrir-manual`)?.addEventListener("click", () => {
+            logDebugGeral("MANUAL", `Fluxo manual aberto para ${itemAtual()?.nome || origem}`);
             if (origem === "decorando") {
                 adapt.abrirModalAdicionar(() => void recarregarLista());
             } else {
@@ -589,16 +626,20 @@ window.LeiSecaGestaoConteudo = (() => {
             if (!it) return;
             const btn = $(`${pfx}-btn-iniciar`);
             btn.disabled = true;
+            const cfg = {
+                escopo: $(`${pfx}-escopo`)?.value || "nao_processados",
+                quantidade: qtdSelecionada,
+                modeloGeracao: $(`${pfx}-mod-ger`)?.value || "gemini-4-neon-low",
+                modeloAuditoria: $(`${pfx}-mod-aud`)?.value || "claude-sonnet-5-5-low",
+                autoImportar: Boolean($(`${pfx}-auto-import`)?.checked)
+            };
+            logDebugGeral("AUTO_INICIAR", { item: it.nome, ...cfg });
             try {
-                await adapt.iniciarAutomatico(it, {
-                    escopo: $(`${pfx}-escopo`)?.value || "nao_processados",
-                    quantidade: qtdSelecionada,
-                    modeloGeracao: $(`${pfx}-mod-ger`)?.value || "gemini-4-neon-low",
-                    modeloAuditoria: $(`${pfx}-mod-aud`)?.value || "claude-sonnet-5-5-low",
-                    autoImportar: Boolean($(`${pfx}-auto-import`)?.checked)
-                });
+                await adapt.iniciarAutomatico(it, cfg);
+                logDebugGeral("AUTO_OK", "Job enfileirado com sucesso no servidor.");
                 await atualizarJobsGlobal();
             } catch (err) {
+                logDebugGeral("AUTO_ERRO", err.message);
                 alert(err.message);
             } finally {
                 btn.disabled = false;
@@ -608,7 +649,11 @@ window.LeiSecaGestaoConteudo = (() => {
         const acaoJob = async (acao) => {
             const ativo = jobsDaOrigem(origem).find(j => ["pendente", "executando", "pausado"].includes(j.status));
             if (!ativo) return;
-            await api(`/gerador/jobs/${ativo.id}/${acao}`, { method: "POST" }).catch(e => alert(e.message));
+            logDebugGeral("JOB_ACAO", `${acao} -> ${ativo.id}`);
+            await api(`/gerador/jobs/${ativo.id}/${acao}`, { method: "POST" }).catch(e => {
+                logDebugGeral("JOB_ACAO_ERRO", e.message);
+                alert(e.message);
+            });
             await atualizarJobsGlobal();
         };
         $(`${pfx}-btn-pausar`)?.addEventListener("click", () => acaoJob("pausar"));
