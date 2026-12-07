@@ -178,12 +178,24 @@ window.LeiSecaGestaoConteudo = (() => {
             window.addEventListener("message", ev => {
                 if (ev.origin !== location.origin || !ev.data || typeof ev.data !== "object") return;
                 if ($("gc-leiseca-extracao-bar") && !$("gc-leiseca-extracao-bar").hidden) {
+                    const tipo = ev.data.tipo || ev.data.type || "";
+                    const payload = ev.data.payload || ev.data.dados || null;
                     logDebugExtracao("postMessage", {
                         ns: ev.data.ns || ev.data.namespace || "",
-                        origem: ev.data.origem || ev.data.origin || "",
-                        tipo: ev.data.tipo || ev.data.type || "",
-                        erro: ev.data.erro || ev.data.error || ev.data.message || ""
+                        tipo,
+                        erro: ev.data.erro || ev.data.error || payload?.erro || payload?.mensagem || "",
+                        resumo: payload ? JSON.stringify(payload).slice(0, 220) : ""
                     });
+                    if (tipo === "EXTRACAO_RESULTADO" && payload) {
+                        if (payload.ok === false || payload.erro) {
+                            clearInterval(extracaoTimer);
+                            if ($("gc-leiseca-extracao-titulo")) $("gc-leiseca-extracao-titulo").textContent = "⚠ Falha na extração";
+                            if ($("gc-leiseca-extracao-prog")) $("gc-leiseca-extracao-prog").style.width = "100%";
+                            if ($("gc-leiseca-extracao-msg")) {
+                                $("gc-leiseca-extracao-msg").textContent = payload.erro || payload.mensagem || "O extrator retornou erro.";
+                            }
+                        }
+                    }
                 }
             });
 
