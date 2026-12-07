@@ -164,26 +164,52 @@ window.LeiSecaGestaoConteudo = (() => {
             const fecharModalLS = () => modalLS?.close();
             $("modal-add-ls-fechar")?.addEventListener("click", fecharModalLS);
             $("modal-add-ls-cancelar")?.addEventListener("click", fecharModalLS);
+            let extracaoTimer = null;
+            let extracaoInicio = 0;
+
             $("ger-btn-extrair")?.addEventListener("click", () => {
-                const st = $("modal-add-ls-status");
-                if (st) {
-                    st.textContent = "⏳ Enviado para o extrator Tampermonkey… Você pode fechar esta janela e continuar usando o site; avisaremos quando concluir.";
+                const url = ($("ger-url-extracao")?.value || "").trim();
+                modalLS?.close();
+                const bar = $("gc-leiseca-extracao-bar");
+                if (bar) {
+                    bar.hidden = false;
+                    $("gc-leiseca-extracao-titulo").textContent = "Extraindo legislação em segundo plano…";
+                    $("gc-leiseca-extracao-msg").textContent = url ? `Fonte: ${url}` : "Aguardando resposta do extrator…";
+                    $("gc-leiseca-extracao-prog").style.width = "15%";
+                    $("gc-leiseca-extracao-acoes").hidden = true;
+                    extracaoInicio = Date.now();
+                    clearInterval(extracaoTimer);
+                    extracaoTimer = setInterval(() => {
+                        const seg = Math.floor((Date.now() - extracaoInicio) / 1000);
+                        if ($("gc-leiseca-extracao-tempo")) $("gc-leiseca-extracao-tempo").textContent = `${seg}s`;
+                        const pct = Math.min(88, 15 + seg * 4);
+                        if ($("gc-leiseca-extracao-prog")) $("gc-leiseca-extracao-prog").style.width = `${pct}%`;
+                    }, 1000);
                 }
             });
+            $("gc-leiseca-extracao-confirmar")?.addEventListener("click", () => {
+                if (modalLS && typeof modalLS.showModal === "function") modalLS.showModal();
+            });
+            $("gc-leiseca-extracao-fechar")?.addEventListener("click", () => {
+                clearInterval(extracaoTimer);
+                if ($("gc-leiseca-extracao-bar")) $("gc-leiseca-extracao-bar").hidden = true;
+            });
             $("ger-btn-cadastrar-fonte")?.addEventListener("click", () => {
-                const st = $("modal-add-ls-status");
-                if (st) st.textContent = "⏳ Cadastrando legislação…";
+                clearInterval(extracaoTimer);
+                if ($("gc-leiseca-extracao-bar")) $("gc-leiseca-extracao-bar").hidden = true;
                 setTimeout(() => modalLS?.close(), 800);
             });
-            // Espelha status do gerador e reabre modal automaticamente se a prévia ficar pronta em segundo plano
             const previa = $("ger-extracao-previa");
             if (previa) {
                 new MutationObserver(() => {
                     if (!previa.hidden) {
-                        const st = $("modal-add-ls-status");
-                        if (st) st.textContent = "✓ Extração concluída! Confira os dados abaixo e clique em Cadastrar legislação.";
-                        if (modalLS && !modalLS.open && typeof modalLS.showModal === "function") {
-                            modalLS.showModal();
+                        clearInterval(extracaoTimer);
+                        if ($("gc-leiseca-extracao-bar")) {
+                            $("gc-leiseca-extracao-bar").hidden = false;
+                            $("gc-leiseca-extracao-titulo").textContent = "✓ Extração concluída!";
+                            $("gc-leiseca-extracao-prog").style.width = "100%";
+                            $("gc-leiseca-extracao-msg").textContent = ($("ger-cad-nome")?.value || "Legislação extraída") + " pronta para cadastro.";
+                            $("gc-leiseca-extracao-acoes").hidden = false;
                         }
                     }
                 }).observe(previa, { attributes: true, attributeFilter: ["hidden"] });
@@ -191,8 +217,10 @@ window.LeiSecaGestaoConteudo = (() => {
             const ponteSt = $("ger-ponte-status");
             if (ponteSt) {
                 new MutationObserver(() => {
-                    const st = $("modal-add-ls-status");
-                    if (st && ponteSt.textContent) st.textContent = ponteSt.textContent;
+                    const txt = (ponteSt.textContent || "").trim();
+                    if (txt && $("gc-leiseca-extracao-msg") && $("gc-leiseca-extracao-bar") && !$("gc-leiseca-extracao-bar").hidden) {
+                        $("gc-leiseca-extracao-msg").textContent = txt;
+                    }
                 }).observe(ponteSt, { childList: true, characterData: true, subtree: true });
             }
         }
@@ -295,6 +323,19 @@ window.LeiSecaGestaoConteudo = (() => {
                     <span style="font-size:13px;font-weight:600;">Legislação ou caderno</span>
                     <select id="${pfx}-select" style="width:100%;margin-top:6px;"></select>
                 </label>
+
+                <div id="${pfx}-extracao-bar" style="margin-top:12px;padding:12px;border:1px solid var(--blue);border-radius:10px;background:var(--soft);" hidden>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong id="${pfx}-extracao-titulo" style="font-size:13px;">Extraindo legislação…</strong>
+                        <span id="${pfx}-extracao-tempo" class="muted" style="font-size:12px;">0s</span>
+                    </div>
+                    <div class="track" style="margin:8px 0;"><div id="${pfx}-extracao-prog" style="width:20%;height:100%;background:var(--blue);transition:width .4s;"></div></div>
+                    <div id="${pfx}-extracao-msg" class="muted" style="font-size:12.5px;">Aguardando resposta do extrator…</div>
+                    <div id="${pfx}-extracao-acoes" style="margin-top:8px;display:flex;gap:8px;" hidden>
+                        <button type="button" id="${pfx}-extracao-confirmar" class="btn-primary" style="padding:5px 12px;font-size:12.5px;">Confirmar e cadastrar</button>
+                        <button type="button" id="${pfx}-extracao-fechar" class="btn-ghost" style="padding:5px 10px;font-size:12px;">Dispensar</button>
+                    </div>
+                </div>
             </section>
 
             <section class="panel" id="${pfx}-workspace" style="padding:18px;margin-bottom:14px;" hidden>
