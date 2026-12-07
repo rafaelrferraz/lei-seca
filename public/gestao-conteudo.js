@@ -489,7 +489,12 @@ window.LeiSecaGestaoConteudo = (() => {
                 window.__leiSecaCancelarExtracaoUI?.();
             });
             root.querySelector("#gc-leiseca-extracao-confirmar")?.addEventListener("click", () => {
-                if (modalLS && typeof modalLS.showModal === "function") modalLS.showModal();
+                const btnCad = $("ger-btn-cadastrar-fonte");
+                if (btnCad) {
+                    if ($("gc-leiseca-extracao-titulo")) $("gc-leiseca-extracao-titulo").textContent = "⏳ Cadastrando legislação…";
+                    btnCad.click();
+                    setTimeout(() => void recarregarLista(), 1200);
+                }
             });
         }
 
