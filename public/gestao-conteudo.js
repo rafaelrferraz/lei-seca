@@ -636,27 +636,41 @@ window.LeiSecaGestaoConteudo = (() => {
                         porArtBanco.set(k, (porArtBanco.get(k) || 0) + 1);
                     }
 
-                    const contarDispositivosTexto = (art) => {
-                        const txt = String(art.texto || art.conteudo || "").trim();
-                        if (!txt) return 1;
+                    const extrairDispositivosArtigo = (art) => {
+                        const txt = String(art.texto_estruturado?.texto || art.texto || art.conteudo || "").trim();
+                        const refBase = art.referencia || `Artigo ${art.ordem || ""}`;
+                        if (!txt) return [{ id: `${art.id}:caput`, rotulo: `${refBase}, caput` }];
                         const linhas = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-                        let c = 1; // caput
+                        const itensDisp = [{ id: `${art.id}:caput`, rotulo: `${refBase}, caput` }];
                         for (let i = 1; i < linhas.length; i++) {
-                            if (/^(?:§\s*\d+|par[aá]grafo\s+[uú]nico|[IVXLCDM]+\s*[-–—.]|[a-z]\)\s*)/i.test(linhas[i])) c++;
+                            const m = linhas[i].match(/^(§\s*\d+[º°]?(?:-[A-Z]+)?|par[aá]grafo\s+[uú]nico|[IVXLCDM]+(?:-[A-Z]+)?\s*[-–—.]|[a-z]\))/i);
+                            if (m) {
+                                const rot = m[1].replace(/[-–—.]$/, "").trim();
+                                itensDisp.push({ id: `${art.id}:L${i}`, rotulo: `${refBase}, ${rot}` });
+                            }
                         }
-                        return c;
+                        return itensDisp;
                     };
 
                     if (arts.length) {
-                        mapaItens = arts.map(a => {
+                        mapaItens = [];
+                        for (const a of arts) {
                             const ref = a.referencia || `Artigo ${a.ordem || ""}`;
                             const noBanco = porArtBanco.get(normArt(ref)) || 0;
-                            const proc = Math.max(noBanco, Number(a.importadas || a.questoes_importadas || 0));
-                            const dispBanco = Number(a.total_dispositivos || a.dispositivos_total || 0);
-                            const tot = Math.max(proc, dispBanco > 0 ? dispBanco : contarDispositivosTexto(a));
-                            const pend = Math.max(0, tot - proc);
-                            return { id: String(a.id), rotulo: ref, total: tot, processados: proc, pendentes: pend };
-                        });
+                            const disps = extrairDispositivosArtigo(a);
+                            const procArt = Math.max(noBanco, Number(a.dispositivos_importados || a.importadas || 0));
+                            disps.forEach((d, idxDisp) => {
+                                const jaProc = idxDisp < procArt ? 1 : 0;
+                                mapaItens.push({
+                                    id: d.id,
+                                    artigoId: String(a.id),
+                                    rotulo: d.rotulo,
+                                    total: 1,
+                                    processados: jaProc,
+                                    pendentes: jaProc ? 0 : 1
+                                });
+                            });
+                        }
                     } else if (qsBanco.length) {
                         mapaItens = [...porArtBanco.entries()].map(([ref, qtd]) => ({
                             id: ref, rotulo: ref, total: qtd, processados: qtd, pendentes: 0
