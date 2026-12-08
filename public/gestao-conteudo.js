@@ -46,13 +46,39 @@ window.LeiSecaGestaoConteudo = (() => {
             rotuloOrigem: "Lei Seca",
             tabelaDestino: "questoes",
             async listarLegislacoes() {
-                const res = await api("/gerador/fontes").catch(() => ({ fontes: [] }));
-                return (res.fontes || []).map(f => ({
-                    id: f.id,
-                    nome: f.nome || f.legislacao || f.id,
-                    total: Number(f.total_questoes || f.total_artigos || 0),
-                    meta: f
-                }));
+                const [resFontes, resBanco] = await Promise.all([
+                    api("/gerador/fontes?incluir_incompletas=1").catch(() => ({ fontes: [] })),
+                    api("/banco/catalogo").catch(() => ({ legislacoes: [] }))
+                ]);
+                const mapa = new Map();
+                for (const f of (resFontes.fontes || [])) {
+                    const slug = slugify(f.legislacao || f.nome || f.id);
+                    mapa.set(slug, {
+                        id: f.id,
+                        slug,
+                        nome: f.nome || f.legislacao || f.id,
+                        total: Number(f.total_questoes || f.total_artigos || 0),
+                        temFonteGerador: true,
+                        meta: f
+                    });
+                }
+                for (const b of (resBanco.legislacoes || [])) {
+                    const slug = slugify(b.id || b.nome);
+                    if (mapa.has(slug)) {
+                        const existente = mapa.get(slug);
+                        if (Number(b.total || 0) > existente.total) existente.total = Number(b.total || 0);
+                    } else {
+                        mapa.set(slug, {
+                            id: b.id,
+                            slug,
+                            nome: b.nome || b.id,
+                            total: Number(b.total || 0),
+                            temFonteGerador: false,
+                            meta: b
+                        });
+                    }
+                }
+                return [...mapa.values()];
             },
             abrirModalAdicionar(aoConcluir) {
                 const modal = $("modal-add-legislacao-ls");
