@@ -405,6 +405,15 @@ window.LeiSecaGestaoConteudo = (() => {
                     <button type="button" id="${pfx}-btn-estudar-topo" style="padding:6px 12px;font-size:12.5px;">▶ Estudar disponíveis</button>
                 </div>
 
+                <details id="${pfx}-mapa-details" style="margin-bottom:14px;">
+                    <summary id="${pfx}-mapa-summary" style="cursor:pointer;font-size:13px;font-weight:600;">Mapeamento de artigos e itens (clique para expandir)</summary>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+                        <button type="button" id="${pfx}-mapa-todos" style="padding:4px 10px;font-size:12px;">Selecionar pendentes</button>
+                        <button type="button" id="${pfx}-mapa-nenhum" style="padding:4px 10px;font-size:12px;">Desmarcar todos</button>
+                    </div>
+                    <div id="${pfx}-mapa-lista" style="max-height:280px;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12.5px;"></div>
+                </details>
+
                 <div class="filters" style="margin-bottom:14px;">
                     <label>O que deseja processar?
                         <select id="${pfx}-escopo">
@@ -547,6 +556,104 @@ window.LeiSecaGestaoConteudo = (() => {
             return itens.find(i => String(i.id) === String(sel?.value)) || null;
         }
 
+        let mapaItens = [];
+        let mapaSelecionados = new Set();
+
+        async function carregarMapeamento(it) {
+            const sumEl = $(`${pfx}-mapa-summary`);
+            const listEl = $(`${pfx}-mapa-lista`);
+            if (!it || !sumEl || !listEl) return;
+            mapaItens = [];
+            mapaSelecionados.clear();
+            sumEl.textContent = "Mapeamento de artigos e itens (carregando…)";
+            listEl.textContent = "Carregando mapeamento…";
+
+            try {
+                if (origem === "leiseca") {
+                    const r = await api(`/gerador/fontes/${it.id}/artigos`).catch(() => ({ artigos: [] }));
+                    const arts = Array.isArray(r.artigos) ? r.artigos : [];
+                    mapaItens = arts.map(a => {
+                        const tot = Number(a.total_dispositivos || a.dispositivos_total || 1);
+                        const proc = Number(a.importadas || a.questoes_importadas || (["importado", "concluido"].includes(a.status) ? tot : 0));
+                        const pend = Math.max(0, tot - proc);
+                        return { id: String(a.id), rotulo: a.referencia || `Artigo ${a.ordem || ""}`, total: tot, processados: proc, pendentes: pend };
+                    });
+                } else {
+                    const todas = window.LeiSecaDecorandoIntegracao?.questoesSelecionadas?.(false) || [];
+                    const novas = new Set((window.LeiSecaDecorandoIntegracao?.questoesSelecionadas?.(true) || []).map(q => Number(q.id)));
+                    const grupos = new Map();
+                    for (const q of todas) {
+                        const chave = (q.artigos && q.artigos[0]) || q.dispositivo || "Sem classificação";
+                        const g = grupos.get(chave) || { id: chave, rotulo: chave, total: 0, processados: 0, pendentes: 0 };
+                        g.total++;
+                        if (novas.has(Number(q.id))) g.pendentes++;
+                        else g.processados++;
+                        grupos.set(chave, g);
+                    }
+                    mapaItens = [...grupos.values()];
+                }
+
+                const totGeral = mapaItens.reduce((s, x) => s + x.total, 0);
+                const procGeral = mapaItens.reduce((s, x) => s + x.processados, 0);
+                const pendGeral = mapaItens.reduce((s, x) => s + x.pendentes, 0);
+
+                sumEl.textContent = `Mapeamento: ${mapaItens.length} artigo(s) · ${totGeral} itens (${procGeral} processados · ${pendGeral} pendentes)`;
+                if (totGeral > 0) {
+                    $(`${pfx}-sel-resumo`).textContent =
+                        `Total: ${totGeral} itens · ${procGeral} processados · ${pendGeral} pendentes · Origem: ${adapt.rotuloOrigem}`;
+                }
+
+                if (!mapaItens.length) {
+                    listEl.textContent = origem === "decorando"
+                        ? "Inicie uma geração ou abra '+ Adicionar' para carregar o inventário completo desta lei."
+                        : "Nenhum artigo encontrado para esta legislação.";
+                    return;
+                }
+
+                listEl.replaceChildren();
+                for (const m of mapaItens) {
+                    const row = document.createElement("label");
+                    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);margin:0;cursor:pointer;";
+                    const left = document.createElement("span");
+                    left.style.cssText = "display:inline-flex;align-items:center;gap:6px;";
+                    const cb = document.createElement("input");
+                    cb.type = "checkbox";
+                    cb.value = m.id;
+                    cb.onchange = () => {
+                        if (cb.checked) mapaSelecionados.add(m.id);
+                        else mapaSelecionados.delete(m.id);
+                        atualizarResumo();
+                    };
+                    left.append(cb, document.createTextNode(m.rotulo));
+                    const right = document.createElement("span");
+                    right.className = "muted";
+                    right.textContent = `${m.processados}/${m.total} (${m.pendentes} pend.)`;
+                    row.append(left, right);
+                    listEl.append(row);
+                }
+            } catch (err) {
+                sumEl.textContent = "Mapeamento indisponível";
+                listEl.textContent = err.message;
+            }
+        }
+
+        $(`${pfx}-mapa-todos`)?.addEventListener("click", () => {
+            mapaSelecionados.clear();
+            $(`${pfx}-mapa-lista`)?.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                const m = mapaItens.find(x => x.id === cb.value);
+                cb.checked = Boolean(m && m.pendentes > 0);
+                if (cb.checked) mapaSelecionados.add(cb.value);
+            });
+            atualizarResumo();
+        });
+        $(`${pfx}-mapa-nenhum`)?.addEventListener("click", () => {
+            mapaSelecionados.clear();
+            $(`${pfx}-mapa-lista`)?.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+            atualizarResumo();
+        });
+
+        let ultimoIdMapeado = "";
+
         function atualizarResumo() {
             const it = itemAtual();
             if (!it) {
@@ -555,9 +662,15 @@ window.LeiSecaGestaoConteudo = (() => {
             }
             workspace.hidden = false;
             $(`${pfx}-sel-nome`).textContent = it.nome;
-            $(`${pfx}-sel-resumo`).textContent = `${it.total} questão(ões) disponíveis para estudo · Origem: ${adapt.rotuloOrigem}`;
+            if (String(it.id) !== ultimoIdMapeado) {
+                ultimoIdMapeado = String(it.id);
+                $(`${pfx}-sel-resumo`).textContent = `${it.total} questão(ões) disponíveis para estudo · Origem: ${adapt.rotuloOrigem}`;
+                void carregarMapeamento(it);
+            }
             const qtdTxt = qtdSelecionada === 0 ? "todos os itens elegíveis" : `até ${qtdSelecionada} itens`;
-            const escTxt = $(`${pfx}-escopo`)?.selectedOptions?.[0]?.textContent?.toLowerCase() || "";
+            const escTxt = mapaSelecionados.size > 0
+                ? `${mapaSelecionados.size} artigo(s) selecionado(s)`
+                : ($(`${pfx}-escopo`)?.selectedOptions?.[0]?.textContent?.toLowerCase() || "");
             $(`${pfx}-resumo-op`).textContent = `Processar ${qtdTxt} (${escTxt}) de "${it.nome}" em modo automático.`;
         }
 
