@@ -244,13 +244,28 @@ window.LeiSecaGestaoConteudo = (() => {
                         resumo: payload ? JSON.stringify(payload).slice(0, 220) : ""
                     });
                     if (tipo === "EXTRACAO_RESULTADO" && payload) {
+                        clearInterval(extracaoTimer);
+                        if ($("gc-leiseca-extracao-prog")) $("gc-leiseca-extracao-prog").style.width = "100%";
                         if (payload.ok === false || payload.erro) {
-                            clearInterval(extracaoTimer);
                             if ($("gc-leiseca-extracao-titulo")) $("gc-leiseca-extracao-titulo").textContent = "⚠ Falha na extração";
-                            if ($("gc-leiseca-extracao-prog")) $("gc-leiseca-extracao-prog").style.width = "100%";
                             if ($("gc-leiseca-extracao-msg")) {
                                 $("gc-leiseca-extracao-msg").textContent = payload.erro || payload.mensagem || "O extrator retornou erro.";
                             }
+                        } else if (payload.metadados || payload.blocos) {
+                            const tit = payload.metadados?.titulo || $("ger-cad-nome")?.value || "Legislação extraída";
+                            const qtdBlocos = Array.isArray(payload.blocos) ? payload.blocos.length : 0;
+                            if ($("gc-leiseca-extracao-titulo")) $("gc-leiseca-extracao-titulo").textContent = "✓ Extração concluída!";
+                            if ($("gc-leiseca-extracao-msg")) {
+                                $("gc-leiseca-extracao-msg").textContent = `${tit}${qtdBlocos ? ` (${qtdBlocos} blocos/artigos)` : ""} pronta para cadastro.`;
+                            }
+                            if ($("gc-leiseca-extracao-acoes")) $("gc-leiseca-extracao-acoes").hidden = false;
+                        }
+                    } else if (tipo === "ERRO") {
+                        clearInterval(extracaoTimer);
+                        if ($("gc-leiseca-extracao-titulo")) $("gc-leiseca-extracao-titulo").textContent = "⚠ Falha na extração";
+                        if ($("gc-leiseca-extracao-prog")) $("gc-leiseca-extracao-prog").style.width = "100%";
+                        if ($("gc-leiseca-extracao-msg")) {
+                            $("gc-leiseca-extracao-msg").textContent = ev.data.erro || payload?.erro || "Erro retornado pelo extrator.";
                         }
                     }
                 }
