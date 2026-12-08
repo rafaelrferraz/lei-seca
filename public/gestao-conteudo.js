@@ -315,11 +315,26 @@ window.LeiSecaGestaoConteudo = (() => {
                 new MutationObserver(() => {
                     if (!previa.hidden) {
                         clearInterval(extracaoTimer);
+                        if (window.__leiSecaSlugVinculo && $("ger-cad-slug")) {
+                            $("ger-cad-slug").value = window.__leiSecaSlugVinculo;
+                            window.__leiSecaSlugVinculo = "";
+                        }
+                        const nomeCad = ($("ger-cad-nome")?.value || "").trim();
+                        const slugCad = ($("ger-cad-slug")?.value || "").trim();
                         if ($("gc-leiseca-extracao-bar")) {
                             $("gc-leiseca-extracao-bar").hidden = false;
-                            $("gc-leiseca-extracao-titulo").textContent = "✓ Extração concluída!";
+                            $("gc-leiseca-extracao-titulo").textContent = "✓ Extração concluída! Cadastrando…";
                             $("gc-leiseca-extracao-prog").style.width = "100%";
-                            $("gc-leiseca-extracao-msg").textContent = ($("ger-cad-nome")?.value || "Legislação extraída") + " pronta para cadastro.";
+                            $("gc-leiseca-extracao-msg").textContent = (nomeCad || "Legislação extraída") + " sendo cadastrada automaticamente.";
+                            $("gc-leiseca-extracao-acoes").hidden = true;
+                        }
+                        if (nomeCad && slugCad && $("ger-btn-cadastrar-fonte")) {
+                            setTimeout(() => {
+                                $("ger-btn-cadastrar-fonte")?.click();
+                            }, 150);
+                        } else if ($("gc-leiseca-extracao-acoes")) {
+                            $("gc-leiseca-extracao-titulo").textContent = "✓ Extração concluída!";
+                            $("gc-leiseca-extracao-msg").textContent = "Revise os dados e confirme o cadastro.";
                             $("gc-leiseca-extracao-acoes").hidden = false;
                         }
                     }
@@ -694,6 +709,7 @@ window.LeiSecaGestaoConteudo = (() => {
                 const totGeral = mapaItens.reduce((s, x) => s + x.total, 0);
                 const procGeral = mapaItens.reduce((s, x) => s + x.processados, 0);
                 const pendGeral = mapaItens.reduce((s, x) => s + x.pendentes, 0);
+                const qtdArtigos = new Set(mapaItens.map(m => m.artigoId || m.id)).size;
 
                 const avisoFonte = $(`${pfx}-aviso-fonte`);
                 const avisoTxt = $(`${pfx}-aviso-fonte-txt`);
@@ -705,21 +721,12 @@ window.LeiSecaGestaoConteudo = (() => {
                         avisoTxt.textContent = `Texto integral de "${it.nome}" não está vinculado. Vincule o link para mapear todos os artigos sem duplicar.`;
                         avisoBtn.textContent = "Vincular texto pelo link";
                         avisoBtn.onclick = () => {
-                            const slugAlvo = it.slug || it.id;
+                            window.__leiSecaSlugVinculo = it.slug || it.id;
                             adapt.abrirModalAdicionar(() => void recarregarLista(it.id));
-                            // Pré-preenche o slug exato assim que a extração retornar para evitar duplicação
-                            const previa = $("ger-extracao-previa");
-                            if (previa) {
-                                new MutationObserver(() => {
-                                    if (!previa.hidden && $("ger-cad-slug")) {
-                                        $("ger-cad-slug").value = slugAlvo;
-                                    }
-                                }).observe(previa, { attributes: true, attributeFilter: ["hidden"] });
-                            }
                         };
                         avisoFonte.hidden = false;
                     }
-                    sumEl.textContent = `Mapeamento parcial: ${mapaItens.length} artigo(s) já no banco (vincule o texto integral para ver os pendentes)`;
+                    sumEl.textContent = `Mapeamento parcial: ${qtdArtigos} artigo(s) já no banco (vincule o texto integral para ver os pendentes)`;
                 } else if (origem === "decorando" && !mapaItens.length) {
                     if (avisoFonte && avisoTxt && avisoBtn) {
                         avisoTxt.textContent = `Inventário completo de "${it.nome}" ainda não foi carregado nesta sessão.`;
@@ -731,7 +738,7 @@ window.LeiSecaGestaoConteudo = (() => {
                     }
                     sumEl.textContent = `Mapeamento: carregue o inventário completo para ver todos os artigos e pendentes`;
                 } else {
-                    sumEl.textContent = `Mapeamento: ${mapaItens.length} artigo(s) · ${totGeral} itens (${procGeral} processados · ${pendGeral} pendentes)`;
+                    sumEl.textContent = `Mapeamento: ${qtdArtigos} artigo(s) · ${totGeral} itens (${procGeral} processados · ${pendGeral} pendentes)`;
                 }
                 if (totGeral > 0) {
                     $(`${pfx}-sel-resumo`).textContent =
