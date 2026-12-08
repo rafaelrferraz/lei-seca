@@ -431,6 +431,11 @@ window.LeiSecaGestaoConteudo = (() => {
                     <button type="button" id="${pfx}-btn-estudar-topo" style="padding:6px 12px;font-size:12.5px;">▶ Estudar disponíveis</button>
                 </div>
 
+                <div id="${pfx}-aviso-fonte" style="margin-bottom:14px;padding:12px 14px;border:1px solid var(--orange,#d97706);border-radius:10px;background:var(--soft);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;" hidden>
+                    <span id="${pfx}-aviso-fonte-txt" style="font-size:12.5px;"></span>
+                    <button type="button" id="${pfx}-aviso-fonte-btn" class="btn-primary" style="padding:5px 12px;font-size:12px;"></button>
+                </div>
+
                 <details id="${pfx}-mapa-details" style="margin-bottom:14px;">
                     <summary id="${pfx}-mapa-summary" style="cursor:pointer;font-size:13px;font-weight:600;">Mapeamento de artigos e itens (clique para expandir)</summary>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
@@ -649,7 +654,44 @@ window.LeiSecaGestaoConteudo = (() => {
                 const procGeral = mapaItens.reduce((s, x) => s + x.processados, 0);
                 const pendGeral = mapaItens.reduce((s, x) => s + x.pendentes, 0);
 
-                sumEl.textContent = `Mapeamento: ${mapaItens.length} artigo(s) · ${totGeral} itens (${procGeral} processados · ${pendGeral} pendentes)`;
+                const avisoFonte = $(`${pfx}-aviso-fonte`);
+                const avisoTxt = $(`${pfx}-aviso-fonte-txt`);
+                const avisoBtn = $(`${pfx}-aviso-fonte-btn`);
+                if (avisoFonte) avisoFonte.hidden = true;
+
+                if (origem === "leiseca" && it.temFonteGerador === false) {
+                    if (avisoFonte && avisoTxt && avisoBtn) {
+                        avisoTxt.textContent = `Texto integral de "${it.nome}" não está vinculado. Vincule o link para mapear todos os artigos sem duplicar.`;
+                        avisoBtn.textContent = "Vincular texto pelo link";
+                        avisoBtn.onclick = () => {
+                            const slugAlvo = it.slug || it.id;
+                            adapt.abrirModalAdicionar(() => void recarregarLista(it.id));
+                            // Pré-preenche o slug exato assim que a extração retornar para evitar duplicação
+                            const previa = $("ger-extracao-previa");
+                            if (previa) {
+                                new MutationObserver(() => {
+                                    if (!previa.hidden && $("ger-cad-slug")) {
+                                        $("ger-cad-slug").value = slugAlvo;
+                                    }
+                                }).observe(previa, { attributes: true, attributeFilter: ["hidden"] });
+                            }
+                        };
+                        avisoFonte.hidden = false;
+                    }
+                    sumEl.textContent = `Mapeamento parcial: ${mapaItens.length} artigo(s) já no banco (vincule o texto integral para ver os pendentes)`;
+                } else if (origem === "decorando" && !mapaItens.length) {
+                    if (avisoFonte && avisoTxt && avisoBtn) {
+                        avisoTxt.textContent = `Inventário completo de "${it.nome}" ainda não foi carregado nesta sessão.`;
+                        avisoBtn.textContent = "Carregar inventário completo";
+                        avisoBtn.onclick = () => {
+                            adapt.abrirModalAdicionar(() => void carregarMapeamento(it));
+                        };
+                        avisoFonte.hidden = false;
+                    }
+                    sumEl.textContent = `Mapeamento: carregue o inventário completo para ver todos os artigos e pendentes`;
+                } else {
+                    sumEl.textContent = `Mapeamento: ${mapaItens.length} artigo(s) · ${totGeral} itens (${procGeral} processados · ${pendGeral} pendentes)`;
+                }
                 if (totGeral > 0) {
                     $(`${pfx}-sel-resumo`).textContent =
                         `Total: ${totGeral} itens · ${procGeral} processados · ${pendGeral} pendentes · Origem: ${adapt.rotuloOrigem}`;
