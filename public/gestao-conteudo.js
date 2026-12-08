@@ -636,12 +636,24 @@ window.LeiSecaGestaoConteudo = (() => {
                         porArtBanco.set(k, (porArtBanco.get(k) || 0) + 1);
                     }
 
+                    const contarDispositivosTexto = (art) => {
+                        const txt = String(art.texto || art.conteudo || "").trim();
+                        if (!txt) return 1;
+                        const linhas = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                        let c = 1; // caput
+                        for (let i = 1; i < linhas.length; i++) {
+                            if (/^(?:§\s*\d+|par[aá]grafo\s+[uú]nico|[IVXLCDM]+\s*[-–—.]|[a-z]\)\s*)/i.test(linhas[i])) c++;
+                        }
+                        return c;
+                    };
+
                     if (arts.length) {
                         mapaItens = arts.map(a => {
                             const ref = a.referencia || `Artigo ${a.ordem || ""}`;
                             const noBanco = porArtBanco.get(normArt(ref)) || 0;
                             const proc = Math.max(noBanco, Number(a.importadas || a.questoes_importadas || 0));
-                            const tot = Math.max(proc, Number(a.total_dispositivos || a.dispositivos_total || 1));
+                            const dispBanco = Number(a.total_dispositivos || a.dispositivos_total || 0);
+                            const tot = Math.max(proc, dispBanco > 0 ? dispBanco : contarDispositivosTexto(a));
                             const pend = Math.max(0, tot - proc);
                             return { id: String(a.id), rotulo: ref, total: tot, processados: proc, pendentes: pend };
                         });
