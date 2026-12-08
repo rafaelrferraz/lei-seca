@@ -1,11 +1,10 @@
 // ==UserScript==
 // @name Lei Seca - Integração
 // @namespace lei-seca-integracao
-// @version 2.1
+// @version 2.4
 // @match https://leiseca.rrferraz-server.com.br/*
 // @match https://gemini.google.com/*
 // @run-at document-idle
-// @noframes
 // @grant GM_setValue
 // @grant GM_getValue
 // @grant GM_addValueChangeListener
@@ -18,6 +17,17 @@
 
     console.log('[LEI SECA] Script iniciado:', location.href);
 const SITE=location.hostname==='leiseca.rrferraz-server.com.br';
+const GLIC = location.hostname === 'gemini.google.com'
+    && /^\/glic(?:\/|$)/.test(location.pathname);
+
+const INSTANCIA = crypto.randomUUID();
+
+if (!SITE && !GLIC) {
+    console.log('[LEI SECA] Gemini convencional desativado neste teste.');
+    return;
+}
+
+console.log('[LEI SECA] Ambiente:', SITE ? 'site' : 'glic');
 const NS='lei-seca-ponte-v1', PEDIDO='integracao_v1_pedido', RESPOSTA='integracao_v1_resposta', STATUS='integracao_v1_status', CANCELAMENTO='integracao_v1_cancelamento', HEARTBEAT='integracao_v2_gemini_heartbeat', ACK='integracao_v2_pedido_ack';
 const TIMEOUT=15*60*1000, INTERVALO=1000, ESTABILIDADE=3000;
 let pedidoAtual=null, monitor=null, respostasAnteriores=new Set(), ultimoTexto='', ultimaAlteracao=0, elementoResposta=null, iniciouGeracao=false, ultimoStatus='';
@@ -280,6 +290,48 @@ function informar(texto,erro=false){console[erro?'warn':'log']('[Lei Seca]',text
             `${ambito}/normas/` +
             `${tipo}-n-${numero}-${ano}-${local.toLowerCase()}`
         );
+    }
+
+    function resolverEndpointGenerico(inputUrl, cb, onErr) {
+        try {
+            return cb(endpoint(inputUrl));
+        } catch (eInicial) {
+            let u;
+            try { u = new URL(inputUrl); } catch { return onErr(eInicial); }
+            if (!['leis.org', 'www.leis.org', 'leismunicipais.com.br', 'www.leismunicipais.com.br'].includes(u.hostname)) {
+                return onErr(eInicial);
+            }
+            return GM_xmlhttpRequest({
+                method: 'GET',
+                url: inputUrl,
+                timeout: 20000,
+                onload: r => {
+                    try {
+                        const html = String(r.responseText || '');
+                        const candidatos = [];
+                        if (r.finalUrl && r.finalUrl !== inputUrl) candidatos.push(r.finalUrl);
+                        const canon = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
+                        if (canon?.[1]) candidatos.push(canon[1]);
+                        const apiDireta = html.match(/https:\/\/api\.v2\.leismunicipais\.com\.br\/v2\/(?:municipais|federais)\/normas\/[\w-]+(?:\/lei-organica)?/i);
+                        if (apiDireta?.[0]) candidatos.push(apiDireta[0]);
+                        const pathEst = html.match(/\/(?:federais|municipais)\/[\w-]+\/[\w-]+\/lei\/[\w-]+\/\d+\/\d+\/[\w-]+/i);
+                        if (pathEst?.[0]) candidatos.push('https://leis.org' + pathEst[0]);
+
+                        for (const c of candidatos) {
+                            try {
+                                const ep = endpoint(c);
+                                return cb(ep);
+                            } catch {}
+                        }
+                        onErr(Error('Não foi possível resolver o endpoint da API a partir desta URL.'));
+                    } catch (e2) {
+                        onErr(e2);
+                    }
+                },
+                onerror: () => onErr(Error('Erro ao resolver URL de atalho na página de origem.')),
+                ontimeout: () => onErr(Error('Timeout ao resolver URL de atalho.'))
+            });
+        }
     }
 
     // ==========================================
@@ -732,11 +784,37 @@ if(SITE){
      return;
  }
 
- if(m.tipo==='PING'){emitir('PONG',id,{versao:'2.1',extrator:true});return;}
+ if(m.tipo==='PING'){
+     const heartbeat = GM_getValue(HEARTBEAT, null);
+     const ack = GM_getValue(ACK, null);
+     const pedido = GM_getValue(PEDIDO, null);
+     const resposta = GM_getValue(RESPOSTA, null);
+
+     emitir('PONG', id, {
+         versao: '2.4',
+         extrator: true,
+         heartbeat,
+         heartbeatIdadeMs: heartbeat
+             ? Date.now() - heartbeat.ts
+             : null,
+         ack,
+         ultimoPedido: pedido?.id || null,
+         ultimaResposta: resposta?.id || null,
+         ativos: [...ativos.keys()]
+     });
+     return;
+ }
  if(m.tipo==='CANCELAR'){const a=limparAtivo(id);if(a?.abort)a.abort();GM_setValue(CANCELAMENTO,{id,motivo:'usuario'});return;}
  if(ativos.has(id))return;
  if(m.tipo==='EXTRAIR_LEGISLACAO'){
- try{const url=endpoint(p.url);const a={};ativos.set(id,a);const req=GM_xmlhttpRequest({method:'GET',url,timeout:30000,headers:{Accept:'application/json'},onload:r=>{if(!ativos.has(id))return;try{if(r.status!==200)throw Error('HTTP '+r.status);const n=JSON.parse(r.responseText)?.data?.norma;if(typeof n?.integra!=='string')throw Error('HTML não encontrado');const dados=estruturar(n);if(!dados.validacao.aprovado)throw Error('Validação da extração reprovada');limparAtivo(id);emitir('EXTRACAO_RESULTADO',id,{...dados,endpoint:url,urlOriginal:p.url});}catch(e){erro(id,e);}},onerror:()=>erro(id,'Erro de conexão'),ontimeout:()=>erro(id,'Timeout da extração')});a.abort=()=>req.abort();}catch(e){erro(id,e);}return;}
+ const a={};ativos.set(id,a);
+ const reqRes=resolverEndpointGenerico(p.url, url=>{
+   if(!ativos.has(id))return;
+   const req=GM_xmlhttpRequest({method:'GET',url,timeout:30000,headers:{Accept:'application/json'},onload:r=>{if(!ativos.has(id))return;try{if(r.status!==200)throw Error('HTTP '+r.status);const n=JSON.parse(r.responseText)?.data?.norma;if(typeof n?.integra!=='string')throw Error('HTML não encontrado');const dados=estruturar(n);if(!dados.validacao.aprovado)throw Error('Validação da extração reprovada');limparAtivo(id);emitir('EXTRACAO_RESULTADO',id,{...dados,endpoint:url,urlOriginal:p.url});}catch(e){erro(id,e);}},onerror:()=>erro(id,'Erro de conexão'),ontimeout:()=>erro(id,'Timeout da extração')});
+   a.abort=()=>req.abort();
+ }, e=>erro(id,e));
+ if(reqRes?.abort)a.abort=()=>reqRes.abort();
+ return;}
  if(m.tipo==='GERAR_COM_GEMINI'){
  if(typeof p.prompt!=='string'||!p.prompt.trim()){erro(id,'Solicitação inválida');return;}
  if([...ativos.values()].some(a=>a.idLote)){erro(id,'Já existe uma geração nesta aba');return;}
@@ -793,7 +871,7 @@ if(SITE){
 
             return [
                 ...document.querySelectorAll(
-                    '.ql-editor[contenteditable="true"]'
+                    '[data-test-id="input-area-textarea"][contenteditable="true"]'
                 )
             ].find(e =>
                 e.getClientRects().length > 0
@@ -881,6 +959,24 @@ if(SITE){
 
 
         function localizarBotaoEnvio() {
+
+            const botaoGlic = document.querySelector(
+                'button[aria-label="Enviar"], button[aria-label="Send"]'
+            );
+
+            if (
+                GLIC &&
+                botaoGlic &&
+                !botaoGlic.disabled &&
+                botaoGlic.getAttribute('aria-disabled') !== 'true' &&
+                botaoGlic.getClientRects().length > 0
+            ) {
+                return {
+                    botao: botaoGlic,
+                    origem: 'glic'
+                };
+            }
+
             const iconeValidado = document.querySelector(
                 'mat-icon[fonticon="arrow_upward"]'
             );
@@ -937,123 +1033,95 @@ if(SITE){
             };
         }
 
+
         const enviosConfirmados = new Set();
+        const enviosClicados = new Set();
+        const pedidosRecebidos = new Set();
 
         async function enviarAutomaticamente(id, mensagemOriginal) {
-            if (enviosConfirmados.has(id)) {
-                console.log('[LEI SECA][Gemini] Envio já confirmado anteriormente para este pedido; ignorando duplicata.', { id });
-                return true;
-            }
-
             const esperar = ms => new Promise(r => setTimeout(r, ms));
-            const esperadoCompacto = String(mensagemOriginal || '').replace(/\s+/g, ' ').trim();
-            const prefixoEsperado = esperadoCompacto.slice(0, 60);
 
-            // Aguarda estabilização inicial do editor (Angular/Quill) antes do primeiro clique
-            console.log('[LEI SECA][Gemini] Aguardando estabilização do editor antes do envio...', { id });
-            await esperar(400);
+            const vigente = () =>
+                !cancelado(id) && pedidoAtual?.id === id;
 
-            const MAX_CICLOS = 30;
-            const MAX_CLIQUES = 6;
-            let cliques = 0;
+            if (enviosConfirmados.has(id)) return true;
 
-            for (let ciclo = 1; ciclo <= MAX_CICLOS; ciclo++) {
-                if (cancelado(id) || pedidoAtual?.id !== id) {
-                    console.log('[LEI SECA][Gemini] Envio abortado (cancelado ou pedido alterado).', { id });
-                    return false;
-                }
+            const esperado = String(mensagemOriginal || '')
+                .replace(/\s+/g, ' ').trim();
 
-                const statusAntes = detectarEnvioConfirmado();
-                if (statusAntes.confirmado) {
-                    enviosConfirmados.add(id);
-                    console.log('[LEI SECA][Gemini] Envio confirmado antes de novo clique:', statusAntes.sinais);
-                    comunicar('Prompt enviado automaticamente.');
-                    return true;
-                }
+            const prefixo = esperado.slice(0, 60);
+
+            await esperar(1000);
+
+            const limiteBotao = Date.now() + 60000;
+
+            while (!enviosClicados.has(id)) {
+                if (!vigente()) return false;
 
                 const editor = obterEditor();
-                const textoAtualCompacto = String(editor?.innerText || '')
+
+                const texto = String(editor?.innerText || '')
                     .replace(/[\u200B-\u200D\uFEFF]/g, '')
-                    .replace(/\s+/g, ' ')
-                    .trim();
-
-                if (!textoAtualCompacto) {
-                    enviosConfirmados.add(id);
-                    console.log('[LEI SECA][Gemini] Editor esvaziado; envio considerado efetivado.');
-                    comunicar('Prompt enviado automaticamente.');
-                    return true;
-                }
-
-                // Verificação tolerante a normalização de quebras de linha/espaços do Quill
-                if (prefixoEsperado && !textoAtualCompacto.includes(prefixoEsperado)) {
-                    console.warn('[LEI SECA][Gemini] Conteúdo do editor não contém o início do prompt esperado; aguardando estabilização...', {
-                        ciclo,
-                        tamanhoAtual: textoAtualCompacto.length
-                    });
-                }
+                    .replace(/\s+/g, ' ').trim();
 
                 const encontrado = localizarBotaoEnvio();
-                if (!encontrado) {
-                    if (ciclo % 5 === 0) {
-                        console.log(`[LEI SECA][Gemini] Ciclo ${ciclo}/${MAX_CICLOS}: botão de envio ainda não habilitado.`);
-                    }
-                    await esperar(300);
-                    continue;
-                }
 
-                if (cliques >= MAX_CLIQUES) {
-                    console.warn('[LEI SECA][Gemini] Limite máximo de tentativas de clique atingido sem confirmação.', { cliques });
+                if (
+                    encontrado &&
+                    texto &&
+                    (!prefixo || texto.includes(prefixo))
+                ) {
+                    enviosClicados.add(id);
+
+                    debug('CLIQUE_ENVIO', {
+                        requestId: id,
+                        tentativa: 1
+                    });
+
+                    encontrado.botao.click();
+
+                    debug('CLIQUE_EXECUTADO');
+
                     break;
                 }
 
-                cliques++;
-                console.log(
-                    `[LEI SECA][Gemini] Tentativa de clique ${cliques}/${MAX_CLIQUES} (ciclo ${ciclo}/${MAX_CICLOS}) via ${encontrado.origem}`,
-                    {
-                        ariaLabel: encontrado.botao.getAttribute('aria-label'),
-                        disabled: encontrado.botao.disabled,
-                        ariaDisabled: encontrado.botao.getAttribute('aria-disabled')
-                    }
-                );
-
-                debug('CLIQUE_ENVIO', {
-                    tentativa: cliques,
-                    ciclo,
-                    seletor: encontrado.origem
-                });
-
-                encontrado.botao.click();
-
-                debug('CLIQUE_EXECUTADO');
-
-                // Aguarda confirmação efetiva do envio (até 1.2s por clique, checando a cada 150ms)
-                for (let w = 0; w < 8; w++) {
-                    await esperar(150);
-                    if (cancelado(id) || pedidoAtual?.id !== id) return false;
-                    const statusDepois = detectarEnvioConfirmado();
-                    if (statusDepois.confirmado) {
-                        enviosConfirmados.add(id);
-                        console.log('[LEI SECA][Gemini] Envio confirmado após clique:', statusDepois.sinais);
-                        comunicar('Prompt enviado automaticamente.');
-                        return true;
-                    }
+                if (Date.now() >= limiteBotao) {
+                    falhar('Botão de envio indisponível após 60 segundos.');
+                    return false;
                 }
 
-                console.warn(`[LEI SECA][Gemini] Clique ${cliques} ainda não produziu sinal de envio; aguardando para tentar novamente...`);
-                await esperar(400);
+                await esperar(500);
             }
 
-            if (pedidoAtual?.id === id) {
-                const statusFinal = detectarEnvioConfirmado();
-                if (statusFinal.confirmado) {
+            comunicar(
+                'Prompt acionado. Aguardando confirmação sem reenviar...'
+            );
+
+            const limiteConfirmacao = Date.now() + 120000;
+
+            while (Date.now() < limiteConfirmacao) {
+                if (!vigente()) return false;
+
+                const status = detectarEnvioConfirmado();
+
+                if (status.confirmado) {
                     enviosConfirmados.add(id);
-                    console.log('[LEI SECA][Gemini] Envio confirmado na checagem final:', statusFinal.sinais);
+
                     comunicar('Prompt enviado automaticamente.');
+
                     return true;
                 }
-                console.error('[LEI SECA][Gemini] Falha ao confirmar envio automático.', { id, cliques });
-                falhar('Não foi possível confirmar o envio automático do prompt no Gemini.');
+
+                await esperar(500);
             }
+
+            if (vigente()) {
+                falhar(
+                    'Envio não confirmado após 120 segundos. ' +
+                    'O prompt não foi reenviado para evitar duplicidade.'
+                );
+            }
+
             return false;
         }
 
@@ -1359,6 +1427,13 @@ if(SITE){
                     : null
             });
 
+            // Libera a solicitação antes de notificar o site.
+            encerrarGemini();
+
+            debug('PONTE_LIBERADA', {
+                requestId: respostaFinal.id
+            });
+
             GM_setValue(
                 RESPOSTA + ':' + respostaFinal.id,
                 respostaFinal
@@ -1366,7 +1441,9 @@ if(SITE){
 
             GM_setValue(RESPOSTA, respostaFinal);
 
-            debug('RESPOSTA_PUBLICADA_NA_PONTE');
+            debug('RESPOSTA_PUBLICADA_NA_PONTE', {
+                requestId: respostaFinal.id
+            });
 
             informar(
                 'Resposta capturada automaticamente ' +
@@ -1377,8 +1454,6 @@ if(SITE){
                 '[Gemini] Resposta enviada:',
                 respostaFinal
             );
-
-            encerrarGemini();
         }
 
         // =====================================
@@ -1396,6 +1471,13 @@ if(SITE){
 
                 if (cancelado(pedido.id)) return;
 
+                if (pedidosRecebidos.has(pedido.id)) {
+                    debug('PEDIDO_DUPLICADO_IGNORADO', {
+                        requestId: pedido.id
+                    });
+                    return;
+                }
+
                 if (pedidoAtual) {
 
                     GM_setValue(STATUS, {
@@ -1409,6 +1491,7 @@ if(SITE){
                     return;
                 }
 
+                pedidosRecebidos.add(pedido.id);
                 pedidoAtual = pedido;
                 debugReiniciar();
 
@@ -1509,6 +1592,11 @@ if(SITE){
             try {
                 GM_setValue(HEARTBEAT, {
                     ts: Date.now(),
+                    ambiente: 'glic',
+                    instancia: INSTANCIA,
+                    editor: Boolean(obterEditor()),
+                    url: location.href,
+                    visibilidade: document.visibilityState,
                     ocupado: Boolean(pedidoAtual),
                     pedidoId: pedidoAtual?.id || null,
                     versao: '2.0'
